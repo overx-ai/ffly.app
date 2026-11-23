@@ -5,6 +5,7 @@ Format: `- [YYYY-MM] <topic> — <the concrete thing> (asset: path/url if any)`
 ## Decisions I made and why
 - [2026-10] why ffly exists — I had a short one-month visa and a huge list of key places I had never been. I wanted to see as many as possible in that month without overspending. That is the problem ffly solves: the order and dates that make the whole trip cheapest. (owner, 2026-10-05)
 - [2026-10] hotel nights — It sucks to pay twice for the same night: a flight that lands after midnight means you book (and pay for) a hotel night in one city while still paying for the previous one in another. So ffly counts a midnight landing as the hotel night it costs you, on every priority. (owner, 2026-10-05)
+- [2026-11] why Deals exists (1.1.0) — Planning a trip starts with a list of cities, but often I don't have one yet. I wanted to start from what's cheap from my own airport. And a fare on its own tells me nothing: I only know it's good if I know what that route usually costs. So every deal shows how far below the usual price it is. (owner, 2026-11-23)
 - [2026-10] sleep — It really sucks to wake up in the middle of the night, or not sleep at all, because of a 6 a.m. flight. So ffly's default priority is Best schedule: it favours sensible flight times over pre-dawn starts and midnight landings. (owner, 2026-10-05)
 
 ## Metrics I've measured
