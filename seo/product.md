@@ -32,8 +32,8 @@ Source: ios-ffly specs 039-045, ffly-api 1.17.0 `constants.py` (DEAL_TIERS, BASE
 - **Usual price**: the median of a route's daily lowest fares for that month's departure days we've seen, once at least 7 days have a price; extreme outliers (error fares) are dropped first. Say "what the route usually costs in the fares we've seen", never "the average price".
 - A deal is listed only while its fare was seen in the last 30 hours. Each shows when it was found.
 - Free (app and web): 3 deals that are at least 6 hours old; the rest are counted. Pro: every deal as soon as it's found. Copy says "more with ffly Pro", never "more in the app" (Free in the app sees the same 3).
-- Deals from big hubs are always ready (London, Berlin, Paris, Barcelona, Madrid, Rome, Amsterdam, Warsaw); any other city fills in after its first request, which can take hours. Never promise instant deals for every airport.
-- Deal alerts: a push when a new deal leaves from your airports; tapping it opens the deal.
+- Deals from big hubs are always ready (London, Berlin, Paris, Barcelona, Madrid, Rome, Amsterdam, Warsaw; Stockholm, Copenhagen, Oslo, Helsinki and Lisbon once 1B-bots spec 643 ships); any other city fills in after its first request, which can take hours. Never promise instant deals for every airport.
+- Pro: deal alerts, a push when a new deal leaves from your airports; tapping it opens the deal.
 - Pro: Explore (where you can go within a budget), a price calendar per route (tap a day to search it), Mini trips (2 to 3 city loops from home, 2 to 4 nights each, each leg with its own Book).
 - Follow a search: a push when a followed search finds routes or gets cheaper; Settings lists the searches you follow. (ios-ffly spec 039 still in progress: no real push confirmed on a phone yet. Describe, don't headline, until it is.)
 - Date filters on Deals: this weekend, two weeks, this month, or a range.
