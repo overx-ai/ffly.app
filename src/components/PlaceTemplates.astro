@@ -1,0 +1,10 @@
+---
+import { LOCK } from '../icons';
+---
+<template id="place-option-template">
+  <li class="place" role="option"><span class="place-name"><span class="place-local"></span><span class="place-alt" lang="en"></span><span class="place-native"></span><span class="place-country"></span></span><span class="place-airports"><span class="place-all"></span><span class="place-codes"></span></span><code class="place-code"></code></li>
+</template>
+
+<template id="place-notice-template">
+  <li class="place place-notice" role="option" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={LOCK} /><span class="notice-text"></span></li>
+</template>

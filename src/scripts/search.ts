@@ -65,7 +65,8 @@ import {
 import { Library, canCompare, routeKey, searchKey, toggleCompare, type Finished, type HistoryEntry, type SavedRoute } from './library';
 import { ask, canAsk, routesReady } from './notify';
 import { appHintLine, rotation, type webNudges } from './nudges';
-import { addPlace, countryNamer, optionParts, placeName, removePlace } from './places';
+import { placeNotice as sharedNotice, placeOption as sharedOption } from './place-option';
+import { addPlace, countryNamer, placeName, removePlace } from './places';
 import { PlacesStore, provisionalMeta, type PlaceSet } from './places-store';
 import { quotaNote, quotaSpent } from './quota';
 import { cookieString, fillPrefs, finishOf, namesPlaces, parseCookies, sameSearch, savedCookies, sharedRequest, shareUrl, type Prefs } from './prefs';
@@ -373,28 +374,9 @@ function load(): Saved | undefined {
   return undefined;
 }
 
-function placeOption(place: Place): HTMLElement {
-  const row = clone('place-option-template');
-  const parts = optionParts(place, LOCALE);
-  part(row, '.place-local').textContent = parts.name;
-  showText(part(row, '.place-alt'), parts.english);
-  const native = part(row, '.place-native');
-  showText(native, parts.local?.name ?? '');
-  if (parts.local) native.lang = parts.local.lang;
-  showText(part(row, '.place-country'), countryName(place.country));
-  part(row, '.place-airports').hidden = !parts.allAirports;
-  showText(part(row, '.place-all'), parts.allAirports ? TEXT.allAirports : '');
-  showText(part(row, '.place-codes'), parts.airports.join(' · '));
-  part(row, '.place-code').textContent = place.code;
-  return row;
-}
-
-function placeNotice(text: string): HTMLElement {
-  const row = clone('place-notice-template');
-  part(row, '.notice-text').textContent = text;
-  if (text === TEXT.loading) part(row, 'svg').remove();
-  return row;
-}
+const optionText = { lang: LOCALE, allAirports: TEXT.allAirports, country: countryName };
+const placeOption = (place: Place) => sharedOption(place, optionText);
+const placeNotice = (text: string) => sharedNotice(text, text !== TEXT.loading);
 
 const comboOf = (input: HTMLInputElement) => input.closest<HTMLElement>('.combo')!;
 const boxes = new Map<HTMLInputElement, Pick<Combobox, 'update' | 'close' | 'inSheet'>>();

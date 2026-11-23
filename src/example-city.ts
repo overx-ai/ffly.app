@@ -4,8 +4,10 @@ import { cityOf, placeName } from './scripts/places';
 
 const PLACES = STATIC.places as Place[];
 
-// The example trip's cities, named in the page's language at build time from the static place list.
-export const exampleCity = (stop: { city: string; code: string }, lang: string) => {
-  const place = cityOf(PLACES, stop.code);
-  return place ? placeName(place, lang) : stop.city;
+// A place named in the page's language at build time from the static place list.
+export const cityName = (code: string, lang: string, fallback = code) => {
+  const place = cityOf(PLACES, code);
+  return place ? placeName(place, lang) : fallback;
 };
+
+export const exampleCity = (stop: { city: string; code: string }, lang: string) => cityName(stop.code, lang, stop.city);
