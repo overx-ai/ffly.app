@@ -15,6 +15,7 @@ Contracts this site codes against. Bump a row in the same change that adopts a n
 | ffly API one-way trips | 1.10.0 | 1B-bots `docs/specs/568` (`cities: []` with `ends: [destination]`; ends in visited cities) | the trip type in `src/scripts/filters.ts` `tripLists`, `buildRequest` (spec 015) |
 | ffly API travellers | 1.11.0 | 1B-bots `docs/specs/570` (`travellers` `{adults, children, infants}`: adults + children at most 9, an infant per adult; prices per adult, the party carried into booking links; not in the web's `app_only_fields`) | `buildRequest`, `allowedFields`, `REQUEST_LIMITS` (spec 015) |
 | ffly API web search options | 1.12.0 | 1B-bots `docs/specs/574` (the web's `tier_limits.app_only_fields` empties: `optional`, `excluded`, `pinned`, `max_stops_per_leg`, `max_stops_total`, `schedule`, `airports`, `priority`; the request schema is 1.11.0's, pinned in `tests/fixtures/ffly-api-1.12/search-request.schema.json`) | `allowedFields` behind `CONTRACT_1_12`; `tests/contract/ffly-api-parity.test.ts` (spec 015) |
+| ffly API deals | 1.17.0 | 1B-bots `apps/ffly-api/contract/openapi.json` at `b54c1dcad` (specs 631, 635): `GET /deals?origins=&trip=&tier_min=` (city codes, at most 5; `one_way` or `round_trip`), `DealsView {deals[], locked_count}`, 422 for an unknown city; anonymous is Free (a few deals, some hours old), `Authorization` follows the account | `getDeals` in `src/scripts/ffly-api.ts`, `src/scripts/deals-state.ts`, `src/scripts/deals.ts`; `tests/fixtures/ffly-api-1.17/` (the published shapes, verbatim, and a live answer of 2026-11-23), `tests/contract/ffly-api-1.17.test.ts` |
 | ios-ffly visa rules | spec 029, 2026-10-11 (`c01642f`) | ios-ffly `Template/Core/Services/VisaRules.swift` and `Template/Resources/visa_requirements.json` (MIT Passport Index) | `src/scripts/visa.ts`, `public/visa.json`, `public/visa-LICENSE.txt`; re-port when the app's table changes (spec 015) |
 | overx-auth web sign-in | 2026-10-15 | 1B-bots `docs/specs/573` (`POST /apple/token` `{identity_token}`, `/google/token` `{id_token}`, `/token` `{refresh_token}`, `/revoke`; answers `{access_token, refresh_token, expires_in, token_type}`; Services ID `ai.overx.ffly.web`) | `src/server/auth-session.ts`, `src/pages/api/auth/*` (spec 014) |
 
@@ -67,3 +68,7 @@ request (`request_hash`), travellers included. A shared link that carries any op
 (`canLookup`), never opens that trip's plain search. 1B-bots spec 574 R3 adds `GET /searches/shared?key=<share_key>`
 for such links; adopting it is a later change. Skipped flights never go in a link: `ExcludedFlight.source` names a fare
 source, which the site sends back as received and never shows.
+
+`GET /deals` is a simple GET with no header for a signed-out visitor (no preflight), and carries `Authorization` only
+while signed in (`setCaller`, the same `AuthState` the search page uses), so a web Pro account sees every deal as it is
+found. The board never reads `airline` (tool pages name no carrier) and only puts `book_url` in an `href`, https only.

@@ -1,0 +1,50 @@
+{
+  "deals": [
+    {
+      "id": "BER-PMI-20261231",
+      "origin": "BER",
+      "dest": "PMI",
+      "depart": "2026-12-31",
+      "return": null,
+      "price": 22.0,
+      "currency": "EUR",
+      "usual_price": 94.0,
+      "discount_pct": 76,
+      "tier": "incredible",
+      "airline": "Example Air",
+      "book_url": "https://booking.example/BER-PMI-20261231",
+      "found_at": 1795304087.3400323
+    },
+    {
+      "id": "BER-ROM-20261205",
+      "origin": "BER",
+      "dest": "ROM",
+      "depart": "2026-12-05",
+      "return": null,
+      "price": 21.0,
+      "currency": "EUR",
+      "usual_price": 76.0,
+      "discount_pct": 72,
+      "tier": "incredible",
+      "airline": "Example Air",
+      "book_url": "https://booking.example/BER-ROM-20261205",
+      "found_at": 1795050726.2751
+    },
+    {
+      "id": "BER-PFO-20261202",
+      "origin": "BER",
+      "dest": "PFO",
+      "depart": "2026-12-02",
+      "return": null,
+      "price": 35.0,
+      "currency": "EUR",
+      "usual_price": 120.0,
+      "discount_pct": 70,
+      "tier": "incredible",
+      "airline": "Example Air",
+      "book_url": "https://booking.example/BER-PFO-20261202",
+      "found_at": 1795171715.595139
+    }
+  ],
+  "locked_count": 77
+}

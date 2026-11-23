@@ -1,0 +1,205 @@
+{
+  "source": "1B-bots apps/ffly-api/contract/openapi.json 1.17.0 (b54c1dcad), verbatim",
+  "schemas": {
+    "Deal": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "origin": {
+          "type": "string",
+          "title": "Origin"
+        },
+        "dest": {
+          "type": "string",
+          "title": "Dest"
+        },
+        "depart": {
+          "type": "string",
+          "format": "date",
+          "title": "Depart"
+        },
+        "return": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Return"
+        },
+        "price": {
+          "type": "number",
+          "title": "Price"
+        },
+        "currency": {
+          "type": "string",
+          "title": "Currency"
+        },
+        "usual_price": {
+          "type": "number",
+          "title": "Usual Price"
+        },
+        "discount_pct": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Discount Pct"
+        },
+        "tier": {
+          "$ref": "#/components/schemas/DealTier"
+        },
+        "airline": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Airline"
+        },
+        "book_url": {
+          "type": "string",
+          "title": "Book Url"
+        },
+        "found_at": {
+          "type": "number",
+          "title": "Found At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "origin",
+        "dest",
+        "depart",
+        "return",
+        "price",
+        "currency",
+        "usual_price",
+        "discount_pct",
+        "tier",
+        "airline",
+        "book_url",
+        "found_at"
+      ],
+      "title": "Deal"
+    },
+    "DealTier": {
+      "type": "string",
+      "enum": [
+        "good",
+        "super",
+        "incredible"
+      ],
+      "title": "DealTier"
+    },
+    "DealsView": {
+      "properties": {
+        "deals": {
+          "items": {
+            "$ref": "#/components/schemas/Deal"
+          },
+          "type": "array",
+          "title": "Deals"
+        },
+        "locked_count": {
+          "type": "integer",
+          "title": "Locked Count",
+          "description": "Deals held back from a Free caller"
+        }
+      },
+      "type": "object",
+      "required": [
+        "deals",
+        "locked_count"
+      ],
+      "title": "DealsView"
+    },
+    "DealAlerts": {
+      "properties": {
+        "origins": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Origins"
+        },
+        "max_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Price"
+        },
+        "tier_min": {
+          "$ref": "#/components/schemas/DealTier"
+        },
+        "quiet_hours": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/QuietHours"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tz": {
+          "type": "string",
+          "title": "Tz",
+          "description": "IANA time zone the quiet hours are read in"
+        },
+        "max_per_day": {
+          "type": "integer",
+          "maximum": 10.0,
+          "minimum": 1.0,
+          "title": "Max Per Day",
+          "default": 3
+        }
+      },
+      "type": "object",
+      "required": [
+        "origins",
+        "max_price",
+        "tier_min",
+        "quiet_hours",
+        "tz",
+        "max_per_day"
+      ],
+      "title": "DealAlerts"
+    },
+    "QuietHours": {
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "title": "From"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "title": "To"
+        }
+      },
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "QuietHours"
+    }
+  }
+}

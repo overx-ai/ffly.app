@@ -1,7 +1,7 @@
 # ffly-site (ffly.app)
 
 Marketing, support and legal site for **ffly** (`ai.overx.ffly`), the iPhone app for cheap
-multi-city trips. Astro 4, hybrid output on Vercel: every page prerendered, only the sign-in routes run on a server (spec 014). Client JavaScript only in the search widget (`/` and `/search`), the consent banner and the language module (every page).
+multi-city trips. Astro 4, hybrid output on Vercel: every page prerendered, only the sign-in routes run on a server (spec 014). Client JavaScript only in the search widget (`/` and `/search`), the deals board (`/deals`, `/deals/{city}`), the consent banner and the language module (every page).
 
 The app source lives at `../../0E-extensions/ios-ffly`, the API at `1B-bots` `apps/ffly-api`.
 Those repos are the source of truth for copy, colours and claims.
@@ -13,7 +13,7 @@ Those repos are the source of truth for copy, colours and claims.
   (`src/server/no-image.ts`; the site has no `astro:assets` images). The build writes `.vercel/output/` (`static/` is what
   `check-legal` reads, `config.json` the routes it checks); `npm run preview` is `scripts/preview.mjs`, because
   `astro preview` does not support the adapter.
-- **Zero client JavaScript, except the search widget, the consent module and the language module.** Theme switching
+- **Zero client JavaScript, except the search widget, the deals board, the consent module and the language module.** Theme switching
   is pure CSS, the FAQ and the header language menu are `<details>`; on phones the header links sit in a `popover` menu. `ConsentBanner.astro` (in `BaseLayout`, every page)
   loads `src/scripts/consent.ts`, whose logic is the DOM-free, tested `consent-state.ts`. `LangHint.astro` (in
   `BaseLayout`, every page) loads `src/scripts/lang-hint.ts` (spec 012), whose logic is the DOM-free, tested
@@ -111,6 +111,22 @@ Those repos are the source of truth for copy, colours and claims.
 - **Back to (spec 006)** is a chip list like Cities, capped by `/meta` `tier_limits.max_ends` (`endLimit`; at 1 it is
   the old single field), sent as `ends` and as `back=A,B` in the URL and cookie; chip rules live in `places.ts`.
   Every place field has a clear button shown by CSS only while it has text (`PlaceCombo`).
+- **Deals (ffly API 1.17.0, `docs/PINS.md`).** `src/views/Deals.astro` at `/deals` and one page per seeded hub in
+  `DEAL_CITIES` (`src/app.ts`) at `/deals/{code lowercase}`, all 13 languages. A hub with `seeded: false` gets no page
+  until it flips, and then needs its `deals/{code}` row in `SITE_PAGES` and `LOCALIZED_SLUGS` (a test holds the two to
+  `DEAL_CITIES`; the build fails without the row). Each language's `deals.cities` table holds that hub's whole title,
+  H1 and description: the one place copy puts a city in a grammatical case. One bundled script, `src/scripts/deals.ts`,
+  over the DOM-free, tested `deals-state.ts`: the URL is the bookmark (path city, then `from=` comma city codes,
+  `trip=round`, `min=super|incredible`, `replaceState` on every change), and `/deals` without `from=` opens on the
+  cities kept under `DEALS.originsKey` (`/privacy` `#website` says so; `check-legal` asserts it). The picker is the
+  search form's combobox (`PlaceTemplates`, `place-option.ts`, `search.css`). Rows via `<template>` and `textContent`;
+  `airline` never read; Book `rel="sponsored noopener nofollow"`, https only, counted as `EVENTS.book` after Accept;
+  Plan a trip opens `/search?from=&cities=`. `locked_count` is the "N more ... with ffly Pro" row with StoreCtas and,
+  while `SIGN_IN`, "Already Pro? Sign in"; a signed-in caller sends `Authorization`. No free-deal count anywhere.
+  `/how-it-works` (`src/views/HowItWorks.astro`) is the app step by step, with HowTo and FAQPage; its screenshots come
+  from `public/img/app/{lang}/{scene}-{width}.{avif,webp}` (`APP_SHOTS`, English standing in), and `missingShots()`
+  in `src/app-shots.ts` lists the files still to make. `NATIVE_PENDING` (`src/i18n/pending.ts`) lists the languages
+  whose `deals` and `howItWorks` copy is still the English draft.
 - **Analytics and the partner script only after consent.** GA4 loads only after Accept in the first-party banner (spec
   004): `GA_MEASUREMENT_ID` and `CONSENT` in `src/app.ts`, `GA_CSP` in `scripts/check-legal.mjs`. gtag is defined in
   `consent.ts` and `gtag/js` injected only after Accept (Consent Mode v2 basic, ad storage and signals off); no page HTML
@@ -178,7 +194,7 @@ Those repos are the source of truth for copy, colours and claims.
 - en at the root; de, fr, es, it, nl, pl, pt (pt-PT), ru, sv, da, nb (prefix `/no`), fi under their prefix (spec 010).
   Rows in `src/i18n/locales.ts`, fields in the order `code, prefix, hreflang, tag, og` (two regexes read it). Norwegian
   is `nb` in code, tag and hreflang (the API's names and the app's strings), `/no` in the URL.
-- Localized: `/`, `/search`, `/guides` only (views in `src/views`, routes in `src/pages/[lang]`).
+- Localized: `/`, `/search`, `/guides`, `/deals`, `/deals/{city}` and `/how-it-works` only (views in `src/views`, routes in `src/pages/[lang]`).
   Support, privacy, terms and the 404 stay English at the root. Guide articles (spec 018) are English at
   `/guides/{slug}`, or written natively at `/{prefix}/guides/{slug}`: self-canonical, no alternates, never translations.
   `/{prefix}/guides` lists that language's guides first, then the English ones marked "In English".
@@ -201,7 +217,7 @@ Those repos are the source of truth for copy, colours and claims.
   no app claim, in `tests/i18n.test.ts` and, with the flag on, in `check-legal`.
 - Shared terms (plan names, Book, priorities) come from ios-ffly `Scripts/l10n/{lang}.json`; German says "du".
 - City names come from the API's `names` in the page's language (`placeName`: exact tag, then base language, then the
-  English `name`), nominative and never inflected: copy never puts a city into a grammatical case. Polish and Russian plurals need
+  English `name`), nominative and never inflected: copy never puts a city into a grammatical case (the hand-written `deals.cities` phrases aside). Polish and Russian plurals need
   `few` and `many`.
 - **Places open at once (specs 007, 008).** `npm run places` (committed output) writes `src/data/web-meta.json`, the web
   tier's limits, currency and places version, bundled for first paint, and `public/places.json`, the 3,493 places (API

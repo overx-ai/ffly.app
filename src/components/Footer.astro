@@ -2,7 +2,7 @@
 import { APP, APP_STORE_URL, CONSENT_NEEDED, CONTACT_EMAIL, DEVELOPER, PUBLISHER } from '../app';
 import LanguageMenu from './LanguageMenu.astro';
 import { DEFAULT_LANG, LANGS, otherScript, useLang, type Lang } from '../i18n';
-import { GUIDES_INDEX, hasGuides, hreflangOf, pathFor, type Slug } from '../site-pages';
+import { DEALS_INDEX, GUIDES_INDEX, hasGuides, hreflangOf, pathFor, type Slug } from '../site-pages';
 
 interface Props {
   lang?: Lang;
@@ -16,6 +16,8 @@ const year = new Date().getFullYear();
 const home = pathFor('', lang);
 const siteLinks = [
   { href: `${home}#search`, label: nav.search },
+  { href: pathFor(DEALS_INDEX, lang), label: nav.deals },
+  { href: pathFor('how-it-works', lang), label: nav.howItWorks },
   { href: `${home}#plans`, label: nav.plans },
   { href: pathFor('support', lang), hreflang: hreflangOf('support', lang), label: nav.support },
 ];

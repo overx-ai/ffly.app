@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PlaceCombo from '../components/PlaceCombo.astro';
+import PlaceTemplates from '../components/PlaceTemplates.astro';
+import StoreCtas from '../components/StoreCtas.astro';
+import { APP, AUTH, DEALS, SIGN_IN, SITE_HOST, type DealCityCode } from '../app';
+import { cityName } from '../example-city';
+import { localeOf, useLang, type Lang } from '../i18n';
+import { faqSchema } from '../schema';
+import { DEALS_INDEX, dealSlug, isSlug, pageLink, pathFor } from '../site-pages';
+import '../styles/search.css';
+import '../styles/deals.css';
+
+interface Props {
+  lang: Lang;
+  city?: DealCityCode;
+}
+
+const { lang, city } = Astro.props;
+const { t, fmt } = useLang(lang);
+const d = t.deals;
+const slug = city ? dealSlug(city) : DEALS_INDEX;
+if (!isSlug(slug)) throw new Error(`Register ${slug} in SITE_PAGES (src/site-pages.ts) before building its page`);
+const page = city ? d.cities[city] : d.hub;
+const { prefix } = localeOf(lang);
+const cityLabel = city ? cityName(city, lang) : undefined;
+
+const { title: faqTitle, ...faqItems } = d.manual.faq;
+const faq = Object.values(faqItems);
+const tierPct = DEALS.tiers;
+const PRO_FEATURES = ['alerts', 'mini', 'calendar'] as const;
+const appItems = Object.entries(d.manual.app.items).map(([key, item]) => ({
+  ...item,
+  pro: (PRO_FEATURES as readonly string[]).includes(key),
+}));
+const tiers = (['good', 'super', 'incredible'] as const).map((tier) => ({
+  tier,
+  label: fmt.text(d.manual.list.tiers[tier], { pct: tierPct[tier] }),
+}));
+const cols = d.board.cols;
+const placeholders = Array.from({ length: DEALS.placeholderRows });
+
+const payload = {
+  prefix,
+  city,
+  text: {
+    ...d.script,
+    nights: t.common.nights,
+    remove: d.filter.remove,
+    trip: d.filter.trip,
+    tier: d.filter.tier,
+    tripLabel: d.filter.tripLabel,
+    tierLabel: d.filter.tierLabel,
+    pick: d.filter.pick,
+    copied: d.keep.copied,
+    allAirports: t.widget.script.allAirports,
+  },
+};
+const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.guideLinks.cheapestOrder, lang);
+---
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  slug={slug}
+  lang={lang}
+  preconnectApi
+  parent={city ? { name: d.crumb, slug: DEALS_INDEX } : undefined}
+  structuredData={[faqSchema(faq, lang)]}
+>
+  <Header lang={lang} slug={slug} />
+
+  <main id="main" class="deals-page">
+    <section class="container deals-head">
+      {city && (
+        <nav class="crumb" aria-label={d.breadcrumb}>
+          <a href={pathFor('', lang)}>{APP.name}</a> / <a href={pathFor(DEALS_INDEX, lang)}>{d.crumb}</a> / <span aria-current="page">{cityLabel}</span>
+        </nav>
+      )}
+      <h1>{page.h1}</h1>
+      <div class="ask">
+        <span>{d.filter.lead}</span>
+        <span class="origins" id="deal-origins">
+          {city && <span class="origin" data-code={city}><b>{cityLabel}</b> <span class="code">{city}</span></span>}
+        </span>
+        <span class="search-form deal-picker">
+          <button type="button" class="plus" id="deal-add" aria-label={d.filter.addLabel}>{d.filter.add}</button>
+          <span class="deal-combo" id="deal-combo" hidden>
+            <label class="sr-only" id="deal-city-label" for="deal-city">{d.filter.addLabel}</label>
+            <PlaceCombo id="deal-city" placeholder={d.filter.placeholder} clear={d.filter.clear} back={d.filter.back} done={d.filter.done} />
+          </span>
+        </span><span class="sep">,</span>
+        <button type="button" class="pick" id="deal-trip" data-value="oneway">{d.filter.trip.oneway}</button><span class="sep">,</span>
+        <button type="button" class="pick" id="deal-tier" data-value="good">{d.filter.tier.good}</button><span class="sep">.</span>
+      </div>
+      <div class="keep">
+        <span>{d.keep.lead}</span>
+        <code id="deal-link">{SITE_HOST}{pathFor(slug, lang)}</code>
+        <button type="button" id="deal-copy">{d.keep.copy}</button>
+        <span id="deal-copied" role="status"></span>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="board" id="deals-board" role="region" aria-label={d.board.label} data-deals={JSON.stringify(payload)}>
+        <div class="board-top">
+          <span>{d.board.departures} · <span id="board-where">{city ?? ''}</span></span>
+          <span id="board-count" aria-live="polite"></span>
+        </div>
+        <table>
+          <thead>
+            <tr><th scope="col">{cols.to}</th><th scope="col">{cols.dates}</th><th scope="col">{cols.fare}</th><th scope="col">{cols.below}</th><th scope="col">{cols.found}</th><th scope="col"><span class="sr-only">{cols.act}</span></th></tr>
+          </thead>
+          <tbody id="deal-rows" aria-busy="true">
+            {placeholders.map(() => (
+              <tr class="row ph" aria-hidden="true">
+                <td class="c1"><span class="bone wide"></span><span class="bone"></span></td>
+                <td class="c2"><span class="bone"></span><span class="bone short"></span></td>
+                <td class="c3"><span class="bone"></span><span class="bone short"></span></td>
+                <td class="c4"><span class="bone"></span><span class="bone bar-bone"></span></td>
+                <td class="c5"><span class="bone short"></span></td>
+                <td class="c6"><span class="bone pill"></span></td>
+              </tr>
+            ))}
+          </tbody>
+          <tbody id="deal-state" hidden>
+            <tr class="state"><td colspan="6"><p id="deal-message" role="status">{d.board.loading}</p><button type="button" class="btn" id="deal-retry" hidden>{d.script.retry}</button></td></tr>
+          </tbody>
+          <tbody id="deal-locked" hidden>
+            <tr class="more">
+              <td colspan="6">
+                <div class="msg">
+                  <div class="msg-text">
+                    <b id="deal-more"></b>
+                    <span>{d.locked.body}</span>
+                    {SIGN_IN && <a class="pro-sign-in" href={`${pathFor('search', lang)}${AUTH.signInHash}`}>{d.locked.signIn}</a>}
+                  </div>
+                  <StoreCtas lang={lang} placement="deals" />
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">{d.fine}</p>
+      {city && (
+        <p class="fine deal-links"><a href={pathFor(DEALS_INDEX, lang)}>{d.links.all}</a> · <span set:html={fmt.text(d.links.guide, { link: guideLink })} /></p>
+      )}
+    </section>
+
+    <section class="manual">
+      <div class="container">
+        <div class="sec">
+          <h2>{d.manual.why.title}</h2>
+          <div class="body">
+            <blockquote class="said"><p>{d.manual.why.quote}</p></blockquote>
+            <p class="who">{d.manual.why.who}</p>
+          </div>
+        </div>
+        <div class="sec">
+          <h2>{d.manual.list.title}</h2>
+          <div class="body">
+            <p>{fmt.text(d.manual.list.body, { good: tierPct.good })}</p>
+            <ul class="tiers">
+              {tiers.map(({ tier, label }) => <li><i class={`meter ${tier}`} aria-hidden="true"></i>{label}</li>)}
+            </ul>
+            <p>{d.manual.list.fresh}</p>
+          </div>
+        </div>
+        <div class="sec">
+          <h2>{d.manual.use.title}</h2>
+          <div class="body">
+            <ol class="how">{d.manual.use.steps.map((step) => <li>{step}</li>)}</ol>
+          </div>
+        </div>
+        <div class="sec">
+          <h2>{d.manual.app.title}</h2>
+          <div class="body">
+            <dl class="app">
+              {appItems.map((item) => (
+                <>
+                  <dt>{item.name}{item.pro && <span class="tag">{d.manual.app.pro}</span>}</dt>
+                  <dd>{item.body}</dd>
+                </>
+              ))}
+            </dl>
+            <StoreCtas lang={lang} placement="deals-manual" />
+          </div>
+        </div>
+        <div class="sec">
+          <h2>{faqTitle}</h2>
+          <div class="body faq">
+            {faq.map((item) => (
+              <details>
+                <summary>{item.question}</summary>
+                <div><p>{item.answer}</p></div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="deal-row-template">
+    <tr class="row">
+      <td class="c1"><div class="city"><span class="dest"></span><small class="country"></small></div></td>
+      <td class="c2"><div class="when"><span class="dates"></span><small class="nights"></small></div></td>
+      <td class="c3"><div class="fare"><span class="price"></span><small class="usual"></small></div></td>
+      <td class="c4"><div class="below"><div class="pct"><span class="pct-n"></span><em class="tier"></em></div><div class="bar"><i></i></div></div></td>
+      <td class="c5"><span class="found"></span></td>
+      <td class="c6"><a class="book" target="_blank" rel="sponsored noopener nofollow"></a><a class="plan"></a></td>
+    </tr>
+  </template>
+  <template id="origin-template">
+    <span class="origin"><b class="origin-name"></b> <span class="code"></span><button type="button" class="origin-x">&times;</button></span>
+  </template>
+  <PlaceTemplates />
+
+  <Footer lang={lang} slug={slug} />
+</BaseLayout>
+
+<script>
+  import '../scripts/deals';
+</script>

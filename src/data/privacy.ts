@@ -87,6 +87,9 @@ const SIGNED_IN_NOTE = SIGN_IN ? ' If you sign in, it also notes there that you 
 const LIBRARY_NOTE = `Routes you save, your recent searches and the passports you set stay in your browser's storage and are never
         sent to us. A rating you give a search is kept there too${ANALYTICS ? '; if you accept analytics, it is also counted in our visit measurement, without the trip it rates' : ', and is never sent to us either'}.`;
 
+// The deals page opens on the cities this browser looked at last (DEALS.originsKey).
+const DEALS_NOTE = "The deals page also keeps the cities you last looked at in your browser's storage, so it opens on them next time.";
+
 const DELETE_ACCOUNT = `If you have an account, you can delete it in the app's Settings, or by writing to ${mailto(CONTACT_EMAIL)}.`;
 
 const CONTACT_ROWS = `
@@ -393,7 +396,7 @@ export const PRIVACY: LegalDocument = {
         </ul>
         <p>Its cookies never remember your travel dates. It also keeps the list of cities in your browser's storage, so the
         search opens quickly; that list is the same for everyone. Once you pick a language or close the note offering
-        this page in your language, it remembers that there too, so the note does not come back.${SIGNED_IN_NOTE} ${LIBRARY_NOTE} You can delete these
+        this page in your language, it remembers that there too, so the note does not come back.${SIGNED_IN_NOTE} ${LIBRARY_NOTE} ${DEALS_NOTE} You can delete these
         cookies and this storage in your browser at any time.</p>
         ${ADS
           ? `<p>This website shows ads from Google AdSense. Before any AdSense ad loads, Google's consent message asks whether

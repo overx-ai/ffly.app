@@ -1,0 +1,7 @@
+---
+import HowItWorks from '../../views/HowItWorks.astro';
+import { langPaths } from '../../i18n/paths';
+
+export const getStaticPaths = langPaths;
+---
+<HowItWorks lang={Astro.props.lang} />

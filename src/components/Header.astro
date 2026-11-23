@@ -2,7 +2,7 @@
 import LanguageMenu from './LanguageMenu.astro';
 import { APP, AUTH, SIGN_IN } from '../app';
 import { DEFAULT_LANG, useLang, type Lang } from '../i18n';
-import { hreflangOf, pathFor, type Slug } from '../site-pages';
+import { DEALS_INDEX, hreflangOf, pathFor, type Slug } from '../site-pages';
 
 interface Props {
   lang?: Lang;
@@ -12,6 +12,7 @@ interface Props {
 const { lang = DEFAULT_LANG, slug } = Astro.props;
 const { nav } = useLang(lang).t.common;
 const home = pathFor('', lang);
+const onDeals = slug === DEALS_INDEX || slug?.startsWith(`${DEALS_INDEX}/`);
 ---
 <header>
   <div class="container bar">
@@ -26,6 +27,8 @@ const home = pathFor('', lang);
         <a class="wide" href={`${home}#why`}>{nav.why}</a>
         <a class="wide" href={`${home}#plans`}>{nav.plans}</a>
         <a href={`${home}#search`}>{nav.search}</a>
+        <a href={pathFor(DEALS_INDEX, lang)} aria-current={onDeals ? 'page' : undefined}>{nav.deals}</a>
+        <a href={pathFor('how-it-works', lang)} aria-current={slug === 'how-it-works' ? 'page' : undefined}>{nav.howItWorks}</a>
         <a href={pathFor('support', lang)} hreflang={hreflangOf('support', lang)}>{nav.support}</a>
         {SIGN_IN && (
           <a class="nav-sign-in" href={`${pathFor('search', lang)}${AUTH.signInHash}`} data-sign-in data-account-label={nav.account}>
@@ -97,6 +100,7 @@ const home = pathFor('', lang);
   @media (hover: hover) {
     nav a:hover { color: var(--ink); }
   }
+  nav a[aria-current="page"] { color: var(--ink); text-decoration: underline 2px var(--gold); text-underline-offset: 6px; }
   /* Signed out, the search form's gold Sign in; signed in (Account), a quiet nav link. The nav prefix outranks the scoped nav a. */
   nav .nav-sign-in {
     justify-content: center;

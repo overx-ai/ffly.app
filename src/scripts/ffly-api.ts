@@ -400,3 +400,62 @@ export async function getTripKit(cities: string[], from: string, to: string): Pr
   const body = await getJson<{ offers?: unknown }>(`/trip-kit?${query}`);
   return Array.isArray(body.offers) ? (body.offers as TripKitOffer[]) : [];
 }
+
+// ffly API 1.17.0 GET /deals: fares at least a tier below the route's usual price from up to five city codes. A Free
+// caller gets a few older ones and `locked_count`; a signed-in Pro caller (Authorization, CONTRACT_1_12) gets them all.
+// `airline` is never read: tool pages name no carrier.
+export const DEAL_TIERS = ['good', 'super', 'incredible'] as const;
+export type DealTier = (typeof DEAL_TIERS)[number];
+export type TripKind = 'one_way' | 'round_trip';
+
+export interface Deal {
+  id: string;
+  origin: string;
+  dest: string;
+  depart: string;
+  return: string | null;
+  price: number;
+  currency: string;
+  usual_price: number;
+  discount_pct: number;
+  tier: DealTier;
+  airline?: string | null;
+  book_url: string;
+  found_at: number;
+}
+
+export interface DealsView {
+  deals: Deal[];
+  locked_count: number;
+}
+
+export interface DealsQuery {
+  origins: readonly string[];
+  trip: TripKind;
+  tierMin: DealTier;
+}
+
+export type DealsOutcome = { kind: 'ok'; view: DealsView } | { kind: 'unknown' } | { kind: 'error' };
+
+const isDealsView = (body: unknown): body is DealsView => {
+  const view = body as Partial<DealsView> | null;
+  return Array.isArray(view?.deals) && typeof view.locked_count === 'number';
+};
+
+// 422 is an origin the API doesn't know; anything else that fails (network, CORS, 5xx) is the API being down.
+export async function getDeals(query: DealsQuery): Promise<DealsOutcome> {
+  const pairs: [string, string][] = [
+    ['origins', query.origins.join(',')],
+    ['trip', query.trip],
+    ...(query.tierMin === 'good' ? [] : [['tier_min', query.tierMin] as [string, string]]),
+  ];
+  try {
+    const res = await send(`${FFLY_API_BASE}/deals?${commaQuery(pairs)}`);
+    if (res.status === 422) return { kind: 'unknown' };
+    if (!res.ok) return { kind: 'error' };
+    const body: unknown = await res.json();
+    return isDealsView(body) ? { kind: 'ok', view: body } : { kind: 'error' };
+  } catch {
+    return { kind: 'error' };
+  }
+}

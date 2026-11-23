@@ -266,6 +266,7 @@ check(
 );
 check(/counted in our visit measurement, without the trip it rates/.test(website) === gaOn, 'Privacy: #website must say a rating reaches analytics only after Accept, exactly while GA_MEASUREMENT_ID is set');
 check(/pick a language/.test(website), 'Privacy: #website must say the language choice is remembered (spec 012)');
+check(/deals page also keeps the cities you last looked at in your browser's storage/.test(copyText(website)), 'Privacy: #website must say the deals page remembers its cities in the browser');
 // The consent cookie exists only while the banner does.
 const consentCookie = appConstant('CONSENT')?.match(/cookie: '([^']+)'/)?.[1];
 const siteCookies = [...source('src/app.ts').matchAll(/cookie: '([^']+)'/g)].map(([, name]) => name)
@@ -466,13 +467,14 @@ for (const [file, html] of htmlPages) {
   check(!/"(?:offers|aggregateRating)"/.test(JSON.stringify(jsonLd(html))), `${file}: JSON-LD must carry no offers or aggregateRating`);
 }
 
-// The pages with the search widget open the API connection with the HTML; no other page does.
+// The pages that call the API (the search widget, the deals board) open its connection with the HTML; no other page does.
 const apiHost = source('src/app.ts').match(/apiHost: '([^']+)'/)?.[1];
 check(apiHost !== undefined, 'src/app.ts: no SERVICE.apiHost');
 const preconnect = `<link rel="preconnect" href="https://${apiHost}" crossorigin>`;
 const searchPages = new Set(LANGS.flatMap(({ prefix }) => ['', 'search/'].map((page) => `${prefix && `${prefix}/`}${page}index.html`)));
+const isDealsPage = (file) => /^(?:[a-z]{2}\/)?deals\/(?:[a-z]{3}\/)?index\.html$/.test(file);
 for (const [file, html] of htmlPages) {
-  const want = searchPages.has(file);
+  const want = searchPages.has(file) || isDealsPage(file);
   check(html.includes(preconnect) === want, `${file}: ${want ? 'must' : 'must not'} preconnect to the API`);
 }
 

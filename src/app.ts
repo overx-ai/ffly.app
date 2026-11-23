@@ -159,6 +159,51 @@ export const WEB_SEARCH = {
   lateFrom: '23:00',
 } as const;
 
+// Deals from your city (ffly API 1.17.0 GET /deals; ios-ffly specs 039-045). Origins are city codes (WAR covers WAW and
+// WMI). A hub's page exists only once its feed returns deals: unseeded hubs (1B-bots spec 643) get no page and no
+// sitemap entry until `seeded` flips, and SITE_PAGES must list `deals/{code}` for each seeded one.
+export const DEAL_CITIES = [
+  { code: 'WAR', seeded: true },
+  { code: 'LON', seeded: true },
+  { code: 'BER', seeded: true },
+  { code: 'PAR', seeded: true },
+  { code: 'BCN', seeded: true },
+  { code: 'MAD', seeded: true },
+  { code: 'ROM', seeded: true },
+  { code: 'AMS', seeded: true },
+  { code: 'STO', seeded: false },
+  { code: 'CPH', seeded: false },
+  { code: 'OSL', seeded: false },
+  { code: 'HEL', seeded: false },
+  { code: 'LIS', seeded: false },
+] as const;
+export type DealCityCode = (typeof DEAL_CITIES)[number]['code'];
+
+// maxOrigins is the contract's cap (tests/contract/ffly-api-1.17.test.ts), never a plan limit. `tiers` is how far below
+// the usual price each label starts (ffly-api DEAL_TIERS). The bar is full at barFullPct.
+export const DEALS = {
+  originsKey: 'ffly.deals',
+  maxOrigins: 5,
+  tiers: { good: 20, super: 35, incredible: 50 },
+  barFullPct: 80,
+  placeholderRows: 4,
+} as const;
+
+// App screenshots on /how-it-works: public/img/app/{lang}/{scene}-{width}.{avif,webp}, English standing in for a
+// language without its own. The phone's own pixels set the frame's aspect ratio.
+export const APP_SHOTS = {
+  dir: '/img/app',
+  widths: [300, 600],
+  fallbackWidth: 300,
+  formats: ['avif', 'webp'],
+  width: 1320,
+  height: 2868,
+  sizes: '150px',
+  scenes: ['search', 'options', 'priority', 'results', 'compare', 'sleep', 'saved', 'deals', 'mini-trips', 'share'],
+  newScenes: ['saved', 'deals', 'mini-trips'],
+} as const;
+export type AppScene = (typeof APP_SHOTS)['scenes'][number];
+
 // Phones in script; the CSS says the same 760px in its own media queries.
 export const PHONE_QUERY = '(max-width: 760px)';
 

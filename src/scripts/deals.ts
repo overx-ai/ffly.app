@@ -1,0 +1,293 @@
+import { CONTRACT_1_12, DEALS, EVENTS, SIGN_IN, SITE_HOST, WEB_SEARCH } from '../app';
+import type { Dict } from '../i18n';
+import { fill, plural, type Plural } from '../i18n/text';
+import { storedHint } from './auth';
+import { AuthState } from './auth-state';
+import { Combobox, matchPlaces } from './combobox';
+import {
+  apiTrip,
+  barWidth,
+  boardOf,
+  foundAgo,
+  nightsOf,
+  parseState,
+  planLink,
+  readOrigins,
+  safeBookUrl,
+  serialise,
+  writeOrigins,
+  type DealsState,
+  type Trip,
+} from './deals-state';
+import { DEAL_TIERS, getDeals, setCaller, type Deal, type DealTier, type Place } from './ffly-api';
+import { placeNotice, placeOption } from './place-option';
+import { cityOf, countryNamer, placeName } from './places';
+import { PlacesStore } from './places-store';
+import { track } from './track';
+
+type Text = Dict['deals']['script'] & {
+  nights: Plural;
+  remove: string;
+  trip: Record<Trip, string>;
+  tier: Record<DealTier, string>;
+  tripLabel: string;
+  tierLabel: string;
+  pick: string;
+  copied: string;
+  allAirports: string;
+};
+
+const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const part = <T extends HTMLElement = HTMLElement>(root: ParentNode, selector: string) => root.querySelector(selector) as T;
+const clone = (id: string) => byId<HTMLTemplateElement>(id).content.firstElementChild!.cloneNode(true) as HTMLElement;
+
+const board = byId('deals-board');
+const { prefix, city: pathCity, text } = JSON.parse(board.dataset.deals!) as { prefix: string; city?: string; text: Text };
+const LOCALE = document.documentElement.lang;
+const el = {
+  origins: byId('deal-origins'),
+  add: byId<HTMLButtonElement>('deal-add'),
+  combo: byId('deal-combo'),
+  input: byId<HTMLInputElement>('deal-city'),
+  list: byId('deal-city-list'),
+  trip: byId<HTMLButtonElement>('deal-trip'),
+  tier: byId<HTMLButtonElement>('deal-tier'),
+  link: byId('deal-link'),
+  copy: byId<HTMLButtonElement>('deal-copy'),
+  copied: byId('deal-copied'),
+  where: byId('board-where'),
+  count: byId('board-count'),
+  rows: byId('deal-rows'),
+  state: byId('deal-state'),
+  message: byId('deal-message'),
+  retry: byId<HTMLButtonElement>('deal-retry'),
+  locked: byId('deal-locked'),
+  more: byId('deal-more'),
+};
+
+const storage = (): Storage | undefined => {
+  try {
+    return localStorage;
+  } catch {
+    return undefined;
+  }
+};
+
+let state: DealsState = parseState(new URLSearchParams(location.search), pathCity?.toUpperCase(), readOrigins(storage()));
+let places: Place[] = [];
+let request = 0;
+const placeholders = [...el.rows.children];
+const countryName = countryNamer(LOCALE);
+const money = (amount: number, currency: string) => {
+  try {
+    return new Intl.NumberFormat(LOCALE, { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
+  } catch {
+    return `${Math.round(amount)} ${currency}`;
+  }
+};
+const percent = new Intl.NumberFormat(LOCALE, { style: 'percent' });
+const dates = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+const placeOf = (code: string) => cityOf(places, code);
+const nameOf = (code: string) => {
+  const place = placeOf(code);
+  return place ? placeName(place, LOCALE) : code;
+};
+
+function dateText(deal: Deal) {
+  const depart = new Date(`${deal.depart}T00:00:00Z`);
+  if (!deal.return) return dates.format(depart);
+  const back = new Date(`${deal.return}T00:00:00Z`);
+  return dates.formatRange?.(depart, back) ?? `${dates.format(depart)} – ${dates.format(back)}`;
+}
+
+function dealRow(deal: Deal, now: number): HTMLElement {
+  const row = clone('deal-row-template');
+  const place = placeOf(deal.dest);
+  part(row, '.dest').textContent = place ? placeName(place, LOCALE) : deal.dest;
+  part(row, '.country').textContent = place ? countryName(place.country) : '';
+  part(row, '.dates').textContent = dateText(deal);
+  const nights = nightsOf(deal);
+  const trip = nights === undefined ? text.oneWay : plural(LOCALE, text.nights, nights);
+  part(row, '.nights').textContent = state.origins.length > 1 ? `${trip} · ${fill(text.fromCity, { city: nameOf(deal.origin) })}` : trip;
+  part(row, '.price').textContent = money(deal.price, deal.currency);
+  part(row, '.usual').textContent = fill(text.usually, { price: money(deal.usual_price, deal.currency) });
+  part(row, '.pct-n').textContent = percent.format(deal.discount_pct / 100);
+  const top = deal.tier === 'incredible';
+  const tier = part(row, '.tier');
+  tier.textContent = text.tiers[deal.tier] ?? '';
+  tier.classList.toggle('top', top);
+  const bar = part(row, '.bar i');
+  bar.style.width = `${barWidth(deal.discount_pct)}%`;
+  bar.classList.toggle('top', top);
+  part(row, '.found').textContent = foundAgo(deal.found_at, now, LOCALE);
+  const book = part<HTMLAnchorElement>(row, '.book');
+  const url = safeBookUrl(deal.book_url);
+  if (url) {
+    book.href = url;
+    book.textContent = text.book;
+    book.addEventListener('click', () => track(EVENTS.book, { placement: 'deals', kind: deal.tier }));
+  } else {
+    book.remove();
+  }
+  const plan = part<HTMLAnchorElement>(row, '.plan');
+  plan.href = planLink(deal, prefix);
+  plan.textContent = text.plan;
+  return row;
+}
+
+function showMessage(message: string | undefined, retry = false) {
+  el.state.hidden = message === undefined;
+  el.message.textContent = message ?? '';
+  el.retry.hidden = !retry;
+}
+
+function loading() {
+  el.rows.replaceChildren(...placeholders);
+  el.rows.setAttribute('aria-busy', 'true');
+  el.locked.hidden = true;
+  el.count.textContent = '';
+  showMessage(undefined);
+}
+
+async function load() {
+  const asked = ++request;
+  const origins = [...state.origins];
+  el.where.textContent = origins.join(', ');
+  if (!origins.length) {
+    el.rows.replaceChildren();
+    el.locked.hidden = true;
+    el.count.textContent = '';
+    return showMessage(text.pick);
+  }
+  loading();
+  const [outcome] = await Promise.all([getDeals({ origins, trip: apiTrip(state.trip), tierMin: state.min }), placesReady]);
+  if (asked !== request) return;
+  el.rows.setAttribute('aria-busy', 'false');
+  el.rows.replaceChildren();
+  if (outcome.kind === 'unknown') return showMessage(text.unknown);
+  if (outcome.kind === 'error') return showMessage(text.down, true);
+  writeOrigins(storage(), origins);
+  const view = boardOf(outcome.view);
+  const now = Date.now();
+  el.rows.replaceChildren(...view.deals.map((deal) => dealRow(deal, now)));
+  el.locked.hidden = view.locked === 0;
+  el.more.textContent = plural(LOCALE, text.more, view.locked);
+  const total = view.deals.length + view.locked;
+  const newest = view.newest === undefined ? '' : ` · ${fill(text.newest, { time: foundAgo(view.newest, now, LOCALE) })}`;
+  el.count.textContent = total ? `${plural(LOCALE, text.count, total)}${newest}` : '';
+  showMessage(view.empty ? fill(text.empty, { cities: origins.map(nameOf).join(', ') }) : undefined);
+}
+
+function renderOrigins() {
+  el.origins.replaceChildren(
+    ...state.origins.map((code) => {
+      const chip = clone('origin-template');
+      part(chip, '.origin-name').textContent = nameOf(code);
+      part(chip, '.code').textContent = code;
+      const remove = part<HTMLButtonElement>(chip, '.origin-x');
+      remove.setAttribute('aria-label', fill(text.remove, { city: nameOf(code) }));
+      remove.addEventListener('click', () => change({ origins: state.origins.filter((c) => c !== code) }));
+      return chip;
+    }),
+  );
+  el.add.hidden = state.origins.length >= DEALS.maxOrigins;
+}
+
+function renderControls() {
+  el.trip.dataset.value = state.trip;
+  el.trip.textContent = text.trip[state.trip];
+  el.trip.setAttribute('aria-label', `${text.tripLabel}: ${text.trip[state.trip]}`);
+  el.tier.dataset.value = state.min;
+  el.tier.textContent = text.tier[state.min];
+  el.tier.setAttribute('aria-label', `${text.tierLabel}: ${text.tier[state.min]}`);
+  const path = serialise(state, prefix, pathCity?.toUpperCase());
+  el.link.textContent = `${SITE_HOST}${path}`;
+  if (`${location.pathname}${location.search}` !== path) history.replaceState(history.state, '', `${path}${location.hash}`);
+}
+
+function change(next: Partial<DealsState>) {
+  state = { ...state, ...next };
+  renderOrigins();
+  renderControls();
+  void load();
+}
+
+const nextOf = <T>(list: readonly T[], value: T) => list[(list.indexOf(value) + 1) % list.length];
+el.trip.addEventListener('click', () => change({ trip: state.trip === 'oneway' ? 'round' : 'oneway' }));
+el.tier.addEventListener('click', () => change({ min: nextOf(DEAL_TIERS, state.min) }));
+el.retry.addEventListener('click', () => void load());
+
+el.copy.addEventListener('click', async () => {
+  const url = `${location.origin}${serialise(state, prefix, pathCity?.toUpperCase())}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    el.copied.textContent = text.copied;
+  } catch {
+    getSelection()?.selectAllChildren(el.link);
+  }
+});
+
+const placesStore = new PlacesStore(storage());
+let comboBox: Combobox | undefined;
+const placesReady = placesStore
+  .load()
+  .then((set) => {
+    places = set?.places ?? [];
+    renderOrigins();
+    comboBox?.update();
+  })
+  .catch(() => undefined);
+
+comboBox = new Combobox({
+  input: el.input,
+  list: el.list,
+  options: (query) => matchPlaces(places, query, { exclude: new Set(state.origins), limit: WEB_SEARCH.placeMatches, lang: LOCALE }),
+  renderOption: (place) => placeOption(place, { lang: LOCALE, allAirports: text.allAirports, country: countryName }),
+  renderNotice: (notice) => placeNotice(notice, false),
+  notice: () => (places.length ? undefined : text.loadingCities),
+  onPick: (place) => {
+    el.input.value = '';
+    closeCombo();
+    change({ origins: [...state.origins, place.code].slice(0, DEALS.maxOrigins) });
+  },
+});
+
+function closeCombo() {
+  el.combo.hidden = true;
+  el.add.hidden = state.origins.length >= DEALS.maxOrigins;
+  el.add.focus();
+}
+
+el.add.addEventListener('click', () => {
+  el.add.hidden = true;
+  el.combo.hidden = false;
+  el.input.focus();
+});
+el.input.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !el.input.value) closeCombo();
+});
+el.combo.addEventListener('focusout', (event) => {
+  const next = event.relatedTarget as Node | null;
+  if (!el.input.value && !el.combo.contains(next) && !el.combo.querySelector('.sheet-open')) {
+    el.combo.hidden = true;
+    el.add.hidden = state.origins.length >= DEALS.maxOrigins;
+  }
+});
+
+// A signed-in Pro account sees every deal as it is found; a signed-out visitor sends no header at all.
+let resumed = false;
+const auth =
+  CONTRACT_1_12 && SIGN_IN
+    ? new AuthState({ fetch: (url, init) => fetch(url, init), hint: storedHint, onChange: () => resumed && void load() })
+    : undefined;
+setCaller(auth);
+
+renderOrigins();
+renderControls();
+void (auth?.resume() ?? Promise.resolve())
+  .catch(() => undefined)
+  .then(() => {
+    resumed = true;
+    return load();
+  });

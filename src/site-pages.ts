@@ -18,10 +18,20 @@ import { DEFAULT_LANG, LANGS, X_DEFAULT, localeOf, type Lang } from './i18n/loca
 export const SITE_PAGES = [
   { slug: '',        lastmod: '2026-11-05' },
   { slug: 'support', lastmod: '2026-11-05' },
-  { slug: 'privacy', lastmod: '2026-11-05' },
+  { slug: 'privacy', lastmod: '2026-11-23' },
   { slug: 'terms',   lastmod: '2026-10-15' },
   { slug: 'search',  lastmod: '2026-10-16' },
   { slug: 'guides',  lastmod: '2026-10-05' },
+  { slug: 'deals',   lastmod: '2026-11-23' },
+  { slug: 'deals/war', lastmod: '2026-11-23' },
+  { slug: 'deals/lon', lastmod: '2026-11-23' },
+  { slug: 'deals/ber', lastmod: '2026-11-23' },
+  { slug: 'deals/par', lastmod: '2026-11-23' },
+  { slug: 'deals/bcn', lastmod: '2026-11-23' },
+  { slug: 'deals/mad', lastmod: '2026-11-23' },
+  { slug: 'deals/rom', lastmod: '2026-11-23' },
+  { slug: 'deals/ams', lastmod: '2026-11-23' },
+  { slug: 'how-it-works', lastmod: '2026-11-23' },
   { slug: 'guides/cheapest-order-to-visit-cities', lastmod: '2026-11-23' },
   { slug: 'guides/multi-city-vs-one-way-tickets',  lastmod: '2026-11-23' },
   { slug: 'guides/open-jaw-flights-europe',        lastmod: '2026-11-23' },
@@ -55,7 +65,11 @@ export const isSlug = (slug: string): slug is Slug => SITE_PAGES.some((page) => 
 export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 
 // Only these have a page per language (/de, /de/search, /de/guides). Every other page is English-only at the root.
-export const LOCALIZED_SLUGS = ['', 'search', 'guides'] as const satisfies readonly Slug[];
+// A literal list: scripts/check-legal.mjs reads it as JSON. Each seeded DEAL_CITIES hub is `deals/{code}`.
+export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'how-it-works'] as const satisfies readonly Slug[];
+
+export const DEALS_INDEX = 'deals' satisfies Slug;
+export const dealSlug = (code: string) => `${DEALS_INDEX}/${code.toLowerCase()}`;
 
 export const isLocalized = (slug: Slug) => (LOCALIZED_SLUGS as readonly Slug[]).includes(slug);
 

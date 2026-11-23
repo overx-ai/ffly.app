@@ -31,7 +31,7 @@ const GIS_MAX_WIDTH = 400;
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-const storedHint: Hint = {
+export const storedHint: Hint = {
   get: () => {
     try {
       return localStorage.getItem(AUTH.hintKey) === '1';

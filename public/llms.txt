@@ -9,6 +9,12 @@
 - [Home](https://ffly.app/): what the app does, an example search, Free and ffly Pro.
 - [Web search](https://ffly.app/search): try a search in the browser, free; shows the top routes in full,
   with their dates, flights and booking links. The current limits are shown on the page.
+- [Deals](https://ffly.app/deals): fares from your city that are well below what each route usually
+  costs, with the usual price beside each one and when it was found. Labels: Good, Super and Incredible.
+  Pages for big cities, such as https://ffly.app/deals/ber; any city works as https://ffly.app/deals?from=BER.
+  Free shows a few deals once they are some hours old; ffly Pro shows every deal as soon as it's found.
+- [How it works](https://ffly.app/how-it-works): the app step by step, from picking the cities to
+  ranked trips, Deals, Mini trips and sharing a trip.
 - [Support](https://ffly.app/support): restoring a purchase, cancelling ffly Pro, why fares
   are indicative, what Free includes, deleting data.
 - [Privacy](https://ffly.app/privacy): no account needed, no location; the advertising
@@ -21,7 +27,7 @@
   (https://ffly.app/fr), Spanish (https://ffly.app/es), Italian (https://ffly.app/it), Dutch
   (https://ffly.app/nl), Polish (https://ffly.app/pl), Portuguese (https://ffly.app/pt), Russian
   (https://ffly.app/ru), Swedish (https://ffly.app/sv), Danish (https://ffly.app/da), Norwegian
-  (https://ffly.app/no) and Finnish (https://ffly.app/fi), each with /search and /guides under it. Support, privacy, terms and the guide articles are in English.
+  (https://ffly.app/no) and Finnish (https://ffly.app/fi), each with /search, /deals, /how-it-works and /guides under it. Support, privacy, terms and the guide articles are in English.
 
 ## Guides
 - [Guides](https://ffly.app/guides): articles on planning a cheap trip to several cities.

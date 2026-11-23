@@ -1,0 +1,101 @@
+import { describe, expect, it, vi } from 'vitest';
+import { DEAL_CITIES, DEALS } from '../src/app';
+import type { Deal } from '../src/scripts/ffly-api';
+import { barWidth, boardOf, codesOf, foundAgo, nightsOf, parseState, planLink, readOrigins, safeBookUrl, serialise, sortDeals, writeOrigins } from '../src/scripts/deals-state';
+
+const q = (query: string) => new URLSearchParams(query);
+const deal = (over: Partial<Deal> = {}): Deal => ({
+  id: 'BER-PMI-20261231',
+  origin: 'BER',
+  dest: 'PMI',
+  depart: '2026-12-31',
+  return: null,
+  price: 22,
+  currency: 'EUR',
+  usual_price: 94,
+  discount_pct: 76,
+  tier: 'incredible',
+  airline: 'Example Air',
+  book_url: 'https://booking.example/x',
+  found_at: 1_795_304_087,
+  ...over,
+});
+
+describe('URL state', () => {
+  it('puts the path city first, then from=, and reads trip and min', () => {
+    expect(parseState(q('from=lon,BER,xx,PAR&trip=round&min=super'), 'BER', [])).toEqual({ origins: ['BER', 'LON', 'PAR'], trip: 'round', min: 'super' });
+    expect(parseState(q('trip=nope&min=huge'), undefined, [])).toEqual({ origins: [], trip: 'oneway', min: 'good' });
+  });
+
+  it('opens /deals on the stored cities only when the link names none, capped by the contract', () => {
+    expect(parseState(q(''), undefined, ['LON', 'AMS']).origins).toEqual(['LON', 'AMS']);
+    expect(parseState(q('from=MAD'), undefined, ['LON']).origins).toEqual(['MAD']);
+    expect(parseState(q(''), 'BER', ['LON']).origins).toEqual(['BER']);
+    expect(codesOf('AAA,BBB,CCC,DDD,EEE,FFF')).toHaveLength(DEALS.maxOrigins);
+  });
+
+  it('serialises to a bookmark that parses back, keeping the city page while its city is picked', () => {
+    const state = { origins: ['BER', 'LON'], trip: 'round' as const, min: 'incredible' as const };
+    const path = serialise(state, 'de', 'BER');
+    expect(path).toBe('/de/deals/ber?from=LON&trip=round&min=incredible');
+    const [, query] = path.split('?');
+    expect(parseState(q(query), 'BER', [])).toEqual(state);
+    expect(serialise({ ...state, origins: ['LON', 'PAR'] }, '', 'BER')).toBe('/deals?from=LON,PAR&trip=round&min=incredible');
+    expect(serialise({ origins: ['BER'], trip: 'oneway', min: 'good' }, '', 'BER')).toBe('/deals/ber');
+  });
+
+  it('remembers origins and survives blocked storage', () => {
+    const box = new Map<string, string>();
+    const storage = { getItem: (k: string) => box.get(k) ?? null, setItem: (k: string, v: string) => void box.set(k, v) };
+    writeOrigins(storage, ['BER', 'LON']);
+    expect(readOrigins(storage)).toEqual(['BER', 'LON']);
+    const blocked = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } };
+    expect(() => writeOrigins(blocked, ['BER'])).not.toThrow();
+    expect(readOrigins(blocked)).toEqual([]);
+  });
+});
+
+describe('board decisions', () => {
+  it('sorts by how far below usual, then by fare', () => {
+    const sorted = sortDeals([deal({ id: 'a', discount_pct: 40 }), deal({ id: 'b', discount_pct: 76, price: 30 }), deal({ id: 'c', discount_pct: 76, price: 20 })]);
+    expect(sorted.map((d) => d.id)).toEqual(['c', 'b', 'a']);
+  });
+
+  it('opens Book only on an https URL', () => {
+    expect(safeBookUrl('https://booking.example/x')).toBe('https://booking.example/x');
+    expect(safeBookUrl('http://booking.example/x')).toBeUndefined();
+    expect(safeBookUrl('javascript:alert(1)')).toBeUndefined();
+    expect(safeBookUrl(null)).toBeUndefined();
+  });
+
+  it('plans a trip on the web search with the locale prefix', () => {
+    expect(planLink(deal(), '')).toBe('/search?from=BER&cities=PMI');
+    expect(planLink(deal(), 'no')).toBe('/no/search?from=BER&cities=PMI');
+  });
+
+  it('shows the locked row only while deals are held back, and empty only when there are none at all', () => {
+    expect(boardOf({ deals: [deal()], locked_count: 12 })).toMatchObject({ locked: 12, empty: false });
+    expect(boardOf({ deals: [deal()], locked_count: 0 })).toMatchObject({ locked: 0, empty: false });
+    expect(boardOf({ deals: [], locked_count: 5 })).toMatchObject({ locked: 5, empty: false });
+    expect(boardOf({ deals: [], locked_count: 0 })).toMatchObject({ locked: 0, empty: true });
+  });
+
+  it('counts nights, the found time and the bar', () => {
+    expect(nightsOf(deal())).toBeUndefined();
+    expect(nightsOf(deal({ return: '2027-01-03' }))).toBe(3);
+    const found = 1_795_304_087;
+    expect(foundAgo(found, found * 1000 + 40 * 60_000, 'en-GB')).toMatch(/^40 min\.? ago$/);
+    expect(foundAgo(found, found * 1000 + 3 * 3_600_000, 'en-GB')).toMatch(/^3 hr\.? ago$/);
+    expect(barWidth(0)).toBe(0);
+    expect(barWidth(DEALS.barFullPct * 2)).toBe(100);
+  });
+});
+
+describe('city pages', () => {
+  it('registers exactly the seeded hubs', async () => {
+    vi.stubEnv('SITE', 'https://ffly.app');
+    const { SITE_PAGES, dealSlug } = await import('../src/site-pages');
+    const registered = SITE_PAGES.map((p) => p.slug as string).filter((slug) => slug.startsWith('deals/'));
+    expect(registered.sort()).toEqual(DEAL_CITIES.filter((c) => c.seeded).map((c) => dealSlug(c.code)).sort());
+  });
+});

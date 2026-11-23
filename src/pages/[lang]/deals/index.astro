@@ -1,0 +1,7 @@
+---
+import Deals from '../../../views/Deals.astro';
+import { langPaths } from '../../../i18n/paths';
+
+export const getStaticPaths = langPaths;
+---
+<Deals lang={Astro.props.lang} />
