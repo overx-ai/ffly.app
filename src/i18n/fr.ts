@@ -72,7 +72,7 @@ const fr = {
         },
         deals: {
           title: 'Des offres au départ de votre ville.',
-          body: 'Des tarifs bas au départ de chez vous, chacun à côté de ce que coûte d’habitude le trajet.',
+          body: 'Des tarifs bas au départ de chez vous, chacun avec le prix habituel du trajet.',
           link: 'Voir les offres',
         },
       },
@@ -134,7 +134,7 @@ const fr = {
       },
       deals: {
         question: 'Où trouver les bons plans vols ?',
-        answer: 'Sur {link}, pour les villes d’où vous partez (une ville que personne n’a encore demandée peut mettre des heures à se remplir), et dans l’app.',
+        answer: 'Sur {link}, pour les villes d’où vous partez (pour une ville que personne n’a encore demandée, les offres peuvent mettre des heures à arriver), et dans l’app.',
         link: 'la page des offres',
       },
     },
@@ -174,7 +174,7 @@ const fr = {
       WAR: {
         title: 'Vols pas chers et bons plans au départ de Varsovie',
         h1: 'Vols pas chers au départ de Varsovie, sous le prix habituel',
-        description: 'Les offres de Varsovie-Chopin et de Modlin dans une seule liste : des tarifs bien sous le prix habituel du trajet, avec ce prix à côté de chacun.',
+        description: 'Varsovie-Chopin et Modlin réunis : des tarifs bien en dessous du prix habituel du trajet, avec ce prix affiché pour comparer.',
       },
       LON: {
         title: 'Vols pas chers et bons plans au départ de Londres',
@@ -189,22 +189,22 @@ const fr = {
       PAR: {
         title: 'Vols pas chers et bons plans au départ de Paris',
         h1: 'Vols pas chers au départ de Paris, sous le prix habituel',
-        description: 'Les offres de Roissy-Charles-de-Gaulle, d’Orly et de Beauvais dans une seule liste : des vols au départ de Paris bien sous le prix habituel de chaque trajet.',
+        description: 'Roissy-Charles-de-Gaulle, Orly et Beauvais d’un seul coup d’œil : dès qu’un vol au départ de Paris coûte nettement moins que d’habitude, il apparaît ici, en aller simple ou aller-retour.',
       },
       BCN: {
         title: 'Vols pas chers et bons plans au départ de Barcelone',
         h1: 'Vols pas chers au départ de Barcelone, sous le prix habituel',
-        description: 'Les offres des aéroports de Barcelone et de Gérone, en aller simple ou aller-retour, chacune bien sous le prix normal du trajet et datée du moment où nous l’avons trouvée.',
+        description: 'Les offres des aéroports de Barcelone et de Gérone, en aller simple ou aller-retour, chacune bien en dessous du prix normal du trajet et datée du moment où nous l’avons trouvée.',
       },
       MAD: {
         title: 'Vols pas chers et bons plans au départ de Madrid',
         h1: 'Vols pas chers au départ de Madrid, sous le prix habituel',
-        description: 'Des vols au départ de Madrid bien sous le prix habituel du trajet. Ce prix s’affiche à côté de chaque tarif : réservez, ou bâtissez un voyage autour.',
+        description: 'Partir de Madrid pour moins cher que d’habitude. Le prix habituel s’affiche à côté de chaque tarif : réservez, ou bâtissez un voyage autour.',
       },
       ROM: {
         title: 'Vols pas chers et bons plans au départ de Rome',
         h1: 'Vols pas chers au départ de Rome, sous le prix habituel',
-        description: 'Les offres de Fiumicino et de Ciampino dans une seule liste : des vols au départ de Rome bien sous le prix habituel de chaque trajet.',
+        description: 'Fiumicino et Ciampino côte à côte : les vols au départ de Rome qui coûtent en ce moment bien moins que d’habitude sur leur trajet.',
       },
       AMS: {
         title: 'Vols pas chers et bons plans au départ d’Amsterdam',
@@ -214,12 +214,12 @@ const fr = {
       STO: {
         title: 'Vols pas chers et bons plans au départ de Stockholm',
         h1: 'Vols pas chers au départ de Stockholm, sous le prix habituel',
-        description: 'Les offres d’Arlanda et de Bromma dans une seule liste : des vols au départ de Stockholm bien sous le prix habituel de chaque trajet.',
+        description: 'Arlanda et Bromma dans une seule liste : des tarifs au départ de Stockholm inférieurs au prix habituel du trajet, chacun daté du moment où nous l’avons trouvé.',
       },
       CPH: {
         title: 'Vols pas chers et bons plans au départ de Copenhague',
         h1: 'Vols pas chers au départ de Copenhague, sous le prix habituel',
-        description: 'Les bons plans au départ de Copenhague, en aller simple ou aller-retour : des tarifs bien sous le prix normal du trajet, chacun avec le moment où nous l’avons repéré.',
+        description: 'Les bons plans au départ de Copenhague, en aller simple ou aller-retour. Pour chacun, vous voyez l’écart avec le prix normal et le moment où nous l’avons repéré.',
       },
       OSL: {
         title: 'Vols pas chers et bons plans au départ d’Oslo',
@@ -234,11 +234,11 @@ const fr = {
       LIS: {
         title: 'Vols pas chers et bons plans au départ de Lisbonne',
         h1: 'Vols pas chers au départ de Lisbonne, sous le prix habituel',
-        description: 'Des vols au départ de Lisbonne, pour aller n’importe où, bien sous le prix habituel de chaque trajet, avec ce prix à côté de chaque tarif.',
+        description: 'Des vols au départ de Lisbonne, pour aller n’importe où, moins chers que d’habitude. Chaque offre indique ce que coûte normalement le trajet.',
       },
     },
     filter: {
-      lead: 'Tarifs depuis',
+      lead: 'Au départ de',
       add: '+ ville',
       addLabel: 'Ajouter une ville',
       remove: 'Retirer {city}',
@@ -272,13 +272,13 @@ const fr = {
       count: { one: '{n} offre', other: '{n} offres' },
       newest: 'la plus récente {time}',
       oneWay: 'aller simple',
-      fromCity: 'depuis {city}',
+      fromCity: 'départ {city}',
       usually: 'd’habitude {price}',
       tiers: { good: 'Bonne affaire', super: 'Super', incredible: 'Incroyable' },
       book: 'Réserver',
       plan: 'Planifier un voyage',
       more: { one: `{n} offre de plus avec ${APP.proName}, dès que nous la trouvons`, other: `{n} offres de plus avec ${APP.proName}, dès que nous les trouvons` },
-      empty: 'Aucune offre depuis {cities} pour l’instant. Une ville que nous ne suivions pas encore peut mettre des heures à se remplir : revenez plus tard, ou ajoutez une ville proche.',
+      empty: 'Aucune offre depuis {cities} pour l’instant. Pour une ville que nous ne suivions pas encore, les offres peuvent mettre des heures à arriver : revenez plus tard, ou ajoutez une ville proche.',
       unknown: 'Nous ne connaissons pas l’une de ces villes. Choisissez chacune dans la liste.',
       down: 'Les offres ne se chargent pas pour l’instant.',
       retry: 'Réessayer',
@@ -293,7 +293,7 @@ const fr = {
       },
       list: {
         title: 'Comment un tarif entre dans la liste',
-        body: 'Nous savons, d’après les tarifs vus, combien coûte d’habitude chaque trajet au départ de votre ville. Un tarif au moins {good} % en dessous entre dans la liste, avec le prix habituel à côté : vous voyez l’écart par vous-même. La barre en montre l’ampleur.',
+        body: 'Pour chaque trajet au départ de votre ville, nous calculons son prix habituel d’après les tarifs relevés, dès que nous en avons sur assez de jours. Un tarif au moins {good} % en dessous entre dans la liste, avec le prix habituel à côté : vous voyez l’écart par vous-même. La barre en montre l’ampleur.',
         tiers: { good: 'Bonne affaire : au moins {pct} % sous le prix habituel', super: 'Super : au moins {pct} %', incredible: 'Incroyable : au moins {pct} %' },
         fresh: 'Une offre reste dans la liste tant que son tarif continue d’apparaître, et chacune indique quand elle a été trouvée.',
       },
@@ -303,7 +303,7 @@ const fr = {
           'Ajoutez toutes les villes d’où vous pourriez partir.',
           'Choisissez aller simple ou aller-retour, et le niveau d’offre minimal.',
           'Mettez la page en favori : la prochaine fois, elle s’ouvrira sur vos villes.',
-          'Réservez un tarif, ou cliquez sur « Planifier un voyage » pour construire un voyage plus long autour.',
+          'Réservez le vol, ou cliquez sur « Planifier un voyage » pour construire un voyage plus long autour.',
         ],
       },
       app: {
@@ -339,7 +339,7 @@ const fr = {
         },
         city: {
           question: 'Pourquoi n’y a-t-il pas d’offres au départ de ma ville ?',
-          answer: 'Les offres de plusieurs grands aéroports sont prêtes d’emblée. Les autres villes commencent à se remplir après une première demande, ce qui peut prendre des heures.',
+          answer: 'Les offres de plusieurs grands aéroports sont prêtes d’emblée. Pour une autre ville, les offres n’arrivent qu’après une première demande, ce qui peut prendre des heures.',
         },
       },
     },
@@ -356,7 +356,7 @@ const fr = {
     h1: `Comment fonctionne ${APP.name} : planifier un vol multi-destinations dans le meilleur ordre, aux meilleures dates`,
     short: {
       lead: `Vous donnez à ${APP.name} un point de départ, les villes et une période de voyage.`,
-      rest: 'Il compare les ordres et les dates, et classe les voyages complets selon ce qui compte pour vous : horaires, équilibre ou prix. Vous réservez chaque vol sur le site de la compagnie ou sur un site de réservation. Si vous n’avez pas encore de villes en tête, les Offres montrent ce qui coûte peu au départ de votre aéroport.',
+      rest: 'Il compare les ordres de visite possibles et les dates, et classe les voyages complets selon ce qui compte pour vous : horaires, équilibre ou prix. Vous réservez chaque vol sur le site de la compagnie ou sur un site de réservation. Si vous n’avez pas encore de villes en tête, les Offres montrent ce qui coûte peu au départ de votre aéroport.',
     },
     index: 'Étapes',
     newTag: 'nouveau dans la 1.1',
@@ -364,7 +364,7 @@ const fr = {
     steps: {
       search: {
         title: 'Choisir un départ, les villes et l’arrivée',
-        body: `Yauheni a lancé ${APP.name} après avoir préparé un voyage d’un mois avec un visa court et une longue liste d’endroits qu’il n’avait jamais vus. La recherche commence donc par vos villes. Marquez celles à voir absolument et celles que vous aimeriez seulement voir ; ces dernières sautent si le voyage coûte moins cher sans elles.`,
+        body: `Yauheni a lancé ${APP.name} après avoir préparé un voyage d’un mois avec un visa court et une longue liste d’endroits qu’il n’avait jamais vus. La recherche commence donc par vos villes. Marquez celles à voir absolument et celles que vous aimeriez seulement voir ; ces dernières sont retirées si le voyage coûte moins cher sans elles.`,
         alt: `La recherche ${APP.name} : un départ, les villes à voir et l’arrivée`,
       },
       options: {
@@ -723,7 +723,7 @@ const fr = {
           'Partagez un voyage sous forme de carte d’embarquement depuis l’app.',
           'Ajoutez plus de villes à un voyage dans l’app.',
           'Vos voyages sont enregistrés dans l’app et sur le site.',
-          'Des tarifs au départ de votre ville, bien sous le prix habituel.',
+          'Des tarifs au départ de votre ville, bien en dessous du prix habituel.',
           `Avec ${APP.proName}, prévoyez un Mini-voyage : une courte boucle de villes depuis chez vous.`,
         ],
       },
@@ -823,7 +823,7 @@ const fr = {
             `Plus de villes et de lieux d’arrivée avec ${APP.proName}.`,
             `${APP.proName} trouve souvent le même voyage pour moins cher.`,
             `Plus de recherches avec ${APP.proName}.`,
-            'Des tarifs au départ de votre ville, bien sous le prix habituel.',
+            'Des tarifs au départ de votre ville, bien en dessous du prix habituel.',
             `Avec ${APP.proName}, prévoyez un Mini-voyage : une courte boucle de villes depuis chez vous.`,
           ],
         },

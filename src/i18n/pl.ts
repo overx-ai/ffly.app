@@ -149,11 +149,11 @@ const pl = {
       },
       cheaper: {
         question: `Czy ${APP.name} ma alerty cenowe?`,
-        answer: `Tak, w ${APP.proName}: alerty o okazjach dają znać, gdy pojawi się nowa okazja z twoich miast. W aplikacji możesz też obserwować wyszukiwanie, a ${APP.name} powiadomi cię, gdy znajdzie trasy albo podróż stanieje.`,
+        answer: `Tak, z ${APP.proName}: alerty o okazjach dają znać, gdy z twoich miast pojawi się nowa okazja. Możesz też obserwować wyszukiwanie, a ${APP.name} da znać, gdy znajdzie trasy albo gdy podróż stanieje.`,
       },
       deals: {
         question: 'Gdzie znajdę promocje lotnicze?',
-        answer: 'Na {link}, dla miast, z których latasz (nowe miasto może się zapełniać przez kilka godzin), a także w aplikacji.',
+        answer: 'Na {link}, dla miast, z których latasz (z nowego miasta okazje mogą pojawić się dopiero po kilku godzinach), a także w aplikacji.',
         link: 'stronie z okazjami',
       },
     },
@@ -195,22 +195,22 @@ const pl = {
       WAR: {
         title: 'Tanie loty z Warszawy: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Warszawy, poniżej zwykłej ceny',
-        description: 'Okazje z Lotniska Chopina i z Modlina na jednej liście: loty z Warszawy wyraźnie tańsze, niż zwykle kosztuje dana trasa, ze zwykłą ceną przy każdym.',
+        description: 'Lotnisko Chopina i Modlin na jednej liście: loty z Warszawy dużo poniżej tego, ile zwykle kosztuje trasa, a obok zwykła cena dla porównania.',
       },
       LON: {
         title: 'Tanie loty z Londynu: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Londynu, poniżej zwykłej ceny',
-        description: 'Heathrow, Gatwick, Stansted, Luton i Southend na jednej liście: loty z Londynu wyraźnie tańsze, niż zwykle kosztuje dana trasa.',
+        description: 'Tanie loty z Londynu w dowolnym kierunku: ceny z Heathrow, Gatwick, Stansted, Luton i Southend dużo niższe niż zwykle na tych samych trasach.',
       },
       BER: {
         title: 'Tanie loty z Berlina: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Berlina, poniżej zwykłej ceny',
-        description: 'Loty z Berlina dużo tańsze niż zwykle na danej trasie. Przy każdej okazji widać zwykłą cenę i to, jak dawno ją znaleźliśmy.',
+        description: 'Tanie loty z Berlina w dowolnym kierunku, każdy sporo poniżej zwykłej ceny trasy i z informacją, kiedy go znaleźliśmy. Zarezerwuj od razu albo zaplanuj z nim całą podróż.',
       },
       PAR: {
         title: 'Tanie loty z Paryża: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Paryża, poniżej zwykłej ceny',
-        description: 'Okazje z lotnisk Charles de Gaulle, Orly i Beauvais na jednej liście: loty z Paryża wyraźnie tańsze, niż zwykle kosztuje dana trasa.',
+        description: 'Charles de Gaulle, Orly i Beauvais razem: paryskie ceny wyraźnie poniżej zwykłej ceny każdej trasy, w jedną stronę albo w obie.',
       },
       BCN: {
         title: 'Tanie loty z Barcelony: promocje poniżej zwykłej ceny',
@@ -220,12 +220,12 @@ const pl = {
       MAD: {
         title: 'Tanie loty z Madrytu: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Madrytu, poniżej zwykłej ceny',
-        description: 'Loty z Madrytu wyraźnie tańsze, niż zwykle kosztuje trasa. Przy każdej cenie widać zwykłą, a wokół lotu możesz od razu zaplanować podróż.',
+        description: 'Z Madrytu dokądkolwiek, taniej niż zwykle na tej samej trasie. Porównaj cenę ze zwykłą ceną trasy, a potem zarezerwuj lot albo zacznij od niego większą podróż.',
       },
       ROM: {
         title: 'Tanie loty z Rzymu: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Rzymu, poniżej zwykłej ceny',
-        description: 'Okazje z Fiumicino i Ciampino na jednej liście: loty z Rzymu wyraźnie poniżej zwykłej ceny każdej trasy.',
+        description: 'Fiumicino i Ciampino obok siebie: tanie loty z Rzymu, każdy sporo poniżej zwykłej ceny swojej trasy.',
       },
       AMS: {
         title: 'Tanie loty z Amsterdamu: promocje poniżej zwykłej ceny',
@@ -235,27 +235,27 @@ const pl = {
       STO: {
         title: 'Tanie loty ze Sztokholmu: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty ze Sztokholmu, poniżej zwykłej ceny',
-        description: 'Okazje z Arlandy i Brommy na jednej liście: loty ze Sztokholmu wyraźnie tańsze, niż zwykle kosztuje dana trasa.',
+        description: 'Arlanda i Bromma w jednym miejscu: ceny ze Sztokholmu dużo niższe od zwykłej ceny trasy, a przy każdej widać, kiedy ją znaleźliśmy.',
       },
       CPH: {
         title: 'Tanie loty z Kopenhagi: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Kopenhagi, poniżej zwykłej ceny',
-        description: 'Okazje z Kopenhagi w jedną stronę albo w obie: ceny wyraźnie niższe od zwykłej ceny trasy, przy każdej widać, jak dawno ją znaleźliśmy.',
+        description: 'Okazje z Kopenhagi, w jedną stronę albo w obie: bilety wyraźnie tańsze niż zwykle na danej trasie, każdy z informacją, jak dawno go wypatrzyliśmy.',
       },
       OSL: {
         title: 'Tanie loty z Oslo: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Oslo, poniżej zwykłej ceny',
-        description: 'Loty z lotniska Oslo-Gardermoen dużo tańsze niż zwykle na danej trasie. Zarezerwuj jeden albo zaplanuj wokół niego dłuższą podróż.',
+        description: 'Tanie loty z lotniska Oslo-Gardermoen, każdy dużo poniżej tego, ile zwykle kosztuje trasa. Zarezerwuj lot albo zrób z niego początek dłuższej podróży.',
       },
       HEL: {
         title: 'Tanie loty z Helsinek: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Helsinek, poniżej zwykłej ceny',
-        description: 'Loty z Helsinek dużo tańsze, niż zwykle kosztuje trasa. Każdą cenę porównasz z jej zwykłą ceną.',
+        description: 'Tanie loty z Helsinek, każdy wyraźnie poniżej zwykłej ceny trasy. Zarezerwuj go albo zbuduj na nim większą podróż.',
       },
       LIS: {
         title: 'Tanie loty z Lizbony: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty z Lizbony, poniżej zwykłej ceny',
-        description: 'Loty z Lizbony wyraźnie tańsze, niż zwykle kosztuje każda trasa, ze zwykłą ceną przy każdej okazji.',
+        description: 'Loty z Lizbony taniej niż zwykle: przy każdej cenie to, ile trasa normalnie kosztuje, w jedną stronę albo w obie.',
       },
     },
     filter: {
@@ -271,7 +271,7 @@ const pl = {
       tripLabel: 'Podróż',
       tierLabel: 'Które okazje',
       trip: { oneway: 'w jedną stronę', round: 'w obie strony' },
-      tier: { good: 'każda okazja', super: 'Świetne i lepsze', incredible: 'tylko Niesamowite' },
+      tier: { good: 'Każda okazja', super: 'Świetne i Niesamowite', incredible: 'Tylko Niesamowite' },
     },
     keep: {
       lead: 'Dodaj stronę do zakładek albo zachowaj link:',
@@ -319,9 +319,9 @@ const pl = {
       },
       list: {
         title: 'Kiedy lot trafia na listę',
-        body: `Wiemy, ile zwykle kosztuje każda trasa z twojego miasta według cen, które widzieliśmy. Lot tańszy o co najmniej {good}% trafia na listę razem ze zwykłą ceną, więc różnicę widać od razu. Pasek pokazuje, jak jest duża.`,
+        body: `Dla każdej trasy z twojego miasta ustalamy, ile zwykle kosztuje, na podstawie cen, które widzieliśmy. Lot tańszy o co najmniej {good}% trafia na listę razem ze zwykłą ceną, więc różnicę widać od razu. Pasek pokazuje, jak jest duża.`,
         tiers: { good: 'Dobra: {pct}% lub więcej poniżej zwykłej ceny', super: 'Świetna: {pct}% lub więcej', incredible: 'Niesamowita: {pct}% lub więcej' },
-        fresh: 'Okazja zostaje na liście, dopóki jej cena wciąż się pojawia, a przy każdej widać, kiedy ją znaleźliśmy.',
+        fresh: 'Okazja zostaje na liście, dopóki ta cena wciąż się trafia, a przy każdej widać, kiedy ją znaleźliśmy.',
       },
       use: {
         title: 'Jak z tego korzystać',
@@ -329,7 +329,7 @@ const pl = {
           'Wybierz wszystkie miasta, z których możesz wylecieć.',
           'Ustaw lot w jedną stronę albo w obie strony i wybierz, jak duża ma być okazja.',
           'Dodaj stronę do zakładek. Następnym razem otworzy się na twoich miastach.',
-          'Zarezerwuj lot albo kliknij „Zaplanuj podróż” i zbuduj wokół niego dłuższą podróż.',
+          'Zarezerwuj lot albo kliknij „Zaplanuj podróż”, żeby zrobić z niego początek dłuższej podróży.',
         ],
       },
       app: {
@@ -337,8 +337,8 @@ const pl = {
         pro: 'Pro',
         items: {
           alerts: { name: 'Alerty o okazjach', body: 'Powiadomienie, gdy pojawi się nowa okazja z twoich miast. Stuknij je, a otworzy się ta okazja.' },
-          mini: { name: 'Mini podróże', body: 'Kilka miast w jednej krótkiej pętli z domu, a każdy lot z własnym przyciskiem „Rezerwuj”.' },
-          calendar: { name: 'Kalendarz cen', body: 'Cena trasy na każdy dzień. Stuknij dzień, żeby go wyszukać.' },
+          mini: { name: 'Mini podróże', body: 'Dwa lub trzy miasta w jednej krótkiej pętli z domu, a każdy lot z własnym przyciskiem „Rezerwuj”.' },
+          calendar: { name: 'Kalendarz cen', body: 'Cena trasy na każdy dzień. Stuknij dzień, żeby wyszukać loty na ten dzień.' },
         },
       },
       faq: {
@@ -357,15 +357,15 @@ const pl = {
         },
         fresh: {
           question: 'Jak często zmienia się lista?',
-          answer: 'Na bieżąco. Przy każdej okazji widać, kiedy znaleźliśmy jej cenę, a okazja znika, gdy ta cena przestaje się pojawiać.',
+          answer: 'Często. Przy każdej okazji widać, kiedy znaleźliśmy jej cenę, a okazja znika, gdy ta cena przestaje się trafiać.',
         },
         free: {
           question: 'Czy okazje są za darmo?',
-          answer: `Tak, ta lista jest darmowa. ${APP.proName} pokazuje resztę, w aplikacji i w przeglądarce po zalogowaniu.`,
+          answer: `Tak, część okazji widać tu za darmo, gdy mają już kilka godzin. ${APP.proName} pokazuje resztę od razu po znalezieniu, w aplikacji i w przeglądarce po zalogowaniu.`,
         },
         city: {
           question: 'Dlaczego nie ma okazji z mojego miasta?',
-          answer: 'Kilka dużych miast jest zawsze gotowych. Każde inne zaczyna się zapełniać, gdy ktoś pierwszy raz o nie zapyta, a to może potrwać kilka godzin.',
+          answer: 'Dla kilku dużych węzłów lotniczych okazje są gotowe od początku. Z każdego innego miasta okazje pojawiają się, gdy ktoś pierwszy raz o nie zapyta, a to może zająć godziny.',
         },
       },
     },
@@ -381,7 +381,7 @@ const pl = {
     crumb: 'Jak to działa',
     h1: `Jak działa ${APP.name}: tanie loty do wielu miast w najlepszej kolejności i terminach`,
     short: {
-      lead: `Podajesz ${APP.name} start, miasta i okno dat.`,
+      lead: `Podajesz ${APP.name}, skąd wylatujesz, jakie miasta chcesz zobaczyć i okno dat.`,
       rest: 'Aplikacja porównuje kolejności i daty i układa ranking całych podróży według tego, co jest dla ciebie ważne: godzin, równowagi albo ceny. Każdy lot rezerwujesz na stronie linii lotniczej lub w serwisie rezerwacyjnym. Jeśli nie masz jeszcze miast na oku, Okazje pokażą, co jest tanie z twojego lotniska.',
     },
     index: 'Kroki',
@@ -389,9 +389,9 @@ const pl = {
     howTo: `Jak zaplanować podróż do wielu miast w ${APP.name}`,
     steps: {
       search: {
-        title: 'Wybierz start, miasta i miejsce, gdzie kończysz',
+        title: 'Wybierz miejsce wylotu, miasta i to, gdzie kończysz',
         body: `Yauheni zaczął robić ${APP.name} po tym, jak planował miesięczną podróż na krótkiej wizie, z długą listą miejsc, w których nigdy nie był. Dlatego wyszukiwanie zaczyna się od twoich miast. Zaznacz miasta obowiązkowe i opcjonalne. Opcjonalne wypadają z trasy, gdy bez nich podróż jest tańsza.`,
-        alt: `Wyszukiwanie w ${APP.name}: start, miasta do zobaczenia i miejsce końcowe`,
+        alt: `Wyszukiwanie w ${APP.name}: miejsce wylotu, miasta do zobaczenia i miejsce końcowe`,
       },
       options: {
         title: 'Ustaw okno dat i liczbę nocy w każdym mieście',
@@ -400,7 +400,7 @@ const pl = {
       },
       priority: {
         title: 'Wybierz, co jest najważniejsze',
-        body: `„Najlepsze godziny”, „Zrównoważony” albo „Najtaniej”. ${APP.name} stawia na loty o rozsądnych porach zamiast pobudek przed świtem i lądowań o północy. Lądowanie o północy liczy jako dodatkową noc w hotelu, za którą zapłacisz.`,
+        body: `„Najlepsze godziny”, „Zrównoważony” albo „Najtaniej”. ${APP.name} stawia na loty o rozsądnych porach zamiast pobudek przed świtem i lądowań o północy, a takie lądowanie liczy jako noc w hotelu, za którą zapłacisz.`,
         alt: 'Co jest najważniejsze: „Najlepsze godziny”, „Zrównoważony” albo „Najtaniej”',
       },
       results: {
@@ -443,7 +443,7 @@ const pl = {
       title: 'Pytania',
       order: {
         question: 'Czy kolejność miast zmienia cenę?',
-        answer: 'Często tak. Sprawdziłem osiem podróży do czterech miast z oknem dat w lutym: najtańszą i najdroższą trasę dla tych samych miast, licząc razem kolejność i daty, dzieliło od 14% do 65%. Zobacz {link}.',
+        answer: 'Często tak. W listopadzie 2026 sprawdziłem osiem podróży do czterech miast z oknem dat w lutym: najtańszą i najdroższą trasę dla tych samych miast dzieliło od 14% do 65%, licząc razem kolejność i daty. Zobacz {link}.',
         link: 'pełny opis testu',
       },
       agent: {
@@ -791,8 +791,8 @@ const pl = {
           'W aplikacji udostępnisz podróż jako kartę pokładową.',
           'W aplikacji dodasz do podróży więcej miast.',
           'Twoje podróże zapisują się w aplikacji i na stronie.',
-          'Zobacz loty z twojego miasta wyraźnie tańsze niż zwykle.',
-          `Z ${APP.proName} zaplanujesz Mini podróż: krótką pętlę miast z domu.`,
+          'Zobacz loty z twojego miasta, które kosztują dużo mniej niż zwykle.',
+          `Z ${APP.proName} zaplanujesz Mini podróż, krótką pętlę przez dwa lub trzy miasta z powrotem do domu.`,
         ],
       },
       phone: {
@@ -915,8 +915,8 @@ const pl = {
             `Więcej miast i miejsc końcowych w ${APP.proName}.`,
             `${APP.proName} często znajduje tę samą podróż taniej.`,
             `Więcej wyszukiwań w ${APP.proName}.`,
-            'Zobacz loty z twojego miasta wyraźnie tańsze niż zwykle.',
-            `Z ${APP.proName} zaplanujesz Mini podróż: krótką pętlę miast z domu.`,
+            'Zobacz loty z twojego miasta, które kosztują dużo mniej niż zwykle.',
+            `Z ${APP.proName} zaplanujesz Mini podróż, krótką pętlę przez dwa lub trzy miasta z powrotem do domu.`,
           ],
         },
       },

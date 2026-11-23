@@ -76,7 +76,7 @@ const es = {
         },
         deals: {
           title: 'Ofertas desde tu ciudad.',
-          body: 'Tarifas baratas desde donde vives, cada una junto a lo que suele costar esa ruta.',
+          body: 'Tarifas baratas desde donde vives, cada una con lo que suele costar esa ruta.',
           link: 'Ver las ofertas',
         },
       },
@@ -144,7 +144,7 @@ const es = {
       },
       deals: {
         question: '¿Dónde encuentro chollos de vuelos?',
-        answer: 'En {link}, para las ciudades desde las que vuelas (una ciudad que nadie ha pedido todavía puede tardar horas en llenarse), y en la app.',
+        answer: 'En {link}, para las ciudades desde las que vuelas (las ofertas de una ciudad que nadie ha pedido todavía pueden tardar horas en aparecer), y en la app.',
         link: 'la página de ofertas',
       },
     },
@@ -184,12 +184,12 @@ const es = {
       WAR: {
         title: 'Vuelos baratos y chollos desde Varsovia',
         h1: 'Vuelos baratos desde Varsovia, por debajo del precio habitual',
-        description: 'Ofertas desde Varsovia-Chopin y Modlin en una sola lista: tarifas muy por debajo del precio habitual de la ruta, con ese precio al lado de cada una.',
+        description: 'Varsovia-Chopin y Modlin juntos: tarifas claramente por debajo del precio habitual de la ruta, con ese precio al lado para comparar.',
       },
       LON: {
         title: 'Vuelos baratos y chollos desde Londres',
         h1: 'Vuelos baratos desde Londres, por debajo del precio habitual',
-        description: 'Heathrow, Gatwick, Stansted, Luton y Southend en una sola lista: vuelos desde Londres muy por debajo de lo que suele costar cada ruta. Reserva uno o monta un viaje a partir de él.',
+        description: 'Heathrow, Gatwick, Stansted, Luton y Southend de un vistazo: vuelos desde Londres a cualquier destino, mucho más baratos de lo normal. Reserva uno o monta un viaje a partir de él.',
       },
       BER: {
         title: 'Vuelos baratos y chollos desde Berlín',
@@ -199,7 +199,7 @@ const es = {
       PAR: {
         title: 'Vuelos baratos y chollos desde París',
         h1: 'Vuelos baratos desde París, por debajo del precio habitual',
-        description: 'Ofertas desde Charles de Gaulle, Orly y Beauvais en una sola lista: vuelos desde París muy por debajo de lo que suele costar cada ruta.',
+        description: 'Charles de Gaulle, Orly y Beauvais juntos: cuando un vuelo desde París cuesta bastante menos de lo habitual, aparece aquí, solo ida o ida y vuelta.',
       },
       BCN: {
         title: 'Vuelos baratos y chollos desde Barcelona',
@@ -209,12 +209,12 @@ const es = {
       MAD: {
         title: 'Vuelos baratos y chollos desde Madrid',
         h1: 'Vuelos baratos desde Madrid, por debajo del precio habitual',
-        description: 'Vuelos desde Madrid muy por debajo de lo que suele costar la ruta. Ves el precio habitual junto a cada tarifa, y puedes reservar o planificar un viaje a partir de ella.',
+        description: 'Volar desde Madrid por menos de lo que suele costar la ruta. Ves el precio habitual junto a cada tarifa, y puedes reservar o planificar un viaje a partir de ella.',
       },
       ROM: {
         title: 'Vuelos baratos y chollos desde Roma',
         h1: 'Vuelos baratos desde Roma, por debajo del precio habitual',
-        description: 'Ofertas desde Fiumicino y Ciampino en una sola lista: vuelos desde Roma muy por debajo del precio habitual de cada ruta.',
+        description: 'Fiumicino y Ciampino a la vez: los vuelos desde Roma que ahora mismo cuestan mucho menos que de costumbre en su ruta.',
       },
       AMS: {
         title: 'Vuelos baratos y chollos desde Ámsterdam',
@@ -224,12 +224,12 @@ const es = {
       STO: {
         title: 'Vuelos baratos y chollos desde Estocolmo',
         h1: 'Vuelos baratos desde Estocolmo, por debajo del precio habitual',
-        description: 'Ofertas desde Arlanda y Bromma en una sola lista: vuelos desde Estocolmo muy por debajo de lo que suele costar cada ruta.',
+        description: 'Arlanda y Bromma en una sola lista: tarifas desde Estocolmo por debajo del precio normal de la ruta, cada una con la hora a la que la encontramos.',
       },
       CPH: {
         title: 'Vuelos baratos y chollos desde Copenhague',
         h1: 'Vuelos baratos desde Copenhague, por debajo del precio habitual',
-        description: 'Chollos desde Copenhague, solo ida o ida y vuelta: tarifas muy por debajo del precio normal de la ruta, cada una con el momento en que la vimos.',
+        description: 'Chollos desde Copenhague, solo ida o ida y vuelta. En cada uno ves cuánto baja respecto al precio normal y cuándo lo vimos.',
       },
       OSL: {
         title: 'Vuelos baratos y chollos desde Oslo',
@@ -244,7 +244,7 @@ const es = {
       LIS: {
         title: 'Vuelos baratos y chollos desde Lisboa',
         h1: 'Vuelos baratos desde Lisboa, por debajo del precio habitual',
-        description: 'Vuelos desde Lisboa a cualquier destino, muy por debajo de lo que suele costar cada ruta, con el precio habitual junto a cada tarifa.',
+        description: 'Vuelos desde Lisboa a cualquier destino, más baratos de lo habitual. Cada oferta indica lo que suele costar esa ruta.',
       },
     },
     filter: {
@@ -288,7 +288,7 @@ const es = {
       book: 'Reservar',
       plan: 'Planifica un viaje',
       more: { one: `{n} oferta más con ${APP.proName}, en cuanto la encontramos`, many: `{n} ofertas más con ${APP.proName}, en cuanto las encontramos`, other: `{n} ofertas más con ${APP.proName}, en cuanto las encontramos` },
-      empty: 'Ahora no hay ofertas desde {cities}. Una ciudad que aún no seguíamos puede tardar horas en llenarse, así que vuelve más tarde o añade una ciudad cercana.',
+      empty: 'Ahora no hay ofertas desde {cities}. Las ofertas de una ciudad que aún no seguíamos pueden tardar horas en aparecer, así que vuelve más tarde o añade una ciudad cercana.',
       unknown: 'No conocemos una de estas ciudades. Elige cada una de la lista.',
       down: 'Ahora mismo las ofertas no cargan.',
       retry: 'Reintentar',
@@ -303,7 +303,7 @@ const es = {
       },
       list: {
         title: 'Cómo entra una tarifa en la lista',
-        body: 'Sabemos, por las tarifas que hemos visto, lo que suele costar cada ruta desde tu ciudad. Una tarifa al menos un {good} % por debajo entra en la lista, con el precio habitual al lado, y así ves la diferencia. La barra indica cuánta es.',
+        body: 'Para cada ruta desde tu ciudad calculamos lo que suele costar a partir de las tarifas que hemos encontrado, en cuanto tenemos suficientes días con precios. Una tarifa al menos un {good} % por debajo entra en la lista, con el precio habitual al lado, y así ves la diferencia. La barra indica cuánta es.',
         tiers: { good: 'Buena oferta: un {pct} % o más por debajo del precio habitual', super: 'Súper: un {pct} % o más', incredible: 'Increíble: un {pct} % o más' },
         fresh: 'Una oferta sigue en la lista mientras su tarifa siga apareciendo, y cada una indica cuándo la encontramos.',
       },
@@ -313,7 +313,7 @@ const es = {
           'Añade todas las ciudades desde las que saldrías.',
           'Elige solo ida o ida y vuelta, y qué nivel de oferta quieres ver.',
           'Guarda la página en marcadores. La próxima vez se abrirá con tus ciudades.',
-          'Reserva una tarifa o pulsa «Planifica un viaje» para montar un viaje más largo a partir de ella.',
+          'Reserva el vuelo o pulsa «Planifica un viaje» para montar un viaje más largo a partir de él.',
         ],
       },
       app: {
@@ -349,7 +349,7 @@ const es = {
         },
         city: {
           question: '¿Por qué no hay ofertas desde mi ciudad?',
-          answer: 'Las ofertas de un grupo de grandes aeropuertos están listas desde el principio. Cualquier otra ciudad empieza a llenarse cuando alguien la pide por primera vez, y eso puede tardar horas.',
+          answer: 'Las ofertas de un grupo de grandes aeropuertos están listas desde el principio. Las ofertas de cualquier otra ciudad llegan después de que alguien la pida por primera vez, y eso puede tardar horas.',
         },
       },
     },
@@ -366,7 +366,7 @@ const es = {
     h1: `Cómo funciona ${APP.name}: planifica vuelos multidestino con el mejor orden y las mejores fechas`,
     short: {
       lead: `Le das a ${APP.name} un origen, las ciudades y un periodo de viaje.`,
-      rest: 'Compara los órdenes y las fechas, y ordena los viajes completos según lo que te importa: horario, equilibrio o precio. Cada vuelo lo reservas en la web de la aerolínea o en una web de reservas. Si aún no tienes ciudades en mente, Ofertas te enseña lo que sale barato desde tu aeropuerto.',
+      rest: 'Compara en qué orden visitar las ciudades y en qué fechas, y clasifica los viajes completos según lo que te importa: horario, equilibrio o precio. Cada vuelo lo reservas en la web de la aerolínea o en una web de reservas. Si aún no tienes ciudades en mente, Ofertas te enseña lo que sale barato desde tu aeropuerto.',
     },
     index: 'Pasos',
     newTag: 'nuevo en 1.1',
@@ -374,7 +374,7 @@ const es = {
     steps: {
       search: {
         title: 'Elige el origen, las ciudades y dónde terminar',
-        body: `Yauheni creó ${APP.name} después de planificar un viaje de un mes con un visado corto y una larga lista de sitios que nunca había visto. Por eso la búsqueda empieza por tus ciudades. Marca las que tienes que ver y las que solo te gustaría ver; las opcionales se caen si sin ellas el viaje sale más barato.`,
+        body: `Yauheni creó ${APP.name} después de planificar un viaje de un mes con un visado corto y una larga lista de sitios que nunca había visto. Por eso la búsqueda empieza por tus ciudades. Marca las que tienes que ver y las que solo te gustaría ver; las opcionales se quitan cuando el viaje sale más barato sin ellas.`,
         alt: `La búsqueda de ${APP.name}: un origen, las ciudades que ver y dónde terminar`,
       },
       options: {

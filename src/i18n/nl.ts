@@ -72,7 +72,7 @@ const nl = {
         },
         deals: {
           title: 'Vluchtdeals vanaf jouw stad.',
-          body: 'Goedkope vluchten vanaf waar je woont, elk naast wat die route normaal kost.',
+          body: 'Goedkope vluchten vanaf waar je woont, elk met ernaast wat die route normaal kost.',
           link: 'Bekijk de deals',
         },
       },
@@ -134,7 +134,7 @@ const nl = {
       },
       deals: {
         question: 'Waar vind ik vluchtdeals?',
-        answer: 'Op {link}, voor de steden waar je vandaan vliegt (bij een stad waar nog niemand naar zocht, kan dat uren duren), en in de app.',
+        answer: 'Op {link}, voor de steden waar je vandaan vliegt (bij een stad waar nog niemand naar zocht, kan het uren duren voordat er deals zijn), en in de app.',
         link: 'de pagina met aanbiedingen',
       },
     },
@@ -168,13 +168,13 @@ const nl = {
     hub: {
       title: 'Goedkope vluchten vanaf jouw luchthaven, onder de normale prijs',
       h1: 'Goedkope vluchten vanaf jouw luchthaven, onder de normale prijs',
-      description: 'Vluchtdeals vanaf jouw luchthaven, ver onder wat elke route normaal kost, met de normale prijs ernaast. Bewaar de pagina als bladwijzer en hij opent met jouw steden.',
+      description: 'Vluchtdeals vanaf jouw luchthaven, ver onder wat elke route normaal kost, met de normale prijs ernaast. Bewaar de pagina als bladwijzer en hij opent met jouw steden al ingevuld.',
     },
     cities: {
       WAR: {
         title: 'Goedkope vluchten vanaf Warschau',
         h1: 'Goedkope vluchten vanaf Warschau, onder de normale prijs',
-        description: 'Deals vanaf Chopin en Modlin in Warschau in één lijst: prijzen ver onder de normale prijs van de route, met die prijs ernaast.',
+        description: 'Deals vanaf Chopin en Modlin in Warschau in één lijst, elk met ernaast wat de route normaal kost.',
       },
       LON: {
         title: 'Goedkope vluchten vanaf Londen',
@@ -194,7 +194,7 @@ const nl = {
       BCN: {
         title: 'Goedkope vluchten vanaf Barcelona',
         h1: 'Goedkope vluchten vanaf Barcelona, onder de normale prijs',
-        description: 'Deals vanaf de luchthavens van Barcelona en Girona, enkele reis of retour, elk ver onder de normale prijs van de route en met het moment waarop we hem vonden.',
+        description: 'Vluchtdeals vanaf Barcelona, enkele reis of retour. Elke prijs ligt ver onder wat de route normaal kost, en je ziet wanneer we hem vonden.',
       },
       MAD: {
         title: 'Goedkope vluchten vanaf Madrid',
@@ -214,12 +214,12 @@ const nl = {
       STO: {
         title: 'Goedkope vluchten vanaf Stockholm',
         h1: 'Goedkope vluchten vanaf Stockholm, onder de normale prijs',
-        description: 'Arlanda en Bromma samen: vluchten vanaf Stockholm ver onder de normale prijs van elke route, elk met het moment waarop we hem vonden.',
+        description: 'Arlanda en Bromma samen: vluchten vanaf Stockholm ver onder de normale prijs, met bij elke deal wanneer we hem vonden.',
       },
       CPH: {
         title: 'Goedkope vluchten vanaf Kopenhagen',
         h1: 'Goedkope vluchten vanaf Kopenhagen, onder de normale prijs',
-        description: 'Deals vanaf Kopenhagen, enkele reis of retour: prijzen ver onder de normale prijs van de route, elk met hoelang geleden we hem zagen.',
+        description: 'Deals vanaf Kopenhagen, enkele reis of retour, ver onder wat de route normaal kost. Bij elke deal zie je hoelang geleden we hem vonden.',
       },
       OSL: {
         title: 'Goedkope vluchten vanaf Oslo',
@@ -229,7 +229,7 @@ const nl = {
       HEL: {
         title: 'Goedkope vluchten vanaf Helsinki',
         h1: 'Goedkope vluchten vanaf Helsinki, onder de normale prijs',
-        description: 'Goedkope vluchten vanaf Helsinki, elk ver onder de normale prijs van de route. Boek er een, of bouw er een grotere reis omheen.',
+        description: 'Vanaf Helsinki voor flink minder dan normaal. Boek er een, of maak er de eerste etappe van een langere reis van.',
       },
       LIS: {
         title: 'Goedkope vluchten vanaf Lissabon',
@@ -250,7 +250,7 @@ const nl = {
       tripLabel: 'Reis',
       tierLabel: 'Welke deals',
       trip: { oneway: 'enkele reis', round: 'retour' },
-      tier: { good: 'Elke deal', super: 'Super en beter', incredible: 'alleen Ongelooflijk' },
+      tier: { good: 'Elke deal', super: 'Super en beter', incredible: 'Alleen Ongelooflijk' },
     },
     keep: {
       lead: 'Bewaar deze pagina als bladwijzer, of kopieer de link:',
@@ -287,7 +287,7 @@ const nl = {
     },
     manual: {
       why: {
-        title: 'Waarom ik deals toevoegde',
+        title: 'Waarom ik Aanbiedingen bouwde',
         quote: 'Een reis plannen begint met een lijstje steden, maar vaak heb ik dat lijstje nog niet. Ik wilde beginnen bij wat goedkoop is vanaf mijn eigen vliegveld. En een prijs op zich zegt me niets: ik weet pas of hij goed is als ik weet wat die route normaal kost.',
         who: `Yauheni, maker van ${APP.name}`,
       },
@@ -302,7 +302,7 @@ const nl = {
         steps: [
           'Kies elke stad waar je vandaan zou vliegen, ook net over de grens, zoals Düsseldorf.',
           'Geef aan: enkele reis of retour, en hoe groot de deal moet zijn.',
-          'Bewaar de pagina als bladwijzer. Volgende keer opent hij met jouw steden.',
+          'Bewaar de pagina als bladwijzer. Volgende keer opent hij met jouw steden al ingevuld.',
           'Boek een vlucht, of kies Plan een reis en bouw er een langere reis omheen.',
         ],
       },
@@ -350,10 +350,10 @@ const nl = {
   },
 
   howItWorks: {
-    title: `Zo werkt ${APP.name}: de planner-app voor multi-city reizen`,
-    description: `Kies je steden en een reisperiode, geef aan wat je het belangrijkst vindt, en ${APP.name} zet complete reizen op volgorde. De planner-app voor multi-city reizen, stap voor stap.`,
+    title: `Zo werkt ${APP.name}: een multi-city reis plannen in de app`,
+    description: `Kies je steden en een reisperiode, geef aan wat je het belangrijkst vindt, en ${APP.name} zet complete reizen op volgorde. Met een losse vlucht per etappe in plaats van één multi city vliegticket, stap voor stap uitgelegd.`,
     crumb: 'Zo werkt het',
-    h1: `Zo werkt ${APP.name}: plan een multi-city reis met de beste volgorde en datums`,
+    h1: `Zo werkt ${APP.name}: plan een reis langs meerdere steden in de beste volgorde en op de beste datums`,
     short: {
       lead: `Je geeft ${APP.name} een vertrekpunt, de steden en een reisperiode.`,
       rest: 'Het vergelijkt de volgordes en datums en zet complete reizen op volgorde van wat jij belangrijk vindt: tijden, balans of prijs. Elke vlucht boek je zelf, op de site van de airline of een boekingssite. Heb je nog geen steden in gedachten? Dan laat Aanbiedingen zien wat goedkoop is vanaf jouw luchthaven.',
@@ -364,7 +364,7 @@ const nl = {
     steps: {
       search: {
         title: 'Kies een vertrekpunt, de steden en waar je eindigt',
-        body: `Yauheni bouwde ${APP.name} nadat hij een reis van een maand had gepland op een kort visum, met een lange lijst plekken waar hij nog nooit was. Daarom begint de zoekopdracht bij jouw steden. Markeer de steden die je moet zien en de steden die je misschien wilt zien; die laatste vallen af als de reis zonder ze goedkoper uitkomt.`,
+        body: `Yauheni bouwde ${APP.name} nadat hij een reis van een maand had gepland met een kort visum, met een lange lijst plekken waar hij nog nooit was. Daarom begint de zoekopdracht bij jouw steden. Markeer de steden die je moet zien en de steden die je misschien wilt zien; die laatste vallen af als de reis zonder ze goedkoper uitkomt.`,
         alt: `De zoekopdracht in ${APP.name}: een vertrekpunt, de steden en het eindpunt`,
       },
       options: {
@@ -389,7 +389,7 @@ const nl = {
       },
       sleep: {
         title: 'Check vroege vertrekken en late landingen',
-        body: `Elke route toont de wekkers voor zonsopgang, de late aankomsten en hoeveel daglicht je in elke stad hebt. ${APP.proName} toont elk detail.`,
+        body: `Routes met een vertrek voor zonsopgang of een late aankomst laten dat zien. Je ziet ook hoeveel daglicht je in elke stad hebt. ${APP.proName} toont elk detail.`,
         alt: 'Een route met vroege vertrekken, late landingen en daglicht per stad',
       },
       saved: {
@@ -426,7 +426,7 @@ const nl = {
       },
       iphone: {
         question: 'Kan ik het zonder iPhone gebruiken?',
-        answer: `De planner en de deals werken op ${SITE_HOST}, in elke browser. Dealmeldingen en minitrips krijg je met ${APP.proName} in de app.`,
+        answer: `De planner en Aanbiedingen werken op ${SITE_HOST}, in elke browser. Dealmeldingen en minitrips krijg je met ${APP.proName} in de app.`,
       },
       free: {
         question: `Is ${APP.name} gratis?`,
@@ -435,7 +435,7 @@ const nl = {
     },
     cta: `Kies de steden. ${APP.name} vindt de reis.`,
     links: {
-      home: 'De planner voor multi-city reizen',
+      home: 'De planner voor reizen langs meerdere steden',
       deals: 'Bekijk deals vanaf jouw stad',
       search: 'Probeer een zoekopdracht',
     },

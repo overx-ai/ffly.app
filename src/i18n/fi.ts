@@ -64,7 +64,7 @@ const fi = {
         },
         sleep: {
           title: 'Vähemmän herätyksiä klo 3.',
-          body: `${APP.name} suosii järkeviä lentoaikoja mieluummin kuin herätyksiä ennen aamunkoittoa ja laskeutumisia keskiyöllä.`,
+          body: `${APP.name} pitää järkeviä lentoaikoja parempina kuin herätyksiä ennen aamunkoittoa ja laskeutumisia keskiyöllä.`,
         },
         fit: {
           title: 'Järjestetty matkustustapasi mukaan.',
@@ -79,8 +79,8 @@ const fi = {
     },
     plans: {
       title: {
-        one: '{n} täysi haku ilmaiseksi sovelluksessa; Pro jokaiseen matkaan sen jälkeen.',
-        other: '{n} täyttä hakua ilmaiseksi sovelluksessa; Pro jokaiseen matkaan sen jälkeen.',
+        one: '{n} kattava haku ilmaiseksi sovelluksessa; Pro jokaiseen matkaan sen jälkeen.',
+        other: '{n} kattavaa hakua ilmaiseksi sovelluksessa; Pro jokaiseen matkaan sen jälkeen.',
       },
       free: {
         name: 'Ilmaisversio',
@@ -113,8 +113,8 @@ const fi = {
       free: {
         question: `Onko ${APP.name} ilmainen?`,
         answer: {
-          one: `Ensimmäinen hakusi sovelluksessa on ilmainen ja täysi. {web} ${APP.proName} on jokaista sen jälkeistä matkaa varten.`,
-          other: `Ensimmäiset {n} hakuasi sovelluksessa ovat ilmaisia ja täysiä. {web} ${APP.proName} on jokaista sen jälkeistä matkaa varten.`,
+          one: `Ensimmäinen hakusi sovelluksessa on ilmainen ja näyttää kaiken. {web} ${APP.proName} on jokaista sen jälkeistä matkaa varten.`,
+          other: `Ensimmäiset {n} hakuasi sovelluksessa ovat ilmaisia ja näyttävät kaiken. {web} ${APP.proName} on jokaista sen jälkeistä matkaa varten.`,
         },
         web: { one: 'Verkossa voit hakea kerran {every}.', other: 'Verkossa voit hakea {n} kertaa {every}.' },
         every: { one: 'tunnissa', other: '{n} tunnissa' },
@@ -174,12 +174,12 @@ const fi = {
       WAR: {
         title: 'Lentotarjoukset Varsovasta: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Varsovasta alle tavallisen hinnan',
-        description: 'Tarjoukset kentiltä Chopin ja Modlin samalla listalla: hinnat selvästi alle reitin tavallisen hinnan, joka näkyy jokaisen vieressä.',
+        description: 'Varsovan Chopinin ja Modlinin kentät samalla listalla: hinnat reilusti alle reitin tavallisen hinnan, joka näkyy vertailun vuoksi jokaisen vieressä.',
       },
       LON: {
         title: 'Lentotarjoukset Lontoosta: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Lontoosta alle tavallisen hinnan',
-        description: 'Tarjoukset kentiltä Heathrow, Gatwick, Stansted, Luton ja Southend samalla listalla: lennot Lontoosta selvästi halvemmalla kuin reitti yleensä maksaa. Varaa tai suunnittele matka tarjouksen ympärille.',
+        description: 'Halvat lennot Lontoosta minne tahansa: Heathrow’n, Gatwickin, Stanstedin, Lutonin ja Southendin kentiltä selvästi halvemmalla kuin kukin reitti yleensä maksaa.',
       },
       BER: {
         title: 'Lentotarjoukset Berliinistä: halvat lennot alle tavallisen hinnan',
@@ -189,22 +189,22 @@ const fi = {
       PAR: {
         title: 'Lentotarjoukset Pariisista: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Pariisista alle tavallisen hinnan',
-        description: 'Tarjoukset kentiltä Charles de Gaulle, Orly ja Beauvais samalla listalla: lennot Pariisista selvästi alle reitin tavallisen hinnan.',
+        description: 'Charles de Gaullen, Orlyn ja Beauvais’n kentät samalla listalla: lennot Pariisista reilusti alle reitin tavallisen hinnan, menolento tai meno-paluu.',
       },
       BCN: {
         title: 'Lentotarjoukset Barcelonasta: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Barcelonasta alle tavallisen hinnan',
-        description: 'Tarjoukset Barcelonan ja Gironan kentiltä, menolento tai meno-paluu, jokainen selvästi alle reitin tavallisen hinnan ja merkittynä löytöajalla.',
+        description: 'Tarjoukset Barcelonan ja Gironan kentiltä, menolento tai meno-paluu, jokainen reilusti alle reitin tavallisen hinnan ja merkittynä löytöajalla.',
       },
       MAD: {
         title: 'Lentotarjoukset Madridista: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Madridista alle tavallisen hinnan',
-        description: 'Lennot Madridista selvästi halvemmalla kuin reitti yleensä maksaa. Tavallinen hinta näkyy jokaisen tarjouksen vieressä, ja voit varata tai suunnitella matkan sen ympärille.',
+        description: 'Madridista minne tahansa tavallista halvemmalla. Vertaa jokaista hintaa reitin tavalliseen hintaan, ja varaa lento tai suunnittele matka sen ympärille.',
       },
       ROM: {
         title: 'Lentotarjoukset Roomasta: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Roomasta alle tavallisen hinnan',
-        description: 'Tarjoukset kentiltä Fiumicino ja Ciampino samalla listalla: lennot Roomasta selvästi alle kunkin reitin tavallisen hinnan.',
+        description: 'Fiumicinon ja Ciampinon kentät rinnakkain: halvat lennot Roomasta, jokainen selvästi alle reitin tavallisen hinnan.',
       },
       AMS: {
         title: 'Lentotarjoukset Amsterdamista: halvat lennot alle tavallisen hinnan',
@@ -214,7 +214,7 @@ const fi = {
       STO: {
         title: 'Lentotarjoukset Tukholmasta: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Tukholmasta alle tavallisen hinnan',
-        description: 'Tarjoukset kentiltä Arlanda ja Bromma samalla listalla: lennot Tukholmasta selvästi halvemmalla kuin kukin reitti yleensä maksaa.',
+        description: 'Arlandan ja Bromman kentät samalla listalla: lennot Tukholmasta reilusti halvemmalla kuin kukin reitti yleensä maksaa, ja jokaisessa näkyy, milloin se löytyi.',
       },
       CPH: {
         title: 'Lentotarjoukset Kööpenhaminasta: halvat lennot alle tavallisen hinnan',
@@ -229,12 +229,12 @@ const fi = {
       HEL: {
         title: 'Lentotarjoukset Helsingistä: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Helsingistä alle tavallisen hinnan',
-        description: 'Lennot Helsinki-Vantaalta paljon halvemmalla kuin reitti yleensä maksaa. Vertaa jokaista hintaa reitin tavalliseen hintaan.',
+        description: 'Halvat lennot Helsinki-Vantaalta, jokainen reilusti alle reitin tavallisen hinnan. Varaa lento tai rakenna sen ympärille isompi matka.',
       },
       LIS: {
         title: 'Lentotarjoukset Lissabonista: halvat lennot alle tavallisen hinnan',
         h1: 'Halvat lennot Lissabonista alle tavallisen hinnan',
-        description: 'Lennot Lissabonista selvästi halvemmalla kuin kukin reitti yleensä maksaa, ja tavallinen hinta jokaisen tarjouksen vieressä.',
+        description: 'Lissabonista minne tahansa tavallista halvemmalla: jokaisen hinnan vieressä näkyy, mitä reitti yleensä maksaa, menolento tai meno-paluu.',
       },
     },
     filter: {
@@ -250,7 +250,7 @@ const fi = {
       tripLabel: 'Matka',
       tierLabel: 'Näytettävät tarjoukset',
       trip: { oneway: 'menolento', round: 'meno-paluu' },
-      tier: { good: 'Kaikki tarjoukset', super: 'Huippu tai parempi', incredible: 'vain Uskomaton' },
+      tier: { good: 'Kaikki tarjoukset', super: 'Huippu tai parempi', incredible: 'Vain Uskomaton' },
     },
     keep: {
       lead: 'Tallenna sivu kirjanmerkiksi tai ota linkki talteen:',
@@ -323,7 +323,7 @@ const fi = {
         },
         errors: {
           question: 'Ovatko nämä virhehintoja?',
-          answer: 'Jotkin voivat olla. Jätämme kaikkein äärimmäisimmät hinnat tavallisen hinnan ulkopuolelle emmekä koskaan kutsu hintaa virheeksi. Tarkista tiedot sivustolla, jolla varaat.',
+          answer: 'Jotkin voivat olla. Jätämme äärimmäisimmät hinnat tavallisen hinnan ulkopuolelle emmekä koskaan kutsu hintaa virheeksi. Tarkista tiedot sivustolla, jolla varaat.',
         },
         book: {
           question: `Varaanko lennon ${APP.name}-sovelluksen kautta?`,
@@ -374,7 +374,7 @@ const fi = {
       },
       priority: {
         title: 'Valitse, mikä on tärkeintä',
-        body: `Parhaat ajat, Tasapainoinen tai Halvin. ${APP.name} suosii järkeviä lentoaikoja mieluummin kuin herätyksiä ennen aamunkoittoa ja laskeutumisia keskiyöllä, ja pitää keskiyön laskeutumista hotelliyönä, josta joudut maksamaan.`,
+        body: `Parhaat ajat, Tasapainoinen tai Halvin. ${APP.name} pitää järkeviä lentoaikoja parempina kuin herätyksiä ennen aamunkoittoa ja laskeutumisia keskiyöllä, ja pitää keskiyön laskeutumista hotelliyönä, josta joudut maksamaan.`,
         alt: 'Mikä on tärkeintä: Parhaat ajat, Tasapainoinen tai Halvin',
       },
       results: {
@@ -394,12 +394,12 @@ const fi = {
       },
       saved: {
         title: 'Tallenna matka',
-        body: `Tallennetut matkat pysyvät sovelluksessa. Seuraa hakua, niin ${APP.name} voi kertoa, kun se löytää reittejä tai halpenee. Asetuksista näet seuraamasi haut.`,
+        body: `Tallennetut matkat pysyvät sovelluksessa. Seuraa hakua, niin ${APP.name} voi kertoa, kun haku löytää reittejä tai matka halpenee. Asetuksista näet seuraamasi haut.`,
         alt: 'Tallennetut matkat ja seuraamasi haut',
       },
       deals: {
         title: 'Aloita Tarjouksista',
-        body: 'Lennot kotikaupungistasi selvästi halvemmalla kuin reitti yleensä maksaa, ja jokaisessa on ”Varaa” ja ”Suunnittele matka”. Ne löytyvät myös verkosta.',
+        body: 'Lennot kotikaupungistasi paljon halvemmalla kuin reitti yleensä maksaa, ja jokaisessa on ”Varaa” ja ”Suunnittele matka”. Ne löytyvät myös verkosta.',
         alt: 'Tarjoukset kotikaupungistasi, ja jokaisessa näkyy, paljonko se on tavallista halvempi',
       },
       'mini-trips': {
@@ -430,7 +430,7 @@ const fi = {
       },
       free: {
         question: `Onko ${APP.name} ilmainen?`,
-        answer: `Ensimmäiset hakusi sovelluksessa ovat ilmaisia ja täysiä, ja verkossa haku on ilmainen. ${APP.proName} näyttää jokaisen tarjouksen heti, kun se löytyy, ja tuo tarjoushälytykset, Minimatkat ja hintakalenterin.`,
+        answer: `Ensimmäiset hakusi sovelluksessa ovat ilmaisia ja näyttävät kaiken, ja verkossa haku on ilmainen. ${APP.proName} näyttää jokaisen tarjouksen heti, kun se löytyy, ja tuo tarjoushälytykset, Minimatkat ja hintakalenterin.`,
       },
     },
     cta: `Valitse kaupungit. ${APP.name} löytää matkan.`,
@@ -719,7 +719,7 @@ const fi = {
         rotation: [
           'Valitse sovelluksessa kellonajat, joina haluat lentää.',
           'Sovelluksessa hakusi ohittaa jonon.',
-          { one: '{n} täysi haku ilmaiseksi sovelluksessa.', other: '{n} täyttä hakua ilmaiseksi sovelluksessa.' },
+          { one: '{n} kattava haku ilmaiseksi sovelluksessa.', other: '{n} kattavaa hakua ilmaiseksi sovelluksessa.' },
           'Jaa matka sovelluksesta tarkastuskorttina.',
           'Lisää matkaan kaupunkeja sovelluksessa.',
           'Matkasi tallentuvat sovellukseen ja sivustolle.',

@@ -100,7 +100,7 @@ const pt = {
       title: 'Perguntas',
       whatIs: {
         question: `O que é o ${APP.name}?`,
-        answer: `${APP.name} é uma app para iPhone para viagens multidestino baratas. Escolha as cidades que quer visitar, as datas e quanto tempo quer ficar em cada uma. ${APP.name} mostra a ordem e as datas em que a viagem completa custa menos, e é você que reserva cada voo, na companhia aérea ou num site de reservas.`,
+        answer: `${APP.name} é uma app para iPhone para viagens multidestino baratas. Escolha as cidades que quer visitar, as datas e quanto tempo quer ficar em cada uma. ${APP.name} mostra a ordem e as datas em que a viagem completa custa menos, e reserva cada voo na companhia aérea ou num site de reservas.`,
       },
       different: {
         question: 'Em que é diferente de pesquisar voos um a um?',
@@ -168,7 +168,7 @@ const pt = {
     hub: {
       title: 'Voos baratos a partir do seu aeroporto, abaixo do preço habitual',
       h1: 'Voos baratos a partir do seu aeroporto, abaixo do preço habitual',
-      description: 'Promoções de voos a partir do seu aeroporto, bem abaixo do que cada rota costuma custar, com o preço habitual ao lado. Guarde a página nos favoritos e ela abre nas suas cidades.',
+      description: 'Promoções de voos a partir do seu aeroporto, bem abaixo do que cada rota costuma custar, com o preço habitual ao lado. Guarde a página nos favoritos e da próxima vez abre já com as suas cidades.',
     },
     cities: {
       WAR: {
@@ -184,7 +184,7 @@ const pt = {
       BER: {
         title: 'Voos baratos a partir de Berlim',
         h1: 'Voos baratos a partir de Berlim, abaixo do preço habitual',
-        description: 'Voos baratos a partir de Berlim para qualquer destino, cada um bem abaixo do preço habitual da rota. Cada um indica quando o encontrámos: reserve um, ou planeie uma viagem à volta dele.',
+        description: 'Voos baratos a partir de Berlim para qualquer destino, bem abaixo do preço habitual da rota e com a indicação de quando os encontrámos. Reserve um, ou planeie uma viagem à volta dele.',
       },
       PAR: {
         title: 'Voos baratos a partir de Paris',
@@ -194,7 +194,7 @@ const pt = {
       BCN: {
         title: 'Voos baratos a partir de Barcelona',
         h1: 'Voos baratos a partir de Barcelona, abaixo do preço habitual',
-        description: 'Ofertas dos aeroportos de Barcelona e Girona, só ida ou ida e volta, cada uma bem abaixo do preço normal da rota e com a hora a que a encontrámos.',
+        description: 'Ofertas a partir de Barcelona, só ida ou ida e volta, cada uma bem abaixo do preço habitual da rota e com a hora a que a encontrámos.',
       },
       MAD: {
         title: 'Voos baratos a partir de Madrid',
@@ -219,7 +219,7 @@ const pt = {
       CPH: {
         title: 'Voos baratos a partir de Copenhaga',
         h1: 'Voos baratos a partir de Copenhaga, abaixo do preço habitual',
-        description: 'Ofertas a partir de Copenhaga, só ida ou ida e volta: tarifas bem abaixo do preço normal da rota, e em cada uma vê há quanto tempo a vimos.',
+        description: 'Ofertas a partir de Copenhaga, só ida ou ida e volta, bem abaixo do que a rota costuma custar. Cada uma mostra há quanto tempo a encontrámos.',
       },
       OSL: {
         title: 'Voos baratos a partir de Oslo',
@@ -229,7 +229,7 @@ const pt = {
       HEL: {
         title: 'Voos baratos a partir de Helsínquia',
         h1: 'Voos baratos a partir de Helsínquia, abaixo do preço habitual',
-        description: 'Voos baratos a partir de Helsínquia, cada um bem abaixo do preço habitual da rota. Reserve-o, ou monte à volta dele uma viagem maior.',
+        description: 'Voos baratos a partir de Helsínquia, bem abaixo do preço habitual de cada rota. Reserve um, ou faça dele a primeira etapa de uma viagem mais longa.',
       },
       LIS: {
         title: 'Voos baratos a partir de Lisboa',
@@ -250,7 +250,7 @@ const pt = {
       tripLabel: 'Viagem',
       tierLabel: 'Ofertas a mostrar',
       trip: { oneway: 'só ida', round: 'ida e volta' },
-      tier: { good: 'Todas as ofertas', super: 'Ótima ou melhor', incredible: 'só Incrível' },
+      tier: { good: 'Todas as ofertas', super: 'Ótima ou melhor', incredible: 'Só Incrível' },
     },
     keep: {
       lead: 'Guarde esta página nos favoritos, ou fique com a ligação:',
@@ -302,8 +302,8 @@ const pt = {
         steps: [
           'Escolha todas as cidades de onde partiria.',
           'Indique só ida ou ida e volta, e o nível de oferta que procura.',
-          'Guarde a página nos favoritos. Da próxima vez, abre nas suas cidades.',
-          'Reserve um voo, ou carregue em Planeie uma viagem para montar à volta dele uma viagem mais longa.',
+          'Guarde a página nos favoritos. Da próxima vez, abre já com as suas cidades.',
+          'Reserve um voo, ou carregue em «Planeie uma viagem» para montar à volta dele um itinerário mais longo.',
         ],
       },
       app: {
@@ -311,7 +311,7 @@ const pt = {
         pro: 'Pro',
         items: {
           alerts: { name: 'Alertas de ofertas', body: 'Uma notificação quando surge uma nova oferta com partida das suas cidades. Toque nela para abrir a oferta.' },
-          mini: { name: 'Miniviagens', body: 'Algumas cidades num circuito curto a partir de casa, cada voo com o seu próprio Reservar.' },
+          mini: { name: 'Miniviagens', body: 'Algumas cidades num circuito curto a partir de casa, cada voo com o seu próprio botão Reservar.' },
           calendar: { name: 'Calendário de preços', body: 'A tarifa de uma rota para cada dia. Toque num dia para o pesquisar.' },
         },
       },
@@ -355,8 +355,8 @@ const pt = {
     crumb: 'Como funciona',
     h1: `Como funciona o ${APP.name}: voos multidestino na melhor ordem e nas melhores datas`,
     short: {
-      lead: `Dá ao ${APP.name} uma partida, as cidades e um período de viagem.`,
-      rest: 'Compara as ordens e as datas e ordena as viagens completas pelo que mais lhe importa: horários, equilíbrio ou preço. É você que reserva cada voo, no site da companhia aérea ou num site de reservas. Se ainda não tem cidades em mente, as Ofertas mostram o que está barato a partir do seu aeroporto.',
+      lead: `Indique ao ${APP.name} uma partida, as cidades e um período de viagem.`,
+      rest: `O ${APP.name} compara as ordens e as datas e ordena as viagens completas pelo que mais lhe importa: horários, equilíbrio ou preço. Reserva cada voo no site da companhia aérea ou num site de reservas. Se ainda não tem cidades em mente, as Ofertas mostram o que está barato a partir do seu aeroporto.`,
     },
     index: 'Passos',
     newTag: 'novo na 1.1',
@@ -389,7 +389,7 @@ const pt = {
       },
       sleep: {
         title: 'Veja as partidas cedo e as chegadas tarde',
-        body: `Cada itinerário mostra os despertares de madrugada, as chegadas tardias e as horas de luz em cada cidade. O ${APP.proName} mostra todos os detalhes.`,
+        body: `Os itinerários mostram os eventuais despertares de madrugada e chegadas tardias, e as horas de luz em cada cidade. O ${APP.proName} mostra todos os detalhes.`,
         alt: 'Um itinerário com partidas cedo, chegadas tarde e horas de luz em cada cidade',
       },
       saved: {
@@ -399,12 +399,12 @@ const pt = {
       },
       deals: {
         title: 'Comece pelas Ofertas',
-        body: 'Voos a partir da sua cidade bem abaixo do que a rota costuma custar, cada um com Reservar e Planeie uma viagem. Também estão na web.',
+        body: 'Voos a partir da sua cidade bem abaixo do que a rota costuma custar, cada um com os botões «Reservar» e «Planeie uma viagem». Também estão na web.',
         alt: 'Ofertas a partir da sua cidade, cada uma com a diferença para o preço habitual',
       },
       'mini-trips': {
         title: 'Experimente uma Miniviagem',
-        body: `Com o ${APP.proName}: duas ou três cidades num circuito curto a partir de casa, duas a quatro noites em cada, e cada voo com o seu próprio Reservar.`,
+        body: `Com o ${APP.proName}: duas ou três cidades num circuito curto a partir de casa, duas a quatro noites em cada, e cada voo com o seu próprio botão Reservar.`,
         alt: 'Uma Miniviagem: um circuito curto de cidades a partir de casa',
       },
       share: {
@@ -417,12 +417,12 @@ const pt = {
       title: 'Perguntas',
       order: {
         question: 'A ordem das cidades muda o preço?',
-        answer: 'Muitas vezes, sim. Num teste que fiz em novembro de 2026 com oito viagens de quatro cidades, com datas em fevereiro, a diferença entre o itinerário mais barato e o mais caro para as mesmas cidades foi de 14% a 65%, somando ordem e datas. Leia {link}.',
+        answer: 'Muitas vezes, sim. Num teste que fiz em novembro de 2026 com oito viagens de quatro cidades, com datas em fevereiro, a diferença entre o itinerário mais barato e o mais caro para as mesmas cidades foi de 14% a 65%, contando com a ordem e as datas. Leia {link}.',
         link: 'o teste completo (em inglês)',
       },
       agent: {
         question: `O ${APP.name} é uma agência de viagens?`,
-        answer: 'Não, é uma ferramenta de pesquisa. É você que reserva cada voo, no site da companhia aérea ou num site de reservas.',
+        answer: 'Não, é uma ferramenta de pesquisa. Cada voo é reservado por si, no site da companhia aérea ou num site de reservas.',
       },
       iphone: {
         question: 'Posso usá-lo sem iPhone?',

@@ -130,11 +130,11 @@ const da = {
       },
       cheaper: {
         question: `Har ${APP.name} en prisalarm?`,
-        answer: `Ja, med ${APP.proName}: tilbudsbeskeder giver dig besked, når der kommer et nyt tilbud fra dine byer. Du kan også følge en søgning, så kan ${APP.name} give besked, når søgningen finder ruter eller rejsen bliver billigere.`,
+        answer: `Ja, med ${APP.proName}: tilbudsbeskeder fortæller dig, når der kommer et nyt tilbud fra dine byer. Du kan også følge en søgning, så kan ${APP.name} give dig besked, når søgningen finder ruter eller rejsen bliver billigere.`,
       },
       deals: {
         question: 'Hvor finder jeg flytilbud?',
-        answer: 'På {link}, for de byer, du flyver fra (en by, som ingen har spurgt efter før, kan tage nogle timer om at komme med), og i appen.',
+        answer: 'På {link} for de byer, du flyver fra, og i appen. For en by, som ingen har spurgt efter før, kan der gå nogle timer, før tilbuddene dukker op.',
         link: 'tilbudssiden',
       },
     },
@@ -166,75 +166,75 @@ const da = {
     crumb: 'Tilbud',
     breadcrumb: 'Brødkrummesti',
     hub: {
-      title: 'Flytilbud fra din lufthavn, under normalprisen',
-      h1: 'Flytilbud fra din lufthavn, under normalprisen',
+      title: 'Flytilbud fra din lufthavn under normalprisen',
+      h1: 'Flytilbud fra din lufthavn under normalprisen',
       description: `Billige fly fra din lufthavn: priser et godt stykke under, hvad hver rute normalt koster, med normalprisen ved siden af. Gem siden som bogmærke, så åbner den med dine byer.`,
     },
     cities: {
       WAR: {
         title: 'Billige fly fra Warszawa: flytilbud under normalprisen',
-        h1: 'Billige fly fra Warszawa, under normalprisen',
-        description: 'Tilbud fra Chopin og Modlin i én liste: priser et godt stykke under rutens normalpris, med normalprisen ved siden af.',
+        h1: 'Billige fly fra Warszawa under normalprisen',
+        description: 'Warszawa Chopin og Modlin samlet: priser markant under, hvad ruten normalt koster, med normalprisen ved siden af til sammenligning.',
       },
       LON: {
         title: 'Billige fly fra London: flytilbud under normalprisen',
-        h1: 'Billige fly fra London, under normalprisen',
-        description: 'Heathrow, Gatwick, Stansted, Luton og Southend i én liste: priser fra London et godt stykke under, hvad hver rute normalt koster. Book, eller planlæg en rejse ud fra et tilbud.',
+        h1: 'Billige fly fra London under normalprisen',
+        description: 'Billige fly fra London, uanset hvor du skal hen: priser fra Heathrow, Gatwick, Stansted, Luton og Southend langt under, hvad hver rute normalt koster.',
       },
       BER: {
         title: 'Billige fly fra Berlin: flytilbud under normalprisen',
-        h1: 'Billige fly fra Berlin, under normalprisen',
+        h1: 'Billige fly fra Berlin under normalprisen',
         description: 'Fly fra Berlin, der koster langt mindre, end ruten plejer. Ved hvert tilbud står normalprisen, og hvor længe siden vi fandt det.',
       },
       PAR: {
         title: 'Billige fly fra Paris: flytilbud under normalprisen',
-        h1: 'Billige fly fra Paris, under normalprisen',
-        description: 'Tilbud fra Charles de Gaulle, Orly og Beauvais i én liste: priser fra Paris et godt stykke under, hvad hver rute normalt koster.',
+        h1: 'Billige fly fra Paris under normalprisen',
+        description: 'Charles de Gaulle, Orly og Beauvais samlet: priser fra Paris et godt stykke under rutens normalpris, én vej eller tur-retur.',
       },
       BCN: {
         title: 'Billige fly fra Barcelona: flytilbud under normalprisen',
-        h1: 'Billige fly fra Barcelona, under normalprisen',
-        description: 'Tilbud fra Barcelona og Girona, én vej eller tur-retur, hvert et godt stykke under rutens normalpris og med tidspunktet, hvor vi fandt det.',
+        h1: 'Billige fly fra Barcelona under normalprisen',
+        description: 'Tilbud fra lufthavnene i Barcelona og Girona, én vej eller tur-retur. Hvert ligger markant under, hvad ruten normalt koster, og viser, hvornår vi fandt det.',
       },
       MAD: {
         title: 'Billige fly fra Madrid: flytilbud under normalprisen',
-        h1: 'Billige fly fra Madrid, under normalprisen',
-        description: 'Fly fra Madrid et godt stykke under, hvad ruten normalt koster. Se normalprisen ved hvert tilbud, og book eller planlæg en rejse ud fra det.',
+        h1: 'Billige fly fra Madrid under normalprisen',
+        description: 'Fra Madrid til hvor som helst for mindre, end ruten normalt koster. Sammenlign hver pris med normalprisen, og book, eller planlæg en rejse ud fra den.',
       },
       ROM: {
         title: 'Billige fly fra Rom: flytilbud under normalprisen',
-        h1: 'Billige fly fra Rom, under normalprisen',
-        description: 'Tilbud fra Fiumicino og Ciampino i én liste: priser fra Rom et godt stykke under normalprisen for hver rute.',
+        h1: 'Billige fly fra Rom under normalprisen',
+        description: 'Fiumicino og Ciampino side om side: billige fly fra Rom, hver langt under normalprisen for ruten.',
       },
       AMS: {
         title: 'Billige fly fra Amsterdam: flytilbud under normalprisen',
-        h1: 'Billige fly fra Amsterdam, under normalprisen',
+        h1: 'Billige fly fra Amsterdam under normalprisen',
         description: 'Fly fra Amsterdam til langt mindre, end ruten normalt koster. Én vej eller tur-retur, og hvert tilbud kan blive starten på en længere rejse.',
       },
       STO: {
         title: 'Billige fly fra Stockholm: flytilbud under normalprisen',
-        h1: 'Billige fly fra Stockholm, under normalprisen',
-        description: 'Tilbud fra Arlanda og Bromma i én liste: priser fra Stockholm et godt stykke under, hvad hver rute normalt koster.',
+        h1: 'Billige fly fra Stockholm under normalprisen',
+        description: 'Arlanda og Bromma samlet: priser fra Stockholm tydeligt under hver rutes normalpris, og ved hver af dem står der, hvornår vi fandt den.',
       },
       CPH: {
         title: 'Billige fly fra København: flytilbud under normalprisen',
-        h1: 'Billige fly fra København, under normalprisen',
-        description: 'Flytilbud fra Kastrup, én vej eller tur-retur: priser et godt stykke under rutens normalpris, og ved hvert tilbud står der, hvor længe siden vi fandt det.',
+        h1: 'Billige fly fra København under normalprisen',
+        description: 'Flytilbud fra Kastrup, én vej eller tur-retur: priser et godt stykke under rutens normalpris, og hvert tilbud viser, hvor længe siden vi så det.',
       },
       OSL: {
         title: 'Billige fly fra Oslo: flytilbud under normalprisen',
-        h1: 'Billige fly fra Oslo, under normalprisen',
-        description: 'Fly fra Gardermoen, der koster langt mindre, end ruten plejer. Book et tilbud, eller planlæg en længere rejse ud fra det.',
+        h1: 'Billige fly fra Oslo under normalprisen',
+        description: 'Billige fly fra Oslo Gardermoen, hver markant billigere end rutens normalpris. Book et tilbud, eller planlæg en længere rejse ud fra det.',
       },
       HEL: {
         title: 'Billige fly fra Helsingfors: flytilbud under normalprisen',
-        h1: 'Billige fly fra Helsingfors, under normalprisen',
-        description: 'Fly fra Helsingfors, der koster langt mindre, end ruten plejer. Sammenlign hver pris med normalprisen.',
+        h1: 'Billige fly fra Helsingfors under normalprisen',
+        description: 'Billige fly fra Helsingfors, hver langt under rutens normalpris. Book det, eller byg en større rejse op omkring det.',
       },
       LIS: {
         title: 'Billige fly fra Lissabon: flytilbud under normalprisen',
-        h1: 'Billige fly fra Lissabon, under normalprisen',
-        description: 'Fly fra Lissabon et godt stykke under, hvad hver rute normalt koster, med normalprisen ved siden af hver pris.',
+        h1: 'Billige fly fra Lissabon under normalprisen',
+        description: 'Fra Lissabon til hvor som helst for mindre end normalt: hver pris står ved siden af, hvad ruten normalt koster, én vej eller tur-retur.',
       },
     },
     filter: {
@@ -250,7 +250,7 @@ const da = {
       tripLabel: 'Rejse',
       tierLabel: 'Tilbud, der vises',
       trip: { oneway: 'én vej', round: 'tur-retur' },
-      tier: { good: 'Alle tilbud', super: 'Super og bedre', incredible: 'kun Fantastisk' },
+      tier: { good: 'Alle tilbud', super: 'Super og bedre', incredible: 'Kun Fantastisk' },
     },
     keep: {
       lead: 'Sæt et bogmærke, eller gem linket:',
@@ -261,10 +261,10 @@ const da = {
       label: 'Tilbudstavle',
       departures: 'Afgange',
       loading: 'Leder efter tilbud…',
-      cols: { to: 'Til', dates: 'Datoer', fare: 'Pris', below: 'Under det normale', found: 'Fundet', act: 'Book' },
+      cols: { to: 'Til', dates: 'Datoer', fare: 'Pris', below: 'Under normalpris', found: 'Fundet', act: 'Book' },
     },
     locked: {
-      body: `Gratisversionen viser nogle tilbud, når de er et par timer gamle. ${APP.proName} viser hvert tilbud, så snart det er fundet.`,
+      body: `Gratisversionen viser nogle tilbud, når de er nogle timer gamle. ${APP.proName} viser hvert tilbud, så snart det er fundet.`,
       signIn: 'Har du allerede Pro? Log ind',
     },
     fine: 'Hver pris er den, vi fandt på det viste tidspunkt. Priserne ændrer sig hurtigt, så tjek prisen på den side, du booker på. »Book« åbner flyselskabets side eller en bookingside.',
@@ -288,7 +288,7 @@ const da = {
     manual: {
       why: {
         title: 'Hvorfor jeg lavede Tilbud',
-        quote: 'Når man planlægger en rejse, starter man med en liste over byer, men tit har jeg slet ikke nogen liste endnu. Jeg ville kunne starte med det, der er billigt fra min egen lufthavn. Og en pris alene siger mig ingenting: jeg ved først, at den er god, når jeg ved, hvad ruten normalt koster.',
+        quote: 'Når man planlægger en rejse, starter man med en liste over byer, men tit har jeg slet ikke nogen liste endnu. Jeg ville gerne starte med det, der er billigt fra min egen lufthavn. Og en pris alene siger mig ingenting: jeg ved først, at den er god, når jeg ved, hvad ruten normalt koster.',
         who: `Yauheni, som laver ${APP.name}`,
       },
       list: {
@@ -303,7 +303,7 @@ const da = {
           'Vælg alle de byer, du kunne flyve fra.',
           'Vælg én vej eller tur-retur, og hvor stort et tilbud du vil have.',
           'Gem siden som bogmærke. Næste gang åbner den med dine byer.',
-          'Book et tilbud, eller tryk på »Planlæg en rejse« for at bygge en længere rejse op omkring den.',
+          'Book et tilbud, eller tryk på »Planlæg en rejse« for at bygge en længere rejse op omkring det.',
         ],
       },
       app: {
@@ -335,11 +335,11 @@ const da = {
         },
         free: {
           question: 'Er det gratis?',
-          answer: `Ja, nogle tilbud her er gratis, når de er et par timer gamle. ${APP.proName} viser resten, så snart de er fundet, i appen og på nettet, når du logger ind.`,
+          answer: `Ja, nogle tilbud her er gratis, når de er nogle timer gamle. ${APP.proName} viser resten, så snart de er fundet, i appen og på nettet, når du logger ind.`,
         },
         city: {
           question: 'Hvorfor er der ingen tilbud fra min by?',
-          answer: 'Tilbud fra en række store byer er klar fra start. Andre byer begynder at få tilbud, når nogen har spurgt efter dem første gang, og det kan tage flere timer.',
+          answer: 'Tilbud fra en række store byer er klare fra start. Andre byer begynder at få tilbud, når nogen har spurgt efter dem første gang, og det kan tage flere timer.',
         },
       },
     },
@@ -394,12 +394,12 @@ const da = {
       },
       saved: {
         title: 'Gem en rejse',
-        body: `Gemte rejser bliver i appen. Følg en søgning, så kan ${APP.name} give besked, når den finder ruter eller bliver billigere. Under Indstillinger ser du de søgninger, du følger.`,
+        body: `Dine gemte rejser ligger i appen. Følg en søgning, så kan ${APP.name} give besked, når den finder ruter, eller rejsen bliver billigere. Under Indstillinger ser du de søgninger, du følger.`,
         alt: 'Gemte rejser og de søgninger, du følger',
       },
       deals: {
         title: 'Start fra Tilbud',
-        body: 'Priser fra din by et godt stykke under, hvad ruten normalt koster, hver med »Book« og »Planlæg en rejse«. Du finder dem også på nettet.',
+        body: 'Priser fra din by, der ligger langt under, hvad ruten normalt koster, hver med »Book« og »Planlæg en rejse«. Du finder dem også på nettet.',
         alt: 'Tilbud fra din by, hver med hvor langt under normalprisen det ligger',
       },
       'mini-trips': {

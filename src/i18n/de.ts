@@ -72,7 +72,7 @@ const de = {
         },
         deals: {
           title: 'Angebote ab deiner Stadt.',
-          body: 'Günstige Flüge ab deinem Wohnort, jeweils neben dem, was die Strecke sonst kostet.',
+          body: 'Günstige Flüge ab deinem Wohnort, jeweils mit dem Preis, den die Strecke sonst kostet.',
           link: 'Zu den Angeboten',
         },
       },
@@ -134,7 +134,7 @@ const de = {
       },
       deals: {
         question: 'Wo finde ich Flugschnäppchen?',
-        answer: 'Auf {link}, für die Städte, von denen du abfliegst (eine Stadt, nach der noch niemand gefragt hat, kann Stunden brauchen), und in der App.',
+        answer: 'Auf {link}, für die Städte, von denen du abfliegst (für eine Stadt, nach der noch niemand gefragt hat, können die Angebote Stunden brauchen), und in der App.',
         link: 'der Angebotsseite',
       },
     },
@@ -174,12 +174,12 @@ const de = {
       WAR: {
         title: 'Günstige Flüge und Flugschnäppchen ab Warschau',
         h1: 'Günstige Flüge ab Warschau, unter dem üblichen Preis',
-        description: 'Angebote ab Warschau Chopin und Modlin in einer Liste: Flugpreise deutlich unter dem üblichen Preis der Strecke, mit diesem Preis daneben.',
+        description: 'Warschau Chopin und Modlin auf einer Seite: Flugpreise, die klar unter dem üblichen Preis der Strecke liegen, mit diesem Preis zum Vergleich.',
       },
       LON: {
         title: 'Günstige Flüge und Flugschnäppchen ab London',
         h1: 'Günstige Flüge ab London, unter dem üblichen Preis',
-        description: 'Heathrow, Gatwick, Stansted, Luton und Southend in einer Liste: Flüge ab London, egal wohin, deutlich unter dem, was die Strecke sonst kostet. Buch einen oder plan eine Reise drumherum.',
+        description: 'Heathrow, Gatwick, Stansted, Luton und Southend auf einen Blick: Flüge ab London, egal wohin, weit unter dem Normalpreis. Buch einen oder plan eine Reise drumherum.',
       },
       BER: {
         title: 'Günstige Flüge und Flugschnäppchen ab Berlin',
@@ -189,7 +189,7 @@ const de = {
       PAR: {
         title: 'Günstige Flüge und Flugschnäppchen ab Paris',
         h1: 'Günstige Flüge ab Paris, unter dem üblichen Preis',
-        description: 'Angebote ab Charles de Gaulle, Orly und Beauvais in einer Liste: Flugpreise ab Paris deutlich unter dem, was die Strecke sonst kostet.',
+        description: 'Charles de Gaulle, Orly und Beauvais zusammen: Kostet ein Flug ab Paris spürbar weniger als sonst, steht er hier, nur hin oder hin und zurück.',
       },
       BCN: {
         title: 'Günstige Flüge und Flugschnäppchen ab Barcelona',
@@ -199,12 +199,12 @@ const de = {
       MAD: {
         title: 'Günstige Flüge und Flugschnäppchen ab Madrid',
         h1: 'Günstige Flüge ab Madrid, unter dem üblichen Preis',
-        description: 'Flüge ab Madrid deutlich unter dem, was die Strecke sonst kostet. Neben jedem Preis steht der übliche, und du kannst buchen oder eine Reise drumherum planen.',
+        description: 'Ab Madrid günstiger fliegen als sonst auf der Strecke. Neben jedem Preis steht der übliche, und du kannst buchen oder eine Reise drumherum planen.',
       },
       ROM: {
         title: 'Günstige Flüge und Flugschnäppchen ab Rom',
         h1: 'Günstige Flüge ab Rom, unter dem üblichen Preis',
-        description: 'Angebote ab Fiumicino und Ciampino in einer Liste: Flugpreise ab Rom deutlich unter dem üblichen Preis der jeweiligen Strecke.',
+        description: 'Fiumicino und Ciampino nebeneinander: Flüge ab Rom, die gerade weit weniger kosten als sonst auf der jeweiligen Strecke.',
       },
       AMS: {
         title: 'Günstige Flüge und Flugschnäppchen ab Amsterdam',
@@ -214,12 +214,12 @@ const de = {
       STO: {
         title: 'Günstige Flüge und Flugschnäppchen ab Stockholm',
         h1: 'Günstige Flüge ab Stockholm, unter dem üblichen Preis',
-        description: 'Angebote ab Arlanda und Bromma in einer Liste: Flugpreise ab Stockholm deutlich unter dem, was die Strecke sonst kostet.',
+        description: 'Arlanda und Bromma in einer Liste: Stockholmer Flugpreise unter dem Normalpreis der Strecke, jeweils mit dem Zeitpunkt, an dem wir sie gefunden haben.',
       },
       CPH: {
         title: 'Günstige Flüge und Flugschnäppchen ab Kopenhagen',
         h1: 'Günstige Flüge ab Kopenhagen, unter dem üblichen Preis',
-        description: 'Angebote ab Kopenhagen, nur hin oder hin und zurück: Preise deutlich unter dem üblichen der Strecke, jeweils mit dem Zeitpunkt, an dem wir sie entdeckt haben.',
+        description: 'Angebote ab Kopenhagen, nur hin oder hin und zurück. Bei jedem siehst du, wie weit es unter dem üblichen Preis liegt und wann wir es entdeckt haben.',
       },
       OSL: {
         title: 'Günstige Flüge und Flugschnäppchen ab Oslo',
@@ -234,7 +234,7 @@ const de = {
       LIS: {
         title: 'Günstige Flüge und Flugschnäppchen ab Lissabon',
         h1: 'Günstige Flüge ab Lissabon, unter dem üblichen Preis',
-        description: 'Flüge ab Lissabon, egal wohin, deutlich unter dem, was die Strecke sonst kostet, mit dem üblichen Preis neben jedem Angebot.',
+        description: 'Flüge ab Lissabon, egal wohin, günstiger als sonst auf der Strecke. Bei jedem Angebot steht, was sie normalerweise kostet.',
       },
     },
     filter: {
@@ -270,7 +270,7 @@ const de = {
     fine: 'Jeder Preis ist der, den wir zur angezeigten Zeit gefunden haben. Preise ändern sich schnell, prüf ihn also auf der Seite, auf der du buchst. „Buchen“ öffnet die Seite der Airline oder eine Buchungsseite.',
     script: {
       count: { one: '{n} Angebot', other: '{n} Angebote' },
-      newest: 'neuestes {time}',
+      newest: 'zuletzt {time}',
       oneWay: 'nur hin',
       fromCity: 'ab {city}',
       usually: 'sonst {price}',
@@ -293,7 +293,7 @@ const de = {
       },
       list: {
         title: 'Wann ein Preis auf die Liste kommt',
-        body: 'Wir wissen aus den Preisen, die wir gesehen haben, was jede Strecke ab deiner Stadt normalerweise kostet. Liegt ein Preis mindestens {good} % darunter, kommt er auf die Liste, mit dem üblichen Preis daneben. So siehst du den Abstand selbst. Der Balken zeigt, wie groß er ist.',
+        body: 'Für jede Strecke ab deiner Stadt ermitteln wir aus den Preisen, die wir gesehen haben, was sie normalerweise kostet, sobald genug Tage zusammenkommen. Liegt ein Preis mindestens {good} % darunter, kommt er auf die Liste, mit dem üblichen Preis daneben. So siehst du den Abstand selbst. Der Balken zeigt, wie groß er ist.',
         tiers: { good: 'Gutes Angebot: mindestens {pct} % unter dem üblichen Preis', super: 'Super: mindestens {pct} %', incredible: 'Sensationell: mindestens {pct} %' },
         fresh: 'Ein Angebot bleibt auf der Liste, solange sein Preis weiter auftaucht, und bei jedem steht, wann wir es gefunden haben.',
       },
@@ -301,9 +301,9 @@ const de = {
         title: 'So geht’s',
         steps: [
           'Wähle jede Stadt, von der du abfliegen würdest.',
-          'Leg fest, ob nur hin oder hin und zurück, und wie groß das Angebot sein soll.',
+          'Leg fest, ob nur hin oder hin und zurück, und wie weit der Preis mindestens unter dem üblichen liegen soll.',
           'Setz ein Lesezeichen. Beim nächsten Mal öffnet die Seite mit deinen Städten.',
-          'Buch einen Preis, oder klick auf „Reise planen“, um eine längere Reise darum herum zu bauen.',
+          'Buch den Flug oder klick auf „Reise planen“, um daraus eine längere Reise zu machen.',
         ],
       },
       app: {
@@ -339,7 +339,7 @@ const de = {
         },
         city: {
           question: 'Warum gibt es keine Angebote ab meiner Stadt?',
-          answer: 'Angebote ab einer Reihe großer Drehkreuze sind von Anfang an da. Jede andere Stadt füllt sich, nachdem jemand zum ersten Mal danach fragt, und das kann Stunden dauern.',
+          answer: 'Angebote ab einer Reihe großer Drehkreuze sind von Anfang an da. Für jede andere Stadt kommen die Angebote erst, nachdem jemand zum ersten Mal danach fragt, und das kann Stunden dauern.',
         },
       },
     },
@@ -353,7 +353,7 @@ const de = {
     title: `So funktioniert ${APP.name}, der Reiseplaner für Multistopp-Flüge`,
     description: `Wähle deine Städte und einen Reisezeitraum, leg fest, was dir am wichtigsten ist, und ${APP.name} sortiert ganze Reisen. Der Reiseplaner für Multistopp-Flüge, Schritt für Schritt.`,
     crumb: 'So funktioniert’s',
-    h1: `So funktioniert ${APP.name}: Multistopp-Flug günstig planen, mit bester Reihenfolge und besten Daten`,
+    h1: `So funktioniert ${APP.name}: einen Multistopp-Flug günstig planen`,
     short: {
       lead: `Du gibst ${APP.name} einen Startort, die Städte und einen Reisezeitraum.`,
       rest: 'Es vergleicht Reihenfolgen und Daten und sortiert ganze Reisen nach dem, was dir wichtig ist: Zeiten, Mittelweg oder Preis. Jeden Flug buchst du auf der Seite der Airline oder einer Buchungsseite. Hast du noch keine Städte im Kopf, zeigen dir die Angebote, was ab deinem Flughafen günstig ist.',
@@ -389,7 +389,7 @@ const de = {
       },
       sleep: {
         title: 'Frühe Starts und späte Landungen prüfen',
-        body: `Routen zeigen ihre Wecker vor Sonnenaufgang, späte Ankünfte und das Tageslicht, das dir in jeder Stadt bleibt. ${APP.proName} zeigt jedes Detail.`,
+        body: `Bei jeder Route siehst du frühe Starts vor Sonnenaufgang, späte Ankünfte und wie viel Tageslicht dir in jeder Stadt bleibt. ${APP.proName} zeigt jedes Detail.`,
         alt: 'Eine Route mit frühen Starts, späten Landungen und dem Tageslicht in jeder Stadt',
       },
       saved: {

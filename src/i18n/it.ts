@@ -168,7 +168,7 @@ const it = {
     hub: {
       title: 'Offerte voli dal tuo aeroporto, sotto il prezzo abituale',
       h1: 'Offerte voli dal tuo aeroporto, sotto il prezzo abituale',
-      description: 'Voli low cost dal tuo aeroporto ben sotto quanto costa di solito ogni tratta, con il prezzo abituale accanto. Salva la pagina tra i preferiti e si riapre sulle tue città.',
+      description: 'Voli low cost dal tuo aeroporto ben sotto quanto costa di solito ogni tratta, con il prezzo abituale accanto. Salva la pagina tra i preferiti e si riapre con le tue città già impostate.',
     },
     cities: {
       WAR: {
@@ -194,7 +194,7 @@ const it = {
       BCN: {
         title: 'Offerte voli low cost da Barcellona',
         h1: 'Offerte voli da Barcellona, sotto il prezzo abituale',
-        description: 'Offerte dagli aeroporti di Barcellona e Girona, solo andata o andata e ritorno, ognuna ben sotto il prezzo normale della tratta e con l’ora in cui l’abbiamo trovata.',
+        description: 'Offerte da Barcellona, solo andata o andata e ritorno: ogni tariffa è ben sotto il prezzo abituale della tratta e riporta l’ora in cui l’abbiamo trovata.',
       },
       MAD: {
         title: 'Offerte voli low cost da Madrid',
@@ -219,17 +219,17 @@ const it = {
       CPH: {
         title: 'Offerte voli low cost da Copenaghen',
         h1: 'Offerte voli da Copenaghen, sotto il prezzo abituale',
-        description: 'Offerte da Copenaghen, solo andata o andata e ritorno: tariffe ben sotto il prezzo normale della tratta, e per ognuna vedi da quanto l’abbiamo trovata.',
+        description: 'Da Copenaghen, solo andata o andata e ritorno, a molto meno del prezzo abituale della tratta. Accanto a ogni tariffa vedi da quanto tempo l’abbiamo trovata.',
       },
       OSL: {
         title: 'Offerte voli low cost da Oslo',
         h1: 'Offerte voli da Oslo, sotto il prezzo abituale',
-        description: 'Voli low cost da Oslo Gardermoen, ognuno ben sotto quanto costa di solito la tratta. Prenotane uno, o fanne l’inizio di un viaggio più lungo.',
+        description: 'Voli low cost da Oslo Gardermoen a meno di quanto costa di solito la tratta. Prenota il volo così com’è, o aggiungi altre città e allunga il viaggio.',
       },
       HEL: {
         title: 'Offerte voli low cost da Helsinki',
         h1: 'Offerte voli da Helsinki, sotto il prezzo abituale',
-        description: 'Voli low cost da Helsinki, ognuno ben sotto il prezzo abituale della tratta. Prenotane uno, o mettici intorno un viaggio più grande.',
+        description: 'Da Helsinki, voli low cost ben sotto il prezzo abituale della tratta. Prenotane uno, o usalo come prima tappa di un viaggio più lungo.',
       },
       LIS: {
         title: 'Offerte voli low cost da Lisbona',
@@ -250,7 +250,7 @@ const it = {
       tripLabel: 'Viaggio',
       tierLabel: 'Offerte da mostrare',
       trip: { oneway: 'solo andata', round: 'andata e ritorno' },
-      tier: { good: 'Tutte le offerte', super: 'da Super in su', incredible: 'solo Incredibile' },
+      tier: { good: 'Tutte le offerte', super: 'Da Super in su', incredible: 'Solo Incredibile' },
     },
     keep: {
       lead: 'Salva la pagina tra i preferiti, o tieni il link:',
@@ -302,7 +302,7 @@ const it = {
         steps: [
           'Scegli tutte le città da cui potresti partire.',
           'Imposta solo andata o andata e ritorno, e quanto deve scendere il prezzo.',
-          'Salva la pagina tra i preferiti: la prossima volta si apre sulle tue città.',
+          'Salva la pagina tra i preferiti: la prossima volta si riapre con le tue città già impostate.',
           'Prenota un volo, oppure premi Pianifica un viaggio e costruiscici attorno un itinerario più lungo.',
         ],
       },
@@ -311,7 +311,7 @@ const it = {
         pro: 'Pro',
         items: {
           alerts: { name: 'Avvisi offerte', body: 'Una notifica quando c’è una nuova offerta in partenza dalle tue città. Toccala e si apre l’offerta.' },
-          mini: { name: 'Mini viaggi', body: 'Qualche città in un breve giro da casa, e ogni volo con il suo Prenota.' },
+          mini: { name: 'Mini viaggi', body: 'Qualche città in un breve giro da casa, e ogni volo con il suo pulsante Prenota.' },
           calendar: { name: 'Calendario prezzi', body: 'La tariffa di una tratta giorno per giorno. Tocca un giorno per cercarlo.' },
         },
       },
@@ -389,12 +389,12 @@ const it = {
       },
       sleep: {
         title: 'Controlla le partenze all’alba e gli arrivi tardi',
-        body: `Ogni itinerario mostra le sveglie prima dell’alba, gli arrivi a tarda ora e le ore di luce in ogni città. ${APP.proName} mostra ogni dettaglio.`,
+        body: `Gli itinerari mostrano le eventuali sveglie prima dell’alba e gli arrivi a tarda ora, e le ore di luce in ogni città. ${APP.proName} mostra ogni dettaglio.`,
         alt: 'Un itinerario con partenze all’alba, arrivi tardi e ore di luce in ogni città',
       },
       saved: {
         title: 'Salva un viaggio',
-        body: `I viaggi salvati restano nell’app. Segui una ricerca e ${APP.name} può avvisarti quando quella ricerca trova itinerari o scende di prezzo; le ricerche che segui sono in Impostazioni.`,
+        body: `I viaggi salvati restano nell’app. Segui una ricerca per monitorare i prezzi dei voli: ${APP.name} può avvisarti quando quella ricerca trova itinerari o scende di prezzo; le ricerche che segui sono in Impostazioni.`,
         alt: 'Viaggi salvati e ricerche che segui',
       },
       deals: {
@@ -404,7 +404,7 @@ const it = {
       },
       'mini-trips': {
         title: 'Prova un Mini viaggio',
-        body: `Con ${APP.proName}: due o tre città in un breve giro da casa, da due a quattro notti ciascuna, e ogni volo con il suo Prenota.`,
+        body: `Con ${APP.proName}: due o tre città in un breve giro da casa, da due a quattro notti ciascuna, e ogni volo con il suo pulsante Prenota.`,
         alt: 'Un Mini viaggio: un breve giro di città da casa',
       },
       share: {
@@ -417,7 +417,7 @@ const it = {
       title: 'Domande',
       order: {
         question: 'L’ordine delle città cambia il prezzo?',
-        answer: 'Spesso sì. In un test che ho fatto a novembre 2026 su otto viaggi da quattro città, con date a febbraio, tra l’itinerario più economico e quello più caro con le stesse città c’era una differenza dal 14% al 65%, contando insieme ordine e date. Leggi {link}.',
+        answer: 'Spesso sì. In un test che ho fatto a novembre 2026 su otto viaggi di quattro città ciascuno, da otto città di partenza e con date a febbraio, tra l’itinerario più economico e quello più caro con le stesse città c’era una differenza dal 14% al 65%, contando insieme ordine e date. Leggi {link}.',
         link: 'il test completo (in inglese)',
       },
       agent: {
