@@ -79,7 +79,7 @@ const base = {
         },
         deals: {
           title: 'Deals from your city.',
-          body: 'Fares well below what each route usually costs, with the usual price beside each one.',
+          body: 'Cheap fares from where you live, each next to what that route usually costs.',
           link: 'See the deals',
         },
       },
@@ -137,12 +137,12 @@ const base = {
         answer: `${APP.name} is an iPhone app. On any other device you can try a search on the web.`,
       },
       cheaper: {
-        question: `Can ${APP.name} tell me when a trip gets cheaper?`,
-        answer: `Yes. Follow a search and ${APP.name} can tell you when it finds routes or gets cheaper. Settings in the app lists the searches you follow. With ${APP.proName}, deal alerts tell you when a new deal leaves from your cities.`,
+        question: `Can ${APP.name} tell me about new deals?`,
+        answer: `Yes, with ${APP.proName}: deal alerts tell you when a new deal leaves from your cities. You can also follow a search, and ${APP.name} can tell you when that search finds routes or the trip gets cheaper.`,
       },
       deals: {
         question: 'Where do I see deals?',
-        answer: 'On {link}: fares from your city that are well below what each route usually costs. Deals are in the app too.',
+        answer: 'On {link}, for the cities you fly from (a city nobody has asked for yet can take hours to fill in), and in the app.',
         link: 'the deals page',
       },
     },
@@ -174,77 +174,77 @@ const base = {
     crumb: 'Deals',
     breadcrumb: 'Breadcrumb',
     hub: {
-      title: 'Flight deals from your city, below the usual price',
-      h1: 'Flight deals from your city, below the usual price',
-      description: `Fares from your city that are well below what each route usually costs, with the usual price beside each one and when it was found. Bookmark your cities and ${APP.name} opens on them next time.`,
+      title: 'Flight deals from your airport, below the usual price',
+      h1: 'Flight deals from your airport, below the usual price',
+      description: `Fares from your airport well below what each route usually costs, with the usual price beside each. Bookmark it and it opens on your cities.`,
     },
     // One row per DEAL_CITIES hub. Each language writes the whole phrase, with the city in the form its grammar needs
     // (French "d'Amsterdam", the Polish and Russian genitive): the one place copy inflects a city name.
     cities: {
       WAR: {
-        title: 'Cheap flights from Warsaw, below the usual price',
-        h1: 'Cheap flights from Warsaw, below the usual price',
-        description: 'Fares from Warsaw that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Warsaw',
+        h1: 'Cheap flight deals from Warsaw, below the usual price',
+        description: "Warsaw Chopin and Modlin together: fares well under what the route usually costs, with the usual price shown for comparison.",
       },
       LON: {
-        title: 'Cheap flights from London, below the usual price',
-        h1: 'Cheap flights from London, below the usual price',
-        description: 'Fares from London that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from London',
+        h1: 'Cheap flight deals from London, below the usual price',
+        description: "Cheap flights from London to anywhere: fares from Heathrow, Gatwick, Stansted, Luton and Southend well below what each route usually costs.",
       },
       BER: {
-        title: 'Cheap flights from Berlin, below the usual price',
-        h1: 'Cheap flights from Berlin, below the usual price',
-        description: 'Fares from Berlin that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Berlin',
+        h1: 'Cheap flight deals from Berlin, below the usual price',
+        description: "Cheap flights from Berlin to anywhere, each well below the route's usual price, with when we found it. Book one or plan a trip around it.",
       },
       PAR: {
-        title: 'Cheap flights from Paris, below the usual price',
-        h1: 'Cheap flights from Paris, below the usual price',
-        description: 'Fares from Paris that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Paris',
+        h1: 'Cheap flight deals from Paris, below the usual price',
+        description: "Charles de Gaulle, Orly and Beauvais together: Paris fares well below the usual price for each route, one way or return.",
       },
       BCN: {
-        title: 'Cheap flights from Barcelona, below the usual price',
-        h1: 'Cheap flights from Barcelona, below the usual price',
-        description: 'Fares from Barcelona that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Barcelona',
+        h1: 'Cheap flight deals from Barcelona, below the usual price',
+        description: "Deals from Barcelona and Girona airports, one way or return, each well below what the route normally costs and marked with when we found it.",
       },
       MAD: {
-        title: 'Cheap flights from Madrid, below the usual price',
-        h1: 'Cheap flights from Madrid, below the usual price',
-        description: 'Fares from Madrid that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Madrid',
+        h1: 'Cheap flight deals from Madrid, below the usual price',
+        description: "Madrid to anywhere for less than the route usually costs. Compare each fare with its usual price, then book or plan a trip around it.",
       },
       ROM: {
-        title: 'Cheap flights from Rome, below the usual price',
-        h1: 'Cheap flights from Rome, below the usual price',
-        description: 'Fares from Rome that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Rome',
+        h1: 'Cheap flight deals from Rome, below the usual price',
+        description: "Fiumicino and Ciampino side by side: cheap flights from Rome, each well under the usual price for that route.",
       },
       AMS: {
-        title: 'Cheap flights from Amsterdam, below the usual price',
-        h1: 'Cheap flights from Amsterdam, below the usual price',
-        description: 'Fares from Amsterdam that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Amsterdam',
+        h1: 'Cheap flight deals from Amsterdam, below the usual price',
+        description: "Flights from Amsterdam well below what the route usually costs. One way or return, and each deal can start a longer trip.",
       },
       STO: {
-        title: 'Cheap flights from Stockholm, below the usual price',
-        h1: 'Cheap flights from Stockholm, below the usual price',
-        description: 'Fares from Stockholm that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Stockholm',
+        h1: 'Cheap flight deals from Stockholm, below the usual price',
+        description: "Arlanda and Bromma together: Stockholm fares well below the usual price for each route, with when we found each one.",
       },
       CPH: {
-        title: 'Cheap flights from Copenhagen, below the usual price',
-        h1: 'Cheap flights from Copenhagen, below the usual price',
-        description: 'Fares from Copenhagen that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Copenhagen',
+        h1: 'Cheap flight deals from Copenhagen, below the usual price',
+        description: "Copenhagen deals, one way or return: fares well under the route's normal price, each showing how long ago we spotted it.",
       },
       OSL: {
-        title: 'Cheap flights from Oslo, below the usual price',
-        h1: 'Cheap flights from Oslo, below the usual price',
-        description: 'Fares from Oslo that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Oslo',
+        h1: 'Cheap flight deals from Oslo, below the usual price',
+        description: "Cheap flights from Oslo Gardermoen, each well below what the route normally costs. Book one, or plan a longer trip around it.",
       },
       HEL: {
-        title: 'Cheap flights from Helsinki, below the usual price',
-        h1: 'Cheap flights from Helsinki, below the usual price',
-        description: 'Fares from Helsinki that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Helsinki',
+        h1: 'Cheap flight deals from Helsinki, below the usual price',
+        description: "Cheap flights from Helsinki, each well under the route's usual price. Book it, or build a bigger trip around it.",
       },
       LIS: {
-        title: 'Cheap flights from Lisbon, below the usual price',
-        h1: 'Cheap flights from Lisbon, below the usual price',
-        description: 'Fares from Lisbon that are well below what each route usually costs, with the usual price beside each one and when it was found.',
+        title: 'Cheap flight deals from Lisbon',
+        h1: 'Cheap flight deals from Lisbon, below the usual price',
+        description: "Lisbon to anywhere for less than usual: each fare beside what the route normally costs, one way or return.",
       },
     },
     filter: {
@@ -259,8 +259,8 @@ const base = {
       pick: 'Pick a city to see its deals.',
       tripLabel: 'Trip',
       tierLabel: 'Deals to show',
-      trip: { oneway: 'one way', round: 'round trip' },
-      tier: { good: 'any deal', super: 'Super and up', incredible: 'Incredible only' },
+      trip: { oneway: 'one way', round: 'return' },
+      tier: { good: 'Any deal', super: 'Super and up', incredible: 'Incredible only' },
     },
     keep: {
       lead: 'Bookmark this page, or keep the link:',
@@ -274,10 +274,10 @@ const base = {
       cols: { to: 'To', dates: 'Dates', fare: 'Fare', below: 'Below usual', found: 'Found', act: 'Book' },
     },
     locked: {
-      body: `Free shows a few deals once they are some hours old. ${APP.proName} shows every deal as soon as it's found.`,
+      body: `Free shows some deals once they're a few hours old. ${APP.proName} shows each one the moment it's found.`,
       signIn: 'Already Pro? Sign in',
     },
-    fine: "Each fare is the one we found at the time shown, for one adult. Fares change fast, so check the price on the site you book on. Book opens the airline's site or a booking site.",
+    fine: "Each fare is the one we found at the time shown. Fares change fast, so check the price on the site you book on. Book opens the airline's site or a booking site.",
     script: {
       count: p({ one: '{n} deal', other: '{n} deals' }),
       newest: 'newest {time}',
@@ -287,8 +287,8 @@ const base = {
       tiers: { good: 'Good', super: 'Super', incredible: 'Incredible' },
       book: 'Book',
       plan: 'Plan a trip',
-      more: p({ one: `{n} more, as soon as it's found, with ${APP.proName}`, other: `{n} more, as soon as they're found, with ${APP.proName}` }),
-      empty: "No deals from {cities} right now. A city we haven't watched before can take a few hours to fill in, so look again later, or add a city nearby.",
+      more: p({ one: `{n} more deal with ${APP.proName}, the moment it's found`, other: `{n} more deals with ${APP.proName}, the moment they're found` }),
+      empty: "No deals from {cities} right now. A city we haven't watched before can take hours to fill in, so look again later, or add a city nearby.",
       unknown: "We don't know one of these cities. Pick each one from the list.",
       down: "Deals aren't loading right now.",
       retry: 'Try again',
@@ -303,34 +303,33 @@ const base = {
       },
       list: {
         title: 'How a fare makes the list',
-        body: `${APP.name} knows what each route from your city usually costs in the fares we've seen. A fare at least {good}% below that is listed, with the usual price beside it, so you can see the gap yourself. The bar shows how big it is.`,
+        body: `For each route from your city we work out what it usually costs in the fares we've seen. A fare at least {good}% below that is listed, with the usual price beside it, so you can see the gap yourself. The bar shows how big it is.`,
         tiers: { good: 'Good: {pct}% or more below', super: 'Super: {pct}% or more', incredible: 'Incredible: {pct}% or more' },
-        fresh: `A deal stays on the list while its fare keeps turning up, and each one says when it was found. Free shows a few deals once they are some hours old; ${APP.proName} shows every deal as soon as it's found.`,
+        fresh: 'A deal stays on the list while its fare keeps turning up, and each one says when it was found.',
       },
       use: {
         title: 'Use it',
         steps: [
           "Pick every city you'd leave from.",
-          'Choose one way or round trip, and how big a deal you want.',
+          'Choose one way or return, and how big a deal you want.',
           'Bookmark the page. It opens on your cities next time.',
           'Book a fare, or press Plan a trip to build a longer trip around it.',
         ],
       },
       app: {
-        title: 'Also in the app',
+        title: `With ${APP.proName} in the app`,
         pro: 'Pro',
         items: {
           alerts: { name: 'Deal alerts', body: 'A notification when a new deal leaves from your cities. Tap it to open the deal.' },
-          mini: { name: 'Mini trips', body: 'Two or three cities in one short loop from home, two to four nights each, each flight with its own Book.' },
+          mini: { name: 'Mini trips', body: 'A few cities in one short loop from home, each flight with its own Book.' },
           calendar: { name: 'Price calendar', body: "A route's fare for each day. Tap a day to search it." },
-          follow: { name: 'Follow a search', body: `${APP.name} can tell you when a multi-city search you follow finds routes or gets cheaper.` },
         },
       },
       faq: {
         title: 'Questions',
         usual: {
           question: 'How do you know a fare is below the usual price?',
-          answer: "We compare it with what the same route usually costs in the fares we've seen for that month, and show both. A route gets a usual price only once we have seen fares on at least a week of days.",
+          answer: "We compare it with what the same route usually costs in the fares we've seen for that month, and show both. A route gets a usual price only once we've seen its fares on enough different days.",
         },
         errors: {
           question: 'Are these error fares?',
@@ -342,32 +341,32 @@ const base = {
         },
         fresh: {
           question: 'How often does the list change?',
-          answer: 'Through the day. Each deal says when its fare was found, and a deal drops off once that fare stops turning up.',
+          answer: 'Often. Each deal says when its fare was found, and a deal drops off once that fare stops turning up.',
         },
         free: {
           question: 'Is it free?',
-          answer: `Yes. Free shows a few deals once they are some hours old. ${APP.proName} shows every deal as soon as it's found, in the app and on the web when you sign in.`,
+          answer: `Yes, some deals here are free once they're a few hours old. ${APP.proName} shows the rest the moment they're found, in the app and on the web once you sign in.`,
         },
         city: {
           question: 'Why are there no deals from my city?',
-          answer: 'Big cities are watched all the time. Any other city starts filling in after someone first asks for it, which can take a few hours.',
+          answer: 'Deals from a set of big hubs are ready from the start. Any other city starts filling in after someone first asks for it, which can take hours.',
         },
       },
     },
     links: {
-      all: 'Deals from any city',
-      guide: 'Planning more than one city? Read {link}.',
+      all: 'Deals from other cities',
+      guide: 'For a trip with several cities, read {link}.',
     },
   },
 
   howItWorks: {
-    title: `How ${APP.name} works: a multi-city trip in the cheapest order`,
-    description: `How ${APP.name} plans a trip to several cities: pick a start, the cities and a window, choose what matters most, and compare whole trips. Plus Deals, Mini trips and sharing.`,
+    title: `How ${APP.name} works: a multi-city trip planner app`,
+    description: `Pick your cities and a travel window, choose what matters most, and ${APP.name} ranks whole trips. A step-by-step look at the multi-city trip planner app.`,
     crumb: 'How it works',
-    h1: `How ${APP.name} works: a multi-city trip in the cheapest order`,
+    h1: `How ${APP.name} works: plan a multi-city trip in the best order and dates`,
     short: {
       lead: `You give ${APP.name} a start, the cities and a travel window.`,
-      rest: "It tries the orders and dates, prices every flight and ranks whole trips by what matters to you: schedule, balance or price. You book each flight on the airline's site or a booking site. Deals starts from your city instead of a list.",
+      rest: "It compares the orders and dates and ranks whole trips by what matters to you: schedule, balance or price. You book each flight on the airline's site or a booking site. If you have no cities in mind yet, Deals shows what's cheap from your airport.",
     },
     index: 'Steps',
     newTag: 'new in 1.1',
@@ -375,12 +374,12 @@ const base = {
     steps: {
       search: {
         title: 'Pick a start, the cities and where you finish',
-        body: "Mark the cities you must see and the ones you'd only like to. A city you'd only like to see is dropped when leaving it out makes the trip cheaper.",
+        body: `Yauheni built ${APP.name} after planning a month-long trip on a short visa, with a long list of places he'd never seen. So the search starts with your cities. Mark the ones you must see and the ones you'd only like to; those extras are dropped when leaving them out makes the trip cheaper.`,
         alt: `The ${APP.name} search: a start, the cities to see and where to finish`,
       },
       options: {
         title: 'Set a travel window and nights per city',
-        body: 'A window, not fixed days, and the fewest and most nights in each city. Pin a city to fixed days, for a concert say.',
+        body: 'A window, not fixed days, and the fewest and most nights in each city. Pin a city to fixed days, say, for a concert.',
         alt: 'The travel window and the nights in each city',
       },
       priority: {
@@ -390,12 +389,12 @@ const base = {
       },
       results: {
         title: 'Read the ranked trips',
-        body: 'Each one is the whole trip: the order, the dates, every flight and the total.',
+        body: 'Each one is the whole trip: the order, the dates and the total.',
         alt: 'Ranked trips, each with its order, dates and total',
       },
       compare: {
-        title: 'Compare two or three',
-        body: 'Put the trips you like side by side: money, connections and sleep.',
+        title: 'Compare trips side by side',
+        body: 'Put the trips you like next to each other before you choose.',
         alt: 'Two trips side by side',
       },
       sleep: {
@@ -405,7 +404,7 @@ const base = {
       },
       saved: {
         title: 'Save a trip',
-        body: `Saved trips stay in the app. Follow a search and ${APP.name} can tell you when it finds routes or gets cheaper; Settings lists the searches you follow.`,
+        body: `Saved trips stay in the app. Follow a search and ${APP.name} can tell you when that search finds routes or gets cheaper; Settings lists the searches you follow.`,
         alt: 'Saved trips and the searches you follow',
       },
       deals: {
@@ -428,7 +427,7 @@ const base = {
       title: 'Questions',
       order: {
         question: 'Does the order of cities change the price?',
-        answer: 'Often. In a test I ran on eight four-city trips in a February window, the cheapest and dearest orders of the same cities were 14% to 65% apart. Read {link}.',
+        answer: 'Often. In a test I ran in November 2026 on eight four-city trips in a February window, the cheapest and dearest routes for the same cities were 14% to 65% apart, order and dates together. Read {link}.',
         link: 'the full test',
       },
       agent: {
@@ -441,11 +440,12 @@ const base = {
       },
       free: {
         question: `Is ${APP.name} free?`,
-        answer: `Searching is free in the app and on the web. ${APP.proName} adds more cities, the lowest fares we find, every deal as soon as it's found, deal alerts, Mini trips and the price calendar.`,
+        answer: `Your first searches in the app are free and in full, and searching on the web is free. ${APP.proName} shows every deal as soon as it's found, and adds deal alerts, Mini trips and the price calendar.`,
       },
     },
     cta: `Pick the cities. ${APP.name} finds the trip.`,
     links: {
+      home: 'The multi-city trip planner',
       deals: 'See deals from your city',
       search: 'Try a search',
     },
@@ -738,8 +738,8 @@ const base = {
           'Share a trip as a boarding pass from the app.',
           'Add more cities to a trip in the app.',
           'Your trips are saved in the app and on the site.',
-          'Deals: fares from your city well below the usual price.',
-          `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
+          'See fares from your city well below the usual price.',
+          `With ${APP.proName}, plan a Mini trip: a short loop of cities from home.`,
         ],
       },
       phone: {
@@ -835,9 +835,16 @@ const v2 = {
           `More cities and places to finish with ${APP.proName}.`,
           `${APP.proName} often finds the same trip for less.`,
           `More searches with ${APP.proName}.`,
-          'Deals: fares from your city well below the usual price.',
-          `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
+          'See fares from your city well below the usual price.',
+          `With ${APP.proName}, plan a Mini trip: a short loop of cities from home.`,
         ],
+      },
+    },
+  },
+  howItWorks: {
+    faq: {
+      free: {
+        answer: `Free shows every route in full, in the app and on the web. ${APP.proName} shows every deal as soon as it's found, and adds deal alerts, Mini trips and the price calendar.`,
       },
     },
   },

@@ -28,7 +28,7 @@ ffly finds the order and dates that make a multi-city trip cost the least, with 
 
 ## Features from app 1.1.0 (submitted 2026-11-23). Never publish a claim below before the App Store serves 1.1.0.
 Source: ios-ffly specs 039-045, ffly-api 1.17.0 `constants.py` (DEAL_TIERS, BASELINE_*, DEALS_*).
-- **Deals**: fares from your airports (up to 5 cities) that are at least 20% below the route's usual price, one way or round trip. Labels: Good (20% or more below), Super (35%), Incredible (50%).
+- **Deals**: each deal has Book and Plan a trip (opens the planner with that city), in the app and on the web. Fares from your airports (up to 5 cities) that are at least 20% below the route's usual price, one way or round trip. Labels: Good (20% or more below), Super (35%), Incredible (50%).
 - **Usual price**: the median of a route's daily lowest fares for that month's departure days we've seen, once at least 7 days have a price; extreme outliers (error fares) are dropped first. Say "what the route usually costs in the fares we've seen", never "the average price".
 - A deal is listed only while its fare was seen in the last 30 hours. Each shows when it was found.
 - Free (app and web): 3 deals that are at least 6 hours old; the rest are counted. Pro: every deal as soon as it's found. Copy says "more with ffly Pro", never "more in the app" (Free in the app sees the same 3).
