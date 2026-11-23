@@ -72,6 +72,17 @@ Supporting:
 
 ---
 
+## Cluster E: Deals from your airport and how the app works (app 1.1.0, 2026-11-23)
+
+Product pages, not guides: `/deals`, `/deals/{city}` (one per seeded hub city, per locale) and `/how-it-works`, all 13 locales, written natively (localized twins with hreflang, like `/search`). Research: `keywords.md` "Deals and walkthrough research".
+
+- **Pillar: `/deals`** "flight deals from my airport" (product page, est. med). City pages target "cheap flights from {city}" (est. high per city).
+- **`/how-it-works`**: "how ffly works", "multi-city trip planner app", local alert words (Preisalarm, alerte prix, prisbevakning).
+- Links: every A guide -> `/how-it-works` (anchor: how ffly plans the order); `/how-it-works` -> `/deals` and `/search`; city pages -> `/deals` and the locale's A pillar. Existing de and fi guides already rank for the order query: link from them first.
+- Not before 1.1.0 is live on the App Store (`product.md`).
+
+---
+
 ## Internal linking sketch
 
 - Layers: 3-5 inbound links at publish from the same cluster and locale; the home page links the 3 newest guides, same locale (`HOME_GUIDES` in `src/views/Home.astro`); `/seo review` runs `links.py`.

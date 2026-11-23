@@ -508,3 +508,48 @@ Sources (fi):
 - https://www.vauva.fi/keskustelu/3631643/vaihto-omalla-vastuulla-halpalennoissa-uskaltaako-tuollaista-ottaa-jos-1
 - https://www.lomalista.fi/suorat-lennot-helsingista
 - https://wizzlink.wizzair.com/
+
+## Deals and walkthrough research (2026-11-23, `/seo research`, all 13 locales)
+
+For app 1.1.0: `/deals` (live deals from your airport) and `/how-it-works` (app walkthrough). Local Google SERPs (hl/gl, pws=0) and autocomplete, run by three research agents; PAA boxes rarely showed, so questions come from competitor FAQs and autocomplete. Volumes estimated.
+
+What holds in every locale:
+- Nobody shows "X% below the usual price" per fare except Google Flights' per-city deals pages and flareflights.com (en). Everyone else shows "from €X". The Dutch Consumentenbond found KLM "Real Deal" fares weren't cheaper than usual, so a verifiable usual price is the trust angle.
+- Every page that ranks for "cheap flights from {city}" has its own city path (skyscanner /loty-z/wars/, momondo /fly-fra-koebenhavn, fluege.de /lastminute/ab/berlin). A `?from=` URL won't rank per city: airport pages need their own path.
+- "{city} to anywhere" (egal wohin, n'importe où, a cualquier destino, a ovunque) is a recurring modifier: it fits `/deals/{city}`.
+- Error-fare words are weak outside en/de/nb (Google rewrites them to compensation pages): FAQ only.
+- Price alerts are single-route everywhere; ffly's followed multi-city search and airport deal alerts are unmatched.
+- Multi-city SERPs are booking forms (Kayak, Momondo, eDreams); "trip planner app" SERPs are Wanderlog/TripIt listicles. Nobody explains finding the cheapest order and dates. ffly guides already rank for it in de (top 5) and fi (#4): link `/how-it-works` from them.
+- pl and ru titles need the city in the genitive ("z Warszawy", "из Варшавы"): hand-write them per airport page, never inflect API names.
+
+| keyword | Locale | cluster | intent | volume (estimated) | status | notes |
+|---|---|---|---|---|---|---|
+| flight deals from my airport / cheap flights from {city} | | E (pillar) | product page | med / high | writing | skyscanner.net, cheapflights, kayak landings; flareflights is the format rival (no Book link). H1 pattern "Cheap flight deals from {city}". |
+| error fares europe | | E | info | med | idea | secretflying, travelfree.info, flareflights. FAQ on /deals. |
+| multi-city trip planner app | | E | product page | med | writing | /how-it-works. Wanderlog, Stippl, TripIt listicles; none optimise order or price. Home targets "multi-city trip planner": /how-it-works takes "how ffly works" + "multi-city trip planner app", link up to home. |
+| günstige Flüge ab {Stadt} / Flugschnäppchen ab {Stadt} | de | E | product page | high / low-med | writing | check24, eurowings, skyscanner, kayak; fluege.de /lastminute/ab/berlin closest. "egal wohin" in subtitle. |
+| Multistopp-Flug günstig planen / Preisalarm Flug | de | E | product page | med | writing | /how-it-works. swoodoo, skyscanner, idealo forms; alerts are help pages. |
+| vol pas cher au départ de {ville} / bons plans vols | fr | E | product page | high / med | writing | skyscanner.fr, airfrance, kayak; voyagespirates (deal blog, "à partir de"). |
+| vol multi-destinations / alerte prix billet d'avion | fr | E | product page | med | writing | /how-it-works. kayak, trip.com, opodo forms. |
+| vuelos baratos desde {ciudad} / chollos vuelos desde {ciudad} | es | E | product page | high / med | writing | skyscanner.es, iberia, vueling; viajerospiratas #8. "a cualquier destino" is top autocomplete. |
+| vuelos multidestino / alerta vuelos baratos | es | E | product page | med | writing | /how-it-works. edreams, kayak forms; Wanderlog for app queries. |
+| offerte voli da {città} / voli low cost da {città} | it | E | product page | med / high | writing | wizzair, skyscanner.it, momondo /anywhere. "verso ovunque" in subtitle. |
+| voli multitratta / monitorare prezzi voli | it | E | product page | med | writing | /how-it-works. kayak, momondo forms. |
+| goedkope vluchten vanaf {stad} / vluchtdeals | nl | E | product page | high / med | writing | skyscanner.nl, eindhovenairport, cheaptickets; Dutch searchers use Weeze/Düsseldorf too: several airports per page. |
+| multi city vliegticket / prijsalert vliegtickets | nl | E | product page | med | writing | /how-it-works. cheaptickets, momondo, kayak. |
+| tanie loty z {Warszawy} / promocje lotnicze | pl | E | product page | high | writing | skyscanner.pl, kayak.pl, latamy.pl (no usual price), fly4free. Genitive city in H1. |
+| alert cenowy loty / tanie loty wiele miast | pl | E | product page | med / low | writing | /how-it-works. airhint, skyscanner; esky MultiLine. |
+| voos baratos a partir de {Lisboa} / promoções voos | pt | E | product page | high / med | writing | google flights, skyscanner.pt, kayak.pt; no Portuguese deal blog ranks. "voos", "planear" (pt-PT). |
+| voos multidestino / alerta de preço voos | pt | E | product page | low-med | writing | /how-it-works. iberia, edreams forms. |
+| дешевые авиабилеты из {Берлина} / лоукостеры из {Варшавы} | ru | E | product page | med / low-med | writing | Russia-centric OTAs in ₽ (aviasales, skyscanner ru); no Russian deal feed for EU airports. Genitive city in H1. |
+| сложный маршрут авиабилеты | ru | E | product page | med | writing | /how-it-works. aviasales explainer, tripandfly. |
+| billiga flyg från {Arlanda/Stockholm} / flygerbjudanden | sv | E | product page | high / med | writing | skyscanner.se, momondo, google flights; flygdeals.se is paid (469 kr/yr). Stockholm isn't a default deals origin (see notes). |
+| prisbevakning flyg / flyg flera städer billigast | sv | E | product page | med / low | writing | /how-it-works. flygresor prisbevakaren (single route). |
+| billige fly fra København / flytilbud | da | E | product page | high / med | writing | skyscanner.dk, momondo, rejsespejder (curated, stale). |
+| prisalarm fly / rejse til flere byer | da | E | product page | low-med | writing | /how-it-works. |
+| billige flybilletter fra Oslo / feilpris fly | nb | E | product page | high / low-med | writing | norwegian, momondo; feilpriset.no #1 (static list, no %, no dates). |
+| prisvarsel fly / reise til flere byer | nb | E | product page | low-med | writing | /how-it-works. |
+| lentotarjoukset Helsingistä / halvat lennot Helsingistä | fi | E | product page | med-high / high | writing | finnair, momondo, matkabongaukset (manual blog). |
+| lentojen hintavahti / monen kaupungin matka | fi | E | product page | low | writing | /how-it-works; ffly guide ranks #4 for the order query. |
+
+Sources (one or two per locale, full lists in the research hand-backs of 2026-11-23): https://flareflights.com/error-fares-from-uk · https://www.fluege.de/lastminute/ab/berlin · https://www.voyagespirates.fr/vols · https://www.viajerospiratas.es/vuelos · https://www.piratinviaggio.it/voli · https://www.consumentenbond.nl/acties-claims/nieuws/2025/real-deal-dagen-klm-niet-allemaal-deals · https://latamy.pl/promocje-lotnicze/ · https://www.kayak.pt/voos/Lisboa-Aeroporto-Humberto-Delgado-LIS/Europa-EU0 · https://www.aviasales.ru/psgr/article/slozhnyj-marshrut · https://flygdeals.se · https://rejsespejder.dk · https://feilpriset.no/fly · https://matkabongaukset.fi/lentotarjoukset
