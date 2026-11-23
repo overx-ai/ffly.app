@@ -22,6 +22,7 @@
 | https://ffly.app/no/guides/rundreise-i-europa-med-fly | nb | rundreise i Europa med fly | A | 2026-11-03 | new; judge 87 |
 | https://ffly.app/fi/guides/lennot-useita-kohteita | fi | lennot useita kohteita | A | 2026-11-03 | new; judge 81 |
 | https://ffly.app/fr/guides/vol-multi-destinations-pas-cher | fr | vol multi-destinations pas cher | B | 2026-11-16 | new; judge 85; inbound from /fr/guides/ordre-visiter-plusieurs-villes-moins-cher, /guides/multi-city-vs-one-way-tickets, /guides/open-jaw-flights-europe |
+| https://ffly.app/it/guides/in-che-ordine-visitare-piu-citta | it | in che ordine visitare più città | A | 2026-11-23 | — (new; weekly run, judge 81) |
 | https://ffly.app/ | | ffly (brand; 303 of 371 impressions) | home | — | retitle 2026-11-02 |
 | https://ffly.app/fr | fr | ffly (brand; 85 of 100 impressions) | home | — | retitle 2026-11-02 |
 

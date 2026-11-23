@@ -14,6 +14,7 @@ Localized pillars (spec 018, written natively, self-canonical): de `günstigste 
 - nl `in welke volgorde steden bezoeken (goedkoopst)` at /nl/guides/volgorde-steden-bezoeken-goedkoopst (2026-11-03, judge 83; same-cluster guides in other languages link it through the layout)
 - sv `flyga mellan flera städer i Europa` at /sv/guides/flyga-mellan-flera-stader-europa (2026-11-03, judge 88; same-cluster guides in other languages link it through the layout)
 - da `flyve mellem flere byer i Europa` at /da/guides/flyve-mellem-flere-byer-europa (2026-11-03, judge 90; same-cluster guides in other languages link it through the layout)
+- it `in che ordine visitare più città` at /it/guides/in-che-ordine-visitare-piu-citta (2026-11-23, weekly run, judge 81; built on the 2026-11-06 order study, Rome and Milan starts; inbound from /it/guides/voli-multitratta-low-cost and the three English A/B guides that list the localized order guides)
 
 Why this is the core: ffly's distinctive work is choosing the order and dates of a set of cities so the whole trip costs least. Low-cost carriers price each leg one-way, so the order and the day you fly each leg change the total. The SERP for this query is an intent mismatch: Google returns "cheapest cities to fly into Europe" lists (NerdWallet, Going, Booking.com) that answer a different question.
 

@@ -4,7 +4,7 @@ slug: voli-multitratta-low-cost
 keyword: voli multitratta low cost
 locale: it
 published: 2026-11-03
-updated: 2026-11-03
+updated: 2026-11-23
 hero_alt: "Tazzina di caffè, biglietti di carta e passaporto su un banco di marmo, con una cupola oltre la finestra ad arco"
 hero_color: "#7f7368"
 cluster: B. Booking mechanics on low-cost carriers
@@ -82,7 +82,7 @@ Per ogni coppia di città guarda il prezzo in tutte e due le direzioni, con il c
 
 ### 3. Componi più ordini e sommali
 
-Con partenza e ritorno fissi, tre città si possono visitare in 6 ordini, quattro in 24, cinque in 120. Non serve provarli tutti a mano, ma due o tre ordini diversi vanno sommati da capo a fondo, con le loro date. Partire dal volo più economico che vedi, per me, è una trappola: un'occasione sulla prima tratta può costringerti a pagare care tutte le altre.
+Con partenza e ritorno fissi, tre città si possono visitare in 6 ordini, quattro in 24, cinque in 120. Non serve provarli tutti a mano, ma due o tre ordini diversi vanno sommati da capo a fondo, con le loro date. Partire dal volo più economico che vedi, per me, è una trappola: un'occasione sulla prima tratta può costringerti a pagare care tutte le altre. Quanto pesa l'ordine, con otto ricerche reali, l'ho misurato nella guida su [in che ordine visitare più città](/it/guides/in-che-ordine-visitare-piu-citta).
 
 ### 4. Controlla orari e bagagli prima del prezzo
 
