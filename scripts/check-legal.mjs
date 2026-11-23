@@ -948,6 +948,10 @@ for (const [where, text] of copyPages) {
   check(!/airline's (?:own )?(?:web)?site(?! or a booking site)/i.test(text), `${where}: must not promise the airline's own site`);
 }
 check(!/live fares/i.test(copyText(readHtml('search'))), '/search: must not promise live fares');
+// /how-it-works draws an empty phone frame (class "screen") for a scene with no screenshot; English needs every one.
+if (appConstant('APP_SHOTS_REQUIRED') === 'true') {
+  check(!/class="screen"/.test(readHtml('how-it-works')), '/how-it-works: an English app screenshot is missing (missingShots() in src/app-shots.ts lists them)');
+}
 const carrierBans = CARRIERS.map((name) => [bannedTerm(name), `the carrier ${name}`]);
 for (const [where, text] of [['llms.txt', llms], ...htmlPages.filter(([file]) => localizedFiles.has(file))]) {
   for (const [pattern, what] of carrierBans) check(!pattern.test(copyText(text)), `${where}: must not name ${what}`);

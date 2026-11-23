@@ -70,6 +70,11 @@ const nb = {
           title: 'Rangert etter hvordan du reiser.',
           body: 'Beste tider, Balansert eller Billigst. Du velger hva som betyr mest.',
         },
+        deals: {
+          title: 'Deals from your city.',
+          body: 'Fares well below what each route usually costs, with the usual price beside each one.',
+          link: 'See the deals',
+        },
       },
     },
     plans: {
@@ -122,6 +127,15 @@ const nb = {
       android: {
         question: 'Finnes det en Android-app?',
         answer: `${APP.name} er en iPhone-app. På andre enheter kan du prøve et søk på nettet.`,
+      },
+      cheaper: {
+        question: `Can ${APP.name} tell me when a trip gets cheaper?`,
+        answer: `Yes. Follow a search and ${APP.name} can tell you when it finds routes or gets cheaper. Settings in the app lists the searches you follow. With ${APP.proName}, deal alerts tell you when a new deal leaves from your cities.`,
+      },
+      deals: {
+        question: 'Where do I see deals?',
+        answer: 'On {link}: fares from your city that are well below what each route usually costs. Deals are in the app too.',
+        link: 'the deals page',
       },
     },
     close: `Velg byene. ${APP.name} finner reisen.`,
@@ -711,6 +725,8 @@ const nb = {
           'Del en reise som boardingkort fra appen.',
           'Legg til flere byer i en reise i appen.',
           'Reisene dine lagres i appen og på nettstedet.',
+          'Deals: fares from your city well below the usual price.',
+          `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
         ],
       },
       phone: {
@@ -809,6 +825,8 @@ const nb = {
             `Flere byer og steder å avslutte med ${APP.proName}.`,
             `${APP.proName} finner ofte den samme reisen billigere.`,
             `Flere søk med ${APP.proName}.`,
+            'Deals: fares from your city well below the usual price.',
+            `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
           ],
         },
       },

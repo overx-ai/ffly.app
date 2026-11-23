@@ -174,7 +174,8 @@ async function load() {
   el.locked.hidden = view.locked === 0;
   el.more.textContent = plural(LOCALE, text.more, view.locked);
   const total = view.deals.length + view.locked;
-  const newest = view.newest === undefined ? '' : ` · ${fill(text.newest, { time: foundAgo(view.newest, now, LOCALE) })}`;
+  // Free sees only older deals, so its newest would say nothing about how fresh the list is.
+  const newest = view.newest === undefined || view.locked > 0 ? '' : ` · ${fill(text.newest, { time: foundAgo(view.newest, now, LOCALE) })}`;
   el.count.textContent = total ? `${plural(LOCALE, text.count, total)}${newest}` : '';
   showMessage(view.empty ? fill(text.empty, { cities: origins.map(nameOf).join(', ') }) : undefined);
 }

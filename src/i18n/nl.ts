@@ -70,6 +70,11 @@ const nl = {
           title: 'Gesorteerd op hoe jij reist.',
           body: 'Beste tijden, in balans of goedkoopst. Jij kiest wat het belangrijkst is.',
         },
+        deals: {
+          title: 'Deals from your city.',
+          body: 'Fares well below what each route usually costs, with the usual price beside each one.',
+          link: 'See the deals',
+        },
       },
     },
     plans: {
@@ -122,6 +127,15 @@ const nl = {
       android: {
         question: 'Is er een Android-app?',
         answer: `${APP.name} is een iPhone-app. Op elk ander apparaat kun je een zoekopdracht proberen op het web.`,
+      },
+      cheaper: {
+        question: `Can ${APP.name} tell me when a trip gets cheaper?`,
+        answer: `Yes. Follow a search and ${APP.name} can tell you when it finds routes or gets cheaper. Settings in the app lists the searches you follow. With ${APP.proName}, deal alerts tell you when a new deal leaves from your cities.`,
+      },
+      deals: {
+        question: 'Where do I see deals?',
+        answer: 'On {link}: fares from your city that are well below what each route usually costs. Deals are in the app too.',
+        link: 'the deals page',
       },
     },
     close: `Kies de steden. ${APP.name} vindt de reis.`,
@@ -711,6 +725,8 @@ const nl = {
           'Deel een reis als instapkaart vanuit de app.',
           'Voeg in de app meer steden toe aan een reis.',
           'Je reizen worden bewaard in de app en op de site.',
+          'Deals: fares from your city well below the usual price.',
+          `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
         ],
       },
       phone: {
@@ -809,6 +825,8 @@ const nl = {
             `Meer steden en eindbestemmingen met ${APP.proName}.`,
             `${APP.proName} vindt dezelfde reis vaak voor minder.`,
             `Meer zoekopdrachten met ${APP.proName}.`,
+            'Deals: fares from your city well below the usual price.',
+            `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
           ],
         },
       },

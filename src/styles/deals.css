@@ -103,6 +103,7 @@
   --on-board: var(--navy-mist);
   --board-2: var(--navy-haze);
   --board-rule: var(--navy-edge);
+  --board-raised: var(--navy-raised);
   --store-bg: var(--on-board);
   --store-ink: var(--board);
   background: var(--board);
@@ -112,7 +113,7 @@
   margin-bottom: 12px;
 }
 @media (prefers-color-scheme: dark) {
-  .board { --board: var(--navy-raised); }
+  .board { --board: var(--navy-raised); --board-raised: var(--navy-land); }
 }
 .board-top {
   display: flex;
@@ -187,7 +188,7 @@
 .board .state td { height: auto; padding-block: 22px; text-align: left; }
 .board .state td > * + * { margin-top: 12px; }
 .board .state p { color: var(--on-board); max-width: 60ch; }
-.board .more td { height: auto; padding-block: 16px; text-align: left; background: color-mix(in srgb, var(--gold) 9%, transparent); }
+.board .more td { height: auto; padding-block: 16px; text-align: left; background: var(--board-raised); }
 .board .msg { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
 .board .msg-text { display: flex; flex-direction: column; gap: 4px; max-width: 56ch; }
 .board .msg-text > b { font: 800 18px var(--font-display); }

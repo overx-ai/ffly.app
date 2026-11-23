@@ -203,6 +203,8 @@ export const APP_SHOTS = {
   newScenes: ['saved', 'deals', 'mini-trips'],
 } as const;
 export type AppScene = (typeof APP_SHOTS)['scenes'][number];
+// On once the English captures land: check-legal then fails while /how-it-works draws any empty phone frame.
+export const APP_SHOTS_REQUIRED: boolean = false;
 
 // Phones in script; the CSS says the same 760px in its own media queries.
 export const PHONE_QUERY = '(max-width: 760px)';

@@ -70,6 +70,11 @@ const fi = {
           title: 'Järjestetty matkustustapasi mukaan.',
           body: 'Parhaat ajat, Tasapainoinen tai Halvin. Sinä valitset, mikä on tärkeintä.',
         },
+        deals: {
+          title: 'Deals from your city.',
+          body: 'Fares well below what each route usually costs, with the usual price beside each one.',
+          link: 'See the deals',
+        },
       },
     },
     plans: {
@@ -122,6 +127,15 @@ const fi = {
       android: {
         question: 'Onko Android-sovellusta?',
         answer: `${APP.name} on iPhone-sovellus. Muilla laitteilla voit kokeilla hakua verkossa.`,
+      },
+      cheaper: {
+        question: `Can ${APP.name} tell me when a trip gets cheaper?`,
+        answer: `Yes. Follow a search and ${APP.name} can tell you when it finds routes or gets cheaper. Settings in the app lists the searches you follow. With ${APP.proName}, deal alerts tell you when a new deal leaves from your cities.`,
+      },
+      deals: {
+        question: 'Where do I see deals?',
+        answer: 'On {link}: fares from your city that are well below what each route usually costs. Deals are in the app too.',
+        link: 'the deals page',
       },
     },
     close: `Valitse kaupungit. ${APP.name} löytää matkan.`,
@@ -711,6 +725,8 @@ const fi = {
           'Jaa matka sovelluksesta tarkastuskorttina.',
           'Lisää matkaan kaupunkeja sovelluksessa.',
           'Matkasi tallentuvat sovellukseen ja sivustolle.',
+          'Deals: fares from your city well below the usual price.',
+          `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
         ],
       },
       phone: {
@@ -812,6 +828,8 @@ const fi = {
             `${APP.proName} tuo lisää kaupunkeja ja paluupaikkoja.`,
             `${APP.proName} löytää saman matkan usein halvemmalla.`,
             `${APP.proName} tuo lisää hakuja.`,
+            'Deals: fares from your city well below the usual price.',
+            `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
           ],
         },
       },

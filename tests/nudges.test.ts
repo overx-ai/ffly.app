@@ -23,10 +23,10 @@ describe('rotation', () => {
     expect(rotation(String(n + 1), n)).toEqual({ index: 1, next: 2 });
   });
 
-  it('covers six tips without a city count, in 1.0 and in v2', () => {
+  it('covers eight tips without a city count, in 1.0 and in v2', () => {
     for (const v2 of [false, true]) {
       const tips = webNudges(editionOf(en, v2).widget.script.nudges, 'en-GB').rotation;
-      expect(tips).toHaveLength(6);
+      expect(tips).toHaveLength(8);
       expect(tips.join(' ')).not.toMatch(/up to \d|unlimited/i);
     }
   });

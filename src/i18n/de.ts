@@ -70,6 +70,11 @@ const de = {
           title: 'Sortiert nach deiner Art zu reisen.',
           body: 'Beste Zeiten, Ausgewogen oder Günstigste: Du entscheidest, was dir am wichtigsten ist.',
         },
+        deals: {
+          title: 'Deals from your city.',
+          body: 'Fares well below what each route usually costs, with the usual price beside each one.',
+          link: 'See the deals',
+        },
       },
     },
     plans: {
@@ -122,6 +127,15 @@ const de = {
       android: {
         question: 'Gibt es eine Android-App?',
         answer: `${APP.name} ist eine iPhone-App. Auf jedem anderen Gerät kannst du eine Suche im Web ausprobieren.`,
+      },
+      cheaper: {
+        question: `Can ${APP.name} tell me when a trip gets cheaper?`,
+        answer: `Yes. Follow a search and ${APP.name} can tell you when it finds routes or gets cheaper. Settings in the app lists the searches you follow. With ${APP.proName}, deal alerts tell you when a new deal leaves from your cities.`,
+      },
+      deals: {
+        question: 'Where do I see deals?',
+        answer: 'On {link}: fares from your city that are well below what each route usually costs. Deals are in the app too.',
+        link: 'the deals page',
       },
     },
     close: `Wähle die Städte. ${APP.name} findet die Reise.`,
@@ -711,6 +725,8 @@ const de = {
           'Teile eine Reise aus der App als Bordkarte.',
           'Füge einer Reise in der App mehr Städte hinzu.',
           'Deine Reisen werden in der App und auf der Website gespeichert.',
+          'Deals: fares from your city well below the usual price.',
+          `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
         ],
       },
       phone: {
@@ -809,6 +825,8 @@ const de = {
             `Mehr Städte und Zielorte mit ${APP.proName}.`,
             `${APP.proName} findet dieselbe Reise oft günstiger.`,
             `Mehr Suchen mit ${APP.proName}.`,
+            'Deals: fares from your city well below the usual price.',
+            `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
           ],
         },
       },

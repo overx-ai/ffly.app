@@ -70,6 +70,11 @@ const da = {
           title: 'Rangeret efter, hvordan du rejser.',
           body: 'Bedste tider, Afbalanceret eller Billigst. Du vælger, hvad der betyder mest.',
         },
+        deals: {
+          title: 'Deals from your city.',
+          body: 'Fares well below what each route usually costs, with the usual price beside each one.',
+          link: 'See the deals',
+        },
       },
     },
     plans: {
@@ -122,6 +127,15 @@ const da = {
       android: {
         question: 'Findes der en Android-app?',
         answer: `${APP.name} er en iPhone-app. På andre enheder kan du prøve en søgning på nettet.`,
+      },
+      cheaper: {
+        question: `Can ${APP.name} tell me when a trip gets cheaper?`,
+        answer: `Yes. Follow a search and ${APP.name} can tell you when it finds routes or gets cheaper. Settings in the app lists the searches you follow. With ${APP.proName}, deal alerts tell you when a new deal leaves from your cities.`,
+      },
+      deals: {
+        question: 'Where do I see deals?',
+        answer: 'On {link}: fares from your city that are well below what each route usually costs. Deals are in the app too.',
+        link: 'the deals page',
       },
     },
     close: `Vælg byerne. ${APP.name} finder rejsen.`,
@@ -711,6 +725,8 @@ const da = {
           'Del en rejse som boardingkort fra appen.',
           'Tilføj flere byer til en rejse i appen.',
           'Dine rejser gemmes i appen og på hjemmesiden.',
+          'Deals: fares from your city well below the usual price.',
+          `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
         ],
       },
       phone: {
@@ -809,6 +825,8 @@ const da = {
             `Flere byer og steder at slutte med ${APP.proName}.`,
             `${APP.proName} finder ofte den samme rejse billigere.`,
             `Flere søgninger med ${APP.proName}.`,
+            'Deals: fares from your city well below the usual price.',
+            `Follow a search, and ${APP.name} can tell you when it finds routes or gets cheaper.`,
           ],
         },
       },

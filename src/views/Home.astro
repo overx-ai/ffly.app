@@ -10,7 +10,7 @@ import SearchForm from '../components/SearchForm.astro';
 import NoBreak from '../components/NoBreak.astro';
 import { APP, EXAMPLE_TRIP } from '../app';
 import { useLang, type Lang } from '../i18n';
-import { formatDate, hreflangOf, pageLink, pathFor, type Slug } from '../site-pages';
+import { DEALS_INDEX, formatDate, hreflangOf, pageLink, pathFor, type Slug } from '../site-pages';
 import { appSchema, faqSchema, organizationSchema } from '../schema';
 import type { FaqItem } from '../data/types';
 import { searchWindow } from '../scripts/ffly-api';
@@ -37,6 +37,7 @@ const ICONS = {
   sleep: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   fit: '<path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/>',
 };
+const DEALS_ICON = '<path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/>';
 
 // Copy source of truth: ios-ffly docs/specs/002-value-story.md. Its "Never" column binds every line:
 // no invented numbers, no saving the search did not measure, no fear copy, no medical claims.
@@ -70,6 +71,8 @@ const faq: FaqItem[] = [
   },
   { question: q.tickets.question, answer: fmt.text(q.tickets.answer, { link: guideLink('guides/multi-city-vs-one-way-tickets', t.common.guideLinks.multiCity) }) },
   q.android,
+  q.cheaper,
+  { question: q.deals.question, answer: fmt.text(q.deals.answer, { link: pageLink(DEALS_INDEX, q.deals.link, lang) }) },
 ];
 ---
 <BaseLayout
@@ -132,6 +135,11 @@ const faq: FaqItem[] = [
             <p>{v.body}</p>
           </article>
         ))}
+        <article class="deals-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={DEALS_ICON} />
+          <h3>{home.why.values.deals.title}</h3>
+          <p>{home.why.values.deals.body} <a href={pathFor(DEALS_INDEX, lang)}>{home.why.values.deals.link}</a></p>
+        </article>
       </div>
     </section>
 
@@ -245,6 +253,7 @@ const faq: FaqItem[] = [
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  .vals .deals-card { grid-column: 1 / -1; }
   .vals h3 { font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
   .vals p { color: var(--ink-2); }
 
