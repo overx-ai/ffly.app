@@ -130,11 +130,11 @@ const sv = {
       },
       cheaper: {
         question: `Har ${APP.name} prisbevakning?`,
-        answer: `Ja, med ${APP.proName}: aviseringar om erbjudanden säger till när ett nytt erbjudande dyker upp från dina städer. I appen kan du också följa en sökning, så meddelar ${APP.name} dig när den hittar rutter eller blir billigare.`,
+        answer: `Ja, med ${APP.proName}: aviseringar om erbjudanden säger till när ett nytt erbjudande dyker upp från dina städer. Du kan också följa en sökning, så meddelar ${APP.name} dig när den hittar rutter eller när resan blir billigare.`,
       },
       deals: {
         question: 'Var hittar jag flygerbjudanden?',
-        answer: 'På {link}, för städerna du flyger från (en ny stad kan ta några timmar att fylla på), och i appen.',
+        answer: 'På {link}, för städerna du flyger från (erbjudanden från en ny stad kan dröja flera timmar), och i appen.',
         link: 'sidan med erbjudanden',
       },
     },
@@ -176,22 +176,22 @@ const sv = {
       WAR: {
         title: 'Billiga flyg från Warszawa, under det vanliga priset',
         h1: 'Billiga flyg från Warszawa, under det vanliga priset',
-        description: 'Erbjudanden från Chopin och Modlin i en lista: flyg från Warszawa som kostar klart mindre än rutten brukar göra, med det vanliga priset bredvid.',
+        description: 'Chopin och Modlin i samma lista: flyg från Warszawa långt under vad rutten brukar kosta, med det vanliga priset bredvid som jämförelse.',
       },
       LON: {
         title: 'Billiga flyg från London, under det vanliga priset',
         h1: 'Billiga flyg från London, under det vanliga priset',
-        description: 'Heathrow, Gatwick, Stansted, Luton och Southend i en lista: flyg från London som kostar klart mindre än rutten brukar göra.',
+        description: 'Billiga flyg från London: priser från Heathrow, Gatwick, Stansted, Luton och Southend, långt under vad varje rutt brukar kosta.',
       },
       BER: {
         title: 'Billiga flyg från Berlin, under det vanliga priset',
         h1: 'Billiga flyg från Berlin, under det vanliga priset',
-        description: 'Flyg från Berlin som kostar mycket mindre än vanligt för rutten. Vid varje erbjudande ser du det vanliga priset och hur länge sedan vi hittade det.',
+        description: 'Billiga flyg från Berlin, vart och ett långt under ruttens vanliga pris och märkt med när vi hittade det. Boka direkt eller planera en resa kring det.',
       },
       PAR: {
         title: 'Billiga flyg från Paris, under det vanliga priset',
         h1: 'Billiga flyg från Paris, under det vanliga priset',
-        description: 'Erbjudanden från Charles de Gaulle, Orly och Beauvais i en lista: flyg från Paris som kostar klart mindre än rutten brukar göra.',
+        description: 'Charles de Gaulle, Orly och Beauvais i samma lista: priser från Paris klart under det vanliga priset för varje rutt, enkel resa eller tur och retur.',
       },
       BCN: {
         title: 'Billiga flyg från Barcelona, under det vanliga priset',
@@ -201,12 +201,12 @@ const sv = {
       MAD: {
         title: 'Billiga flyg från Madrid, under det vanliga priset',
         h1: 'Billiga flyg från Madrid, under det vanliga priset',
-        description: 'Flyg från Madrid klart under vad rutten brukar kosta. Du ser det vanliga priset bredvid varje pris och kan boka eller planera en resa kring det.',
+        description: 'Flyg från Madrid för mindre än rutten brukar kosta. Jämför varje pris med det vanliga priset, och boka eller planera en resa kring det.',
       },
       ROM: {
         title: 'Billiga flyg från Rom, under det vanliga priset',
         h1: 'Billiga flyg från Rom, under det vanliga priset',
-        description: 'Erbjudanden från Fiumicino och Ciampino i en lista: flyg från Rom klart under det vanliga priset för varje rutt.',
+        description: 'Fiumicino och Ciampino sida vid sida: billiga flyg från Rom, vart och ett klart under det vanliga priset för rutten.',
       },
       AMS: {
         title: 'Billiga flyg från Amsterdam, under det vanliga priset',
@@ -216,27 +216,27 @@ const sv = {
       STO: {
         title: 'Billiga flyg från Stockholm: Arlanda och Bromma',
         h1: 'Billiga flyg från Stockholm, under det vanliga priset',
-        description: 'Erbjudanden från Arlanda och Bromma i en lista: flyg från Stockholm som kostar klart mindre än rutten brukar göra.',
+        description: 'Arlanda och Bromma i samma lista: priser från Stockholm långt under det vanliga priset för varje rutt, och vid varje ser du när vi hittade det.',
       },
       CPH: {
         title: 'Billiga flyg från Köpenhamn, under det vanliga priset',
         h1: 'Billiga flyg från Köpenhamn, under det vanliga priset',
-        description: 'Erbjudanden från Köpenhamn, enkel resa eller tur och retur: priser klart under ruttens vanliga pris, och vid varje ser du hur länge sedan vi hittade det.',
+        description: 'Erbjudanden från Köpenhamn, enkel resa eller tur och retur: priser klart under ruttens normala pris, och vid varje står det hur länge sedan vi såg det.',
       },
       OSL: {
         title: 'Billiga flyg från Oslo, under det vanliga priset',
         h1: 'Billiga flyg från Oslo, under det vanliga priset',
-        description: 'Flyg från Oslo Gardermoen som kostar mycket mindre än rutten brukar göra. Boka ett, eller planera en längre resa kring det.',
+        description: 'Billiga flyg från Oslo Gardermoen, vart och ett långt under ruttens normala pris. Boka flyget, eller gör det till början på en längre resa.',
       },
       HEL: {
         title: 'Billiga flyg från Helsingfors, under det vanliga priset',
         h1: 'Billiga flyg från Helsingfors, under det vanliga priset',
-        description: 'Flyg från Helsingfors som kostar mycket mindre än rutten brukar göra. Jämför varje pris med det vanliga priset.',
+        description: 'Billiga flyg från Helsingfors, vart och ett klart under ruttens vanliga pris. Boka direkt, eller bygg en större resa kring det.',
       },
       LIS: {
         title: 'Billiga flyg från Lissabon, under det vanliga priset',
         h1: 'Billiga flyg från Lissabon, under det vanliga priset',
-        description: 'Flyg från Lissabon klart under vad varje rutt brukar kosta, med det vanliga priset bredvid varje pris.',
+        description: 'Flyg från Lissabon för mindre än vanligt: varje pris bredvid vad rutten normalt kostar, enkel resa eller tur och retur.',
       },
     },
     filter: {
@@ -252,7 +252,7 @@ const sv = {
       tripLabel: 'Resa',
       tierLabel: 'Vilka erbjudanden',
       trip: { oneway: 'enkel resa', round: 'tur och retur' },
-      tier: { good: 'alla erbjudanden', super: 'Toppen och bättre', incredible: 'bara Otroligt' },
+      tier: { good: 'Alla erbjudanden', super: 'Toppen och Otroligt', incredible: 'Bara Otroligt' },
     },
     keep: {
       lead: 'Spara sidan som bokmärke, eller behåll länken:',
@@ -269,7 +269,7 @@ const sv = {
       body: `Gratisversionen visar ett urval erbjudanden när de är några timmar gamla. ${APP.proName} visar varje erbjudande så fort vi hittar det.`,
       signIn: 'Har du redan Pro? Logga in',
     },
-    fine: 'Varje pris är det vi hittade vid tiden som visas. Priser ändras snabbt, så kontrollera priset på sajten där du bokar. ”Boka” öppnar flygbolagets sajt eller en bokningssajt.',
+    fine: 'Priserna gäller när vi hittade dem. Priser ändras snabbt, så kontrollera priset på sajten där du bokar. ”Boka” öppnar flygbolagets sajt eller en bokningssajt.',
     script: {
       count: { one: '{n} erbjudande', other: '{n} erbjudanden' },
       newest: 'senaste {time}',
@@ -283,7 +283,7 @@ const sv = {
         one: `{n} erbjudande till med ${APP.proName}, så fort vi hittar det`,
         other: `{n} erbjudanden till med ${APP.proName}, så fort vi hittar dem`,
       },
-      empty: 'Inga erbjudanden från {cities} just nu. En stad som vi inte har bevakat förut kan ta några timmar att fylla på. Titta igen senare eller lägg till en stad i närheten.',
+      empty: 'Inga erbjudanden från {cities} just nu. Erbjudanden från en stad som vi inte har bevakat förut kan dröja flera timmar. Titta igen senare eller lägg till en stad i närheten.',
       unknown: 'Vi känner inte igen en av de här städerna. Välj var och en i listan.',
       down: 'Erbjudandena går inte att läsa in just nu.',
       retry: 'Försök igen',
@@ -293,14 +293,14 @@ const sv = {
     manual: {
       why: {
         title: 'Därför finns Erbjudanden',
-        quote: 'En resa börjar med en lista över städer, men ofta har jag ingen lista än. Jag ville kunna börja med det som är billigt från min egen flygplats. Och ett pris säger mig ingenting i sig: jag vet bara att det är bra om jag vet vad rutten brukar kosta.',
+        quote: 'Att planera en resa börjar med en lista över städer, men ofta har jag ingen lista än. Jag ville kunna börja med det som är billigt från min egen flygplats. Och ett pris säger mig ingenting i sig: jag vet bara att det är bra om jag vet vad rutten brukar kosta.',
         who: `Yauheni, som bygger ${APP.name}`,
       },
       list: {
         title: 'Så hamnar ett pris på listan',
-        body: `Vi vet vad varje rutt från din stad brukar kosta, utifrån de priser vi har sett. Ligger ett pris minst {good} % under det kommer det med på listan, med det vanliga priset bredvid, så att du själv ser skillnaden. Stapeln visar hur stor den är.`,
+        body: `För varje rutt från din stad räknar vi ut vad den brukar kosta, utifrån de priser vi har sett. Ligger ett pris minst {good} % under det kommer det med på listan, med det vanliga priset bredvid, så att du själv ser skillnaden. Stapeln visar hur stor den är.`,
         tiers: { good: 'Bra pris: {pct} % eller mer under', super: 'Toppen: {pct} % eller mer', incredible: 'Otroligt: {pct} % eller mer' },
-        fresh: 'Ett erbjudande ligger kvar på listan så länge priset fortsätter att dyka upp, och vid varje står det när vi hittade det.',
+        fresh: 'Ett erbjudande ligger kvar på listan så länge vi fortsätter att se priset, och vid varje står det när vi hittade det.',
       },
       use: {
         title: 'Så använder du sidan',
@@ -308,7 +308,7 @@ const sv = {
           'Välj alla städer du kan tänka dig att flyga från.',
           'Välj enkel resa eller tur och retur, och hur mycket under det vanliga priset du vill se.',
           'Spara sidan som bokmärke. Nästa gång öppnas den med dina städer.',
-          'Boka ett pris, eller tryck på ”Planera en resa” och bygg en längre resa kring det.',
+          'Boka flyget, eller tryck på ”Planera en resa” och gör det till början på en längre resa.',
         ],
       },
       app: {
@@ -316,8 +316,8 @@ const sv = {
         pro: 'Pro',
         items: {
           alerts: { name: 'Aviseringar om erbjudanden', body: 'En notis när ett nytt erbjudande dyker upp från dina städer. Tryck på den så öppnas erbjudandet.' },
-          mini: { name: 'Miniresor', body: 'Några städer i en kort runda hemifrån, och varje flyg har en egen Boka-knapp.' },
-          calendar: { name: 'Priskalender', body: 'Ruttens pris för varje dag. Tryck på en dag för att söka på den.' },
+          mini: { name: 'Miniresor', body: 'Två eller tre städer i en kort runda hemifrån, och varje flyg har en egen Boka-knapp.' },
+          calendar: { name: 'Priskalender', body: 'Ruttens pris för varje dag. Tryck på en dag för att söka flyg den dagen.' },
         },
       },
       faq: {
@@ -328,7 +328,7 @@ const sv = {
         },
         errors: {
           question: 'Är det här felpriser?',
-          answer: 'Vissa kan vara det. De mest extrema priserna räknar vi inte med i det vanliga priset, och vi kallar aldrig ett pris för ett misstag. Kontrollera villkoren på sajten där du bokar.',
+          answer: 'Vissa kan vara det. De mest extrema priserna räknar vi inte med i det vanliga priset, och vi kallar aldrig något för ett felpris. Kontrollera villkoren på sajten där du bokar.',
         },
         book: {
           question: `Bokar jag via ${APP.name}?`,
@@ -336,15 +336,15 @@ const sv = {
         },
         fresh: {
           question: 'Hur ofta ändras listan?',
-          answer: 'Hela tiden. Vid varje erbjudande står det när priset hittades, och erbjudandet försvinner när priset slutar dyka upp.',
+          answer: 'Ofta. Vid varje erbjudande står det när priset hittades, och erbjudandet försvinner när vi slutar se priset.',
         },
         free: {
           question: 'Är det gratis?',
-          answer: `Ja, listan här är gratis. ${APP.proName} visar resten, i appen och på webben när du har loggat in.`,
+          answer: `Ja, en del erbjudanden här är gratis när de är några timmar gamla. ${APP.proName} visar resten så fort vi hittar dem, i appen och på webben när du har loggat in.`,
         },
         city: {
           question: 'Varför finns det inga erbjudanden från min stad?',
-          answer: 'Några stora städer är alltid klara. Andra städer börjar fyllas på när någon frågar efter dem första gången, och det kan ta flera timmar.',
+          answer: 'För några stora flygnav finns erbjudandena från början. Från andra städer dyker de upp när någon frågar efter staden första gången, och det kan ta timmar.',
         },
       },
     },
@@ -360,7 +360,7 @@ const sv = {
     crumb: 'Så fungerar det',
     h1: `Så fungerar ${APP.name}: bästa ordningen och datumen för en resa till flera städer`,
     short: {
-      lead: `Du ger ${APP.name} en start, städerna och en reseperiod.`,
+      lead: `Du berättar för ${APP.name} var du åker ifrån, vilka städer du vill se och en reseperiod.`,
       rest: 'Appen jämför ordningar och datum och rangordnar hela resor efter det som är viktigt för dig: tider, balans eller pris. Du bokar varje flyg på flygbolagets sajt eller på en bokningssajt. Har du inga städer i tankarna än visar Erbjudanden vad som är billigt från din flygplats.',
     },
     index: 'Steg',
@@ -368,9 +368,9 @@ const sv = {
     howTo: `Planera en resa till flera städer med ${APP.name}`,
     steps: {
       search: {
-        title: 'Välj start, städer och var du slutar',
+        title: 'Välj avreseort, städer och var du slutar',
         body: `Yauheni började bygga ${APP.name} efter att ha planerat en månadslång resa på ett kort visum, med en lång lista över platser han aldrig sett. Därför börjar sökningen med dina städer. Markera städerna du måste se och dem som bara är ”kanske”. Kanske-städerna stryks om resan blir billigare utan dem.`,
-        alt: `Sökningen i ${APP.name}: en start, städerna och var du slutar`,
+        alt: `Sökningen i ${APP.name}: avreseort, städerna och var du slutar`,
       },
       options: {
         title: 'Välj reseperiod och nätter per stad',
@@ -399,7 +399,7 @@ const sv = {
       },
       saved: {
         title: 'Spara en resa',
-        body: `Sparade resor finns kvar i appen. Följ en sökning så kan ${APP.name} meddela dig när den hittar rutter eller blir billigare. Under Inställningar ser du sökningarna du följer.`,
+        body: `Sparade resor finns kvar i appen. Följ en sökning så kan ${APP.name} meddela dig när den hittar rutter eller när resan blir billigare. Under Inställningar ser du sökningarna du följer.`,
         alt: 'Sparade resor och sökningarna du följer',
       },
       deals: {
@@ -410,7 +410,7 @@ const sv = {
       'mini-trips': {
         title: 'Testa en miniresa',
         body: `Med ${APP.proName}: två eller tre städer i en kort runda hemifrån, två till fyra nätter i varje. Varje flyg har en egen Boka-knapp.`,
-        alt: 'En miniresa: en kort runda med städer hemifrån',
+        alt: 'En miniresa: två eller tre städer i en kort runda hemifrån',
       },
       share: {
         title: 'Dela en resa',
@@ -422,7 +422,7 @@ const sv = {
       title: 'Frågor',
       order: {
         question: 'Påverkar ordningen på städerna priset?',
-        answer: 'Ofta. Jag testade åtta resor till fyra städer i en period i februari. Mellan den billigaste och den dyraste rutten för samma städer skilde det 14 till 65 %, ordning och datum tillsammans. Läs {link}.',
+        answer: 'Ofta. I november 2026 testade jag åtta resor till fyra städer med en period i februari. Mellan den billigaste och den dyraste rutten för samma städer skilde det 14 till 65 %, ordning och datum tillsammans. Läs {link}.',
         link: 'hela testet',
       },
       agent: {
@@ -728,8 +728,8 @@ const sv = {
           'Dela en resa som boardingkort från appen.',
           'Lägg till fler städer i en resa i appen.',
           'Dina resor sparas i appen och på webbplatsen.',
-          'Se flyg från din stad som kostar klart mindre än vanligt.',
-          `Med ${APP.proName} planerar du en miniresa: en kort runda med städer hemifrån.`,
+          'Flyg från din stad som kostar klart mindre än vanligt finns under Erbjudanden.',
+          `Med ${APP.proName} planerar du en miniresa, en kort runda till två eller tre städer hemifrån.`,
         ],
       },
       phone: {
@@ -828,8 +828,8 @@ const sv = {
             `Fler städer och platser att sluta på med ${APP.proName}.`,
             `${APP.proName} hittar ofta samma resa billigare.`,
             `Fler sökningar med ${APP.proName}.`,
-            'Se flyg från din stad som kostar klart mindre än vanligt.',
-            `Med ${APP.proName} planerar du en miniresa: en kort runda med städer hemifrån.`,
+            'Flyg från din stad som kostar klart mindre än vanligt finns under Erbjudanden.',
+            `Med ${APP.proName} planerar du en miniresa, en kort runda till två eller tre städer hemifrån.`,
           ],
         },
       },
