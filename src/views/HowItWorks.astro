@@ -53,7 +53,7 @@ const howTo = { name: h.howTo, steps: steps.map((step) => ({ name: step.title, t
         </ol>
       </nav>
       <div class="main-col">
-        <ol class="steps">
+        <ol class="steps" style={`--shot-width: ${APP_SHOTS.sizes}; --shot-ratio: ${APP_SHOTS.width} / ${APP_SHOTS.height}`}>
           {steps.map((step) => (
             <li class="step" id={step.id}>
               <span class="n" aria-hidden="true">{step.n}</span>
@@ -66,7 +66,7 @@ const howTo = { name: h.howTo, steps: steps.map((step) => ({ name: step.title, t
                 {step.shot ? (
                   <picture>
                     {step.shot.sources.map((source) => <source type={source.type} srcset={source.srcset} sizes={APP_SHOTS.sizes} />)}
-                    <img src={step.shot.src} alt={step.alt} width={APP_SHOTS.width} height={APP_SHOTS.height} loading="lazy" decoding="async" lang={step.shot.lang === lang ? undefined : 'en'} />
+                    <img src={step.shot.src} alt={step.alt} width={APP_SHOTS.width} height={APP_SHOTS.height} loading="lazy" decoding="async" />
                   </picture>
                 ) : (
                   <div class="screen" role="img" aria-label={step.alt}></div>
@@ -75,6 +75,7 @@ const howTo = { name: h.howTo, steps: steps.map((step) => ({ name: step.title, t
             </li>
           ))}
         </ol>
+        <p class="shots-note">{t.pass.illustrative}</p>
 
         <div class="sec hiw-faq">
           <h2>{h.faq.title}</h2>
@@ -116,7 +117,7 @@ const howTo = { name: h.howTo, steps: steps.map((step) => ({ name: step.title, t
   .steps { list-style: none; margin: 0; padding: 0; display: grid; }
   .step {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 150px;
+    grid-template-columns: 44px minmax(0, 1fr) var(--shot-width);
     gap: 8px 24px;
     padding-block: 28px;
     border-top: 1px solid var(--rule);
@@ -140,10 +141,11 @@ const howTo = { name: h.howTo, steps: steps.map((step) => ({ name: step.title, t
     vertical-align: 3px;
     white-space: nowrap;
   }
-  .shot { margin: 0; width: 150px; max-width: 100%; aspect-ratio: 1320 / 2868; border-radius: 20px; background: var(--navy); padding: 5px; box-shadow: 0 0 0 1px var(--rule); }
+  .shot { margin: 0; width: var(--shot-width); max-width: 100%; aspect-ratio: var(--shot-ratio); border-radius: 20px; background: var(--navy); padding: 5px; box-shadow: 0 0 0 1px var(--rule); }
   .shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
   .screen { width: 100%; height: 100%; border-radius: 16px; background: var(--fill); }
   .hiw-faq { padding-top: 28px; }
+  .shots-note { font-size: 13px; color: var(--ink-2); margin: 8px 0 0; }
   .endcta { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 20px; margin-top: 8px; }
   .endcta b { font: 800 clamp(22px, 3vw, 30px) var(--font-display); letter-spacing: -0.02em; }
   .more-links { flex-basis: 100%; font-size: 15px; color: var(--ink-2); }

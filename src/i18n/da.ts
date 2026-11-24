@@ -395,7 +395,7 @@ const da = {
       saved: {
         title: 'Gem en rejse',
         body: `Dine gemte rejser ligger i appen. Følg en søgning, så kan ${APP.name} give besked, når den finder ruter, eller rejsen bliver billigere. Under Indstillinger ser du de søgninger, du følger.`,
-        alt: 'Gemte rejser og de søgninger, du følger',
+        alt: 'Gemte rejser i appen',
       },
       deals: {
         title: 'Start fra Tilbud',

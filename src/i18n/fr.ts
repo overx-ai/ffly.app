@@ -395,7 +395,7 @@ const fr = {
       saved: {
         title: 'Enregistrer un voyage',
         body: `Les voyages enregistrés restent dans l’app. Suivez une recherche, et ${APP.name} peut vous prévenir quand elle trouve des itinéraires ou que son prix baisse ; les Réglages listent les recherches que vous suivez.`,
-        alt: 'Les voyages enregistrés et les recherches suivies',
+        alt: "Les voyages enregistrés dans l'app",
       },
       deals: {
         title: 'Partir des Offres',

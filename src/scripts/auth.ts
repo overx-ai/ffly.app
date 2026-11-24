@@ -1,5 +1,6 @@
 import { APPLE_JS, AUTH, GOOGLE_JS, SIGN_IN_PROVIDERS } from '../app';
 import { AuthState, type Change, type Hint, type Provider } from './auth-state';
+import { byId } from './dom';
 import { loadScript } from './load-script';
 
 // The sign-in row and sheet of the web search (spec 014), on the page only while SIGN_IN is on.
@@ -28,8 +29,6 @@ declare global {
 // Apple's answers when the visitor closes the popup themselves: nothing went wrong.
 const CANCELLED = ['popup_closed_by_user', 'user_cancelled_authorize'];
 const GIS_MAX_WIDTH = 400;
-
-const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 export const storedHint: Hint = {
   get: () => {

@@ -1,5 +1,6 @@
 import { DEALS } from '../app';
 import { DEAL_TIERS, commaQuery, type Deal, type DealTier, type DealsView, type TripKind } from './ffly-api';
+import { QUERY } from './prefs';
 
 // The deals page's state and decisions, DOM-free (src/scripts/deals.ts draws them). The URL is the bookmark: the
 // city in the path (/deals/war), more cities in `from=` (comma city codes), `trip=round` and `min=super|incredible`
@@ -13,6 +14,7 @@ export interface DealsState {
   min: DealTier;
 }
 
+const PARAM = { from: 'from', trip: 'trip', min: 'min' } as const;
 const CODE = /^[A-Z]{3}$/;
 
 export function codesOf(raw: string | null | undefined): string[] {
@@ -21,14 +23,17 @@ export function codesOf(raw: string | null | undefined): string[] {
 }
 
 // The path's city first; /deals without `from=` opens on the cities this browser looked at last.
+function originsOf(from: string[], pathCity: string | undefined, stored: readonly string[]): string[] {
+  if (pathCity) return codesOf([pathCity, ...from].join(','));
+  return from.length ? from : codesOf(stored.join(','));
+}
+
 export function parseState(search: URLSearchParams, pathCity: string | undefined, stored: readonly string[]): DealsState {
-  const from = codesOf(search.get('from'));
-  const origins = pathCity ? codesOf([pathCity, ...from].join(',')) : from.length ? from : codesOf(stored.join(','));
-  const min = search.get('min');
+  const min = search.get(PARAM.min);
   return {
-    origins,
-    trip: search.get('trip') === 'round' ? 'round' : 'oneway',
-    min: (DEAL_TIERS as readonly string[]).includes(min ?? '') ? (min as DealTier) : 'good',
+    origins: originsOf(codesOf(search.get(PARAM.from)), pathCity, stored),
+    trip: search.get(PARAM.trip) === 'round' ? 'round' : 'oneway',
+    min: DEAL_TIERS.find((tier) => tier === min) ?? 'good',
   };
 }
 
@@ -39,12 +44,22 @@ export function serialise(state: DealsState, prefix: string, pathCity?: string):
   const onCity = pathCity !== undefined && state.origins.includes(pathCity);
   const path = `${localeBase(prefix)}/deals${onCity ? `/${pathCity.toLowerCase()}` : ''}`;
   const from = onCity ? state.origins.filter((code) => code !== pathCity) : state.origins;
-  const query = commaQuery([
-    ...(from.length ? [['from', from.join(',')] as [string, string]] : []),
-    ...(state.trip === 'round' ? [['trip', 'round'] as [string, string]] : []),
-    ...(state.min === 'good' ? [] : [['min', state.min] as [string, string]]),
-  ]);
+  const pairs: [string, string][] = [];
+  if (from.length) pairs.push([PARAM.from, from.join(',')]);
+  if (state.trip === 'round') pairs.push([PARAM.trip, state.trip]);
+  if (state.min !== 'good') pairs.push([PARAM.min, state.min]);
+  const query = commaQuery(pairs);
   return query ? `${path}?${query}` : path;
+}
+
+// The address bar keeps parameters that are not the page's (utm_*, gclid): analytics reads them only after Accept. The
+// bookmark shown and copied never carries them.
+export function addressOf(path: string, search: string): string {
+  const others = new URLSearchParams(search);
+  for (const name of Object.values(PARAM)) others.delete(name);
+  const query = others.toString();
+  if (!query) return path;
+  return `${path}${path.includes('?') ? '&' : '?'}${query}`;
 }
 
 export const apiTrip = (trip: Trip): TripKind => (trip === 'round' ? 'round_trip' : 'one_way');
@@ -64,8 +79,8 @@ export function safeBookUrl(url: unknown): string | undefined {
 // The web search opened on the deal's two cities: a round trip by default, which the visitor grows into a longer one.
 export const planLink = (deal: Pick<Deal, 'origin' | 'dest'>, prefix: string) =>
   `${localeBase(prefix)}/search?${commaQuery([
-    ['from', deal.origin],
-    ['cities', deal.dest],
+    [QUERY.from, deal.origin],
+    [QUERY.cities, deal.dest],
   ])}`;
 
 const DAY_MS = 86_400_000;
@@ -86,6 +101,18 @@ export function foundAgo(foundAtS: number, nowMs: number, tag: string): string {
 
 export const barWidth = (pct: number) => Math.max(0, Math.min(100, Math.round((pct / DEALS.barFullPct) * 100)));
 
+const isDay = (value: unknown) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value));
+
+// One malformed deal must not take the board down: Intl throws on an invalid date and, in older browsers, on a range
+// that ends before it starts.
+function isShowable(deal: Deal | null): deal is Deal {
+  if (!deal) return false;
+  const texts = [deal.origin, deal.dest, deal.currency];
+  const numbers = [deal.price, deal.usual_price, deal.discount_pct, deal.found_at];
+  if (!texts.every((value) => typeof value === 'string') || !numbers.every(Number.isFinite) || !isDay(deal.depart)) return false;
+  return !deal.return || (isDay(deal.return) && deal.return >= deal.depart);
+}
+
 export interface Board {
   deals: Deal[];
   locked: number;
@@ -95,7 +122,7 @@ export interface Board {
 
 // The locked row shows while the API holds deals back (a Free caller); empty only when there is nothing either way.
 export function boardOf(view: DealsView): Board {
-  const deals = sortDeals(view.deals);
+  const deals = sortDeals(view.deals.filter(isShowable));
   const locked = Math.max(0, Math.floor(view.locked_count) || 0);
   const newest = deals.length ? Math.max(...deals.map((deal) => deal.found_at)) : undefined;
   return { deals, locked, empty: deals.length === 0 && locked === 0, newest };

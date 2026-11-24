@@ -31,6 +31,11 @@ export const SITE_PAGES = [
   { slug: 'deals/mad', lastmod: '2026-11-23' },
   { slug: 'deals/rom', lastmod: '2026-11-23' },
   { slug: 'deals/ams', lastmod: '2026-11-23' },
+  { slug: 'deals/sto', lastmod: '2026-11-24' },
+  { slug: 'deals/cph', lastmod: '2026-11-24' },
+  { slug: 'deals/osl', lastmod: '2026-11-24' },
+  { slug: 'deals/hel', lastmod: '2026-11-24' },
+  { slug: 'deals/lis', lastmod: '2026-11-24' },
   { slug: 'how-it-works', lastmod: '2026-11-23' },
   { slug: 'guides/cheapest-order-to-visit-cities', lastmod: '2026-11-23' },
   { slug: 'guides/multi-city-vs-one-way-tickets',  lastmod: '2026-11-23' },
@@ -66,7 +71,7 @@ export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 
 // Only these have a page per language (/de, /de/search, /de/guides). Every other page is English-only at the root.
 // A literal list: scripts/check-legal.mjs reads it as JSON. Each seeded DEAL_CITIES hub is `deals/{code}`.
-export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'how-it-works'] as const satisfies readonly Slug[];
+export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'deals/sto', 'deals/cph', 'deals/osl', 'deals/hel', 'deals/lis', 'how-it-works'] as const satisfies readonly Slug[];
 
 export const DEALS_INDEX = 'deals' satisfies Slug;
 export const dealSlug = (code: string) => `${DEALS_INDEX}/${code.toLowerCase()}`;

@@ -405,7 +405,7 @@ const es = {
       saved: {
         title: 'Guarda un viaje',
         body: `Los viajes guardados se quedan en la app. Sigue una búsqueda y ${APP.name} puede avisarte cuando esa búsqueda encuentre rutas o baje de precio; en Ajustes ves las búsquedas que sigues.`,
-        alt: 'Viajes guardados y las búsquedas que sigues',
+        alt: 'Viajes guardados en la app',
       },
       deals: {
         title: 'Empieza por Ofertas',

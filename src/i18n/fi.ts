@@ -395,7 +395,7 @@ const fi = {
       saved: {
         title: 'Tallenna matka',
         body: `Tallennetut matkat pysyvät sovelluksessa. Seuraa hakua, niin ${APP.name} voi kertoa, kun haku löytää reittejä tai matka halpenee. Asetuksista näet seuraamasi haut.`,
-        alt: 'Tallennetut matkat ja seuraamasi haut',
+        alt: 'Tallennetut matkat sovelluksessa',
       },
       deals: {
         title: 'Aloita Tarjouksista',

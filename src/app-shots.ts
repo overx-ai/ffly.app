@@ -4,7 +4,7 @@ import { APP_SHOTS, type AppScene } from './app';
 import { DEFAULT_LANG, LANGS, type Lang } from './i18n/locales';
 
 // Build time only. A scene's screenshot in the page's language, else English's, else none (the page then draws an
-// empty phone frame). `missingShots` lists every file still to make, so a check can fail on it once they exist.
+// empty phone frame). `missingShots` lists every file still to make: tests/app-shots.test.ts holds it to none.
 
 export type Exists = (publicPath: string) => boolean;
 
@@ -19,14 +19,12 @@ const filesOf = (lang: Lang, scene: AppScene) =>
 export interface Shot {
   sources: { type: string; srcset: string }[];
   src: string;
-  lang: Lang;
 }
 
 export function shotOf(lang: Lang, scene: AppScene, exists: Exists = onDisk): Shot | undefined {
   const from = [lang, DEFAULT_LANG].find((l) => filesOf(l, scene).every(exists));
   if (!from) return undefined;
   return {
-    lang: from,
     sources: APP_SHOTS.formats.map((format) => ({
       type: `image/${format}`,
       srcset: APP_SHOTS.widths.map((width) => `${fileOf(from, scene, width, format)} ${width}w`).join(', '),

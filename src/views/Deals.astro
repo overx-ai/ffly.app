@@ -9,6 +9,7 @@ import { APP, AUTH, DEALS, SIGN_IN, SITE_HOST, type DealCityCode } from '../app'
 import { cityName } from '../example-city';
 import { localeOf, useLang, type Lang } from '../i18n';
 import { faqSchema } from '../schema';
+import { DEAL_TIERS } from '../scripts/ffly-api';
 import { DEALS_INDEX, dealSlug, isSlug, pageLink, pathFor } from '../site-pages';
 import '../styles/search.css';
 import '../styles/deals.css';
@@ -35,7 +36,7 @@ const appItems = Object.entries(d.manual.app.items).map(([key, item]) => ({
   ...item,
   pro: (PRO_FEATURES as readonly string[]).includes(key),
 }));
-const tiers = (['good', 'super', 'incredible'] as const).map((tier) => ({
+const tiers = DEAL_TIERS.map((tier) => ({
   tier,
   label: fmt.text(d.manual.list.tiers[tier], { pct: tierPct[tier] }),
 }));

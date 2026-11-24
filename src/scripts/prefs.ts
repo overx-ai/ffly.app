@@ -34,7 +34,7 @@ export interface Limits {
 // option the visitor set (spec 015): maybe=MAD, pins=ROM:2026-11-05..2026-11-06, stops=0, connections=2,
 // hours=07:00-21:00, airports=LHR,LGW, priority=price, adults=2, children=1, infants=1. An empty cities= with a back
 // is a one-way trip. Skipped flights belong to the trip they were skipped on and never go in a link.
-const QUERY = {
+export const QUERY = {
   from: 'from',
   back: 'back',
   cities: 'cities',

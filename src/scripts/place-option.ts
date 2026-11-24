@@ -1,15 +1,8 @@
+import { clone, part, showText } from './dom';
 import type { Place } from './ffly-api';
 import { optionParts } from './places';
 
 // A suggestion row of a place field, cloned from PlaceTemplates.astro: shared by the search form and the deals picker.
-
-const cloneOf = (id: string) => (document.getElementById(id) as HTMLTemplateElement).content.firstElementChild!.cloneNode(true) as HTMLElement;
-const part = (root: ParentNode, selector: string) => root.querySelector(selector) as HTMLElement;
-
-function showText(node: HTMLElement, text: string) {
-  node.textContent = text;
-  node.hidden = !text;
-}
 
 export interface OptionText {
   lang: string;
@@ -18,7 +11,7 @@ export interface OptionText {
 }
 
 export function placeOption(place: Place, text: OptionText): HTMLElement {
-  const row = cloneOf('place-option-template');
+  const row = clone('place-option-template');
   const parts = optionParts(place, text.lang);
   part(row, '.place-local').textContent = parts.name;
   showText(part(row, '.place-alt'), parts.english);
@@ -34,7 +27,7 @@ export function placeOption(place: Place, text: OptionText): HTMLElement {
 }
 
 export function placeNotice(text: string, icon: boolean): HTMLElement {
-  const row = cloneOf('place-notice-template');
+  const row = clone('place-notice-template');
   part(row, '.notice-text').textContent = text;
   if (!icon) part(row, 'svg').remove();
   return row;

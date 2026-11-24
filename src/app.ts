@@ -171,11 +171,11 @@ export const DEAL_CITIES = [
   { code: 'MAD', seeded: true },
   { code: 'ROM', seeded: true },
   { code: 'AMS', seeded: true },
-  { code: 'STO', seeded: false },
-  { code: 'CPH', seeded: false },
-  { code: 'OSL', seeded: false },
-  { code: 'HEL', seeded: false },
-  { code: 'LIS', seeded: false },
+  { code: 'STO', seeded: true },
+  { code: 'CPH', seeded: true },
+  { code: 'OSL', seeded: true },
+  { code: 'HEL', seeded: true },
+  { code: 'LIS', seeded: true },
 ] as const;
 export type DealCityCode = (typeof DEAL_CITIES)[number]['code'];
 
@@ -203,8 +203,9 @@ export const APP_SHOTS = {
   newScenes: ['saved', 'deals', 'mini-trips'],
 } as const;
 export type AppScene = (typeof APP_SHOTS)['scenes'][number];
-// On once the English captures land: check-legal then fails while /how-it-works draws any empty phone frame.
-export const APP_SHOTS_REQUIRED: boolean = false;
+// Every language needs every screenshot of its own: a missing file fails tests/app-shots.test.ts, and an empty phone
+// frame or another language's screenshot on a built /how-it-works fails check-legal.
+export const APP_SHOTS_REQUIRED: boolean = true;
 
 // Phones in script; the CSS says the same 760px in its own media queries.
 export const PHONE_QUERY = '(max-width: 760px)';

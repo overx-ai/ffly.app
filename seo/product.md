@@ -26,13 +26,13 @@ ffly finds the order and dates that make a multi-city trip cost the least, with 
 - Pro: exclude a sold-out flight and plan again.
 - Saved routes (compare 2 or 3 side by side) and share a route as a link; the link opens the app on iPhone and pre-fills the search on ffly.app. (1.0)
 
-## Features from app 1.1.0 (submitted 2026-11-23). Never publish a claim below before the App Store serves 1.1.0.
+## Features from app 1.1.0 (live on the App Store since 2026-11-23)
 Source: ios-ffly specs 039-045, ffly-api 1.17.0 `constants.py` (DEAL_TIERS, BASELINE_*, DEALS_*).
 - **Deals**: each deal has Book and Plan a trip (opens the planner with that city), in the app and on the web. Fares from your airports (up to 5 cities) that are at least 20% below the route's usual price, one way or round trip. Labels: Good (20% or more below), Super (35%), Incredible (50%).
 - **Usual price**: the median of a route's daily lowest fares for that month's departure days we've seen, once at least 7 days have a price; extreme outliers (error fares) are dropped first. Say "what the route usually costs in the fares we've seen", never "the average price".
 - A deal is listed only while its fare was seen in the last 30 hours. Each shows when it was found.
 - Free (app and web): 3 deals that are at least 6 hours old; the rest are counted. Pro: every deal as soon as it's found. Copy says "more with ffly Pro", never "more in the app" (Free in the app sees the same 3).
-- Deals from big hubs are always ready (London, Berlin, Paris, Barcelona, Madrid, Rome, Amsterdam, Warsaw; Stockholm, Copenhagen, Oslo, Helsinki and Lisbon once 1B-bots spec 643 ships); any other city fills in after its first request, which can take hours. Never promise instant deals for every airport.
+- Deals from big hubs are always ready (London, Berlin, Paris, Barcelona, Madrid, Rome, Amsterdam, Warsaw, Stockholm, Copenhagen, Oslo, Helsinki and Lisbon); any other city fills in after its first request, which can take hours. Never promise instant deals for every airport.
 - Pro: deal alerts, a push when a new deal leaves from your airports; tapping it opens the deal.
 - Pro: Explore (where you can go within a budget), a price calendar per route (tap a day to search it), Mini trips (2 to 3 city loops from home, 2 to 4 nights each, each leg with its own Book).
 - Follow a search: a push when a followed search finds routes or gets cheaper; Settings lists the searches you follow. (ios-ffly spec 039 still in progress: no real push confirmed on a phone yet. Describe, don't headline, until it is.)

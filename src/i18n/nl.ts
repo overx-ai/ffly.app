@@ -395,7 +395,7 @@ const nl = {
       saved: {
         title: 'Bewaar een reis',
         body: `Bewaarde reizen blijven in de app. Volg een zoekopdracht en ${APP.name} kan je laten weten wanneer die routes vindt of goedkoper wordt; onder Instellingen zie je de zoekopdrachten die je volgt.`,
-        alt: 'Bewaarde reizen en gevolgde zoekopdrachten',
+        alt: 'Bewaarde reizen in de app',
       },
       deals: {
         title: 'Begin bij Aanbiedingen',

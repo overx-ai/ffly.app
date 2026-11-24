@@ -421,7 +421,7 @@ const pl = {
       saved: {
         title: 'Zapisz podróż',
         body: `Zapisane podróże zostają w aplikacji. Obserwuj wyszukiwanie, a ${APP.name} da ci znać, gdy znajdzie trasy albo podróż stanieje. Obserwowane wyszukiwania są w Ustawieniach.`,
-        alt: 'Zapisane podróże i obserwowane wyszukiwania',
+        alt: 'Zapisane podróże w aplikacji',
       },
       deals: {
         title: 'Zacznij od Okazji',

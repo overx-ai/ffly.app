@@ -395,7 +395,7 @@ const it = {
       saved: {
         title: 'Salva un viaggio',
         body: `I viaggi salvati restano nell’app. Segui una ricerca per monitorare i prezzi dei voli: ${APP.name} può avvisarti quando quella ricerca trova itinerari o scende di prezzo; le ricerche che segui sono in Impostazioni.`,
-        alt: 'Viaggi salvati e ricerche che segui',
+        alt: "Viaggi salvati nell'app",
       },
       deals: {
         title: 'Parti dalle Offerte',

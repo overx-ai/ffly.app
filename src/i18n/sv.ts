@@ -400,7 +400,7 @@ const sv = {
       saved: {
         title: 'Spara en resa',
         body: `Sparade resor finns kvar i appen. Följ en sökning så kan ${APP.name} meddela dig när den hittar rutter eller när resan blir billigare. Under Inställningar ser du sökningarna du följer.`,
-        alt: 'Sparade resor och sökningarna du följer',
+        alt: 'Sparade resor i appen',
       },
       deals: {
         title: 'Börja med Erbjudanden',

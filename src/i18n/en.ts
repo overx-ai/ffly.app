@@ -405,7 +405,7 @@ const base = {
       saved: {
         title: 'Save a trip',
         body: `Saved trips stay in the app. Follow a search and ${APP.name} can tell you when that search finds routes or gets cheaper; Settings lists the searches you follow.`,
-        alt: 'Saved trips and the searches you follow',
+        alt: 'Saved trips in the app',
       },
       deals: {
         title: 'Start from Deals',

@@ -395,7 +395,7 @@ const nb = {
       saved: {
         title: 'Lagre en reise',
         body: `Lagrede reiser ligger i appen. Følg et søk, så kan ${APP.name} si fra når søket finner ruter eller reisen blir billigere. Under Innstillinger ser du søkene du følger.`,
-        alt: 'Lagrede reiser og søkene du følger',
+        alt: 'Lagrede reiser i appen',
       },
       deals: {
         title: 'Start fra Tilbud',

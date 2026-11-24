@@ -12,7 +12,8 @@ interface Props {
 const { lang = DEFAULT_LANG, slug } = Astro.props;
 const { nav } = useLang(lang).t.common;
 const home = pathFor('', lang);
-const onDeals = slug === DEALS_INDEX || slug?.startsWith(`${DEALS_INDEX}/`);
+const inDeals = slug?.startsWith(`${DEALS_INDEX}/`) ? 'true' : undefined;
+const dealsCurrent = slug === DEALS_INDEX ? 'page' : inDeals;
 ---
 <header>
   <div class="container bar">
@@ -27,7 +28,7 @@ const onDeals = slug === DEALS_INDEX || slug?.startsWith(`${DEALS_INDEX}/`);
         <a class="wide" href={`${home}#why`}>{nav.why}</a>
         <a class="wide" href={`${home}#plans`}>{nav.plans}</a>
         <a href={`${home}#search`}>{nav.search}</a>
-        <a href={pathFor(DEALS_INDEX, lang)} aria-current={onDeals ? 'page' : undefined}>{nav.deals}</a>
+        <a href={pathFor(DEALS_INDEX, lang)} aria-current={dealsCurrent}>{nav.deals}</a>
         <a href={pathFor('how-it-works', lang)} aria-current={slug === 'how-it-works' ? 'page' : undefined}>{nav.howItWorks}</a>
         <a href={pathFor('support', lang)} hreflang={hreflangOf('support', lang)}>{nav.support}</a>
         {SIGN_IN && (
@@ -100,7 +101,7 @@ const onDeals = slug === DEALS_INDEX || slug?.startsWith(`${DEALS_INDEX}/`);
   @media (hover: hover) {
     nav a:hover { color: var(--ink); }
   }
-  nav a[aria-current="page"] { color: var(--ink); text-decoration: underline 2px var(--gold); text-underline-offset: 6px; }
+  nav a[aria-current] { color: var(--ink); text-decoration: underline 2px var(--gold); text-underline-offset: 6px; }
   /* Signed out, the search form's gold Sign in; signed in (Account), a quiet nav link. The nav prefix outranks the scoped nav a. */
   nav .nav-sign-in {
     justify-content: center;

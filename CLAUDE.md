@@ -125,8 +125,8 @@ Those repos are the source of truth for copy, colours and claims.
   while `SIGN_IN`, "Already Pro? Sign in"; a signed-in caller sends `Authorization`. No free-deal count anywhere.
   `/how-it-works` (`src/views/HowItWorks.astro`) is the app step by step, with HowTo and FAQPage; its screenshots come
   from `public/img/app/{lang}/{scene}-{width}.{avif,webp}` (`APP_SHOTS`, English standing in), and `missingShots()`
-  in `src/app-shots.ts` lists the files still to make. `NATIVE_PENDING` (`src/i18n/pending.ts`) lists the languages
-  whose `deals` and `howItWorks` copy is still the English draft.
+  in `src/app-shots.ts` lists the files still to make: none, in any language, while `APP_SHOTS_REQUIRED` is on (a test and
+  `check-legal`). They are cached immutable, so a replaced screenshot needs a new name.
 - **Analytics and the partner script only after consent.** GA4 loads only after Accept in the first-party banner (spec
   004): `GA_MEASUREMENT_ID` and `CONSENT` in `src/app.ts`, `GA_CSP` in `scripts/check-legal.mjs`. gtag is defined in
   `consent.ts` and `gtag/js` injected only after Accept (Consent Mode v2 basic, ad storage and signals off); no page HTML

@@ -9,6 +9,7 @@ import {
   hasOptions,
   createSearch,
   endLimit,
+  getDeals,
   getMeta,
   getPlaces,
   getSearch,
@@ -150,6 +151,37 @@ describe('createSearch outcomes', () => {
   it('returns the created id', async () => {
     reply(202, { id: 'job-1' });
     expect(await createSearch(buildRequest(trip, 'a'))).toEqual({ kind: 'created', id: 'job-1' });
+  });
+});
+
+describe('getDeals', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const query = { origins: ['BER', 'LON'], trip: 'round_trip', tierMin: 'super' } as const;
+  const reply = (status: number, body: object) => {
+    const fetch = vi.fn(async (_url: string, _init?: RequestInit) => new Response(JSON.stringify(body), { status }));
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+  };
+
+  it('asks for the cities with no header, and names a tier only above the default', async () => {
+    const fetch = reply(200, { deals: [], locked_count: 2 });
+    expect(await getDeals(query)).toEqual({ kind: 'ok', view: { deals: [], locked_count: 2 } });
+    await getDeals({ ...query, tierMin: 'good' });
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      `${FFLY_API_BASE}/deals?origins=BER,LON&trip=round_trip&tier_min=super`,
+      `${FFLY_API_BASE}/deals?origins=BER,LON&trip=round_trip`,
+    ]);
+    expect([...new Headers(fetch.mock.calls[0][1]?.headers).keys()]).toEqual([]);
+  });
+
+  it('tells an unknown city from an outage or an answer of another shape', async () => {
+    reply(422, {});
+    expect(await getDeals(query)).toEqual({ kind: 'unknown' });
+    reply(503, {});
+    expect(await getDeals(query)).toEqual({ kind: 'error' });
+    reply(200, { deals: 'none' });
+    expect(await getDeals(query)).toEqual({ kind: 'error' });
   });
 });
 

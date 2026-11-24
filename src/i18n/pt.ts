@@ -395,7 +395,7 @@ const pt = {
       saved: {
         title: 'Guarde uma viagem',
         body: `As viagens guardadas ficam na app. Siga uma pesquisa e o ${APP.name} pode avisá-lo quando essa pesquisa encontrar itinerários ou ficar mais barata; nas Definições vê as pesquisas que segue.`,
-        alt: 'Viagens guardadas e pesquisas que segue',
+        alt: 'Viagens guardadas na app',
       },
       deals: {
         title: 'Comece pelas Ofertas',

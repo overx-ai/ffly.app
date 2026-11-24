@@ -395,7 +395,7 @@ const de = {
       saved: {
         title: 'Eine Reise merken',
         body: `Gemerkte Reisen bleiben in der App. Folge einer Suche, dann kann ${APP.name} dir Bescheid geben, wenn diese Suche Routen findet oder günstiger wird. In den Einstellungen siehst du die Suchen, denen du folgst.`,
-        alt: 'Gemerkte Reisen und die Suchen, denen du folgst',
+        alt: 'Gemerkte Reisen in der App',
       },
       deals: {
         title: 'Bei den Angeboten starten',

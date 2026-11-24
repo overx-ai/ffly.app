@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_SHOTS } from '../src/app';
+import { APP_SHOTS, APP_SHOTS_REQUIRED } from '../src/app';
 import { missingShots, shotOf } from '../src/app-shots';
 
 const having = (files: string[]) => (path: string) => files.includes(path);
@@ -7,9 +7,13 @@ const all = (lang: string, scene: string) => APP_SHOTS.widths.flatMap((w) => APP
 
 describe('app screenshots', () => {
   it('uses the language, then English, then none', () => {
-    expect(shotOf('de', 'deals', having([...all('de', 'deals'), ...all('en', 'deals')]))?.lang).toBe('de');
-    expect(shotOf('de', 'deals', having(all('en', 'deals')))?.lang).toBe('en');
+    expect(shotOf('de', 'deals', having([...all('de', 'deals'), ...all('en', 'deals')]))?.src).toContain('/de/');
+    expect(shotOf('de', 'deals', having(all('en', 'deals')))?.src).toContain('/en/');
     expect(shotOf('de', 'deals', having(all('de', 'deals').slice(1)))).toBeUndefined();
+  });
+
+  it.runIf(APP_SHOTS_REQUIRED)('has every file on disk, in every language', () => {
+    expect(missingShots()).toEqual([]);
   });
 
   it('lists every missing file', () => {

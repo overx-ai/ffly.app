@@ -5,6 +5,7 @@ import { storedHint } from './auth';
 import { AuthState } from './auth-state';
 import { Combobox, matchPlaces } from './combobox';
 import {
+  addressOf,
   apiTrip,
   barWidth,
   boardOf,
@@ -19,10 +20,12 @@ import {
   type DealsState,
   type Trip,
 } from './deals-state';
+import { byId, clone, part } from './dom';
 import { DEAL_TIERS, getDeals, setCaller, type Deal, type DealTier, type Place } from './ffly-api';
 import { placeNotice, placeOption } from './place-option';
-import { cityOf, countryNamer, placeName } from './places';
+import { addPlace, cityOf, countryNamer, placeName, removePlace } from './places';
 import { PlacesStore } from './places-store';
+import { focusBox } from './sheet';
 import { track } from './track';
 
 type Text = Dict['deals']['script'] & {
@@ -37,12 +40,11 @@ type Text = Dict['deals']['script'] & {
   allAirports: string;
 };
 
-const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const part = <T extends HTMLElement = HTMLElement>(root: ParentNode, selector: string) => root.querySelector(selector) as T;
-const clone = (id: string) => byId<HTMLTemplateElement>(id).content.firstElementChild!.cloneNode(true) as HTMLElement;
-
 const board = byId('deals-board');
-const { prefix, city: pathCity, text } = JSON.parse(board.dataset.deals!) as { prefix: string; city?: string; text: Text };
+const { prefix, city, text } = JSON.parse(board.dataset.deals!) as { prefix: string; city?: string; text: Text };
+const pathCity = city?.toUpperCase();
+// The build already named the path's city: it keeps that name until the place list is here.
+const pathCityName = document.querySelector('#deal-origins b')?.textContent;
 const LOCALE = document.documentElement.lang;
 const el = {
   origins: byId('deal-origins'),
@@ -73,7 +75,7 @@ const storage = (): Storage | undefined => {
   }
 };
 
-let state: DealsState = parseState(new URLSearchParams(location.search), pathCity?.toUpperCase(), readOrigins(storage()));
+let state: DealsState = parseState(new URLSearchParams(location.search), pathCity, readOrigins(storage()));
 let places: Place[] = [];
 let request = 0;
 const placeholders = [...el.rows.children];
@@ -91,7 +93,8 @@ const dates = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', 
 const placeOf = (code: string) => cityOf(places, code);
 const nameOf = (code: string) => {
   const place = placeOf(code);
-  return place ? placeName(place, LOCALE) : code;
+  if (place) return placeName(place, LOCALE);
+  return (code === pathCity && pathCityName) || code;
 };
 
 function dateText(deal: Deal) {
@@ -104,7 +107,7 @@ function dateText(deal: Deal) {
 function dealRow(deal: Deal, now: number): HTMLElement {
   const row = clone('deal-row-template');
   const place = placeOf(deal.dest);
-  part(row, '.dest').textContent = place ? placeName(place, LOCALE) : deal.dest;
+  part(row, '.dest').textContent = nameOf(deal.dest);
   part(row, '.country').textContent = place ? countryName(place.country) : '';
   part(row, '.dates').textContent = dateText(deal);
   const nights = nightsOf(deal);
@@ -136,6 +139,8 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   return row;
 }
 
+const bookmark = () => serialise(state, prefix, pathCity);
+
 function showMessage(message: string | undefined, retry = false) {
   el.state.hidden = message === undefined;
   el.message.textContent = message ?? '';
@@ -156,6 +161,7 @@ async function load() {
   el.where.textContent = origins.join(', ');
   if (!origins.length) {
     el.rows.replaceChildren();
+    el.rows.setAttribute('aria-busy', 'false');
     el.locked.hidden = true;
     el.count.textContent = '';
     return showMessage(text.pick);
@@ -181,6 +187,7 @@ async function load() {
 }
 
 function renderOrigins() {
+  const focused = [...el.origins.children].findIndex((chip) => chip.contains(document.activeElement));
   el.origins.replaceChildren(
     ...state.origins.map((code) => {
       const chip = clone('origin-template');
@@ -188,23 +195,37 @@ function renderOrigins() {
       part(chip, '.code').textContent = code;
       const remove = part<HTMLButtonElement>(chip, '.origin-x');
       remove.setAttribute('aria-label', fill(text.remove, { city: nameOf(code) }));
-      remove.addEventListener('click', () => change({ origins: state.origins.filter((c) => c !== code) }));
+      remove.addEventListener('click', () => change({ origins: removePlace(state.origins, code) }));
       return chip;
     }),
   );
-  el.add.hidden = state.origins.length >= DEALS.maxOrigins;
+  renderAdd();
+  if (focused >= 0) focusChip(focused);
+}
+
+// A redraw or a removal replaces the chip that had the focus: it goes to the one now in its place.
+function focusChip(index: number) {
+  const buttons = [...el.origins.querySelectorAll<HTMLButtonElement>('.origin-x')];
+  (buttons[index] ?? buttons.at(-1) ?? el.add).focus();
+}
+
+function renderAdd() {
+  el.add.hidden = !el.combo.hidden || state.origins.length >= DEALS.maxOrigins;
+}
+
+function renderPick(button: HTMLButtonElement, value: string, label: string, name: string) {
+  button.dataset.value = value;
+  button.textContent = name;
+  button.setAttribute('aria-label', `${label}: ${name}`);
 }
 
 function renderControls() {
-  el.trip.dataset.value = state.trip;
-  el.trip.textContent = text.trip[state.trip];
-  el.trip.setAttribute('aria-label', `${text.tripLabel}: ${text.trip[state.trip]}`);
-  el.tier.dataset.value = state.min;
-  el.tier.textContent = text.tier[state.min];
-  el.tier.setAttribute('aria-label', `${text.tierLabel}: ${text.tier[state.min]}`);
-  const path = serialise(state, prefix, pathCity?.toUpperCase());
-  el.link.textContent = `${SITE_HOST}${path}`;
-  if (`${location.pathname}${location.search}` !== path) history.replaceState(history.state, '', `${path}${location.hash}`);
+  renderPick(el.trip, state.trip, text.tripLabel, text.trip[state.trip]);
+  renderPick(el.tier, state.min, text.tierLabel, text.tier[state.min]);
+  el.copied.textContent = '';
+  el.link.textContent = `${SITE_HOST}${bookmark()}`;
+  const address = addressOf(bookmark(), location.search);
+  if (`${location.pathname}${location.search}` !== address) history.replaceState(history.state, '', `${address}${location.hash}`);
 }
 
 function change(next: Partial<DealsState>) {
@@ -217,63 +238,93 @@ function change(next: Partial<DealsState>) {
 const nextOf = <T>(list: readonly T[], value: T) => list[(list.indexOf(value) + 1) % list.length];
 el.trip.addEventListener('click', () => change({ trip: state.trip === 'oneway' ? 'round' : 'oneway' }));
 el.tier.addEventListener('click', () => change({ min: nextOf(DEAL_TIERS, state.min) }));
-el.retry.addEventListener('click', () => void load());
+el.retry.addEventListener('click', () => {
+  focusBox(board);
+  void load();
+});
 
 el.copy.addEventListener('click', async () => {
-  const url = `${location.origin}${serialise(state, prefix, pathCity?.toUpperCase())}`;
+  const url = `${location.origin}${bookmark()}`;
+  el.copied.textContent = '';
   try {
     await navigator.clipboard.writeText(url);
     el.copied.textContent = text.copied;
   } catch {
+    el.link.textContent = url;
     getSelection()?.selectAllChildren(el.link);
   }
 });
 
-const placesStore = new PlacesStore(storage());
-let comboBox: Combobox | undefined;
-const placesReady = placesStore
-  .load()
-  .then((set) => {
-    places = set?.places ?? [];
-    renderOrigins();
-    comboBox?.update();
-  })
-  .catch(() => undefined);
+const cityOptions = (query: string) =>
+  matchPlaces(places, query, { exclude: new Set(state.origins), limit: WEB_SEARCH.placeMatches, lang: LOCALE });
 
-comboBox = new Combobox({
+function pickerNotice() {
+  if (!places.length) return text.loadingCities;
+  return cityOptions(el.input.value).length ? undefined : text.noMatch;
+}
+
+function pickCity(place: Place) {
+  change({ origins: addPlace(state.origins, place.code, DEALS.maxOrigins) });
+  closeCombo();
+}
+
+const comboBox = new Combobox({
   input: el.input,
   list: el.list,
-  options: (query) => matchPlaces(places, query, { exclude: new Set(state.origins), limit: WEB_SEARCH.placeMatches, lang: LOCALE }),
+  options: cityOptions,
   renderOption: (place) => placeOption(place, { lang: LOCALE, allAirports: text.allAirports, country: countryName }),
   renderNotice: (notice) => placeNotice(notice, false),
-  notice: () => (places.length ? undefined : text.loadingCities),
-  onPick: (place) => {
-    el.input.value = '';
-    closeCombo();
-    change({ origins: [...state.origins, place.code].slice(0, DEALS.maxOrigins) });
-  },
+  notice: pickerNotice,
+  onPick: pickCity,
 });
 
-function closeCombo() {
+const placesStore = new PlacesStore(storage());
+const loadPlaces = () =>
+  placesStore
+    .load()
+    .then((set) => {
+      places = set?.places ?? [];
+      renderOrigins();
+      comboBox.update();
+    })
+    .catch(() => undefined);
+const placesReady = loadPlaces();
+
+function hideCombo() {
   el.combo.hidden = true;
-  el.add.hidden = state.origins.length >= DEALS.maxOrigins;
-  el.add.focus();
+  renderAdd();
+}
+
+function closeCombo() {
+  el.input.value = '';
+  hideCombo();
+  if (el.add.hidden) focusChip(state.origins.length - 1);
+  else el.add.focus();
 }
 
 el.add.addEventListener('click', () => {
-  el.add.hidden = true;
+  if (!places.length) void loadPlaces();
   el.combo.hidden = false;
+  renderAdd();
   el.input.focus();
 });
+// After Combobox's own handler: what it took (a picked row, an open list closed) is already prevented.
 el.input.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !el.input.value) closeCombo();
+  if (event.key === 'Escape' && (!event.defaultPrevented || !el.input.value)) closeCombo();
+  if (event.key !== 'Enter' || event.defaultPrevented || !el.input.value.trim()) return;
+  // The pick moves the focus to a button, which this same key press would then click.
+  event.preventDefault();
+  const [first] = cityOptions(el.input.value);
+  if (first) pickCity(first);
+});
+part(el.combo, '.combo-clear').addEventListener('click', () => {
+  el.input.value = '';
+  el.input.focus();
+  comboBox.close();
 });
 el.combo.addEventListener('focusout', (event) => {
   const next = event.relatedTarget as Node | null;
-  if (!el.input.value && !el.combo.contains(next) && !el.combo.querySelector('.sheet-open')) {
-    el.combo.hidden = true;
-    el.add.hidden = state.origins.length >= DEALS.maxOrigins;
-  }
+  if (!el.input.value && !el.combo.contains(next) && !el.combo.querySelector('.sheet-open')) hideCombo();
 });
 
 // A signed-in Pro account sees every deal as it is found; a signed-out visitor sends no header at all.

@@ -5,6 +5,7 @@ import { setupAccount } from './auth';
 import type { Change } from './auth-state';
 import { RangePicker, addDays, daysBetween, localToday, stepNights, type Nights } from './calendar';
 import { Combobox, matchPlaces, resolvePlace as resolveTyped, type ComboOptions } from './combobox';
+import { byId, clone, part, showText } from './dom';
 import {
   ACTIVE,
   API_HOURS,
@@ -110,9 +111,6 @@ const SHELF = TEXT.library;
 const OFFERS = TEXT.offers!;
 const LOCALE = document.documentElement.lang;
 const count = (forms: Plural, n: number, vars?: Vars) => plural(LOCALE, forms, n, vars);
-
-const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const part = <T extends HTMLElement>(root: ParentNode, selector: string) => root.querySelector(selector) as T;
 
 const el = {
   form: byId<HTMLFormElement>('search-form'),
@@ -230,8 +228,6 @@ const el = {
   filteredClear: byId<HTMLButtonElement>('filtered-clear'),
 };
 
-const clone = (id: string) => byId<HTMLTemplateElement>(id).content.firstElementChild!.cloneNode(true) as HTMLElement;
-
 let meta: Meta;
 let money: Intl.NumberFormat;
 let places: Place[] = [];
@@ -305,11 +301,6 @@ const picker = new RangePicker({
 
 function setTexts(root: ParentNode, texts: Record<string, string>) {
   for (const [selector, text] of Object.entries(texts)) part(root, selector).textContent = text;
-}
-
-function showText(node: HTMLElement, text: string) {
-  node.textContent = text;
-  node.hidden = !text;
 }
 
 // A redraw replaces the button that was pressed, which drops the focus to the page: it goes to the new one.

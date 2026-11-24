@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEAL_CITIES, DEALS } from '../src/app';
 import type { Deal } from '../src/scripts/ffly-api';
-import { barWidth, boardOf, codesOf, foundAgo, nightsOf, parseState, planLink, readOrigins, safeBookUrl, serialise, sortDeals, writeOrigins } from '../src/scripts/deals-state';
+import { addressOf, barWidth, boardOf, codesOf, foundAgo, nightsOf, parseState, planLink, readOrigins, safeBookUrl, serialise, sortDeals, writeOrigins } from '../src/scripts/deals-state';
 
 const q = (query: string) => new URLSearchParams(query);
 const deal = (over: Partial<Deal> = {}): Deal => ({
@@ -15,7 +15,6 @@ const deal = (over: Partial<Deal> = {}): Deal => ({
   usual_price: 94,
   discount_pct: 76,
   tier: 'incredible',
-  airline: 'Example Air',
   book_url: 'https://booking.example/x',
   found_at: 1_795_304_087,
   ...over,
@@ -42,6 +41,11 @@ describe('URL state', () => {
     expect(parseState(q(query), 'BER', [])).toEqual(state);
     expect(serialise({ ...state, origins: ['LON', 'PAR'] }, '', 'BER')).toBe('/deals?from=LON,PAR&trip=round&min=incredible');
     expect(serialise({ origins: ['BER'], trip: 'oneway', min: 'good' }, '', 'BER')).toBe('/deals/ber');
+  });
+
+  it('keeps parameters that are not its own in the address bar', () => {
+    expect(addressOf('/deals?from=LON', '?from=BER&utm_source=x&trip=round&gclid=y')).toBe('/deals?from=LON&utm_source=x&gclid=y');
+    expect(addressOf('/deals/ber', '?min=super')).toBe('/deals/ber');
   });
 
   it('remembers origins and survives blocked storage', () => {
@@ -80,6 +84,12 @@ describe('board decisions', () => {
     expect(boardOf({ deals: [], locked_count: 0 })).toMatchObject({ locked: 0, empty: true });
   });
 
+  it('drops a malformed deal and keeps the rest', () => {
+    const bad = [{ depart: 'soon' }, { found_at: NaN }, { return: '2026-12-01' }, { price: undefined }] as Partial<Deal>[];
+    const board = boardOf({ deals: [...bad.map((over) => deal(over)), deal({ id: 'ok' })], locked_count: 0 });
+    expect(board.deals.map((d) => d.id)).toEqual(['ok']);
+  });
+
   it('counts nights, the found time and the bar', () => {
     expect(nightsOf(deal())).toBeUndefined();
     expect(nightsOf(deal({ return: '2027-01-03' }))).toBe(3);
@@ -94,8 +104,10 @@ describe('board decisions', () => {
 describe('city pages', () => {
   it('registers exactly the seeded hubs', async () => {
     vi.stubEnv('SITE', 'https://ffly.app');
-    const { SITE_PAGES, dealSlug } = await import('../src/site-pages');
-    const registered = SITE_PAGES.map((p) => p.slug as string).filter((slug) => slug.startsWith('deals/'));
-    expect(registered.sort()).toEqual(DEAL_CITIES.filter((c) => c.seeded).map((c) => dealSlug(c.code)).sort());
+    const { LOCALIZED_SLUGS, SITE_PAGES, dealSlug } = await import('../src/site-pages');
+    const seeded = DEAL_CITIES.filter((c) => c.seeded).map((c) => dealSlug(c.code)).sort();
+    const hubs = (slugs: readonly string[]) => slugs.filter((slug) => slug.startsWith('deals/')).sort();
+    expect(hubs(SITE_PAGES.map((p) => p.slug))).toEqual(seeded);
+    expect(hubs(LOCALIZED_SLUGS)).toEqual(seeded);
   });
 });

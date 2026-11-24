@@ -419,7 +419,6 @@ export interface Deal {
   usual_price: number;
   discount_pct: number;
   tier: DealTier;
-  airline?: string | null;
   book_url: string;
   found_at: number;
 }
@@ -447,8 +446,8 @@ export async function getDeals(query: DealsQuery): Promise<DealsOutcome> {
   const pairs: [string, string][] = [
     ['origins', query.origins.join(',')],
     ['trip', query.trip],
-    ...(query.tierMin === 'good' ? [] : [['tier_min', query.tierMin] as [string, string]]),
   ];
+  if (query.tierMin !== 'good') pairs.push(['tier_min', query.tierMin]);
   try {
     const res = await send(`${FFLY_API_BASE}/deals?${commaQuery(pairs)}`);
     if (res.status === 422) return { kind: 'unknown' };

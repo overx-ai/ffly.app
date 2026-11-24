@@ -207,7 +207,7 @@
   .board tr.row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "city fare" "when below" "act act";
+    grid-template-areas: "city fare" "when below" "found below" "act act";
     gap: 6px 12px;
     padding: 14px 16px;
     border-top: 1px solid var(--board-rule);
@@ -218,7 +218,7 @@
   .board td.c3 { grid-area: fare; text-align: right; }
   .board td.c4 { grid-area: below; min-width: 0; }
   .board td.c4 .pct { justify-content: flex-end; }
-  .board td.c5 { display: none; }
+  .board td.c5 { grid-area: found; line-height: 1.2; }
   .board td.c6 { grid-area: act; display: flex; align-items: center; gap: 14px; }
   .board td.c6 .plan { margin: 0; }
   .board .below { min-width: 0; width: 130px; }
