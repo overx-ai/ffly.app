@@ -38,7 +38,7 @@ export const SITE_PAGES = [
   { slug: 'deals/lis', lastmod: '2026-11-24' },
   { slug: 'how-it-works', lastmod: '2026-11-23' },
   { slug: 'guides/cheapest-order-to-visit-cities', lastmod: '2026-11-23' },
-  { slug: 'guides/multi-city-vs-one-way-tickets',  lastmod: '2026-11-23' },
+  { slug: 'guides/multi-city-vs-one-way-tickets',  lastmod: '2026-11-26' },
   { slug: 'guides/open-jaw-flights-europe',        lastmod: '2026-11-23' },
   { slug: 'guides/does-city-order-change-flight-price', lastmod: '2026-11-09' },
   { slug: 'guides/flexible-dates-multi-city-flights', lastmod: '2026-11-09' },

@@ -3,7 +3,7 @@
 | URL | Locale | Keyword | Cluster | Published | Last GSC verdict |
 |-----|--------|---------|---------|-----------|------------------|
 | https://ffly.app/guides/cheapest-order-to-visit-cities | | cheapest order to visit cities | A | 2026-10-05 | — (new) |
-| https://ffly.app/guides/multi-city-vs-one-way-tickets | | multi-city vs one-way tickets | B | 2026-10-05 | — (new) |
+| https://ffly.app/guides/multi-city-vs-one-way-tickets | | multi-city vs one-way tickets | B | 2026-10-05 | refresh 2026-11-26 (GSC 28d to 11-23: 229 impr incl. 51 in AI features, 0 clicks, pos 13.4; question queries at 7-10). Retitled to "Is multi-city cheaper than one-way flights in Europe?", answer-first opener, 2026-11-06 order study added, FAQ reworded to the queries (mix-airlines Q dropped to keep 5). Judge 85. Recheck 2026-12-03 and 12-10 |
 | https://ffly.app/guides/open-jaw-flights-europe | | open jaw flights Europe | B | 2026-10-09 | — (new; judge 84) |
 | https://ffly.app/guides/does-city-order-change-flight-price | | does the order of cities change flight price | A | 2026-11-06 | — (new; data study for backlinks) |
 | https://ffly.app/guides/flexible-dates-multi-city-flights | | flexible dates multi-city flights | A | 2026-11-09 | — (new; judge 84; inbound from cheapest-order-to-visit-cities, does-city-order-change-flight-price, open-jaw-flights-europe) |
