@@ -17,6 +17,7 @@ const de = {
       howItWorks: 'So funktioniert’s',
       signIn: 'Anmelden',
       account: 'Konto',
+      plan: { free: 'Kostenlos', pro: 'Pro' },
       menu: 'Menü',
     },
     footer: {
@@ -256,6 +257,13 @@ const de = {
       lead: 'Speichere die Seite als Lesezeichen oder kopiere den Link:',
       copy: 'Kopieren',
       copied: 'Kopiert',
+    },
+    hint: {
+      text: 'Jeden Tag kommen neue Angebote dazu.',
+      keyboard: 'Speichere die Seite als Lesezeichen und schau wieder vorbei:',
+      phone: 'Speichere die Seite und schau wieder vorbei.',
+      share: 'Aufs Handy',
+      close: 'Schließen',
     },
     board: {
       label: 'Angebote',

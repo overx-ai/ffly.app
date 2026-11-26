@@ -88,7 +88,8 @@ const LIBRARY_NOTE = `Routes you save, your recent searches and the passports yo
         sent to us. A rating you give a search is kept there too${ANALYTICS ? '; if you accept analytics, it is also counted in our visit measurement, without the trip it rates' : ', and is never sent to us either'}.`;
 
 // The deals page opens on the cities this browser looked at last (DEALS.originsKey).
-const DEALS_NOTE = "The deals page also keeps the cities you last looked at in your browser's storage, so it opens on them next time.";
+const DEALS_NOTE =
+  "The deals page also keeps the cities you last looked at in your browser's storage, so it opens on them next time, and remembers once you have closed or used its bookmark tip.";
 
 const DELETE_ACCOUNT = `If you have an account, you can delete it in the app's Settings, or by writing to ${mailto(CONTACT_EMAIL)}.`;
 

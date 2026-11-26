@@ -17,6 +17,7 @@ const sv = {
       howItWorks: 'Så fungerar det',
       signIn: 'Logga in',
       account: 'Konto',
+      plan: { free: 'Gratis', pro: 'Pro' },
       menu: 'Meny',
     },
     footer: {
@@ -258,6 +259,13 @@ const sv = {
       lead: 'Spara sidan som bokmärke, eller behåll länken:',
       copy: 'Kopiera',
       copied: 'Kopierat',
+    },
+    hint: {
+      text: 'Nya erbjudanden dyker upp varje dag.',
+      keyboard: 'Spara sidan som bokmärke och titta in igen:',
+      phone: 'Spara sidan och titta in igen.',
+      share: 'Spara på telefonen',
+      close: 'Stäng',
     },
     board: {
       label: 'Avgångstavla',

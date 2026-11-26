@@ -17,6 +17,7 @@ const pl = {
       howItWorks: 'Jak to działa',
       signIn: 'Zaloguj się',
       account: 'Konto',
+      plan: { free: 'Darmowy', pro: 'Pro' },
       menu: 'Menu',
     },
     footer: {
@@ -277,6 +278,13 @@ const pl = {
       lead: 'Dodaj stronę do zakładek albo zachowaj link:',
       copy: 'Kopiuj',
       copied: 'Skopiowano',
+    },
+    hint: {
+      text: 'Nowe okazje pojawiają się codziennie.',
+      keyboard: 'Dodaj stronę do zakładek, żeby tu wrócić:',
+      phone: 'Zapisz stronę, żeby tu wrócić.',
+      share: 'Zapisz w telefonie',
+      close: 'Zamknij',
     },
     board: {
       label: 'Tablica okazji',

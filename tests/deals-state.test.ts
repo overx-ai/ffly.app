@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEAL_CITIES, DEALS } from '../src/app';
 import type { Deal } from '../src/scripts/ffly-api';
-import { addressOf, barWidth, boardOf, codesOf, foundAgo, nightsOf, parseState, planLink, readOrigins, safeBookUrl, serialise, sortDeals, writeOrigins } from '../src/scripts/deals-state';
+import { addressOf, barWidth, boardOf, bookmarkHint, codesOf, foundAgo, hintSettled, nightsOf, parseState, planLink, readOrigins, safeBookUrl, serialise, settleHint, sortDeals, writeOrigins } from '../src/scripts/deals-state';
 
 const q = (query: string) => new URLSearchParams(query);
 const deal = (over: Partial<Deal> = {}): Deal => ({
@@ -109,5 +109,21 @@ describe('city pages', () => {
     const hubs = (slugs: readonly string[]) => slugs.filter((slug) => slug.startsWith('deals/')).sort();
     expect(hubs(SITE_PAGES.map((p) => p.slug))).toEqual(seeded);
     expect(hubs(LOCALIZED_SLUGS)).toEqual(seeded);
+  });
+});
+
+describe('bookmarkHint', () => {
+  const fresh = { settled: false, standalone: false, returning: false, pro: false };
+  it('asks a new Free or signed-out visitor only', () => {
+    expect(bookmarkHint(fresh)).toBe(true);
+    for (const key of ['settled', 'standalone', 'returning', 'pro'] as const) expect(bookmarkHint({ ...fresh, [key]: true })).toBe(false);
+  });
+  it('stays settled once closed, and works without storage', () => {
+    const box = new Map<string, string>();
+    const storage = { getItem: (k: string) => box.get(k) ?? null, setItem: (k: string, v: string) => void box.set(k, v) };
+    expect(hintSettled(storage)).toBe(false);
+    settleHint(storage);
+    expect(hintSettled(storage)).toBe(true);
+    expect(hintSettled(undefined)).toBe(false);
   });
 });

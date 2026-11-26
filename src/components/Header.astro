@@ -14,6 +14,8 @@ const { nav } = useLang(lang).t.common;
 const home = pathFor('', lang);
 const inDeals = slug?.startsWith(`${DEALS_INDEX}/`) ? 'true' : undefined;
 const dealsCurrent = slug === DEALS_INDEX ? 'page' : inDeals;
+const searchHref = pathFor('search', lang);
+const signInHref = `${searchHref}${AUTH.signInHash}`;
 ---
 <header>
   <div class="container bar">
@@ -32,12 +34,23 @@ const dealsCurrent = slug === DEALS_INDEX ? 'page' : inDeals;
         <a href={pathFor('how-it-works', lang)} aria-current={slug === 'how-it-works' ? 'page' : undefined}>{nav.howItWorks}</a>
         <a href={pathFor('support', lang)} hreflang={hreflangOf('support', lang)}>{nav.support}</a>
         {SIGN_IN && (
-          <a class="nav-sign-in" href={`${pathFor('search', lang)}${AUTH.signInHash}`} data-sign-in data-account-label={nav.account}>
+          <a
+            class="nav-sign-in"
+            href={signInHref}
+            data-sign-in
+            data-sign-in-href={signInHref}
+            data-sign-in-label={nav.signIn}
+            data-account-href={`${searchHref}#account-status`}
+            data-account-label={nav.account}
+            data-plan-free={nav.plan.free}
+            data-plan-pro={nav.plan.pro}
+          >
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
             </svg>
-            <span>{nav.signIn}</span>
+            <span class="nav-label">{nav.signIn}</span>
+            <span class="nav-plan" hidden></span>
           </a>
         )}
         <LanguageMenu lang={lang} slug={slug} />
@@ -112,19 +125,30 @@ const dealsCurrent = slug === DEALS_INDEX ? 'page' : inDeals;
     font-weight: 700;
     white-space: nowrap;
   }
-  nav .nav-sign-in[data-signed-in] { padding-inline: 0; border-radius: var(--radius-sm); background: none; color: var(--ink-2); font-weight: 400; }
+  nav .nav-sign-in[data-signed-in] { gap: 8px; padding-inline: 0; border-radius: var(--radius-sm); background: none; color: var(--ink-2); font-weight: 400; }
   @media (hover: hover) {
     nav .nav-sign-in:hover { color: var(--on-gold); filter: brightness(1.05); }
     nav .nav-sign-in[data-signed-in]:hover { color: var(--ink); filter: none; }
   }
   .nav-sign-in svg { display: none; }
+  .nav-plan {
+    padding: 4px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--fill);
+    color: var(--ink-2);
+    font: 700 11px/1 var(--font-body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .nav-plan.pro { background: var(--gold); color: var(--on-gold); }
   /* Below this the sign-in link is an icon the size of the language button, its label kept for screen readers. */
   @media (max-width: 900px) {
     nav .nav-sign-in { min-width: 44px; padding-inline: 0; }
     nav .nav-sign-in[data-signed-in] { border: 1px solid var(--rule); border-radius: var(--radius-pill); }
     nav .nav-sign-in[data-signed-in]:hover { border-color: var(--ink-2); }
     .nav-sign-in svg { display: block; }
-    .nav-sign-in span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .nav-sign-in .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    nav .nav-sign-in[data-signed-in]:has(.nav-plan:not([hidden])) { gap: 6px; padding-inline: 12px 6px; }
   }
   @media (max-width: 760px) {
     nav { gap: var(--space-md); }
@@ -134,7 +158,7 @@ const dealsCurrent = slug === DEALS_INDEX ? 'page' : inDeals;
       .nav-menu:not(:popover-open) > a:not(.nav-sign-in),
       .nav-menu:not(:popover-open) :global(.lang-menu) { display: none; }
       .nav-menu:popover-open .nav-sign-in { justify-content: flex-start; gap: 8px; padding-inline: 12px; }
-      .nav-menu:popover-open .nav-sign-in span { position: static; width: auto; height: auto; clip-path: none; }
+      .nav-menu:popover-open .nav-sign-in .nav-label { position: static; width: auto; height: auto; clip-path: none; }
       .nav-menu:popover-open {
         display: flex;
         flex-direction: column;

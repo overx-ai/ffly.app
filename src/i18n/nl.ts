@@ -17,6 +17,7 @@ const nl = {
       howItWorks: 'Zo werkt het',
       signIn: 'Inloggen',
       account: 'Account',
+      plan: { free: 'Gratis', pro: 'Pro' },
       menu: 'Menu',
     },
     footer: {
@@ -256,6 +257,13 @@ const nl = {
       lead: 'Bewaar deze pagina als bladwijzer, of kopieer de link:',
       copy: 'Kopiëren',
       copied: 'Gekopieerd',
+    },
+    hint: {
+      text: 'Elke dag komen er nieuwe deals bij.',
+      keyboard: 'Bewaar deze pagina als bladwijzer om terug te kijken:',
+      phone: 'Bewaar deze pagina om terug te kijken.',
+      share: 'Bewaar op je telefoon',
+      close: 'Sluiten',
     },
     board: {
       label: 'Overzicht van deals',

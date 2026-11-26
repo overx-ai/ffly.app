@@ -97,7 +97,7 @@ export const GOOGLE_JS = 'https://accounts.google.com/gsi/client';
 
 // GA4 events of the web search (specs 014 and 015), sent only after Accept. Their params name a placement, an offer kind
 // or kit category, a rating and the tier; never a city, date, price or account.
-export const EVENTS = { book: 'book_click', kit: 'kit_click', rate: 'search_rating', store: 'app_store_click' } as const;
+export const EVENTS = { book: 'book_click', bookmark: 'bookmark_hint', kit: 'kit_click', rate: 'search_rating', store: 'app_store_click' } as const;
 
 // Contract caps of a search request (ffly API SearchRequest, unchanged by 1.12.0), never plan limits: those come only
 // from /meta. tests/contract/ffly-api-parity.test.ts reads them back from the pinned schema.
@@ -183,6 +183,8 @@ export type DealCityCode = (typeof DEAL_CITIES)[number]['code'];
 // the usual price each label starts (ffly-api DEAL_TIERS). The bar is full at barFullPct.
 export const DEALS = {
   originsKey: 'ffly.deals',
+  hintKey: 'ffly.deals.hint',
+  bookmarkKeys: { mac: '⌘ D', other: 'Ctrl D' },
   maxOrigins: 5,
   tiers: { good: 20, super: 35, incredible: 50 },
   barFullPct: 80,

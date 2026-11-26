@@ -17,6 +17,7 @@ const nb = {
       howItWorks: 'Slik fungerer det',
       signIn: 'Logg inn',
       account: 'Konto',
+      plan: { free: 'Gratis', pro: 'Pro' },
       menu: 'Meny',
     },
     footer: {
@@ -256,6 +257,13 @@ const nb = {
       lead: 'Lagre siden som bokmerke, eller ta vare på lenken:',
       copy: 'Kopier',
       copied: 'Kopiert',
+    },
+    hint: {
+      text: 'Det kommer nye tilbud hver dag.',
+      keyboard: 'Lagre siden som bokmerke, så finner du tilbake:',
+      phone: 'Lagre siden, så finner du tilbake.',
+      share: 'Lagre på telefonen',
+      close: 'Lukk',
     },
     board: {
       label: 'Tilbudstavle',

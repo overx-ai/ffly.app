@@ -17,6 +17,7 @@ const pt = {
       howItWorks: 'Como funciona',
       signIn: 'Iniciar sessão',
       account: 'Conta',
+      plan: { free: 'Gratuito', pro: 'Pro' },
       menu: 'Menu',
     },
     footer: {
@@ -256,6 +257,13 @@ const pt = {
       lead: 'Guarde esta página nos favoritos, ou fique com a ligação:',
       copy: 'Copiar',
       copied: 'Copiado',
+    },
+    hint: {
+      text: 'Todos os dias chegam ofertas novas.',
+      keyboard: 'Guarde esta página nos favoritos para voltar:',
+      phone: 'Guarde esta página para voltar.',
+      share: 'Guardar no telemóvel',
+      close: 'Fechar',
     },
     board: {
       label: 'Painel de ofertas',

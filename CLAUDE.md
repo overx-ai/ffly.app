@@ -44,7 +44,8 @@ Those repos are the source of truth for copy, colours and claims.
     only in page memory (`src/scripts/auth-state.ts`), never in storage, a script-readable cookie or the URL.
     `localStorage` `AUTH.hintKey` holds `1` once this browser signed in, so a visitor who never did costs no request.
     The header's Sign in link (`.nav-sign-in`) opens the sheet on `/` and `/search` and becomes Account (to
-    `#account-status`) once signed in; elsewhere it goes to `/search#sign-in` (`AUTH.signInHash`), which opens the sheet
+    `#account-status`) with a Free or Pro chip once signed in, there and on `/deals` (`nav-account.ts` `renderNav`,
+    strings from Header's data attributes; `/deals` resumes the session and asks `/meta` for the plan); elsewhere it goes to `/search#sign-in` (`AUTH.signInHash`), which opens the sheet
     for a signed-out visitor and is then dropped from the URL, so a reload loads no provider script.
   - **API calls** (`ffly-api.ts` `setCaller`): no header while signed out (no preflight), `Authorization: Bearer` while
     signed in on `/meta`, `/searches`, `/trip-kit`; never on `/places` or `/searches/shared`. A 401 refreshes once and
@@ -122,7 +123,10 @@ Those repos are the source of truth for copy, colours and claims.
   search form's combobox (`PlaceTemplates`, `place-option.ts`, `search.css`). Rows via `<template>` and `textContent`;
   `airline` never read; Book `rel="sponsored noopener nofollow"`, https only, counted as `EVENTS.book` after Accept;
   Plan a trip opens `/search?from=&cities=`. `locked_count` is the "N more ... with ffly Pro" row with StoreCtas and,
-  while `SIGN_IN`, "Already Pro? Sign in"; a signed-in caller sends `Authorization`. No free-deal count anywhere.
+  while `SIGN_IN`, "Already Pro? Sign in" (hidden once signed in); a signed-in caller sends `Authorization`. No free-deal count anywhere.
+  A bookmark tip (`#deal-hint`: ⌘D/Ctrl D, or the share sheet on a touch screen) shows to every visitor but Pro, unless
+  `bookmarkHint` rules it out: settled under `DEALS.hintKey` (×, the shortcut, Copy or share), a home-screen window, or a
+  direct return with saved cities (`/privacy` `#website` says so). GA4 `EVENTS.bookmark` after Accept.
   `/how-it-works` (`src/views/HowItWorks.astro`) is the app step by step, with HowTo and FAQPage; its screenshots come
   from `public/img/app/{lang}/{scene}-{width}.{avif,webp}` (`APP_SHOTS`, English standing in), and `missingShots()`
   in `src/app-shots.ts` lists the files still to make: none, in any language, while `APP_SHOTS_REQUIRED` is on (a test and

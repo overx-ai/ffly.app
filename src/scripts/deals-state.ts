@@ -138,6 +138,31 @@ export function readOrigins(box: Box | undefined): string[] {
   }
 }
 
+// A page can't see the visitor's bookmarks: back with no referrer and saved cities most likely means one of them.
+export interface HintSignals {
+  settled: boolean;
+  standalone: boolean;
+  returning: boolean;
+  pro: boolean;
+}
+export const bookmarkHint = ({ settled, standalone, returning, pro }: HintSignals) => !(settled || standalone || returning || pro);
+
+export function hintSettled(box: Box | undefined): boolean {
+  try {
+    return box?.getItem(DEALS.hintKey) != null;
+  } catch {
+    return false;
+  }
+}
+
+export function settleHint(box: Box | undefined) {
+  try {
+    box?.setItem(DEALS.hintKey, '1');
+  } catch {
+    // Without storage the tip comes back on the next visit.
+  }
+}
+
 export function writeOrigins(box: Box | undefined, origins: readonly string[]) {
   try {
     if (origins.length) box?.setItem(DEALS.originsKey, origins.join(','));

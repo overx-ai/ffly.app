@@ -24,6 +24,7 @@ const base = {
       howItWorks: 'How it works',
       signIn: 'Sign in',
       account: 'Account',
+      plan: { free: 'Free', pro: 'Pro' },
       menu: 'Menu',
     },
     footer: {
@@ -266,6 +267,13 @@ const base = {
       lead: 'Bookmark this page, or keep the link:',
       copy: 'Copy',
       copied: 'Copied',
+    },
+    hint: {
+      text: 'New deals land every day.',
+      keyboard: 'Bookmark this page to check back:',
+      phone: 'Save this page to check back.',
+      share: 'Save to phone',
+      close: 'Close',
     },
     board: {
       label: 'Deals board',

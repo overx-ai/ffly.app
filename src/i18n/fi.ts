@@ -17,6 +17,7 @@ const fi = {
       howItWorks: 'Näin se toimii',
       signIn: 'Kirjaudu sisään',
       account: 'Tili',
+      plan: { free: 'Ilmainen', pro: 'Pro' },
       menu: 'Valikko',
     },
     footer: {
@@ -256,6 +257,13 @@ const fi = {
       lead: 'Tallenna sivu kirjanmerkiksi tai ota linkki talteen:',
       copy: 'Kopioi',
       copied: 'Kopioitu',
+    },
+    hint: {
+      text: 'Uusia tarjouksia tulee joka päivä.',
+      keyboard: 'Tallenna sivu kirjanmerkiksi, niin löydät takaisin:',
+      phone: 'Tallenna sivu, niin löydät takaisin.',
+      share: 'Tallenna puhelimeen',
+      close: 'Sulje',
     },
     board: {
       label: 'Tarjoustaulu',

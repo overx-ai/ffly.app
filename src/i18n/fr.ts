@@ -17,6 +17,7 @@ const fr = {
       howItWorks: 'Comment ça marche',
       signIn: 'Se connecter',
       account: 'Compte',
+      plan: { free: 'Gratuit', pro: 'Pro' },
       menu: 'Menu',
     },
     footer: {
@@ -256,6 +257,13 @@ const fr = {
       lead: 'Mettez cette page en favori, ou gardez le lien :',
       copy: 'Copier',
       copied: 'Copié',
+    },
+    hint: {
+      text: 'De nouvelles offres arrivent chaque jour.',
+      keyboard: 'Mettez cette page en favori pour revenir :',
+      phone: 'Enregistrez cette page pour revenir.',
+      share: 'Enregistrer',
+      close: 'Fermer',
     },
     board: {
       label: 'Tableau des offres',

@@ -17,6 +17,7 @@ const es = {
       howItWorks: 'Cómo funciona',
       signIn: 'Iniciar sesión',
       account: 'Cuenta',
+      plan: { free: 'Gratis', pro: 'Pro' },
       menu: 'Menú',
     },
     footer: {
@@ -266,6 +267,13 @@ const es = {
       lead: 'Guarda esta página en marcadores o copia el enlace:',
       copy: 'Copiar',
       copied: 'Copiado',
+    },
+    hint: {
+      text: 'Cada día llegan ofertas nuevas.',
+      keyboard: 'Guarda esta página en marcadores para volver:',
+      phone: 'Guarda esta página para volver.',
+      share: 'Guardar en el móvil',
+      close: 'Cerrar',
     },
     board: {
       label: 'Panel de ofertas',

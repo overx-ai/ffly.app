@@ -18,7 +18,7 @@ import { DEFAULT_LANG, LANGS, X_DEFAULT, localeOf, type Lang } from './i18n/loca
 export const SITE_PAGES = [
   { slug: '',        lastmod: '2026-11-23' },
   { slug: 'support', lastmod: '2026-11-05' },
-  { slug: 'privacy', lastmod: '2026-11-23' },
+  { slug: 'privacy', lastmod: '2026-11-26' },
   { slug: 'terms',   lastmod: '2026-10-15' },
   { slug: 'search',  lastmod: '2026-10-16' },
   { slug: 'guides',  lastmod: '2026-10-05' },

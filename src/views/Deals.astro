@@ -101,6 +101,14 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
         <button type="button" id="deal-copy">{d.keep.copy}</button>
         <span id="deal-copied" role="status"></span>
       </div>
+      <div class="deal-hint" id="deal-hint" role="status" hidden>
+        <svg class="mark" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z" /></svg>
+        <p>{d.hint.text} <span class="hint-key">{d.hint.keyboard} <kbd id="deal-hint-kbd">{DEALS.bookmarkKeys.other}</kbd></span><span class="hint-phone" hidden>{d.hint.phone}</span></p>
+        <button type="button" class="hint-share" id="deal-hint-share" hidden>{d.hint.share}</button>
+        <button type="button" class="hint-x" id="deal-hint-close" aria-label={d.hint.close}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
     </section>
 
     <section class="container">

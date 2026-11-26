@@ -17,6 +17,7 @@ const da = {
       howItWorks: 'Sådan virker det',
       signIn: 'Log ind',
       account: 'Konto',
+      plan: { free: 'Gratis', pro: 'Pro' },
       menu: 'Menu',
     },
     footer: {
@@ -256,6 +257,13 @@ const da = {
       lead: 'Sæt et bogmærke, eller gem linket:',
       copy: 'Kopiér',
       copied: 'Kopieret',
+    },
+    hint: {
+      text: 'Der kommer nye tilbud hver dag.',
+      keyboard: 'Sæt et bogmærke, så du kan kigge forbi igen:',
+      phone: 'Gem siden, så du kan kigge forbi igen.',
+      share: 'Gem på telefonen',
+      close: 'Luk',
     },
     board: {
       label: 'Tilbudstavle',

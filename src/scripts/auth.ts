@@ -2,6 +2,7 @@ import { APPLE_JS, AUTH, GOOGLE_JS, SIGN_IN_PROVIDERS } from '../app';
 import { AuthState, type Change, type Hint, type Provider } from './auth-state';
 import { byId } from './dom';
 import { loadScript } from './load-script';
+import { renderNav } from './nav-account';
 
 // The sign-in row and sheet of the web search (spec 014), on the page only while SIGN_IN is on.
 
@@ -57,10 +58,6 @@ export function setupAccount(text: AccountText, onChange: (change: Change) => vo
   const signInButton = byId('sign-in');
   const signOutButton = byId<HTMLButtonElement>('sign-out');
   const providers = sheet.querySelector<HTMLElement>('.providers')!;
-  const navLink = document.querySelector<HTMLAnchorElement>('.nav-sign-in');
-  const navLabel = navLink?.querySelector('span');
-  const navSignedOut = { href: navLink?.getAttribute('href') ?? '', label: navLabel?.textContent ?? '' };
-  const navSignedIn = { href: `#${status.id}`, label: navLink?.dataset.accountLabel ?? '' };
 
   const auth = new AuthState({
     fetch: (url, init) => fetch(url, init),
@@ -169,19 +166,11 @@ export function setupAccount(text: AccountText, onChange: (change: Change) => vo
     return expired ? text.signedOut : '';
   };
 
-  const renderNavLink = () => {
-    if (!navLink || !navLabel) return;
-    const state = auth.signedIn ? navSignedIn : navSignedOut;
-    navLink.setAttribute('href', state.href);
-    navLabel.textContent = state.label;
-    navLink.toggleAttribute('data-signed-in', auth.signedIn);
-  };
-
   const render = (pro: boolean, expired = false) => {
     status.textContent = statusLine(pro, expired);
     signInButton.hidden = auth.signedIn;
     signOutButton.hidden = !auth.signedIn;
-    renderNavLink();
+    renderNav(auth.signedIn, pro ? 'pro' : 'free', `#${status.id}`);
   };
 
   // A link from another page (the header's, which runs no script there) asks for the sheet with the fragment. It is

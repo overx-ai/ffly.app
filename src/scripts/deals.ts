@@ -9,19 +9,23 @@ import {
   apiTrip,
   barWidth,
   boardOf,
+  bookmarkHint,
   foundAgo,
+  hintSettled,
   nightsOf,
   parseState,
   planLink,
   readOrigins,
   safeBookUrl,
   serialise,
+  settleHint,
   writeOrigins,
   type DealsState,
   type Trip,
 } from './deals-state';
 import { byId, clone, part } from './dom';
-import { DEAL_TIERS, getDeals, setCaller, type Deal, type DealTier, type Place } from './ffly-api';
+import { DEAL_TIERS, getDeals, getMeta, proCaller, setCaller, type Deal, type DealTier, type Place } from './ffly-api';
+import { renderNav } from './nav-account';
 import { placeNotice, placeOption } from './place-option';
 import { addPlace, cityOf, countryNamer, placeName, removePlace } from './places';
 import { PlacesStore } from './places-store';
@@ -75,7 +79,10 @@ const storage = (): Storage | undefined => {
   }
 };
 
-let state: DealsState = parseState(new URLSearchParams(location.search), pathCity, readOrigins(storage()));
+// Read before this visit's first load stores its own cities.
+const savedOrigins = readOrigins(storage());
+const returning = !document.referrer && savedOrigins.length > 0;
+let state: DealsState = parseState(new URLSearchParams(location.search), pathCity, savedOrigins);
 let places: Place[] = [];
 let request = 0;
 const placeholders = [...el.rows.children];
@@ -140,6 +147,7 @@ function dealRow(deal: Deal, now: number): HTMLElement {
 }
 
 const bookmark = () => serialise(state, prefix, pathCity);
+const bookmarkUrl = () => `${location.origin}${bookmark()}`;
 
 function showMessage(message: string | undefined, retry = false) {
   el.state.hidden = message === undefined;
@@ -244,7 +252,8 @@ el.retry.addEventListener('click', () => {
 });
 
 el.copy.addEventListener('click', async () => {
-  const url = `${location.origin}${bookmark()}`;
+  closeHint('copy');
+  const url = bookmarkUrl();
   el.copied.textContent = '';
   try {
     await navigator.clipboard.writeText(url);
@@ -327,13 +336,71 @@ el.combo.addEventListener('focusout', (event) => {
   if (!el.input.value && !el.combo.contains(next) && !el.combo.querySelector('.sheet-open')) hideCombo();
 });
 
+const hint = {
+  box: byId('deal-hint'),
+  share: byId<HTMLButtonElement>('deal-hint-share'),
+};
+
+function closeHint(kind: string) {
+  settleHint(storage());
+  if (hint.box.hidden) return;
+  hint.box.hidden = true;
+  track(EVENTS.bookmark, { placement: 'deals', kind });
+}
+
+function showHint(pro: boolean) {
+  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+  if (!bookmarkHint({ settled: hintSettled(storage()), standalone, returning, pro })) return;
+  // A phone has no shortcut to teach: its share sheet holds Add Bookmark and Add to Home Screen.
+  const phone = matchMedia('(pointer: coarse)').matches;
+  part(hint.box, '.hint-key').hidden = phone;
+  part(hint.box, '.hint-phone').hidden = !phone;
+  hint.share.hidden = !(phone && 'share' in navigator);
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) byId('deal-hint-kbd').textContent = DEALS.bookmarkKeys.mac;
+  hint.box.hidden = false;
+  track(EVENTS.bookmark, { placement: 'deals', kind: 'shown' });
+}
+
+hint.share.addEventListener('click', () => {
+  navigator.share({ title: document.title, url: bookmarkUrl() }).then(
+    () => closeHint('share'),
+    () => undefined,
+  );
+});
+byId('deal-hint-close').addEventListener('click', () => closeHint('closed'));
+// The browser still makes the bookmark: the key press is only watched. Chrome's autofill sends keydowns with no key.
+document.addEventListener('keydown', (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key?.toLowerCase() === 'd') closeHint('shortcut');
+});
+
 // A signed-in Pro account sees every deal as it is found; a signed-out visitor sends no header at all.
 let resumed = false;
 const auth =
   CONTRACT_1_12 && SIGN_IN
-    ? new AuthState({ fetch: (url, init) => fetch(url, init), hint: storedHint, onChange: () => resumed && void load() })
+    ? new AuthState({
+        fetch: (url, init) => fetch(url, init),
+        hint: storedHint,
+        onChange: () => {
+          if (!resumed) return;
+          void load();
+          void showAccount();
+        },
+      })
     : undefined;
 setCaller(auth);
+
+// The header shows the session the search page started, with its plan; Pro is never asked to bookmark.
+async function showAccount(): Promise<boolean> {
+  if (!auth) return false;
+  document.querySelector<HTMLElement>('.pro-sign-in')?.toggleAttribute('hidden', auth.signedIn);
+  if (!auth.signedIn) {
+    renderNav(false);
+    return false;
+  }
+  const pro = proCaller(await getMeta().catch(() => undefined), CONTRACT_1_12);
+  renderNav(auth.signedIn, pro ? 'pro' : 'free');
+  return pro;
+}
 
 renderOrigins();
 renderControls();
@@ -341,5 +408,6 @@ void (auth?.resume() ?? Promise.resolve())
   .catch(() => undefined)
   .then(() => {
     resumed = true;
+    void showAccount().then(showHint);
     return load();
   });
