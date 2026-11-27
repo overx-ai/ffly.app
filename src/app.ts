@@ -39,7 +39,7 @@ export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 export const APP_STORE_PROVIDER_TOKEN = '';
 const CAMPAIGN = /^[A-Za-z0-9-]{1,40}$/;
 
-// /go/<code> (src/pages/go/[ct].ts): one code per video, e.g. kak-ru-E31, counted in App Store Connect → Campaigns.
+// /go/<code> (src/pages/go/[ct].ts): one code per video, e.g. ex-ru-E31, counted in App Store Connect → Campaigns.
 export function campaignUrl(ct: string, pt: string = APP_STORE_PROVIDER_TOKEN): string {
   return pt && CAMPAIGN.test(ct) ? `${APP_STORE_URL}?pt=${pt}&ct=${ct}&mt=8` : APP_STORE_URL;
 }
