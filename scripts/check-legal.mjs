@@ -547,7 +547,8 @@ cspAgrees(GA_CSP, gaOn, 'GA_MEASUREMENT_ID');
 for (const [provider, hosts] of Object.entries(PROVIDER_CSP)) {
   cspAgrees(hosts, providers.includes(provider), `the ${provider} sign-in (AUTH with CONTRACT_1_12)`);
 }
-// Hybrid output (spec 014): every page is prerendered; the function serves the sign-in routes and Astro's inert /_image.
+// Hybrid output (spec 014): every page is prerendered; the function serves the sign-in routes, the campaign redirect
+// /go/<code> (in-video app ads, founder 2026-11-27) and Astro's inert /_image.
 let vercelConfig = { routes: [] };
 try {
   vercelConfig = JSON.parse(readFileSync(new URL('config.json', VERCEL_OUTPUT), 'utf8'));
@@ -555,7 +556,7 @@ try {
   check(false, `.vercel/output/config.json: ${error.message}`);
 }
 const functionSources = functionRoutes(vercelConfig).map((route) => route.src);
-const SERVER_PATHS = ['/api/auth/apple', '/api/auth/google', '/api/auth/token', '/api/auth/session', '/_image'];
+const SERVER_PATHS = ['/api/auth/apple', '/api/auth/google', '/api/auth/token', '/api/auth/session', '/go/kak-ru-E31', '/_image'];
 check(
   functionSources.length === SERVER_PATHS.length && SERVER_PATHS.every((path) => functionSources.some((src) => new RegExp(src).test(path))),
   `Build: the function must serve exactly ${SERVER_PATHS.join(', ')}, found ${functionSources.join(', ')}`,

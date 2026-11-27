@@ -8,7 +8,8 @@ Those repos are the source of truth for copy, colours and claims.
 
 ## Tech Stack
 - Astro 4, `output: 'hybrid'` with `@astrojs/vercel/serverless`, `trailingSlash: 'never'`. **Two dependencies: `astro` and
-  the adapter**, plus `vitest` (dev only) for `tests/`. Every page stays prerendered; only `src/pages/api/auth/*`
+  the adapter**, plus `vitest` (dev only) for `tests/`. Every page stays prerendered; only `src/pages/api/auth/*` and the campaign
+  redirect `src/pages/go/[ct].ts` (`/go/<code>` → App Store with `pt`/`ct`, `campaignUrl` in `src/app.ts`; one code per video)
   (`prerender = false`) run, as one Vercel function, beside Astro's `/_image`, pointed at a 404 stub
   (`src/server/no-image.ts`; the site has no `astro:assets` images). The build writes `.vercel/output/` (`static/` is what
   `check-legal` reads, `config.json` the routes it checks); `npm run preview` is `scripts/preview.mjs`, because
