@@ -120,7 +120,7 @@ You can try it free, in the iPhone app or with the [web search](/search).
 
 If you read German, French, Spanish or Italian, the order question has its own guides there: [günstigste Reihenfolge der Städte](/de/guides/guenstigste-reihenfolge-staedte), [dans quel ordre visiter plusieurs villes](/fr/guides/ordre-visiter-plusieurs-villes-moins-cher), [en qué orden visitar varias ciudades](/es/guides/orden-visitar-varias-ciudades-mas-barato) and [in che ordine visitare più città](/it/guides/in-che-ordine-visitare-piu-citta).
 
-In German, the open jaw built from budget one-ways is covered in [Gabelflug in Europa mit Billigfliegern](/de/guides/gabelflug-europa-billigflieger). Spanish and French readers have guides to building the whole trip from one-ways: [vuelos multidestino baratos por Europa](/es/guides/vuelos-multidestino-baratos-europa) and [vol multi-destinations pas cher, la méthode low cost](/fr/guides/vol-multi-destinations-pas-cher).
+In German, the open jaw built from budget one-ways is covered in [Gabelflug in Europa mit Billigfliegern](/de/guides/gabelflug-europa-billigflieger). Spanish, French and German readers have guides to building the whole trip from one-ways: [vuelos multidestino baratos por Europa](/es/guides/vuelos-multidestino-baratos-europa), [vol multi-destinations pas cher, la méthode low cost](/fr/guides/vol-multi-destinations-pas-cher) and [Multi-Stopp-Flug mit Billigfliegern günstig buchen](/de/guides/multi-stopp-flug-billigflieger).
 
 ## FAQ
 

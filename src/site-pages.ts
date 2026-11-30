@@ -44,6 +44,7 @@ export const SITE_PAGES = [
   { slug: 'guides/flexible-dates-multi-city-flights', lastmod: '2026-11-09' },
   { slug: 'de/guides/guenstigste-reihenfolge-staedte', lastmod: '2026-10-24' },
   { slug: 'de/guides/gabelflug-europa-billigflieger', lastmod: '2026-10-26' },
+  { slug: 'de/guides/multi-stopp-flug-billigflieger', lastmod: '2026-11-30' },
   { slug: 'fr/guides/ordre-visiter-plusieurs-villes-moins-cher', lastmod: '2026-11-16' },
   { slug: 'fr/guides/vol-multi-destinations-pas-cher', lastmod: '2026-11-16' },
   { slug: 'es/guides/orden-visitar-varias-ciudades-mas-barato', lastmod: '2026-11-02' },

@@ -85,7 +85,7 @@ Ryanair, Wizz Air, Volotea und Co. verkaufen jede Strecke für sich, in eine Ric
 
 Bei Billigfliegern ist das dieselbe Sache. Zwei Einzelflüge, die in verschiedenen Städten enden und starten, sind ein Gabelflug. Auch Ryanairs MultiCity-Buchung ist laut dem Ratgeber von Irish Travel Addict im Grunde zwei getrennte Einzelflüge ohne Rabatt.
 
-Anders sieht es aus, wenn du von außerhalb Europas kommst. Für den Langstreckenflug lohnt es sich, einen Gabelflug als ein Ticket bei einer Airline mit zwei Einzelflügen zu vergleichen. Innerhalb Europas baust du die Strecken dazwischen dann aus Billigflügen.
+Anders sieht es aus, wenn du von außerhalb Europas kommst. Für den Langstreckenflug lohnt es sich, einen Gabelflug als ein Ticket bei einer Airline mit zwei Einzelflügen zu vergleichen. Innerhalb Europas baust du die Strecken dazwischen dann aus Billigflügen. Wie du eine Reise durch mehrere Städte so buchst, steht im Ratgeber [Multi-Stopp-Flug mit Billigfliegern günstig buchen](/de/guides/multi-stopp-flug-billigflieger).
 
 ## So baust du einen Gabelflug aus Einzelflügen
 

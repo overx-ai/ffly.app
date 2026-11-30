@@ -121,7 +121,7 @@ Bei Billigfliegern meistens ja. Jede Strecke hat ihren eigenen Preis, und jede R
 Mit festem Start und Ziel ist es die Fakultät der Zahl der Städte: 24 bei vier Städten, 120 bei fünf und 720 bei sechs. Für jede Reihenfolge kommen noch die möglichen Daten dazu.
 
 ### Ist ein Multi-Stopp-Ticket günstiger als Einzelflüge?
-Bei klassischen Airlines auf der Langstrecke manchmal. Innerhalb Europas mit Billigfliegern buchst du fast immer einzelne Flüge, und dann entscheiden vor allem Reihenfolge und Daten über den Preis.
+Bei klassischen Airlines auf der Langstrecke manchmal. Innerhalb Europas mit Billigfliegern buchst du fast immer einzelne Flüge, und dann entscheiden vor allem Reihenfolge und Daten über den Preis. Wie du so eine Reise buchst, steht im Ratgeber [Multi-Stopp-Flug mit Billigfliegern günstig buchen](/de/guides/multi-stopp-flug-billigflieger).
 
 ### Lohnt sich ein Gabelflug innerhalb Europas?
 Mit Billigfliegern oft, wenn deine Pläne es erlauben. Das Ticket kostet keinen Aufschlag dafür, in einer anderen Stadt zu enden, und die günstigste letzte Strecke führt nicht unbedingt zurück zum Start. Wie du ihn aus Einzelflügen baust, steht im Ratgeber [Gabelflug in Europa mit Billigfliegern](/de/guides/gabelflug-europa-billigflieger).
