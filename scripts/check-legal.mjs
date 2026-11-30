@@ -556,7 +556,7 @@ try {
   check(false, `.vercel/output/config.json: ${error.message}`);
 }
 const functionSources = functionRoutes(vercelConfig).map((route) => route.src);
-const SERVER_PATHS = ['/api/auth/apple', '/api/auth/google', '/api/auth/token', '/api/auth/session', '/go/ex-ru-E31', '/_image'];
+const SERVER_PATHS = ['/api/auth/apple', '/api/auth/google', '/api/auth/token', '/api/auth/session', '/go/ex-ru-E31', '/t', '/_image'];
 check(
   functionSources.length === SERVER_PATHS.length && SERVER_PATHS.every((path) => functionSources.some((src) => new RegExp(src).test(path))),
   `Build: the function must serve exactly ${SERVER_PATHS.join(', ')}, found ${functionSources.join(', ')}`,
