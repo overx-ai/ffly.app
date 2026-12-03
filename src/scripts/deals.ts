@@ -447,10 +447,12 @@ async function showHistory() {
   const asked = ++historyAsked;
   const [dest] = await Promise.all([sample, placesReady]);
   const route = dest && pathCity ? { origin: pathCity, dest } : undefined;
-  const answer = route ? await card.show(chartRoute(route), routeNames(route), !pro) : undefined;
+  // Decided on the answer itself: card.show() also yields nothing when a range pick or a row link supersedes it.
+  const answer = route ? await historyOf(chartRoute(route), HISTORY.defaultRange) : undefined;
   if (asked !== historyAsked) return;
-  if (!answer) card.hide();
-  shown = route && answer ? { route, answer } : undefined;
+  shown = route && isOpen(answer) ? { route, answer } : undefined;
+  if (shown) void card.show(chartRoute(shown.route), routeNames(shown.route), !pro);
+  else card.hide();
   showPro(lockedCount);
   decorateRows();
 }
@@ -471,9 +473,10 @@ const sparks =
 
 async function ownSpark(row: HTMLElement) {
   const answer = await historyOf(chartRoute(routeOf(row)), HISTORY.spark.range);
-  const cell = part(row, 'td.c7');
-  if (!row.isConnected || !cell) return;
-  if (!isOpen(answer) || !drawSpark(part(cell, '.spark'), answer)) cell.replaceChildren();
+  // The row may have been redecorated meanwhile (signed out): never draw into a locked shape.
+  const spark = row.isConnected ? row.querySelector('td.c7 .spark:not(.locked)') : null;
+  if (!spark) return;
+  if (!isOpen(answer) || !drawSpark(spark, answer)) spark.closest('td')!.replaceChildren();
 }
 
 function decorateRows() {

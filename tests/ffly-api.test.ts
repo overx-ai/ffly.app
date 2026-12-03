@@ -392,6 +392,15 @@ describe('the caller (spec 014)', () => {
     await lookupShared(buildRequest(trip, 'id-1'));
     expect(headersOf(fetch, 0)).toEqual({});
   });
+
+  it('asks a route history with the account, but never the public sample', async () => {
+    const fetch = replies(404, 404);
+    setCaller(caller(['t1']));
+    await getRouteHistory({ origin: 'WAR', dest: 'BCN', trip: 'one_way', range: '3m' });
+    await getRouteSample('WAR');
+    expect(headersOf(fetch, 0)).toEqual({ Authorization: 'Bearer t1' });
+    expect(headersOf(fetch, 1)).toEqual({});
+  });
 });
 
 describe('price history (1.24.0)', () => {

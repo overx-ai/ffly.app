@@ -162,7 +162,7 @@ export class HistoryCard {
 
   private versus(history: RouteHistory, key: AverageKey): string | undefined {
     const average = averageOf(history, key);
-    if (average === null || history.current_eur === null) return undefined;
+    if (!average || history.current_eur === null) return undefined;
     const { relation, pct } = compare(history.current_eur, average);
     return fill(this.text.vs[relation], { pct: this.percent.format(pct / 100), ...this.names(key) });
   }
@@ -212,6 +212,7 @@ export class HistoryCard {
     const range = this.range;
     const H = W < HISTORY.compactBelow ? HISTORY.height.compact : HISTORY.height.wide;
     const line = chartLine(history, range);
+    if (!line.length) return;
     const end = Math.max(Date.now(), line.at(-1)!.t);
     const start = end - HISTORY.days[range] * DAY_MS;
     const points = line.filter(({ t }) => t >= start);
@@ -272,8 +273,11 @@ export class HistoryCard {
       for (const node of [cross, dot]) node.setAttribute('visibility', visible ? 'visible' : 'hidden');
       tip.hidden = !visible;
     };
+    // clientX against the SVG's own box: offsetX is relative to whichever child is under the pointer in some browsers.
     chart.addEventListener('pointermove', (event) => {
-      const point = nearest(points, start + (event.offsetX / plot) * (end - start));
+      const frame = chart.getBoundingClientRect();
+      const top = frame.top - box.getBoundingClientRect().top;
+      const point = nearest(points, start + ((event.clientX - frame.left) / plot) * (end - start));
       const x = X(point.t);
       const y = Y(point.v);
       for (const name of ['x1', 'x2']) cross.setAttribute(name, f(x));
@@ -282,7 +286,7 @@ export class HistoryCard {
       hover(true);
       tip.textContent = `${label.format(point.t)} · ${this.money.format(point.v)}`;
       tip.style.left = `${Math.min(Math.max(x, 70), W - 70)}px`;
-      tip.style.top = `${y + chart.getBoundingClientRect().top - box.getBoundingClientRect().top}px`;
+      tip.style.top = `${y + top}px`;
     });
     chart.addEventListener('pointerleave', () => hover(false));
   }
