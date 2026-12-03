@@ -12,6 +12,8 @@ import {
   getDeals,
   getMeta,
   getPlaces,
+  getRouteHistory,
+  getRouteSample,
   getSearch,
   lookupShared,
   searchedAt,
@@ -389,5 +391,37 @@ describe('the caller (spec 014)', () => {
     setCaller(caller(['t1']));
     await lookupShared(buildRequest(trip, 'id-1'));
     expect(headersOf(fetch, 0)).toEqual({});
+  });
+});
+
+describe('price history (1.24.0)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const reply = (status: number, body: unknown) => {
+    const fetch = vi.fn(async (_url: string, _init?: RequestInit) => new Response(JSON.stringify(body), { status }));
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+  };
+  const query = { origin: 'WAR', dest: 'ROM', trip: 'one_way', range: '1y' } as const;
+
+  it('asks anonymously with no header, so the GET stays simple', async () => {
+    const fetch = reply(200, { origin: 'WAR', dest: 'ROM', current_eur: 44, points: [], averages: null, locked: false });
+    expect(await getRouteHistory(query)).toMatchObject({ current_eur: 44 });
+    expect(await getRouteSample('WAR')).toBe('ROM');
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      `${FFLY_API_BASE}/routes/WAR/ROM/history?trip=one_way&range=1y`,
+      `${FFLY_API_BASE}/routes/WAR/sample`,
+    ]);
+    for (const [, init] of fetch.mock.calls) expect([...new Headers(init?.headers).keys()]).toEqual([]);
+  });
+
+  it('treats no history, an outage or another shape as nothing to show', async () => {
+    reply(404, { detail: 'No history for this route yet' });
+    expect(await getRouteSample('WAR')).toBeUndefined();
+    expect(await getRouteHistory(query)).toBeUndefined();
+    reply(503, { detail: 'Fare history unavailable' });
+    expect(await getRouteHistory(query)).toBeUndefined();
+    reply(200, { locked: false, points: [{ at: '2026-12-03', low_eur: '44' }], current_eur: 44, averages: null });
+    expect(await getRouteHistory(query)).toBeUndefined();
   });
 });

@@ -1,0 +1,11 @@
+{
+  "origin": "WAR",
+  "dest": "BCN",
+  "trip": "one_way",
+  "month": null,
+  "as_of": "2026-12-03",
+  "current_eur": null,
+  "points": [],
+  "averages": null,
+  "locked": true
+}

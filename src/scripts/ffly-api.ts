@@ -1,4 +1,4 @@
-import { FFLY_API_BASE, FLIGHT_HOURS, WEB_SEARCH } from '../app';
+import { FFLY_API_BASE, FLIGHT_HOURS, HISTORY, WEB_SEARCH } from '../app';
 
 // Wire shapes of ffly API contract 1.3.0 (1B-bots apps/ffly-api/contract/openapi.json, spec 533), plus the
 // shared-search lookup of 1.5.0 (spec 535), the localized places of 1.7.0 and their country of 1.8.0, only the fields this page reads. The web channel gets routes 1-3 in
@@ -456,5 +456,77 @@ export async function getDeals(query: DealsQuery): Promise<DealsOutcome> {
     return isDealsView(body) ? { kind: 'ok', view: body } : { kind: 'error' };
   } catch {
     return { kind: 'error' };
+  }
+}
+
+// ffly API 1.24.0 (1B-bots spec 663): a route's lowest fare over time. Anyone gets each origin's sample route of the
+// UTC day; every other route is `locked` with no data, unless the caller is a signed-in Pro account (Authorization).
+export type HistoryRange = (typeof HISTORY.ranges)[number];
+export type AverageKey = (typeof HISTORY.headline)[number];
+
+export interface HistoryPoint {
+  at: string;
+  low_eur: number;
+}
+
+export type HistoryAverages = Record<AverageKey, number | null>;
+
+export interface RouteHistory {
+  origin: string;
+  dest: string;
+  trip: TripKind;
+  month: string | null;
+  as_of: string;
+  current_eur: number | null;
+  points: HistoryPoint[];
+  averages: HistoryAverages | null;
+  locked: boolean;
+}
+
+export interface HistoryQuery {
+  origin: string;
+  dest: string;
+  trip: TripKind;
+  range: HistoryRange;
+}
+
+const orNull = (value: unknown) => value === null || typeof value === 'number';
+
+const isRouteHistory = (body: unknown): body is RouteHistory => {
+  const view = body as Partial<RouteHistory> | null;
+  if (typeof view?.locked !== 'boolean' || !Array.isArray(view.points) || !orNull(view.current_eur)) return false;
+  const averages = view.averages;
+  if (averages !== null && (typeof averages !== 'object' || !HISTORY.headline.every((key) => orNull(averages?.[key])))) return false;
+  return view.points.every((point) => typeof point?.at === 'string' && typeof point.low_eur === 'number');
+};
+
+const routePath = (...codes: string[]) => `${FFLY_API_BASE}/routes/${codes.map(encodeURIComponent).join('/')}`;
+
+// Public and the same for everyone all day, so it never carries the account. Any failure (404: no route with history
+// yet, 503, network) is no sample, and the page shows no chart.
+export async function getRouteSample(origin: string): Promise<string | undefined> {
+  try {
+    const res = await fetch(`${routePath(origin)}/sample`, { signal: timeout() });
+    if (!res.ok) return undefined;
+    const body = (await res.json()) as { dest?: unknown } | null;
+    return typeof body?.dest === 'string' ? body.dest : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+// undefined for anything but a well-formed answer (404 no history, 422, 503, network): the caller then shows nothing.
+export async function getRouteHistory(query: HistoryQuery): Promise<RouteHistory | undefined> {
+  const pairs: [string, string][] = [
+    ['trip', query.trip],
+    ['range', query.range],
+  ];
+  try {
+    const res = await send(`${routePath(query.origin, query.dest)}/history?${commaQuery(pairs)}`);
+    if (!res.ok) return undefined;
+    const body: unknown = await res.json();
+    return isRouteHistory(body) ? body : undefined;
+  } catch {
+    return undefined;
   }
 }

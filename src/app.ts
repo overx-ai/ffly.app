@@ -200,6 +200,24 @@ export const DEALS = {
   placeholderRows: 4,
 } as const;
 
+// Price history (ffly API 1.24.0, spec 021). `everyCheck` ranges draw each check, the others each day's lowest; the
+// headline compares today with the first average in `headline` that has data. Sizes are the chart's own pixels.
+export const HISTORY = {
+  ranges: ['1m', '3m', '1y'],
+  defaultRange: '3m',
+  days: { '1m': 30, '3m': 90, '1y': 365 },
+  everyCheck: ['1m'],
+  average: { '1m': 'm1', '3m': 'm3', '1y': 'y1' },
+  headline: ['m3', 'm1', 'y1'],
+  currency: 'EUR',
+  height: { wide: 220, compact: 170 },
+  compactBelow: 500,
+  steps: [5, 10, 20, 25, 50, 100, 200, 250, 500],
+  maxGridSteps: 4,
+  spark: { width: 88, height: 26, days: 30, range: '1m' },
+  sparkMargin: '200px',
+} as const;
+
 // App screenshots on /how-it-works: public/img/app/{lang}/{scene}-{width}.{avif,webp}, English standing in for a
 // language without its own. The phone's own pixels set the frame's aspect ratio.
 export const APP_SHOTS = {

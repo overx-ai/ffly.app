@@ -1,0 +1,114 @@
+import { HISTORY } from '../app';
+import type { AverageKey, HistoryRange, RouteHistory } from './ffly-api';
+
+// The price-history chart's numbers, DOM-free (src/scripts/history-chart.ts draws them).
+
+export interface ChartPoint {
+  t: number;
+  v: number;
+}
+
+const DAY_MS = 86_400_000;
+
+// A locked answer carries no data, and an open one without points has nothing to draw.
+export const isOpen = (history: RouteHistory | undefined): history is RouteHistory => !!history && !history.locked && history.points.length > 0;
+const dayOf = (t: number) => Math.floor(t / DAY_MS);
+
+export const everyCheck = (range: HistoryRange) => (HISTORY.everyCheck as readonly string[]).includes(range);
+
+// Each day's lowest check, drawn at noon, except today: its point is the latest check, so the line ends on today's fare.
+export function dailyLows(points: readonly ChartPoint[]): ChartPoint[] {
+  const days = new Map<number, number>();
+  for (const { t, v } of points) days.set(dayOf(t), Math.min(days.get(dayOf(t)) ?? Infinity, v));
+  const lows = [...days].map(([day, v]) => ({ t: day * DAY_MS + DAY_MS / 2, v }));
+  const last = points.at(-1);
+  if (last && lows.length) lows[lows.length - 1] = { t: Math.min(lows.at(-1)!.t, last.t), v: last.v };
+  return lows;
+}
+
+// The answer's points in time order; today's fare, when the answer has one, is the line's last value.
+export function chartLine(history: Pick<RouteHistory, 'points' | 'current_eur'>, range: HistoryRange): ChartPoint[] {
+  const points = history.points
+    .map(({ at, low_eur }) => ({ t: Date.parse(at), v: low_eur }))
+    .filter(({ t, v }) => Number.isFinite(t) && Number.isFinite(v))
+    .sort((a, b) => a.t - b.t);
+  const line = everyCheck(range) ? points : dailyLows(points);
+  if (history.current_eur !== null && line.length) line[line.length - 1] = { ...line.at(-1)!, v: history.current_eur };
+  return line;
+}
+
+export const averageOf = (history: Pick<RouteHistory, 'averages'>, key: AverageKey) => history.averages?.[key] ?? null;
+export const rangeAverage = (history: Pick<RouteHistory, 'averages'>, range: HistoryRange) => averageOf(history, HISTORY.average[range]);
+
+export const headlineKey = (history: Pick<RouteHistory, 'averages'>): AverageKey | undefined =>
+  HISTORY.headline.find((key) => averageOf(history, key) !== null);
+
+export type Relation = 'below' | 'above' | 'same';
+
+export function compare(now: number, average: number): { relation: Relation; pct: number } {
+  const pct = Math.round((Math.abs(average - now) / average) * 100);
+  if (pct === 0) return { relation: 'same', pct };
+  return { relation: now < average ? 'below' : 'above', pct };
+}
+
+// Gridlines on round fares: the smallest step that spans the line, padded an eighth of a step, in at most maxGridSteps.
+export function fareScale(values: readonly number[]): { lo: number; hi: number; step: number } {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const bounds = (step: number) => ({
+    lo: Math.max(0, Math.floor((min - step / 8) / step) * step),
+    hi: Math.ceil((max + step / 8) / step) * step,
+  });
+  const fits = (step: number) => {
+    const { lo, hi } = bounds(step);
+    return (hi - lo) / step <= HISTORY.maxGridSteps;
+  };
+  const step = HISTORY.steps.find(fits) ?? HISTORY.steps.at(-1)!;
+  return { ...bounds(step), step };
+}
+
+// Weekly ticks over a month, the first of each month over 3 months and every other month over a year.
+export function timeTicks(range: HistoryRange, start: number, end: number): number[] {
+  if (range === '1m') return Array.from({ length: 5 }, (_, i) => end - (28 - i * 7) * DAY_MS);
+  const every = range === '3m' ? 1 : 2;
+  const first = new Date(start);
+  const ticks: number[] = [];
+  for (let m = 1; ; m += every) {
+    const t = Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + m, 1);
+    if (t > end) return ticks;
+    ticks.push(t);
+  }
+}
+
+export function nearest(points: readonly ChartPoint[], t: number): ChartPoint {
+  return points.reduce((best, point) => (Math.abs(point.t - t) < Math.abs(best.t - t) ? point : best));
+}
+
+// The board's small line: the last spark.days of daily lows, scaled into its box; undefined with fewer than two.
+export function sparkPath(history: Pick<RouteHistory, 'points' | 'current_eur'>, now: number) {
+  const { width: w, height: h, days } = HISTORY.spark;
+  const line = chartLine(history, '3m').filter(({ t }) => t > now - days * DAY_MS);
+  if (line.length < 2) return undefined;
+  const values = line.map(({ v }) => v);
+  const lo = Math.min(...values);
+  const span = Math.max(...values) - lo || 1;
+  const t0 = line[0].t;
+  const tSpan = line.at(-1)!.t - t0 || 1;
+  const x = (t: number) => 2 + ((t - t0) / tSpan) * (w - 4);
+  const y = (v: number) => h - 3 - ((v - lo) / span) * (h - 6);
+  const d = line.map(({ t, v }, i) => `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  const end = line.at(-1)!;
+  return { d, end: { x: x(end.t), y: y(end.v) } };
+}
+
+export interface HistoryRoute {
+  origin: string;
+  dest: string;
+}
+
+export const sameRoute = (a: HistoryRoute | undefined, b: HistoryRoute) => a?.origin === b.origin && a.dest === b.dest;
+
+// A board row's History cell: Pro sees each route's own line; Free sees the open route's, and a locked shape elsewhere.
+export type HistoryCell = 'open' | 'own' | 'locked';
+export const historyCell = (row: HistoryRoute, open: HistoryRoute | undefined, pro: boolean): HistoryCell =>
+  pro ? 'own' : sameRoute(open, row) ? 'open' : 'locked';

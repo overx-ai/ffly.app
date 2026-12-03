@@ -1,0 +1,189 @@
+{
+  "source": "1B-bots apps/ffly-api/contract/openapi.json 1.24.0 (7cb05e7c3), verbatim",
+  "schemas": {
+    "RouteHistory": {
+      "properties": {
+        "origin": {
+          "type": "string",
+          "title": "Origin"
+        },
+        "dest": {
+          "type": "string",
+          "title": "Dest"
+        },
+        "trip": {
+          "$ref": "#/components/schemas/TripKind"
+        },
+        "month": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Month",
+          "description": "YYYY-MM, the departure month; null is the cheapest departure in the next 180 days"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "title": "As Of",
+          "description": "The day the figures were read (UTC)"
+        },
+        "current_eur": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Eur",
+          "description": "The latest low; null when locked"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/components/schemas/HistoryPoint"
+          },
+          "type": "array",
+          "title": "Points",
+          "description": "Oldest first; empty when locked"
+        },
+        "averages": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HistoryAverages"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null when locked"
+        },
+        "locked": {
+          "type": "boolean",
+          "title": "Locked",
+          "description": "True for a route the caller's tier does not open: it carries no data"
+        }
+      },
+      "type": "object",
+      "required": [
+        "origin",
+        "dest",
+        "trip",
+        "month",
+        "as_of",
+        "current_eur",
+        "points",
+        "averages",
+        "locked"
+      ],
+      "title": "RouteHistory"
+    },
+    "HistoryPoint": {
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "At",
+          "description": "The sample's time (UTC); a daily point is its day's midnight"
+        },
+        "low_eur": {
+          "type": "integer",
+          "title": "Low Eur"
+        }
+      },
+      "type": "object",
+      "required": [
+        "at",
+        "low_eur"
+      ],
+      "title": "HistoryPoint"
+    },
+    "HistoryAverages": {
+      "properties": {
+        "m1": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "M1",
+          "description": "Mean daily low over the last 30 days; null until 7 of them have one"
+        },
+        "m3": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "M3",
+          "description": "Mean daily low over the last 90 days; null until 21 of them have one"
+        },
+        "y1": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Y1",
+          "description": "Mean daily low over the last 365 days; null until 90 of them have one"
+        }
+      },
+      "type": "object",
+      "required": [
+        "m1",
+        "m3",
+        "y1"
+      ],
+      "title": "HistoryAverages"
+    },
+    "RouteSample": {
+      "properties": {
+        "origin": {
+          "type": "string",
+          "title": "Origin"
+        },
+        "dest": {
+          "type": "string",
+          "title": "Dest"
+        }
+      },
+      "type": "object",
+      "required": [
+        "origin",
+        "dest"
+      ],
+      "title": "RouteSample"
+    },
+    "TripKind": {
+      "type": "string",
+      "enum": [
+        "one_way",
+        "round_trip"
+      ],
+      "title": "TripKind"
+    },
+    "HistoryRange": {
+      "type": "string",
+      "enum": [
+        "1m",
+        "3m",
+        "1y"
+      ],
+      "title": "HistoryRange"
+    }
+  }
+}
