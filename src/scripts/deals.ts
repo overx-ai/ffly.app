@@ -431,6 +431,7 @@ let historyAsked = 0;
 
 const chartRoute = (route: HistoryRoute): ChartRoute => ({ origin: route.origin, dest: route.dest, trip: apiTrip(state.trip) });
 const routeNames = (route: HistoryRoute) => ({ from: nameOf(route.origin), to: nameOf(route.dest) });
+const routeOf = (row: HTMLElement): HistoryRoute => ({ origin: row.dataset.origin!, dest: row.dataset.dest! });
 
 // The Pro row shows while deals are held back, and for Free beside the chart, which ffly Pro opens for every route.
 function showPro(locked: number | undefined) {
@@ -474,8 +475,6 @@ async function ownSpark(row: HTMLElement) {
   if (!row.isConnected || !cell) return;
   if (!isOpen(answer) || !drawSpark(part(cell, '.spark'), answer)) cell.replaceChildren();
 }
-
-const routeOf = (row: HTMLElement): HistoryRoute => ({ origin: row.dataset.origin!, dest: row.dataset.dest! });
 
 function decorateRows() {
   sparks?.disconnect();

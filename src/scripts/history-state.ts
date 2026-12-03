@@ -8,7 +8,7 @@ export interface ChartPoint {
   v: number;
 }
 
-const DAY_MS = 86_400_000;
+export const DAY_MS = 86_400_000;
 
 // A locked answer carries no data, and an open one without points has nothing to draw.
 export const isOpen = (history: RouteHistory | undefined): history is RouteHistory => !!history && !history.locked && history.points.length > 0;
@@ -19,7 +19,10 @@ export const everyCheck = (range: HistoryRange) => (HISTORY.everyCheck as readon
 // Each day's lowest check, drawn at noon, except today: its point is the latest check, so the line ends on today's fare.
 export function dailyLows(points: readonly ChartPoint[]): ChartPoint[] {
   const days = new Map<number, number>();
-  for (const { t, v } of points) days.set(dayOf(t), Math.min(days.get(dayOf(t)) ?? Infinity, v));
+  for (const { t, v } of points) {
+    const day = dayOf(t);
+    days.set(day, Math.min(days.get(day) ?? Infinity, v));
+  }
   const lows = [...days].map(([day, v]) => ({ t: day * DAY_MS + DAY_MS / 2, v }));
   const last = points.at(-1);
   if (last && lows.length) lows[lows.length - 1] = { t: Math.min(lows.at(-1)!.t, last.t), v: last.v };

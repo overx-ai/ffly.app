@@ -517,12 +517,12 @@ export async function getRouteSample(origin: string): Promise<string | undefined
 
 // undefined for anything but a well-formed answer (404 no history, 422, 503, network): the caller then shows nothing.
 export async function getRouteHistory(query: HistoryQuery): Promise<RouteHistory | undefined> {
-  const pairs: [string, string][] = [
+  const params = commaQuery([
     ['trip', query.trip],
     ['range', query.range],
-  ];
+  ]);
   try {
-    const res = await send(`${routePath(query.origin, query.dest)}/history?${commaQuery(pairs)}`);
+    const res = await send(`${routePath(query.origin, query.dest)}/history?${params}`);
     if (!res.ok) return undefined;
     const body: unknown = await res.json();
     return isRouteHistory(body) ? body : undefined;

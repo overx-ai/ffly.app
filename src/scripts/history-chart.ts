@@ -4,6 +4,7 @@ import { fill } from '../i18n/text';
 import { part } from './dom';
 import { getRouteHistory, type AverageKey, type HistoryRange, type RouteHistory, type TripKind } from './ffly-api';
 import {
+  DAY_MS,
   averageOf,
   chartLine,
   compare,
@@ -27,7 +28,6 @@ export interface ChartRoute extends HistoryRoute {
   trip: TripKind;
 }
 
-const DAY_MS = 86_400_000;
 const PAD = { top: 16, right: 8, bottom: 24, plot: 6 };
 const RANGE_OF = Object.fromEntries(Object.entries(HISTORY.average).map(([range, key]) => [key, range])) as Record<AverageKey, HistoryRange>;
 const SVG = 'http://www.w3.org/2000/svg';
@@ -203,7 +203,6 @@ export class HistoryCard {
     this.summary = `${fill(t.summary, { route: this.title, span: t.ranges[this.range].span })} ${sentences.map((s) => this.upper(s)).join('. ')}.`;
   }
 
-
   private draw(history: RouteHistory) {
     const box = this.chart;
     const W = box.clientWidth;
@@ -235,18 +234,20 @@ export class HistoryCard {
       if (x >= 14 && x <= W - 14) chart.append(svg('text', { class: 'axis', x: f(x), y: H - 6, 'text-anchor': 'middle' }, ticks.format(t)));
     }
     const d = points.map(({ t, v }, i) => `${i ? 'L' : 'M'}${f(X(t))} ${f(Y(v))}`).join('');
+    const firstX = X(points[0].t);
     const last = points.at(-1)!;
+    const today = { cx: f(X(last.t)), cy: f(Y(last.v)) };
     chart.append(
-      svg('path', { class: 'area', d: `${d}L${f(X(last.t))} ${f(Y(lo))}L${f(X(points[0].t))} ${f(Y(lo))}Z` }),
+      svg('path', { class: 'area', d: `${d}L${today.cx} ${f(Y(lo))}L${f(firstX)} ${f(Y(lo))}Z` }),
       svg('path', { class: 'line', d }),
     );
     if (average !== null) {
       chart.append(svg('line', { class: 'avg', x1: 0, x2: W - PAD.right, y1: f(Y(average)), y2: f(Y(average)) }));
-    } else if (X(points[0].t) > W / 4) {
+    } else if (firstX > W / 4) {
       const note = fill(this.text.since, { date: this.first.format(points[0].t) });
-      chart.append(svg('text', { class: 'empty-note', x: f(X(points[0].t) / 2), y: f((H - PAD.bottom + PAD.top) / 2), 'text-anchor': 'middle' }, note));
+      chart.append(svg('text', { class: 'empty-note', x: f(firstX / 2), y: f((H - PAD.bottom + PAD.top) / 2), 'text-anchor': 'middle' }, note));
     }
-    chart.append(svg('circle', { class: 'ring', cx: f(X(last.t)), cy: f(Y(last.v)), r: 7 }), svg('circle', { class: 'today', cx: f(X(last.t)), cy: f(Y(last.v)), r: 5 }));
+    chart.append(svg('circle', { class: 'ring', ...today, r: 7 }), svg('circle', { class: 'today', ...today, r: 5 }));
 
     const cross = svg('line', { class: 'cross', y1: PAD.top, y2: H - PAD.bottom, visibility: 'hidden' });
     const dot = svg('circle', { class: 'hover-dot', r: 4, visibility: 'hidden' });
@@ -267,6 +268,10 @@ export class HistoryCard {
     box.append(legend, chart, tip);
 
     const label = everyCheck(range) ? this.time : this.day;
+    const hover = (visible: boolean) => {
+      for (const node of [cross, dot]) node.setAttribute('visibility', visible ? 'visible' : 'hidden');
+      tip.hidden = !visible;
+    };
     chart.addEventListener('pointermove', (event) => {
       const point = nearest(points, start + (event.offsetX / plot) * (end - start));
       const x = X(point.t);
@@ -274,17 +279,11 @@ export class HistoryCard {
       for (const name of ['x1', 'x2']) cross.setAttribute(name, f(x));
       dot.setAttribute('cx', f(x));
       dot.setAttribute('cy', f(y));
-      cross.setAttribute('visibility', 'visible');
-      dot.setAttribute('visibility', 'visible');
-      tip.hidden = false;
+      hover(true);
       tip.textContent = `${label.format(point.t)} · ${this.money.format(point.v)}`;
       tip.style.left = `${Math.min(Math.max(x, 70), W - 70)}px`;
       tip.style.top = `${y + chart.getBoundingClientRect().top - box.getBoundingClientRect().top}px`;
     });
-    chart.addEventListener('pointerleave', () => {
-      cross.setAttribute('visibility', 'hidden');
-      dot.setAttribute('visibility', 'hidden');
-      tip.hidden = true;
-    });
+    chart.addEventListener('pointerleave', () => hover(false));
   }
 }

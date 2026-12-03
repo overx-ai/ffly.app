@@ -6,7 +6,7 @@ import PlaceCombo from '../components/PlaceCombo.astro';
 import PlaceTemplates from '../components/PlaceTemplates.astro';
 import PriceHistory from '../components/PriceHistory.astro';
 import StoreCtas from '../components/StoreCtas.astro';
-import { APP, AUTH, DEALS, SIGN_IN, SITE_HOST, type DealCityCode } from '../app';
+import { APP, AUTH, DEALS, HISTORY, SIGN_IN, SITE_HOST, type DealCityCode } from '../app';
 import { cityName } from '../example-city';
 import { localeOf, useLang, type Lang } from '../i18n';
 import { LOCK } from '../icons';
@@ -238,7 +238,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
   </template>
   <PlaceTemplates />
   <template id="history-locked-template">
-    <a class="hist" href="#deal-pro"><span class="spark locked" aria-hidden="true"><svg width="88" height="26" viewBox="0 0 88 26"><path class="sl" d={LOCKED_SPARK} /></svg><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" set:html={LOCK} /></span></span><span>{h.seePro}</span></a>
+    <a class="hist" href="#deal-pro"><span class="spark locked" aria-hidden="true"><svg width={HISTORY.spark.width} height={HISTORY.spark.height} viewBox={`0 0 ${HISTORY.spark.width} ${HISTORY.spark.height}`}><path class="sl" d={LOCKED_SPARK} /></svg><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" set:html={LOCK} /></span></span><span>{h.seePro}</span></a>
   </template>
   <template id="history-open-template">
     <a class="hist" href={`#${HISTORY_ID}`}><span class="spark" aria-hidden="true"></span><span>{h.above}</span></a>
