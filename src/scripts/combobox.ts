@@ -110,6 +110,15 @@ export function matchPlaces(places: readonly Place[], query: string, opts: { exc
     .map((m) => m.place);
 }
 
+// A finger that moved further than this was scrolling the list, not tapping a row.
+const TAP_SLOP_PX = 10;
+
+type Point = Pick<Touch, 'clientX' | 'clientY'>;
+
+export const isTap = (down: Point, up: Point) => Math.hypot(up.clientX - down.clientX, up.clientY - down.clientY) < TAP_SLOP_PX;
+
+const rowOf = (event: Event) => (event.target as Element).closest<HTMLElement>('[data-index]');
+
 export interface ComboOptions<T> {
   input: HTMLInputElement;
   list: HTMLElement;
@@ -154,8 +163,21 @@ export class Combobox<T = Place> {
       const next = event.relatedTarget as Node | null;
       if (next && !this.sheet.contains(next)) this.hideSheet(false);
     });
+    // iOS with the keyboard up can drop the click of a tap (the keyboard closing moves the sheet under the finger),
+    // so a finger picks on lift. Cancelling the touchend cancels that click too, which would otherwise land on
+    // whatever took the row's place: the redrawn list, or the page under a closed sheet.
+    let start: Touch | undefined;
+    o.list.addEventListener('touchstart', (event) => (start = event.touches.length === 1 ? event.touches[0] : undefined), { passive: true });
+    o.list.addEventListener('touchend', (event) => {
+      const end = event.changedTouches[0];
+      const row = rowOf(event);
+      // Not cancelable: the browser already took the touch as a scroll.
+      if (!event.cancelable || !row || start?.identifier !== end.identifier || !isTap(start, end)) return;
+      event.preventDefault();
+      this.pick(Number(row.dataset.index));
+    });
     o.list.addEventListener('click', (event) => {
-      const row = (event.target as Element).closest<HTMLElement>('[data-index]');
+      const row = rowOf(event);
       if (row) this.pick(Number(row.dataset.index));
     });
   }

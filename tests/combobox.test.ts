@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import STATIC from '../public/places.json';
 import { WEB_SEARCH } from '../src/app';
 import type { Place } from '../src/scripts/ffly-api';
-import { comboKey, matchPlaces, resolvePlace } from '../src/scripts/combobox';
+import { comboKey, isTap, matchPlaces, resolvePlace } from '../src/scripts/combobox';
 
 const places = [
   { code: 'WMI', name: 'Warsaw Modlin', top: false },
@@ -228,5 +228,12 @@ describe('resolvePlace', () => {
     expect(resolve('Sant')).toBeUndefined();
     expect(resolve('')).toBeUndefined();
     expect(resolve('zzzzqq')).toBeUndefined();
+  });
+});
+
+describe('isTap', () => {
+  it('picks on a still finger, never on a scroll', () => {
+    expect(isTap({ clientX: 100, clientY: 200 }, { clientX: 104, clientY: 205 })).toBe(true);
+    expect(isTap({ clientX: 100, clientY: 200 }, { clientX: 100, clientY: 240 })).toBe(false);
   });
 });
