@@ -1,4 +1,4 @@
-import { CONTRACT_1_12, DEALS, EVENTS, SIGN_IN, SITE_HOST, WEB_SEARCH } from '../app';
+import { CONTRACT_1_12, DEALS, EVENTS, HISTORY, SIGN_IN, SITE_HOST, WEB_SEARCH } from '../app';
 import type { Dict } from '../i18n';
 import { fill, plural, type Plural } from '../i18n/text';
 import { storedHint } from './auth';
@@ -24,7 +24,9 @@ import {
   type Trip,
 } from './deals-state';
 import { byId, clone, part } from './dom';
-import { DEAL_TIERS, getDeals, getMeta, proCaller, setCaller, type Deal, type DealTier, type Place } from './ffly-api';
+import { DEAL_TIERS, getDeals, getMeta, getRouteSample, proCaller, setCaller, type Deal, type DealTier, type Place, type RouteHistory } from './ffly-api';
+import { HistoryCard, drawSpark, forgetHistory, historyOf, type ChartRoute } from './history-chart';
+import { historyCell, isOpen, type HistoryRoute } from './history-state';
 import { renderNav } from './nav-account';
 import { placeNotice, placeOption } from './place-option';
 import { addPlace, cityOf, countryNamer, placeName, removePlace } from './places';
@@ -42,6 +44,7 @@ type Text = Dict['deals']['script'] & {
   pick: string;
   copied: string;
   allAirports: string;
+  seePro: string;
 };
 
 const board = byId('deals-board');
@@ -67,8 +70,9 @@ const el = {
   state: byId('deal-state'),
   message: byId('deal-message'),
   retry: byId<HTMLButtonElement>('deal-retry'),
-  locked: byId('deal-locked'),
+  locked: byId('deal-pro'),
   more: byId('deal-more'),
+  proHistory: byId('deal-pro-history'),
 };
 
 const storage = (): Storage | undefined => {
@@ -113,6 +117,8 @@ function dateText(deal: Deal) {
 
 function dealRow(deal: Deal, now: number): HTMLElement {
   const row = clone('deal-row-template');
+  row.dataset.origin = deal.origin;
+  row.dataset.dest = deal.dest;
   const place = placeOf(deal.dest);
   part(row, '.dest').textContent = nameOf(deal.dest);
   part(row, '.country').textContent = place ? countryName(place.country) : '';
@@ -158,7 +164,7 @@ function showMessage(message: string | undefined, retry = false) {
 function loading() {
   el.rows.replaceChildren(...placeholders);
   el.rows.setAttribute('aria-busy', 'true');
-  el.locked.hidden = true;
+  showPro(undefined);
   el.count.textContent = '';
   showMessage(undefined);
 }
@@ -170,7 +176,7 @@ async function load() {
   if (!origins.length) {
     el.rows.replaceChildren();
     el.rows.setAttribute('aria-busy', 'false');
-    el.locked.hidden = true;
+    showPro(undefined);
     el.count.textContent = '';
     return showMessage(text.pick);
   }
@@ -185,8 +191,8 @@ async function load() {
   const view = boardOf(outcome.view);
   const now = Date.now();
   el.rows.replaceChildren(...view.deals.map((deal) => dealRow(deal, now)));
-  el.locked.hidden = view.locked === 0;
-  el.more.textContent = plural(LOCALE, text.more, view.locked);
+  showPro(view.locked);
+  decorateRows();
   const total = view.deals.length + view.locked;
   // Free sees only older deals, so its newest would say nothing about how fresh the list is.
   const newest = view.newest === undefined || view.locked > 0 ? '' : ` · ${fill(text.newest, { time: foundAgo(view.newest, now, LOCALE) })}`;
@@ -237,10 +243,12 @@ function renderControls() {
 }
 
 function change(next: Partial<DealsState>) {
+  const tripChanged = next.trip !== undefined && next.trip !== state.trip;
   state = { ...state, ...next };
   renderOrigins();
   renderControls();
   void load();
+  if (tripChanged) void showHistory();
 }
 
 const nextOf = <T>(list: readonly T[], value: T) => list[(list.indexOf(value) + 1) % list.length];
@@ -382,8 +390,9 @@ const auth =
         hint: storedHint,
         onChange: () => {
           if (!resumed) return;
+          forgetHistory();
           void load();
-          void showAccount();
+          void refreshAccount();
         },
       })
     : undefined;
@@ -397,9 +406,104 @@ async function showAccount(): Promise<boolean> {
     renderNav(false);
     return false;
   }
-  const pro = proCaller(await getMeta().catch(() => undefined), CONTRACT_1_12);
-  renderNav(auth.signedIn, pro ? 'pro' : 'free');
-  return pro;
+  const isPro = proCaller(await getMeta().catch(() => undefined), CONTRACT_1_12);
+  renderNav(auth.signedIn, isPro ? 'pro' : 'free');
+  return isPro;
+}
+
+const refreshAccount = () =>
+  showAccount().then((isPro) => {
+    pro = isPro;
+    void showHistory();
+    return isPro;
+  });
+
+// Price history (spec 021), on a city page only. Free sees the city's open route of the day in the card and in its row,
+// and a fixed locked shape in every other row that points at the Pro row; a Pro account sees each route's own line, and
+// a row's link opens that route in the card. Without the card (no open route, any failure) the board is as before.
+const historyBox = document.querySelector<HTMLElement>('figure.history');
+const card = historyBox && pathCity ? new HistoryCard(historyBox, LOCALE) : undefined;
+const sample = card && pathCity ? getRouteSample(pathCity) : Promise.resolve(undefined);
+let pro = false;
+let lockedCount: number | undefined;
+let shown: { route: HistoryRoute; answer: RouteHistory } | undefined;
+let historyAsked = 0;
+
+const chartRoute = (route: HistoryRoute): ChartRoute => ({ origin: route.origin, dest: route.dest, trip: apiTrip(state.trip) });
+const routeNames = (route: HistoryRoute) => ({ from: nameOf(route.origin), to: nameOf(route.dest) });
+
+// The Pro row shows while deals are held back, and for Free beside the chart, which ffly Pro opens for every route.
+function showPro(locked: number | undefined) {
+  lockedCount = locked;
+  const upsell = shown !== undefined && !pro;
+  el.locked.hidden = locked === undefined || (locked === 0 && !upsell);
+  el.more.textContent = locked ? plural(LOCALE, text.more, locked) : text.seePro;
+  el.proHistory.hidden = !upsell;
+}
+
+async function showHistory() {
+  if (!card) return;
+  const asked = ++historyAsked;
+  const [dest] = await Promise.all([sample, placesReady]);
+  const route = dest && pathCity ? { origin: pathCity, dest } : undefined;
+  const answer = route ? await card.show(chartRoute(route), routeNames(route), !pro) : undefined;
+  if (asked !== historyAsked) return;
+  if (!answer) card.hide();
+  shown = route && answer ? { route, answer } : undefined;
+  showPro(lockedCount);
+  decorateRows();
+}
+
+const sparks =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (entries) => {
+          for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting) continue;
+            sparks?.unobserve(target);
+            void ownSpark(target as HTMLElement);
+          }
+        },
+        { rootMargin: HISTORY.sparkMargin },
+      )
+    : undefined;
+
+async function ownSpark(row: HTMLElement) {
+  const answer = await historyOf(chartRoute(routeOf(row)), HISTORY.spark.range);
+  const cell = part(row, 'td.c7');
+  if (!row.isConnected || !cell) return;
+  if (!isOpen(answer) || !drawSpark(part(cell, '.spark'), answer)) cell.replaceChildren();
+}
+
+const routeOf = (row: HTMLElement): HistoryRoute => ({ origin: row.dataset.origin!, dest: row.dataset.dest! });
+
+function decorateRows() {
+  sparks?.disconnect();
+  board.classList.toggle('with-history', shown !== undefined);
+  if (!shown || !card) return;
+  for (const row of el.rows.querySelectorAll<HTMLElement>('tr.row[data-dest]')) {
+    const cell = part(row, 'td.c7');
+    if (!cell) continue;
+    const route = routeOf(row);
+    const kind = historyCell(route, shown.route, pro);
+    if (kind === 'locked') {
+      cell.replaceChildren(clone('history-locked-template'));
+      continue;
+    }
+    const link = clone('history-open-template');
+    cell.replaceChildren(link);
+    if (kind === 'open') {
+      drawSpark(part(link, '.spark'), shown.answer);
+      continue;
+    }
+    link.addEventListener('click', () => {
+      void historyOf(chartRoute(route), HISTORY.defaultRange).then((answer) => {
+        if (isOpen(answer)) void card.show(chartRoute(route), routeNames(route), false);
+      });
+    });
+    if (sparks) sparks.observe(row);
+    else void ownSpark(row);
+  }
 }
 
 renderOrigins();
@@ -408,6 +512,6 @@ void (auth?.resume() ?? Promise.resolve())
   .catch(() => undefined)
   .then(() => {
     resumed = true;
-    void showAccount().then(showHint);
+    void refreshAccount().then(showHint);
     return load();
   });

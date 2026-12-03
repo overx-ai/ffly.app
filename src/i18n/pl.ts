@@ -475,6 +475,61 @@ const pl = {
     },
   },
 
+  history: {
+    kicker: 'Historia cen',
+    openToday: 'dziś otwarta dla wszystkich',
+    route: '{from} – {to}',
+    rangeLabel: 'Okres historii cen',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 miesiąc',
+        span: 'ostatni miesiąc',
+        avg: 'Średnia z 1 miesiąca',
+        avgOf: 'średniej z 1 miesiąca',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 miesiące',
+        span: 'ostatnie 3 miesiące',
+        avg: 'Średnia z 3 miesięcy',
+        avgOf: 'średniej z 3 miesięcy',
+      },
+      '1y': {
+        short: '1R',
+        name: '1 rok',
+        span: 'ostatni rok',
+        avg: 'Średnia z 1 roku',
+        avgOf: 'średniej z 1 roku',
+      },
+    },
+    now: 'Teraz {price}',
+    vs: {
+      below: '{pct} poniżej {avgOf}',
+      above: '{pct} powyżej {avgOf}',
+      same: 'na poziomie {avgOf}',
+    },
+    na: '{avg}: jeszcze za mało danych',
+    lowest: 'Najniższa cena',
+    summary: '{route}: najniższa cena za {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'Pierwsze sprawdzenie: {date}',
+    caption: {
+      every: 'Linia to najniższa cena znaleziona przy każdym sprawdzeniu, kilka razy dziennie.',
+      daily: 'Linia to najniższa cena z każdego dnia.',
+      avg: 'Linia przerywana pokazuje poziom {avgOf}.',
+      noAvg: 'Linii przerywanej jeszcze nie ma: do wyliczenia {avgOf} potrzeba więcej dni sprawdzeń.',
+      usual: 'Linia śledzi najniższą cenę na trasie dla dowolnej daty podróży, więc może różnić się od zwykłej ceny okazji, która dotyczy jej własnych dat.',
+      open: `Każdego dnia jedna trasa z każdego miasta jest otwarta dla wszystkich; ${APP.proName} otwiera wszystkie trasy.`,
+    },
+    board: {
+      col: 'Historia',
+      seePro: `Zobacz historię cen w ${APP.proName}`,
+      above: 'Historia cen ↑',
+      proBody: `${APP.proName} pokazuje też historię cen każdej trasy.`,
+    },
+  },
+
   pass: {
     label: 'Przykładowa karta pokładowa: trasa, noce, loty i suma',
     band: 'Karta pokładowa',

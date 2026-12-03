@@ -449,6 +449,61 @@ const fi = {
     },
   },
 
+  history: {
+    kicker: 'Hintahistoria',
+    openToday: 'tänään kaikille avoin',
+    route: '{from} – {to}',
+    rangeLabel: 'Hintahistorian aikaväli',
+    ranges: {
+      '1m': {
+        short: '1 kk',
+        name: '1 kuukausi',
+        span: 'viimeisen kuukauden',
+        avg: '1 kuukauden keskiarvo',
+        avgOf: '1 kuukauden keskiarvon',
+      },
+      '3m': {
+        short: '3 kk',
+        name: '3 kuukautta',
+        span: 'viimeisten 3 kuukauden',
+        avg: '3 kuukauden keskiarvo',
+        avgOf: '3 kuukauden keskiarvon',
+      },
+      '1y': {
+        short: '1 v',
+        name: '1 vuosi',
+        span: 'viimeisen vuoden',
+        avg: '1 vuoden keskiarvo',
+        avgOf: '1 vuoden keskiarvon',
+      },
+    },
+    now: 'Nyt {price}',
+    vs: {
+      below: '{pct} alle {avgOf}',
+      above: '{pct} yli {avgOf}',
+      same: '{avgOf} tasolla',
+    },
+    na: '{avg}: vielä liian vähän tietoa',
+    lowest: 'Alin hinta',
+    summary: '{route}: alin hinta {span} ajalta.',
+    avgIs: '{avg}: {price}',
+    since: 'Ensimmäinen tarkistus: {date}',
+    caption: {
+      every: 'Viiva on alin hinta, jonka löysimme kullakin tarkistuskerralla, useita kertoja päivässä.',
+      daily: 'Viiva on kunkin päivän alin hinta.',
+      avg: 'Katkoviiva on {avg}.',
+      noAvg: 'Katkoviivaa ei vielä ole: {avgOf} laskemiseen tarvitaan enemmän tarkistuspäiviä.',
+      usual: 'Viiva seuraa reitin alinta hintaa millä tahansa matkapäivällä, joten se voi poiketa tarjouksen tavallisesta hinnasta, joka koskee tarjouksen omia päiviä.',
+      open: `Joka päivä yksi reitti kustakin kaupungista on kaikille avoin; ${APP.proName} avaa kaikki reitit.`,
+    },
+    board: {
+      col: 'Historia',
+      seePro: `${APP.proName}: katso hintahistoria`,
+      above: 'Hintahistoria ↑',
+      proBody: `${APP.proName} näyttää myös jokaisen reitin hintahistorian.`,
+    },
+  },
+
   pass: {
     label: 'Esimerkki tarkastuskortista: reitti, yöt, lennot ja kokonaishinta',
     band: 'Tarkastuskortti',

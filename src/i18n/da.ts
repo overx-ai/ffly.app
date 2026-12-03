@@ -449,6 +449,61 @@ const da = {
     },
   },
 
+  history: {
+    kicker: 'Prishistorik',
+    openToday: 'åben for alle i dag',
+    route: '{from} til {to}',
+    rangeLabel: 'Periode for prishistorikken',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 måned',
+        span: 'den seneste måned',
+        avg: 'Gennemsnit for 1 måned',
+        avgOf: 'gennemsnittet for 1 måned',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 måneder',
+        span: 'de seneste 3 måneder',
+        avg: 'Gennemsnit for 3 måneder',
+        avgOf: 'gennemsnittet for 3 måneder',
+      },
+      '1y': {
+        short: '1Å',
+        name: '1 år',
+        span: 'det seneste år',
+        avg: 'Gennemsnit for 1 år',
+        avgOf: 'gennemsnittet for 1 år',
+      },
+    },
+    now: 'Nu {price}',
+    vs: {
+      below: '{pct} under {avgOf}',
+      above: '{pct} over {avgOf}',
+      same: 'på niveau med {avgOf}',
+    },
+    na: '{avg}: endnu for få data',
+    lowest: 'Laveste pris',
+    summary: '{route}: laveste pris i {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'Første tjek: {date}',
+    caption: {
+      every: 'Linjen er den laveste pris, vi fandt ved hvert tjek, flere gange om dagen.',
+      daily: 'Linjen er hver dags laveste pris.',
+      avg: 'Den stiplede linje er {avgOf}.',
+      noAvg: 'Ingen stiplet linje endnu: {avgOf} kræver flere dage med tjek.',
+      usual: 'Den følger rutens laveste pris for alle rejsedatoer, så den kan afvige fra et tilbuds normalpris, som gælder tilbuddets egne datoer.',
+      open: `Hver dag er én rute fra hver by åben for alle; ${APP.proName} åbner alle ruter.`,
+    },
+    board: {
+      col: 'Historik',
+      seePro: `Se prishistorik med ${APP.proName}`,
+      above: 'Prishistorik ↑',
+      proBody: `${APP.proName} viser også prishistorikken for hver rute.`,
+    },
+  },
+
   pass: {
     label: 'Eksempel på boardingkort: ruten, nætterne, flyene og prisen i alt',
     band: 'Boardingkort',

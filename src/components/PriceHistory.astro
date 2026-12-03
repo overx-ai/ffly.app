@@ -1,0 +1,37 @@
+---
+import { HISTORY } from '../app';
+import { useLang, type Lang } from '../i18n';
+import '../styles/history.css';
+
+// The price-history card (spec 021). Prerendered hidden and without a figure: src/scripts/history-chart.ts fills it
+// from the API and shows it, or leaves it hidden on any failure.
+interface Props {
+  lang: Lang;
+  id: string;
+}
+
+const { lang, id } = Astro.props;
+const { t } = useLang(lang);
+const h = t.history;
+---
+<figure class="history" id={id} hidden data-history={JSON.stringify(h)}>
+  <div class="history-top">
+    <div>
+      <p class="kicker">{h.kicker}<span class="kicker-open" hidden> · {h.openToday}</span></p>
+      <h2 class="history-route"></h2>
+    </div>
+    <div class="range" role="group" aria-label={h.rangeLabel}>
+      {HISTORY.ranges.map((range) => (
+        <button type="button" data-range={range} aria-label={h.ranges[range].name} aria-pressed={String(range === HISTORY.defaultRange)}>{h.ranges[range].short}</button>
+      ))}
+    </div>
+  </div>
+  <div class="history-body">
+    <figcaption>
+      <p class="now"></p>
+      <ul class="vs"></ul>
+    </figcaption>
+    <div class="chart"></div>
+  </div>
+  <p class="cap"></p>
+</figure>

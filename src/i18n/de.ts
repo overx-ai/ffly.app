@@ -449,6 +449,61 @@ const de = {
     },
   },
 
+  history: {
+    kicker: 'Preisverlauf',
+    openToday: 'heute für alle offen',
+    route: '{from} nach {to}',
+    rangeLabel: 'Zeitraum des Preisverlaufs',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 Monat',
+        span: 'den letzten Monat',
+        avg: '1-Monats-Durchschnitt',
+        avgOf: 'dem 1-Monats-Durchschnitt',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 Monate',
+        span: 'die letzten 3 Monate',
+        avg: '3-Monats-Durchschnitt',
+        avgOf: 'dem 3-Monats-Durchschnitt',
+      },
+      '1y': {
+        short: '1J',
+        name: '1 Jahr',
+        span: 'das letzte Jahr',
+        avg: '1-Jahres-Durchschnitt',
+        avgOf: 'dem 1-Jahres-Durchschnitt',
+      },
+    },
+    now: 'Jetzt {price}',
+    vs: {
+      below: '{pct} unter {avgOf}',
+      above: '{pct} über {avgOf}',
+      same: 'gleichauf mit {avgOf}',
+    },
+    na: '{avg}: noch zu wenige Daten',
+    lowest: 'Niedrigster Preis',
+    summary: '{route}: der niedrigste Preis über {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'Erste Prüfung: {date}',
+    caption: {
+      every: 'Die Linie zeigt den niedrigsten Preis, den wir bei jeder Prüfung gefunden haben, mehrmals am Tag.',
+      daily: 'Die Linie zeigt den niedrigsten Preis jedes Tages.',
+      avg: 'Die gestrichelte Linie entspricht {avgOf}.',
+      noAvg: 'Noch keine gestrichelte Linie: Für den {avg} brauchen wir mehr Tage mit Prüfungen.',
+      usual: 'Sie folgt dem niedrigsten Preis der Strecke für jedes Reisedatum und kann deshalb vom üblichen Preis eines Angebots abweichen, der für dessen eigene Daten gilt.',
+      open: `Jeden Tag ist pro Stadt eine Strecke für alle offen; ${APP.proName} öffnet jede Strecke.`,
+    },
+    board: {
+      col: 'Verlauf',
+      seePro: `Preisverlauf mit ${APP.proName} ansehen`,
+      above: 'Preisverlauf ↑',
+      proBody: `${APP.proName} zeigt außerdem den Preisverlauf jeder Strecke.`,
+    },
+  },
+
   pass: {
     label: 'Beispiel-Bordkarte: Route, Nächte, Flüge und Gesamtpreis',
     band: 'Bordkarte',

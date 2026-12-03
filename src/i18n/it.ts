@@ -449,6 +449,61 @@ const it = {
     },
   },
 
+  history: {
+    kicker: 'Storico dei prezzi',
+    openToday: 'aperto a tutti oggi',
+    route: '{from} – {to}',
+    rangeLabel: 'Periodo dello storico dei prezzi',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 mese',
+        span: 'l’ultimo mese',
+        avg: 'Media di 1 mese',
+        avgOf: 'la media di 1 mese',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 mesi',
+        span: 'gli ultimi 3 mesi',
+        avg: 'Media di 3 mesi',
+        avgOf: 'la media di 3 mesi',
+      },
+      '1y': {
+        short: '1A',
+        name: '1 anno',
+        span: 'l’ultimo anno',
+        avg: 'Media di 1 anno',
+        avgOf: 'la media di 1 anno',
+      },
+    },
+    now: 'Ora {price}',
+    vs: {
+      below: '{pct} sotto {avgOf}',
+      above: '{pct} sopra {avgOf}',
+      same: 'in linea con {avgOf}',
+    },
+    na: '{avg}: dati ancora insufficienti',
+    lowest: 'Tariffa più bassa',
+    summary: '{route}: la tariffa più bassa durante {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'Primo controllo: {date}',
+    caption: {
+      every: 'La linea è la tariffa più bassa trovata a ogni controllo, più volte al giorno.',
+      daily: 'La linea è la tariffa più bassa di ogni giorno.',
+      avg: 'La linea tratteggiata è {avgOf}.',
+      noAvg: 'Ancora nessuna linea tratteggiata: per {avgOf} servono più giorni di controlli.',
+      usual: 'Segue la tariffa più bassa della tratta per qualsiasi data di viaggio, quindi può differire dal prezzo abituale di un’offerta, che vale per le sue date.',
+      open: `Ogni giorno una tratta per città è aperta a tutti; ${APP.proName} le apre tutte.`,
+    },
+    board: {
+      col: 'Storico',
+      seePro: `Vedi lo storico dei prezzi con ${APP.proName}`,
+      above: 'Storico dei prezzi ↑',
+      proBody: `${APP.proName} mostra anche lo storico dei prezzi di ogni tratta.`,
+    },
+  },
+
   pass: {
     label: 'Carta d’imbarco di esempio: itinerario, notti, voli e totale',
     band: 'Carta d’imbarco',

@@ -191,6 +191,8 @@
   --on-night: var(--navy-mist);
   --shadow:   0 1px 0 rgba(7, 18, 48, 0.06), 0 30px 60px -30px rgba(7, 18, 48, 0.45);
   --scrim:    rgba(7, 18, 48, 0.55);
+  /* The price-history line (spec 021): navy on light, gold on dark, where gold may be a line. */
+  --chart-line: var(--navy-blue);
 
   --font-system: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* Onest has only Cyrillic here, so a browser fetches it only for a page with Cyrillic text. */
@@ -242,6 +244,7 @@
     --must-ink:  var(--gold);
     --danger:   var(--red-bright);
     --shadow:   0 30px 60px -30px rgba(0, 0, 0, 0.8);
+    --chart-line: var(--gold);
   }
 }
 

@@ -128,6 +128,12 @@ Those repos are the source of truth for copy, colours and claims.
   A bookmark tip (`#deal-hint`: ⌘D/Ctrl D, or the share sheet on a touch screen) shows to every visitor but Pro, unless
   `bookmarkHint` rules it out: settled under `DEALS.hintKey` (×, the shortcut, Copy or share), a home-screen window, or a
   direct return with saved cities (`/privacy` `#website` says so). GA4 `EVENTS.bookmark` after Accept.
+  **Price history (spec 021, ffly API 1.24.0)** on `/deals/{city}`: `PriceHistory.astro` (prerendered hidden, no figure)
+  above the board shows the city's sample route (`getRouteSample`), drawn by `history-chart.ts` over the DOM-free,
+  tested `history-state.ts` (`HISTORY` in `src/app.ts`); any failure keeps it hidden and the board as before. While it
+  shows, the board's History column gives Free the open route's line and a fixed blurred shape linking `#deal-pro`
+  elsewhere, and a Pro account each route's own line. `check-legal` holds the card hidden and every deals page free of
+  a prerendered fare.
   `/how-it-works` (`src/views/HowItWorks.astro`) is the app step by step, with HowTo and FAQPage; its screenshots come
   from `public/img/app/{lang}/{scene}-{width}.{avif,webp}` (`APP_SHOTS`, English standing in), and `missingShots()`
   in `src/app-shots.ts` lists the files still to make: none, in any language, while `APP_SHOTS_REQUIRED` is on (a test and

@@ -449,6 +449,61 @@ const fr = {
     },
   },
 
+  history: {
+    kicker: 'Historique des prix',
+    openToday: 'ouvert à tous aujourd’hui',
+    route: '{from} – {to}',
+    rangeLabel: 'Période de l’historique des prix',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 mois',
+        span: 'le dernier mois',
+        avg: 'Moyenne sur 1 mois',
+        avgOf: 'la moyenne sur 1 mois',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 mois',
+        span: 'les 3 derniers mois',
+        avg: 'Moyenne sur 3 mois',
+        avgOf: 'la moyenne sur 3 mois',
+      },
+      '1y': {
+        short: '1A',
+        name: '1 an',
+        span: 'la dernière année',
+        avg: 'Moyenne sur 1 an',
+        avgOf: 'la moyenne sur 1 an',
+      },
+    },
+    now: 'Aujourd’hui {price}',
+    vs: {
+      below: '{pct} sous {avgOf}',
+      above: '{pct} au-dessus de {avgOf}',
+      same: 'au niveau de {avgOf}',
+    },
+    na: '{avg} : pas encore assez de données',
+    lowest: 'Tarif le plus bas',
+    summary: '{route} : le tarif le plus bas sur {span}.',
+    avgIs: '{avg} : {price}',
+    since: 'Premier relevé : {date}',
+    caption: {
+      every: 'La ligne suit le tarif le plus bas trouvé à chaque relevé, plusieurs fois par jour.',
+      daily: 'La ligne suit le tarif le plus bas de chaque jour.',
+      avg: 'La ligne en pointillés indique {avgOf}.',
+      noAvg: 'Pas encore de ligne en pointillés : {avgOf} demande plus de jours de relevés.',
+      usual: 'Elle suit le tarif le plus bas du trajet, toutes dates de voyage confondues : elle peut donc différer du prix habituel d’une offre, calculé pour ses propres dates.',
+      open: `Chaque jour, un trajet par ville est ouvert à tous ; ${APP.proName} ouvre tous les trajets.`,
+    },
+    board: {
+      col: 'Historique',
+      seePro: `Voir l’historique des prix avec ${APP.proName}`,
+      above: 'Historique des prix ↑',
+      proBody: `${APP.proName} affiche aussi l’historique des prix de chaque trajet.`,
+    },
+  },
+
   pass: {
     label: 'Exemple de carte d’embarquement : l’itinéraire, les nuits, les vols et le total',
     band: 'Carte d’embarquement',

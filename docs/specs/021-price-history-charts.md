@@ -67,8 +67,21 @@ Also fixed by the mockup:
 | ID | Description | Agent | Depends On | Status | Files |
 |----|-------------|-------|------------|--------|-------|
 | T1 | Mockup (city page open chart + blurred rows, route page, light/dark, mobile); owner approval | dev | - | done | docs/design/021-price-history/ |
-| T2 | Contract pin 1.24.0 + fixtures + `ffly-api.ts` calls | dev | 1B-bots 663 deployed | todo | tests/contract/, src/scripts/ffly-api.ts, docs/PINS.md |
-| T3 | Chart module + city page + route page per the mockup; 13 dictionaries; legal check | dev | T1, T2 | todo | src/scripts/, src/views/, src/i18n/, src/styles/ |
+| T2 | Contract pin 1.24.0 + fixtures + `ffly-api.ts` calls | dev | 1B-bots 663 deployed | done | tests/contract/, src/scripts/ffly-api.ts, docs/PINS.md |
+| T3 | Chart module + city page + route page per the mockup; 13 dictionaries; legal check | dev | T1, T2 | done | src/scripts/, src/views/, src/i18n/, src/styles/ |
+
+## Implementation notes (T2, T3)
+- **R3 skipped**: spec 662's route pages are not on `main` (they live in another session's `feat/route-pages`
+  worktree). The card is reusable: a route page renders `src/components/PriceHistory.astro` and mounts
+  `new HistoryCard(figure, locale).show({origin, dest, trip}, names, open)` from `src/scripts/history-chart.ts`; the
+  locked route card of the mockup is left to that page.
+- **"usually" vs "average"**: the chart never says "usual". Its caption adds that it follows the route's lowest fare
+  for any travel date, so it can differ from a deal's usual price, which is for that deal's own dates.
+- **Range-aware caption**: 1M says "the lowest fare at each check", 3M/1Y "each day's lowest fare"; with the range's
+  average it names the dashed line, without it says there is no dashed line yet (and the plot notes the first check).
+- **Pro rows**: each row's real 30-day line, fetched when the row scrolls near (`HISTORY.sparkMargin`); its
+  "Price history ↑" link opens that route in the card. The History column and the Pro row's extra sentence show only
+  while the card does.
 
 ## Acceptance Criteria
 - [ ] A city page shows one real chart and blurred placeholders elsewhere; the network shows no locked data.

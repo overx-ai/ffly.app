@@ -454,6 +454,61 @@ const sv = {
     },
   },
 
+  history: {
+    kicker: 'Prishistorik',
+    openToday: 'öppen för alla i dag',
+    route: '{from} till {to}',
+    rangeLabel: 'Period för prishistoriken',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 månad',
+        span: 'den senaste månaden',
+        avg: 'Snitt för 1 månad',
+        avgOf: 'snittet för 1 månad',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 månader',
+        span: 'de senaste 3 månaderna',
+        avg: 'Snitt för 3 månader',
+        avgOf: 'snittet för 3 månader',
+      },
+      '1y': {
+        short: '1Å',
+        name: '1 år',
+        span: 'det senaste året',
+        avg: 'Snitt för 1 år',
+        avgOf: 'snittet för 1 år',
+      },
+    },
+    now: 'Nu {price}',
+    vs: {
+      below: '{pct} under {avgOf}',
+      above: '{pct} över {avgOf}',
+      same: 'i nivå med {avgOf}',
+    },
+    na: '{avg}: för lite data än',
+    lowest: 'Lägsta pris',
+    summary: '{route}: lägsta pris under {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'Första kontrollen: {date}',
+    caption: {
+      every: 'Linjen är det lägsta pris vi hittade vid varje kontroll, flera gånger om dagen.',
+      daily: 'Linjen är varje dags lägsta pris.',
+      avg: 'Den streckade linjen är {avgOf}.',
+      noAvg: 'Ingen streckad linje än: {avgOf} behöver fler dagar med kontroller.',
+      usual: 'Den följer ruttens lägsta pris för alla resdatum, så den kan skilja sig från ett erbjudandes vanliga pris, som gäller erbjudandets egna datum.',
+      open: `Varje dag är en rutt från varje stad öppen för alla; ${APP.proName} öppnar alla rutter.`,
+    },
+    board: {
+      col: 'Historik',
+      seePro: `Se prishistorik med ${APP.proName}`,
+      above: 'Prishistorik ↑',
+      proBody: `${APP.proName} visar också prishistoriken för varje rutt.`,
+    },
+  },
+
   pass: {
     label: 'Exempel på boardingkort: rutten, nätterna, flygen och totalen',
     band: 'Boardingkort',

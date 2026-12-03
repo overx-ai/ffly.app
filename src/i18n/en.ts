@@ -459,6 +459,61 @@ const base = {
     },
   },
 
+  history: {
+    kicker: 'Price history',
+    openToday: 'open to everyone today',
+    route: '{from} to {to}',
+    rangeLabel: 'Price history range',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 month',
+        span: 'the last month',
+        avg: '1-month average',
+        avgOf: 'the 1-month average',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 months',
+        span: 'the last 3 months',
+        avg: '3-month average',
+        avgOf: 'the 3-month average',
+      },
+      '1y': {
+        short: '1Y',
+        name: '1 year',
+        span: 'the last year',
+        avg: '1-year average',
+        avgOf: 'the 1-year average',
+      },
+    },
+    now: 'Now {price}',
+    vs: {
+      below: '{pct} below {avgOf}',
+      above: '{pct} above {avgOf}',
+      same: 'level with {avgOf}',
+    },
+    na: '{avg}: not enough data yet',
+    lowest: 'Lowest fare',
+    summary: '{route}: the lowest fare over {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'First check: {date}',
+    caption: {
+      every: 'The line is the lowest fare we found at each check, several times a day.',
+      daily: "The line is each day's lowest fare.",
+      avg: 'The dashed line is {avgOf}.',
+      noAvg: 'No dashed line yet: {avgOf} needs more days of checks.',
+      usual: "It follows the route's lowest fare for any travel date, so it can differ from a deal's usual price, which is for that deal's own dates.",
+      open: `One route from each city is open to everyone each day; ${APP.proName} opens every route.`,
+    },
+    board: {
+      col: 'History',
+      seePro: `See price history with ${APP.proName}`,
+      above: 'Price history ↑',
+      proBody: `${APP.proName} also shows the price history of every route.`,
+    },
+  },
+
   pass: {
     label: 'Example boarding pass: the route, nights, flights and total',
     band: 'Boarding pass',

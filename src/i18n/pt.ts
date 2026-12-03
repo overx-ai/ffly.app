@@ -449,6 +449,61 @@ const pt = {
     },
   },
 
+  history: {
+    kicker: 'Histórico de preços',
+    openToday: 'aberto a todos hoje',
+    route: '{from} – {to}',
+    rangeLabel: 'Período do histórico de preços',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 mês',
+        span: 'o último mês',
+        avg: 'Média de 1 mês',
+        avgOf: 'média de 1 mês',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 meses',
+        span: 'os últimos 3 meses',
+        avg: 'Média de 3 meses',
+        avgOf: 'média de 3 meses',
+      },
+      '1y': {
+        short: '1A',
+        name: '1 ano',
+        span: 'o último ano',
+        avg: 'Média de 1 ano',
+        avgOf: 'média de 1 ano',
+      },
+    },
+    now: 'Agora {price}',
+    vs: {
+      below: '{pct} abaixo da {avgOf}',
+      above: '{pct} acima da {avgOf}',
+      same: 'igual à {avgOf}',
+    },
+    na: '{avg}: ainda sem dados suficientes',
+    lowest: 'Tarifa mais baixa',
+    summary: '{route}: a tarifa mais baixa durante {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'Primeira verificação: {date}',
+    caption: {
+      every: 'A linha é a tarifa mais baixa que encontrámos em cada verificação, várias vezes por dia.',
+      daily: 'A linha é a tarifa mais baixa de cada dia.',
+      avg: 'A linha tracejada é a {avgOf}.',
+      noAvg: 'Ainda não há linha tracejada: a {avgOf} precisa de mais dias de verificações.',
+      usual: 'Segue a tarifa mais baixa da rota para qualquer data de viagem, por isso pode ser diferente do preço habitual de uma oferta, que é o das suas próprias datas.',
+      open: `Todos os dias, uma rota de cada cidade fica aberta a todos; o ${APP.proName} abre todas as rotas.`,
+    },
+    board: {
+      col: 'Histórico',
+      seePro: `Ver o histórico de preços com o ${APP.proName}`,
+      above: 'Histórico de preços ↑',
+      proBody: `O ${APP.proName} também mostra o histórico de preços de cada rota.`,
+    },
+  },
+
   pass: {
     label: 'Cartão de embarque de exemplo: o itinerário, as noites, os voos e o total',
     band: 'Cartão de embarque',

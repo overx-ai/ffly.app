@@ -1,0 +1,290 @@
+import { HISTORY } from '../app';
+import type { Dict } from '../i18n';
+import { fill } from '../i18n/text';
+import { part } from './dom';
+import { getRouteHistory, type AverageKey, type HistoryRange, type RouteHistory, type TripKind } from './ffly-api';
+import {
+  averageOf,
+  chartLine,
+  compare,
+  everyCheck,
+  fareScale,
+  headlineKey,
+  isOpen,
+  nearest,
+  rangeAverage,
+  sparkPath,
+  timeTicks,
+  type HistoryRoute,
+} from './history-state';
+
+// The price-history card (src/components/PriceHistory.astro) and the board's small lines: hand-drawn SVG, text only
+// through textContent. Any page can mount the card on a route; it stays hidden unless the API opens that route.
+
+type Text = Dict['history'];
+
+export interface ChartRoute extends HistoryRoute {
+  trip: TripKind;
+}
+
+const DAY_MS = 86_400_000;
+const PAD = { top: 16, right: 8, bottom: 24, plot: 6 };
+const RANGE_OF = Object.fromEntries(Object.entries(HISTORY.average).map(([range, key]) => [key, range])) as Record<AverageKey, HistoryRange>;
+const SVG = 'http://www.w3.org/2000/svg';
+
+function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, text?: string): SVGElementTagNameMap[K] {
+  const node = document.createElementNS(SVG, tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, String(value));
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function html<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// One answer per route, trip and range for the page view; forgetHistory() drops them when the caller's plan changes.
+const answers = new Map<string, Promise<RouteHistory | undefined>>();
+
+export function historyOf(route: ChartRoute, range: HistoryRange): Promise<RouteHistory | undefined> {
+  const key = [route.origin, route.dest, route.trip, range].join(' ');
+  let answer = answers.get(key);
+  if (!answer) {
+    answer = getRouteHistory({ ...route, range });
+    answers.set(key, answer);
+  }
+  return answer;
+}
+
+export const forgetHistory = () => answers.clear();
+
+export function drawSpark(box: Element, history: RouteHistory): boolean {
+  const path = sparkPath(history, Date.now());
+  if (!path) return false;
+  const { width, height } = HISTORY.spark;
+  const line = svg('svg', { width, height, viewBox: `0 0 ${width} ${height}`, 'aria-hidden': 'true' });
+  line.append(svg('path', { class: 'sl', d: path.d }), svg('circle', { class: 'now-dot', cx: path.end.x.toFixed(1), cy: path.end.y.toFixed(1), r: 3 }));
+  box.replaceChildren(line);
+  return true;
+}
+
+export class HistoryCard {
+  private readonly text: Text;
+  private readonly money: Intl.NumberFormat;
+  private readonly percent: Intl.NumberFormat;
+  private readonly day: Intl.DateTimeFormat;
+  private readonly time: Intl.DateTimeFormat;
+  private readonly month: Intl.DateTimeFormat;
+  private readonly first: Intl.DateTimeFormat;
+  private readonly chart: HTMLElement;
+  private readonly buttons: HTMLButtonElement[];
+  private route?: ChartRoute;
+  private title = '';
+  private summary = '';
+  private open = false;
+  private range: HistoryRange = HISTORY.defaultRange;
+  private shown?: RouteHistory;
+  private asked = 0;
+  private width = 0;
+
+  constructor(
+    readonly root: HTMLElement,
+    private readonly locale: string,
+  ) {
+    this.text = JSON.parse(root.dataset.history!) as Text;
+    const utc = { timeZone: 'UTC' } as const;
+    this.money = new Intl.NumberFormat(locale, { style: 'currency', currency: HISTORY.currency, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    this.percent = new Intl.NumberFormat(locale, { style: 'percent' });
+    this.day = new Intl.DateTimeFormat(locale, { ...utc, day: 'numeric', month: 'short' });
+    this.time = new Intl.DateTimeFormat(locale, { ...utc, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    this.month = new Intl.DateTimeFormat(locale, { ...utc, month: 'short' });
+    this.first = new Intl.DateTimeFormat(locale, { ...utc, day: 'numeric', month: 'short', year: 'numeric' });
+    this.chart = part(root, '.chart');
+    this.buttons = [...root.querySelectorAll<HTMLButtonElement>('.range button')];
+    for (const button of this.buttons) button.addEventListener('click', () => void this.pick(button.dataset.range as HistoryRange));
+    new ResizeObserver(() => {
+      if (this.shown && this.chart.clientWidth !== this.width) this.draw(this.shown);
+    }).observe(this.chart);
+  }
+
+  // The route's chart at the default range, or a hidden card. `open` marks the route anyone may see today.
+  async show(route: ChartRoute, names: { from: string; to: string }, open: boolean): Promise<RouteHistory | undefined> {
+    const asked = ++this.asked;
+    const history = await historyOf(route, HISTORY.defaultRange);
+    if (asked !== this.asked) return undefined;
+    if (!isOpen(history)) {
+      this.hide();
+      return undefined;
+    }
+    this.route = route;
+    this.open = open;
+    this.title = fill(this.text.route, names);
+    part(this.root, '.history-route').textContent = this.title;
+    part(this.root, '.kicker-open').hidden = !open;
+    this.root.hidden = false;
+    this.render(HISTORY.defaultRange, history);
+    return history;
+  }
+
+  hide() {
+    this.asked++;
+    this.root.hidden = true;
+    this.route = undefined;
+    this.shown = undefined;
+  }
+
+  private async pick(range: HistoryRange) {
+    if (!this.route || range === this.range) return;
+    const asked = ++this.asked;
+    const history = await historyOf(this.route, range);
+    if (asked === this.asked && isOpen(history)) this.render(range, history);
+  }
+
+  private render(range: HistoryRange, history: RouteHistory) {
+    this.range = range;
+    this.shown = history;
+    for (const button of this.buttons) button.setAttribute('aria-pressed', String(button.dataset.range === range));
+    this.describe(history);
+    this.draw(history);
+  }
+
+  private upper(text: string) {
+    return text.charAt(0).toLocaleUpperCase(this.locale) + text.slice(1);
+  }
+
+  private names(key: AverageKey) {
+    const { avg, avgOf } = this.text.ranges[RANGE_OF[key]];
+    return { avg, avgOf };
+  }
+
+  private versus(history: RouteHistory, key: AverageKey): string | undefined {
+    const average = averageOf(history, key);
+    if (average === null || history.current_eur === null) return undefined;
+    const { relation, pct } = compare(history.current_eur, average);
+    return fill(this.text.vs[relation], { pct: this.percent.format(pct / 100), ...this.names(key) });
+  }
+
+  // The figcaption and caption: what a reader sees, and what the SVG's label says in full.
+  private describe(history: RouteHistory) {
+    const t = this.text;
+    const lead = headlineKey(history);
+    const now = history.current_eur === null ? '' : fill(t.now, { price: this.money.format(history.current_eur) });
+    const headline = lead && this.versus(history, lead);
+    const line = part(this.root, '.now');
+    line.replaceChildren();
+    if (now) line.append(html('b', '', now));
+    // A non-breaking hyphen keeps "3-month" whole when the headline wraps.
+    if (now && headline) line.append(' · ', html('span', 'u', headline.replace(/(?<=\S)-(?=\S)/g, '\u2011')));
+
+    const others = HISTORY.headline
+      .filter((key) => key !== lead)
+      .map((key) => ({ na: averageOf(history, key) === null, text: this.upper(this.versus(history, key) ?? fill(t.na, this.names(key))) }));
+    part(this.root, '.vs').replaceChildren(...others.map(({ na, text }) => html('li', na ? 'na' : '', text)));
+
+    const average = rangeAverage(history, this.range);
+    const rangeNames = this.names(HISTORY.average[this.range]);
+    part(this.root, '.cap').textContent = [
+      everyCheck(this.range) ? t.caption.every : t.caption.daily,
+      fill(average === null ? t.caption.noAvg : t.caption.avg, rangeNames),
+      t.caption.usual,
+      this.open ? t.caption.open : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    const values = HISTORY.headline
+      .map((key) => ({ key, value: averageOf(history, key) }))
+      .filter(({ value }) => value !== null)
+      .map(({ key, value }) => fill(t.avgIs, { ...this.names(key), price: this.money.format(value!) }));
+    const sentences = [[now, headline].filter(Boolean).join(', '), ...others.map(({ text }) => text), ...values].filter(Boolean);
+    this.summary = `${fill(t.summary, { route: this.title, span: t.ranges[this.range].span })} ${sentences.map((s) => this.upper(s)).join('. ')}.`;
+  }
+
+
+  private draw(history: RouteHistory) {
+    const box = this.chart;
+    const W = box.clientWidth;
+    this.width = W;
+    box.replaceChildren();
+    if (!W) return;
+    const range = this.range;
+    const H = W < HISTORY.compactBelow ? HISTORY.height.compact : HISTORY.height.wide;
+    const line = chartLine(history, range);
+    const end = Math.max(Date.now(), line.at(-1)!.t);
+    const start = end - HISTORY.days[range] * DAY_MS;
+    const points = line.filter(({ t }) => t >= start);
+    if (!points.length) return;
+    const average = rangeAverage(history, range);
+    const { lo, hi, step } = fareScale([...points.map(({ v }) => v), ...(average === null ? [] : [average])]);
+    const plot = W - PAD.right - PAD.plot;
+    const X = (t: number) => ((t - start) / (end - start)) * plot;
+    const Y = (v: number) => PAD.top + ((hi - v) / (hi - lo)) * (H - PAD.top - PAD.bottom);
+    const f = (n: number) => n.toFixed(1);
+
+    const chart = svg('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': this.summary });
+    for (let v = lo; v <= hi; v += step) {
+      chart.append(svg('line', { class: 'grid', x1: 0, x2: W, y1: f(Y(v)), y2: f(Y(v)) }));
+      if (v > lo) chart.append(svg('text', { class: 'axis', x: 0, y: f(Y(v) - 4) }, this.money.format(v)));
+    }
+    const ticks = range === '1m' ? this.day : this.month;
+    for (const t of timeTicks(range, start, end)) {
+      const x = X(t);
+      if (x >= 14 && x <= W - 14) chart.append(svg('text', { class: 'axis', x: f(x), y: H - 6, 'text-anchor': 'middle' }, ticks.format(t)));
+    }
+    const d = points.map(({ t, v }, i) => `${i ? 'L' : 'M'}${f(X(t))} ${f(Y(v))}`).join('');
+    const last = points.at(-1)!;
+    chart.append(
+      svg('path', { class: 'area', d: `${d}L${f(X(last.t))} ${f(Y(lo))}L${f(X(points[0].t))} ${f(Y(lo))}Z` }),
+      svg('path', { class: 'line', d }),
+    );
+    if (average !== null) {
+      chart.append(svg('line', { class: 'avg', x1: 0, x2: W - PAD.right, y1: f(Y(average)), y2: f(Y(average)) }));
+    } else if (X(points[0].t) > W / 4) {
+      const note = fill(this.text.since, { date: this.first.format(points[0].t) });
+      chart.append(svg('text', { class: 'empty-note', x: f(X(points[0].t) / 2), y: f((H - PAD.bottom + PAD.top) / 2), 'text-anchor': 'middle' }, note));
+    }
+    chart.append(svg('circle', { class: 'ring', cx: f(X(last.t)), cy: f(Y(last.v)), r: 7 }), svg('circle', { class: 'today', cx: f(X(last.t)), cy: f(Y(last.v)), r: 5 }));
+
+    const cross = svg('line', { class: 'cross', y1: PAD.top, y2: H - PAD.bottom, visibility: 'hidden' });
+    const dot = svg('circle', { class: 'hover-dot', r: 4, visibility: 'hidden' });
+    chart.append(cross, dot);
+    const tip = html('div', 'tip');
+    tip.hidden = true;
+
+    const legend = html('p', 'legend');
+    legend.setAttribute('aria-hidden', 'true');
+    const item = (dash: boolean, label: string, value?: number) => {
+      const span = html('span');
+      span.append(html('i', dash ? 'dash' : ''), label);
+      if (value !== undefined) span.append(' ', html('b', '', this.money.format(value)));
+      return span;
+    };
+    legend.append(item(false, this.text.lowest));
+    if (average !== null) legend.append(item(true, this.text.ranges[range].avg, average));
+    box.append(legend, chart, tip);
+
+    const label = everyCheck(range) ? this.time : this.day;
+    chart.addEventListener('pointermove', (event) => {
+      const point = nearest(points, start + (event.offsetX / plot) * (end - start));
+      const x = X(point.t);
+      const y = Y(point.v);
+      for (const name of ['x1', 'x2']) cross.setAttribute(name, f(x));
+      dot.setAttribute('cx', f(x));
+      dot.setAttribute('cy', f(y));
+      cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('visibility', 'visible');
+      tip.hidden = false;
+      tip.textContent = `${label.format(point.t)} · ${this.money.format(point.v)}`;
+      tip.style.left = `${Math.min(Math.max(x, 70), W - 70)}px`;
+      tip.style.top = `${y + chart.getBoundingClientRect().top - box.getBoundingClientRect().top}px`;
+    });
+    chart.addEventListener('pointerleave', () => {
+      cross.setAttribute('visibility', 'hidden');
+      dot.setAttribute('visibility', 'hidden');
+      tip.hidden = true;
+    });
+  }
+}

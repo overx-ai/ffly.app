@@ -459,6 +459,61 @@ const es = {
     },
   },
 
+  history: {
+    kicker: 'Historial de precios',
+    openToday: 'abierto a todos hoy',
+    route: '{from} – {to}',
+    rangeLabel: 'Periodo del historial de precios',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 mes',
+        span: 'el último mes',
+        avg: 'Media de 1 mes',
+        avgOf: 'la media de 1 mes',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 meses',
+        span: 'los últimos 3 meses',
+        avg: 'Media de 3 meses',
+        avgOf: 'la media de 3 meses',
+      },
+      '1y': {
+        short: '1A',
+        name: '1 año',
+        span: 'el último año',
+        avg: 'Media de 1 año',
+        avgOf: 'la media de 1 año',
+      },
+    },
+    now: 'Ahora {price}',
+    vs: {
+      below: '{pct} por debajo de {avgOf}',
+      above: '{pct} por encima de {avgOf}',
+      same: 'igual que {avgOf}',
+    },
+    na: '{avg}: aún no hay datos suficientes',
+    lowest: 'Tarifa más baja',
+    summary: '{route}: la tarifa más baja durante {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'Primera comprobación: {date}',
+    caption: {
+      every: 'La línea es la tarifa más baja que encontramos en cada comprobación, varias veces al día.',
+      daily: 'La línea es la tarifa más baja de cada día.',
+      avg: 'La línea discontinua es {avgOf}.',
+      noAvg: 'Aún no hay línea discontinua: para {avgOf} necesitamos más días de comprobaciones.',
+      usual: 'Sigue la tarifa más baja de la ruta para cualquier fecha de viaje, así que puede no coincidir con el precio habitual de una oferta, que es el de sus propias fechas.',
+      open: `Cada día, una ruta de cada ciudad está abierta a todos; ${APP.proName} abre todas las rutas.`,
+    },
+    board: {
+      col: 'Historial',
+      seePro: `Ver el historial de precios con ${APP.proName}`,
+      above: 'Historial de precios ↑',
+      proBody: `${APP.proName} también muestra el historial de precios de cada ruta.`,
+    },
+  },
+
   pass: {
     label: 'Tarjeta de embarque de ejemplo: la ruta, las noches, los vuelos y el total',
     band: 'Tarjeta de embarque',

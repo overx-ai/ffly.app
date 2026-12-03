@@ -449,6 +449,61 @@ const nl = {
     },
   },
 
+  history: {
+    kicker: 'Prijsverloop',
+    openToday: 'vandaag voor iedereen open',
+    route: '{from} naar {to}',
+    rangeLabel: 'Periode van het prijsverloop',
+    ranges: {
+      '1m': {
+        short: '1M',
+        name: '1 maand',
+        span: 'de afgelopen maand',
+        avg: 'Gemiddelde over 1 maand',
+        avgOf: 'het gemiddelde over 1 maand',
+      },
+      '3m': {
+        short: '3M',
+        name: '3 maanden',
+        span: 'de afgelopen 3 maanden',
+        avg: 'Gemiddelde over 3 maanden',
+        avgOf: 'het gemiddelde over 3 maanden',
+      },
+      '1y': {
+        short: '1J',
+        name: '1 jaar',
+        span: 'het afgelopen jaar',
+        avg: 'Gemiddelde over 1 jaar',
+        avgOf: 'het gemiddelde over 1 jaar',
+      },
+    },
+    now: 'Nu {price}',
+    vs: {
+      below: '{pct} onder {avgOf}',
+      above: '{pct} boven {avgOf}',
+      same: 'gelijk aan {avgOf}',
+    },
+    na: '{avg}: nog te weinig gegevens',
+    lowest: 'Laagste prijs',
+    summary: '{route}: de laagste prijs over {span}.',
+    avgIs: '{avg}: {price}',
+    since: 'Eerste controle: {date}',
+    caption: {
+      every: 'De lijn is de laagste prijs die we bij elke controle vonden, meerdere keren per dag.',
+      daily: 'De lijn is de laagste prijs van elke dag.',
+      avg: 'De stippellijn is {avgOf}.',
+      noAvg: 'Nog geen stippellijn: voor {avgOf} hebben we meer dagen met controles nodig.',
+      usual: 'De lijn volgt de laagste prijs van de route voor elke reisdatum, dus die kan afwijken van de normale prijs van een deal, die voor de eigen data van die deal geldt.',
+      open: `Elke dag staat per stad één route voor iedereen open; ${APP.proName} opent elke route.`,
+    },
+    board: {
+      col: 'Verloop',
+      seePro: `Bekijk het prijsverloop met ${APP.proName}`,
+      above: 'Prijsverloop ↑',
+      proBody: `${APP.proName} toont ook het prijsverloop van elke route.`,
+    },
+  },
+
   pass: {
     label: 'Voorbeeld van een instapkaart: de route, nachten, vluchten en het totaal',
     band: 'Instapkaart',

@@ -4,15 +4,18 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PlaceCombo from '../components/PlaceCombo.astro';
 import PlaceTemplates from '../components/PlaceTemplates.astro';
+import PriceHistory from '../components/PriceHistory.astro';
 import StoreCtas from '../components/StoreCtas.astro';
 import { APP, AUTH, DEALS, SIGN_IN, SITE_HOST, type DealCityCode } from '../app';
 import { cityName } from '../example-city';
 import { localeOf, useLang, type Lang } from '../i18n';
+import { LOCK } from '../icons';
 import { faqSchema } from '../schema';
 import { DEAL_TIERS } from '../scripts/ffly-api';
 import { DEALS_INDEX, dealSlug, isSlug, pageLink, pathFor } from '../site-pages';
 import '../styles/search.css';
 import '../styles/deals.css';
+import '../styles/history.css';
 
 interface Props {
   lang: Lang;
@@ -22,6 +25,7 @@ interface Props {
 const { lang, city } = Astro.props;
 const { t, fmt } = useLang(lang);
 const d = t.deals;
+const h = t.history.board;
 const slug = city ? dealSlug(city) : DEALS_INDEX;
 if (!isSlug(slug)) throw new Error(`Register ${slug} in SITE_PAGES (src/site-pages.ts) before building its page`);
 const page = city ? d.cities[city] : d.hub;
@@ -57,8 +61,12 @@ const payload = {
     pick: d.filter.pick,
     copied: d.keep.copied,
     allAirports: t.widget.script.allAirports,
+    seePro: h.seePro,
   },
 };
+// A fixed decorative shape, the same in every locked row: never data.
+const LOCKED_SPARK = 'M2 18 C 10 9, 17 21, 27 14 S 42 3, 52 11 S 70 23, 86 7';
+const HISTORY_ID = 'price-history';
 const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.guideLinks.cheapestOrder, lang);
 ---
 <BaseLayout
@@ -112,6 +120,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
     </section>
 
     <section class="container">
+      {city && <PriceHistory lang={lang} id={HISTORY_ID} />}
       <div class="board" id="deals-board" role="region" aria-label={d.board.label} data-deals={JSON.stringify(payload)}>
         <div class="board-top">
           <span>{d.board.departures} · <span id="board-where">{city ?? ''}</span></span>
@@ -119,7 +128,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
         </div>
         <table>
           <thead>
-            <tr><th scope="col">{cols.to}</th><th scope="col">{cols.dates}</th><th scope="col">{cols.fare}</th><th scope="col">{cols.below}</th><th scope="col">{cols.found}</th><th scope="col"><span class="sr-only">{cols.act}</span></th></tr>
+            <tr><th scope="col">{cols.to}</th><th scope="col">{cols.dates}</th><th scope="col">{cols.fare}</th><th scope="col">{cols.below}</th><th scope="col" class="c7">{h.col}</th><th scope="col">{cols.found}</th><th scope="col"><span class="sr-only">{cols.act}</span></th></tr>
           </thead>
           <tbody id="deal-rows" aria-busy="true">
             {placeholders.map(() => (
@@ -128,21 +137,22 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
                 <td class="c2"><span class="bone"></span><span class="bone short"></span></td>
                 <td class="c3"><span class="bone"></span><span class="bone short"></span></td>
                 <td class="c4"><span class="bone"></span><span class="bone bar-bone"></span></td>
+                <td class="c7"><span class="bone short"></span></td>
                 <td class="c5"><span class="bone short"></span></td>
                 <td class="c6"><span class="bone pill"></span></td>
               </tr>
             ))}
           </tbody>
           <tbody id="deal-state" hidden>
-            <tr class="state"><td colspan="6"><p id="deal-message" role="status">{d.board.loading}</p><button type="button" class="btn" id="deal-retry" hidden>{d.script.retry}</button></td></tr>
+            <tr class="state"><td colspan="7"><p id="deal-message" role="status">{d.board.loading}</p><button type="button" class="btn" id="deal-retry" hidden>{d.script.retry}</button></td></tr>
           </tbody>
-          <tbody id="deal-locked" hidden>
+          <tbody id="deal-pro" hidden>
             <tr class="more">
-              <td colspan="6">
+              <td colspan="7">
                 <div class="msg">
                   <div class="msg-text">
                     <b id="deal-more"></b>
-                    <span>{d.locked.body}</span>
+                    <span>{d.locked.body}<span id="deal-pro-history" hidden> {h.proBody}</span></span>
                     {SIGN_IN && <a class="pro-sign-in" href={`${pathFor('search', lang)}${AUTH.signInHash}`}>{d.locked.signIn}</a>}
                   </div>
                   <StoreCtas lang={lang} placement="deals" />
@@ -218,6 +228,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
       <td class="c2"><div class="when"><span class="dates"></span><small class="nights"></small></div></td>
       <td class="c3"><div class="fare"><span class="price"></span><small class="usual"></small></div></td>
       <td class="c4"><div class="below"><div class="pct"><span class="pct-n"></span><em class="tier"></em></div><div class="bar"><i></i></div></div></td>
+      <td class="c7"></td>
       <td class="c5"><span class="found"></span></td>
       <td class="c6"><a class="book" target="_blank" rel="sponsored noopener nofollow"></a><a class="plan"></a></td>
     </tr>
@@ -226,6 +237,12 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
     <span class="origin"><b class="origin-name"></b> <span class="code"></span><button type="button" class="origin-x">&times;</button></span>
   </template>
   <PlaceTemplates />
+  <template id="history-locked-template">
+    <a class="hist" href="#deal-pro"><span class="spark locked" aria-hidden="true"><svg width="88" height="26" viewBox="0 0 88 26"><path class="sl" d={LOCKED_SPARK} /></svg><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" set:html={LOCK} /></span></span><span>{h.seePro}</span></a>
+  </template>
+  <template id="history-open-template">
+    <a class="hist" href={`#${HISTORY_ID}`}><span class="spark" aria-hidden="true"></span><span>{h.above}</span></a>
+  </template>
 
   <Footer lang={lang} slug={slug} />
 </BaseLayout>
