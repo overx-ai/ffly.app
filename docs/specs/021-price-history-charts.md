@@ -1,7 +1,7 @@
 ---
 id: 021
 title: "Price history charts on city deal pages and route pages (one open, the rest blurred)"
-status: approved
+status: done
 priority: p1
 created: 2026-12-03
 updated: 2026-12-03
@@ -15,10 +15,9 @@ tasks: []
 
 # 021 - Price history charts on city deal pages and route pages (one open, the rest blurred)
 
-> **TL;DR** — Approved 2026-12-03. `/deals/{city}` shows one open price-history chart (the API's sample route for that
-> city: lowest price over time, today against the 1-month, 3-month and 1-year averages); every other destination gets
-> a blurred chart placeholder asking for ffly Pro. Route pages do the same for their route. Hand-drawn SVG, no new
-> dependency. Mockup approved 2026-12-03 (decisions below); code waits for 1B-bots 663 (contract 1.24.0).
+> **TL;DR** — `/deals/{city}` now shows one open price-history chart (the API's daily sample route: lowest fare over
+> time, today against the 3-month average, 1M · 3M · 1Y) above the board, and every other row a blurred History
+> placeholder linking to ffly Pro. Hidden until the API has a sample route. Route pages (R3) mount the same card later.
 
 **Source**: owner, 2026-12-03 ("price charts from the city… price vs avg for last month, 3 month, 1 year… both app,
 back, frontend"; "public also see charts, not all, just one, the rest of charts blurred (without sending real data in
