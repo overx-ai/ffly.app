@@ -90,7 +90,7 @@
 
 /* Combobox */
 .search-form .combo,
-.search-form .popover-anchor { position: relative; }
+.search-ui .popover-anchor { position: relative; }
 .search-form .listbox,
 .search-form .calendar {
   position: absolute;
