@@ -18,7 +18,7 @@ tasks: []
 > **TL;DR** — Approved 2026-12-03. `/deals/{city}` shows one open price-history chart (the API's sample route for that
 > city: lowest price over time, today against the 1-month, 3-month and 1-year averages); every other destination gets
 > a blurred chart placeholder asking for ffly Pro. Route pages do the same for their route. Hand-drawn SVG, no new
-> dependency. Owner: approve the mockup.
+> dependency. Mockup approved 2026-12-03 (decisions below); code waits for 1B-bots 663 (contract 1.24.0).
 
 **Source**: owner, 2026-12-03 ("price charts from the city… price vs avg for last month, 3 month, 1 year… both app,
 back, frontend"; "public also see charts, not all, just one, the rest of charts blurred (without sending real data in
@@ -42,10 +42,31 @@ response)"). Producer: 1B-bots spec 663 (contract 1.24.0). Sibling: ios-ffly spe
   (`check-legal.mjs`); never name a fare source; no urgency. Strings in all 13 dictionaries.
 - R6 Contract tests pin 1.24.0 (fixtures for an open and a locked answer); a failed or 503 history call hides the card.
 
+## Mockup decisions (owner approved 2026-12-03: "looks amazing. i like it")
+Mockup: `docs/design/021-price-history/charts.html`. All four recommendations accepted as mocked:
+1. **Placement.** The open chart card goes above the departures board on `/deals/{city}` (170 px chart on mobile).
+2. **Default range.** 3M. The headline always compares today with the 3-month average (the steadiest one with data);
+   the dashed rule and legend show the average of the range on screen.
+3. **Locked routes.** A History column: the same fixed blurred shape + lock in every other row, "See price history
+   with ffly Pro" → the board's existing Pro row (`#deal-pro`, which now always shows for Free and gains "ffly Pro
+   also shows the price history of every route."). The open route's row shows its real sparkline + "Price history ↑".
+4. **Label.** Kicker "Price history · open to everyone today"; the caption says one route per city opens each day and
+   ffly Pro opens every route. No countdown, no urgency.
+
+Also fixed by the mockup:
+- Route name "Warsaw to Rome" (U+2192 is outside the self-hosted Bricolage subset).
+- Average shown in a small legend above the chart, not inside the plot.
+- 1M draws every check; 3M and 1Y draw each day's lowest check; averages always use every check.
+- Light: line `--navy-blue`, 9% flat area tint, today's point gold with a navy outline; dark: gold line. Gold never text.
+- A11y: `<figure>` > `<svg role="img" aria-label=summary>`, visible lines in `<figcaption>`, range toggle
+  `role="group"` with `aria-pressed` buttons and spoken labels; placeholders `aria-hidden`; no animation.
+- Open for T3: word "usually €58" (board, server usual) vs "3-month average €54" (chart) so they don't read as a
+  contradiction; make the caption range-aware (1Y has no dashed line until its average exists).
+
 ## Tasks
 | ID | Description | Agent | Depends On | Status | Files |
 |----|-------------|-------|------------|--------|-------|
-| T1 | Mockup (city page open chart + blurred rows, route page, light/dark, mobile); owner approval | dev | - | todo | docs/design/021-price-history/ |
+| T1 | Mockup (city page open chart + blurred rows, route page, light/dark, mobile); owner approval | dev | - | done | docs/design/021-price-history/ |
 | T2 | Contract pin 1.24.0 + fixtures + `ffly-api.ts` calls | dev | 1B-bots 663 deployed | todo | tests/contract/, src/scripts/ffly-api.ts, docs/PINS.md |
 | T3 | Chart module + city page + route page per the mockup; 13 dictionaries; legal check | dev | T1, T2 | todo | src/scripts/, src/views/, src/i18n/, src/styles/ |
 

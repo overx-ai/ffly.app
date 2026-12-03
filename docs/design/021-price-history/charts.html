@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 021 · Price history charts · mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Mockup chrome (not part of the site) ---------- */
+* { box-sizing: border-box; }
+body.mock { margin: 0; background: #E6E8EE; color: #0B1530; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.mock-head { padding: 32px 40px 8px; max-width: 1280px; }
+.mock-head h1 { font: 800 28px/1.15 system-ui, sans-serif; margin: 0 0 8px; }
+.mock-head p { margin: 0 0 6px; max-width: 95ch; color: #3A4466; }
+.mock-sec { padding: 28px 40px 8px; }
+.mock-sec > h2 { font: 800 22px/1.2 system-ui, sans-serif; margin: 0 0 4px; }
+.mock-sec > p.sub { margin: 0 0 16px; color: #3A4466; max-width: 100ch; }
+.mock-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.mock-col { display: grid; gap: 6px; }
+.mock-label { font: 600 12px/1.3 ui-monospace, Menlo, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #3A4466; }
+.mock-label b { color: #0B1530; }
+.scroller { overflow-x: auto; max-width: 100%; padding-bottom: 6px; }
+.frame { container: page / inline-size; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 rgba(7,18,48,.08), 0 18px 40px -24px rgba(7,18,48,.5); }
+.frame.w1200 { width: 1200px; }
+.frame.w390 { width: 390px; }
+.mock-notes { margin: 14px 0 0; padding-left: 20px; max-width: 110ch; color: #3A4466; }
+.mock-notes li { margin-bottom: 4px; }
+.mock-notes code, .mock-a11y code { font: 12.5px ui-monospace, Menlo, monospace; background: #fff; padding: 1px 5px; border-radius: 4px; }
+.mock-a11y { background: #fff; border-radius: 10px; padding: 20px 24px; max-width: 1200px; display: grid; gap: 14px; }
+.mock-a11y h3 { margin: 0; font: 700 16px system-ui, sans-serif; }
+.mock-a11y pre { margin: 0; padding: 12px 14px; background: #F4F6FB; border-radius: 8px; white-space: pre-wrap; font: 12.5px/1.55 ui-monospace, Menlo, monospace; }
+.decisions { background: #fff; border-radius: 10px; padding: 20px 24px 8px; max-width: 1200px; }
+.decisions ol { margin: 0; padding-left: 22px; }
+.decisions li { margin-bottom: 14px; }
+.decisions li b { display: block; }
+.decisions .rec { display: block; margin-top: 2px; }
+.decisions .rec::before { content: "Recommendation: "; font-weight: 700; }
+.crop { max-height: 980px; overflow: hidden; border-bottom: 3px dashed #A7B0CC; }
+
+/* ---------- Site tokens: src/styles/global.css (light on bare :root, dark in prefers-color-scheme) ---------- */
+.t-light, .t-dark {
+  --navy: #071230; --navy-deep: #040A1C; --navy-raised: #0F1C42; --navy-ink: #0B1530; --navy-mute: #5A6482;
+  --navy-line: #C9D0E0; --navy-fill: #E3E8F2; --navy-mist: #F4F6FB; --navy-haze: #A7B0CC; --navy-land: #18224B;
+  --navy-edge: #26325E; --navy-blue: #2251CC; --navy-dusk: #1A3888; --gold: #F2C14E; --gold-tint: #FCEFCB;
+  --red: #D93A2B; --red-bright: #FF6B5E; --white: #FFFFFF; --black: #000000;
+  --bg: var(--navy-mist); --surface: var(--white); --fill: var(--navy-fill); --rule: var(--navy-line);
+  --ink: var(--navy-ink); --ink-2: var(--navy-mute); --accent: var(--navy-ink); --on-gold: var(--navy);
+  --shadow: 0 1px 0 rgba(7, 18, 48, 0.06), 0 30px 60px -30px rgba(7, 18, 48, 0.45);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --space-md: 16px; --space-lg: 24px; --space-xl: 32px;
+  --radius-sm: 6px; --radius-md: 12px; --radius-pill: 999px;
+  --max-width: 1152px;
+  /* The site uses vw; a fixed-width mockup frame needs the frame's width, so cqw stands in for vw. */
+  --gutter: clamp(16px, 5cqw, 48px);
+  /* New for 021: the chart line is navy in light and gold in dark (gold is allowed as a line only on dark). */
+  --chart-line: var(--navy-blue);
+  color-scheme: light;
+}
+.t-dark {
+  --bg: var(--navy-deep); --surface: var(--navy-raised); --fill: var(--navy-land); --rule: var(--navy-edge);
+  --ink: var(--navy-mist); --ink-2: var(--navy-haze); --accent: var(--gold);
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  --chart-line: var(--gold);
+  color-scheme: dark;
+}
+
+/* ---------- Site base (global.css), scoped to .page ---------- */
+.page { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.page h1, .page h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+.page p { margin: 0; }
+.page code { font-family: var(--font-mono); }
+.page a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.page .container { width: 100%; max-width: calc(var(--max-width) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.page .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--on-gold); font-family: var(--font-body); font-weight: 700; font-size: 15px; padding: 12px 20px; border: 0; border-radius: var(--radius-pill); min-height: 44px; text-decoration: none; }
+.page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header.astro */
+.site-header { position: relative; background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 1px solid var(--rule); }
+.site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-block: 10px; }
+.site-header .brand { display: flex; align-items: center; gap: 10px; height: 44px; color: var(--ink); font: 800 24px var(--font-display); letter-spacing: -0.03em; text-decoration: none; }
+.site-header .brand img { border-radius: 11px; }
+.site-header nav { display: flex; align-items: center; gap: var(--space-lg); }
+.site-header nav a { color: var(--ink-2); font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.site-header nav a[aria-current] { color: var(--ink); text-decoration: underline 2px var(--gold); text-underline-offset: 6px; }
+.site-header .nav-sign-in { justify-content: center; padding-inline: 16px; border-radius: var(--radius-pill); background: var(--gold); color: var(--on-gold) !important; font-weight: 700; white-space: nowrap; }
+.site-header .nav-sign-in svg { display: none; }
+.site-header .lang { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 10px; border: 1px solid var(--rule); border-radius: var(--radius-pill); color: var(--ink-2); font: 600 13px var(--font-mono); }
+.site-header .menu-button { display: none; }
+@container page (max-width: 900px) {
+  .site-header .nav-sign-in { min-width: 44px; padding-inline: 0; }
+  .site-header .nav-sign-in svg { display: block; }
+  .site-header .nav-sign-in .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@container page (max-width: 760px) {
+  .site-header nav { gap: 8px; }
+  .site-header :is(.wide, .nm, .lang) { display: none; }
+  .site-header .menu-button { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule); border-radius: var(--radius-pill); background: none; color: var(--ink); }
+}
+
+/* ---------- src/styles/deals.css (unchanged rules, vw -> cqw, media -> container) ---------- */
+.deals-head { display: grid; gap: 14px; padding-block: var(--space-xl) 20px; }
+.deals-head h1 { font-size: clamp(2rem, 4.8cqw, 3.25rem); letter-spacing: -0.04em; overflow-wrap: break-word; hyphens: auto; }
+.crumb { font-size: 14px; color: var(--ink-2); }
+.page .crumb a { color: var(--ink-2); }
+.ask { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-size: clamp(18px, 2cqw, 22px); line-height: 1.6; color: var(--ink-2); }
+.ask .sep { margin-left: -6px; }
+.origin { display: inline-flex; align-items: baseline; gap: 6px; color: var(--ink); border-bottom: 2px solid var(--gold); padding: 0 2px; white-space: nowrap; }
+.origin .code { font: 500 0.72em var(--font-mono); color: var(--ink-2); }
+.ask .pick, .ask .plus { font: inherit; cursor: pointer; background: none; min-height: 36px; }
+.ask .pick { padding: 0 2px; border: 0; border-bottom: 2px solid var(--gold); color: var(--ink); font-weight: 700; white-space: nowrap; }
+.ask .plus { padding: 0 10px; border: 1.5px dashed var(--rule); border-radius: var(--radius-pill); color: var(--ink-2); font-size: 0.8em; font-weight: 700; }
+.keep { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--ink-2); }
+.keep code { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.keep button { padding: 0; border: 0; background: none; cursor: pointer; font: 700 14px var(--font-body); color: var(--accent); text-decoration: underline 2px var(--gold); text-underline-offset: 3px; }
+
+.board { --board: var(--navy); --on-board: var(--navy-mist); --board-2: var(--navy-haze); --board-rule: var(--navy-edge); --board-raised: var(--navy-raised); --store-bg: var(--on-board); --store-ink: var(--board);
+  background: var(--board); color: var(--on-board); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 12px; }
+.t-dark .board { --board: var(--navy-raised); --board-raised: var(--navy-land); }
+.board-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; padding: 14px 18px; border-bottom: 1px solid var(--board-rule); font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--board-2); }
+.board-count { color: var(--gold); font-weight: 600; }
+.board table { width: 100%; border-collapse: collapse; }
+.board th { font: 500 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--board-2); text-align: left; padding: 10px 12px 8px; }
+.board td { padding: 12px; border-top: 1px solid var(--board-rule); vertical-align: middle; height: 72px; }
+.board :is(th, td):first-child { padding-left: 18px; }
+.board :is(th, td):last-child { padding-right: 18px; text-align: right; }
+.board .city { display: flex; flex-direction: column; font: 800 20px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.board small { display: block; font: 500 12px var(--font-body); letter-spacing: 0; color: var(--board-2); }
+.board .city small { font-size: 13px; padding-top: 2px; }
+.board .when { font: 400 14px var(--font-mono); white-space: nowrap; }
+.board .fare { font: 600 22px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.board .fare small { font-family: var(--font-mono); font-weight: 400; }
+.board .below { min-width: 150px; }
+.board .pct { display: flex; gap: 8px; align-items: baseline; font: 600 15px var(--font-mono); }
+.board .tier { font: normal 600 12px var(--font-body); color: var(--board-2); }
+.board .tier.top { color: var(--gold); }
+.board .bar { height: 6px; border-radius: 3px; background: var(--board-rule); margin-top: 6px; overflow: hidden; }
+.board .bar i { display: block; height: 100%; background: var(--on-board); }
+.board .bar i.top { background: var(--gold); }
+.board .found { font: 400 12px var(--font-mono); color: var(--board-2); white-space: nowrap; }
+.page .board .book { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--gold); color: var(--on-gold); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.page .board .plan { display: block; margin-top: 6px; font-size: 12px; color: var(--board-2); text-decoration-color: var(--board-rule); white-space: nowrap; }
+.board .more td { height: auto; padding-block: 16px; text-align: left; background: var(--board-raised); }
+.board .msg { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.board .msg-text { display: flex; flex-direction: column; gap: 4px; max-width: 56ch; }
+.board .msg-text > b { font: 800 18px var(--font-display); }
+.board .msg-text > span { color: var(--board-2); font-size: 14px; }
+.page .board .pro-sign-in { color: var(--on-board); font-size: 14px; font-weight: 700; text-decoration-color: var(--gold); }
+.page .fine { font-size: 13px; color: var(--ink-2); max-width: 90ch; }
+.deal-links { padding-top: 6px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.page .store { display: inline-flex; align-items: center; gap: 10px; background: var(--store-bg, var(--ink)); color: var(--store-ink, var(--bg)); font: 700 15px var(--font-body); padding: 12px 20px; border-radius: var(--radius-pill); min-height: 44px; text-decoration: none; }
+
+@container page (max-width: 760px) {
+  .board thead { display: none; }
+  .board table, .board tbody, .board tr, .board td { display: block; width: 100%; }
+  .board tr.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "city fare" "when below" "found below" "hist hist" "act act"; gap: 6px 12px; padding: 14px 16px; border-top: 1px solid var(--board-rule); }
+  .board tr.row td { height: auto; border: 0; padding: 0; text-align: left; }
+  .board td.c1 { grid-area: city; }
+  .board td.c2 { grid-area: when; }
+  .board td.c3 { grid-area: fare; text-align: right; }
+  .board td.c4 { grid-area: below; min-width: 0; }
+  .board td.c4 .pct { justify-content: flex-end; }
+  .board td.c5 { grid-area: found; line-height: 1.2; }
+  .board td.c6 { grid-area: act; display: flex; align-items: center; gap: 14px; }
+  .page .board td.c6 .plan { margin: 0; }
+  .board .below { min-width: 0; width: 130px; }
+  .board .more td { padding-inline: 16px; }
+  .board td.c7 { grid-area: hist; }
+}
+
+/* ---------- NEW for 021 (would live in src/styles/history.css) ---------- */
+/* Board: the History column. One fixed decorative shape for every locked row, blurred, so it can't be read as data. */
+.page .board .hist { display: flex; flex-direction: column; gap: 4px; max-width: 128px; color: var(--on-board); font-size: 12px; text-wrap: balance; font-weight: 600; line-height: 1.3; text-decoration-color: var(--gold); }
+.board .spark { position: relative; display: block; width: 88px; height: 26px; }
+.board .spark svg { display: block; overflow: visible; }
+.board .spark .sl { fill: none; stroke: var(--on-board); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.board .spark .now-dot { fill: var(--gold); }
+.board .spark.locked > svg { filter: blur(2.5px); opacity: 0.55; }
+.board .spark .lock { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold); }
+@container page (max-width: 760px) {
+  .page .board .hist { flex-direction: row; align-items: center; gap: 12px; max-width: none; padding-top: 4px; }
+}
+
+/* The chart card. */
+.history { margin: 0 0 16px; padding: 18px 20px 16px; display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md); }
+.history-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 18px; }
+.history .kicker { font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.history h2 { font-size: clamp(22px, 2.6cqw, 28px); }
+.range { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--rule); border-radius: var(--radius-pill); }
+.range button { min-height: 36px; min-width: 52px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--ink-2); font: 600 13px var(--font-mono); cursor: pointer; }
+.range button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+@media (hover: hover) { .range button[aria-pressed="false"]:hover { color: var(--ink); background: var(--fill); } }
+.history-body { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 16px 32px; align-items: start; }
+.history .now { font-size: 17px; line-height: 1.5; color: var(--ink); }
+.history .now b { font: 600 26px var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.history .nw { white-space: nowrap; }
+.history .now .u { font-weight: 700; text-decoration: underline 2px var(--gold); text-underline-offset: 4px; }
+.history .vs { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 6px; font-size: 15px; color: var(--ink); }
+.history .vs li.na { color: var(--ink-2); }
+.history .cap { font-size: 13px; color: var(--ink-2); padding-top: 12px; border-top: 1px solid var(--rule); }
+.chart { position: relative; min-width: 0; }
+.chart svg { display: block; overflow: visible; touch-action: pan-y; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .axis { fill: var(--ink-2); font: 400 11px var(--font-mono); }
+.chart .area { fill: color-mix(in srgb, var(--chart-line) 9%, transparent); }
+.chart .line { fill: none; stroke: var(--chart-line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .avg { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; font: 500 12px var(--font-mono); color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; width: 18px; border-top: 2px solid var(--chart-line); }
+.legend i.dash { border-top: 1.5px dashed var(--ink-2); }
+.legend b { color: var(--ink); font-weight: 600; }
+.chart .ring { fill: var(--surface); }
+.chart .today { fill: var(--gold); stroke: var(--on-gold); stroke-width: 1.5; }
+.chart .empty-note { fill: var(--ink-2); font: 500 12px var(--font-body); }
+.chart .cross { stroke: var(--ink-2); stroke-width: 1; }
+.chart .hover-dot { fill: var(--chart-line); stroke: var(--surface); stroke-width: 2; }
+.chart .tip { position: absolute; top: 0; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); padding: 4px 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-sm); box-shadow: var(--shadow); color: var(--ink); font: 500 12px var(--font-mono); white-space: nowrap; }
+@container page (max-width: 760px) {
+  .history { padding: 16px; }
+  .history-body { grid-template-columns: minmax(0, 1fr); }
+  .history .now b { font-size: 22px; }
+}
+
+/* Locked card (route page): a blurred decorative shape under the Pro message. */
+.locked-chart { position: relative; min-height: 260px; display: grid; place-items: center; }
+.locked-chart > svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(6px); opacity: 0.5; }
+.locked-chart > svg .sl { fill: none; stroke: var(--chart-line); stroke-width: 3; }
+.locked-chart > svg .grid { stroke: var(--rule); stroke-width: 1; }
+.locked-msg { position: relative; display: grid; gap: 8px; justify-items: start; max-width: 520px; margin: 16px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+.locked-msg .lock { color: var(--ink); }
+.t-dark .locked-msg .lock { color: var(--gold); }
+.locked-msg b { font: 800 19px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.locked-msg > span { color: var(--ink-2); font-size: 14px; }
+.locked-msg .pro-sign-in { font-size: 14px; font-weight: 700; }
+.locked-msg .ctas { margin-top: 6px; }
+
+/* Alternative B for decision 3: one shared locked strip instead of a placeholder per row. */
+.shared-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -4px 0 16px; padding: 12px 16px; border: 1px dashed var(--rule); border-radius: var(--radius-md); font-size: 14px; color: var(--ink-2); }
+.shared-lock .lock { color: var(--ink); }
+.shared-lock a { font-weight: 700; }
+
+/* Route page stubs: spec 662's own content, not designed here. */
+.route-head { display: grid; gap: 10px; padding-block: var(--space-xl) 20px; }
+.route-head h1 { font-size: clamp(2rem, 4.8cqw, 3.25rem); letter-spacing: -0.04em; }
+.stub { margin: 0 0 16px; padding: 18px 20px; border: 1.5px dashed var(--rule); border-radius: var(--radius-md); color: var(--ink-2); font: 500 13px var(--font-mono); }
+.stub.tall { min-height: 150px; }
+.stub.short { min-height: 70px; }
+.page-end { padding: 14px 0 28px; color: var(--ink-2); font: 500 12px var(--font-mono); text-align: center; }
+</style>
+</head>
+<body class="mock">
+
+<header class="mock-head">
+  <h1>Spec 021: price history charts (mockup, task T1)</h1>
+  <p>ffly-site, <code>/deals/war</code> and a route page. The tokens, fonts and board CSS are copied from <code>src/styles/global.css</code> and <code>src/styles/deals.css</code>, and the copy comes from <code>src/i18n/en.ts</code>. Anything under "NEW for 021" in this file's CSS is proposed. Fares, averages and dates are sample data drawn by the same kind of hand-written SVG code T3 would ship. You can use the 1M · 3M · 1Y toggles, and hovering a chart shows a point.</p>
+  <p>Every price, percentage and average on these frames is client-rendered from the history API (R5). None of them is in prerendered HTML or JSON-LD. A locked route gets <code>locked: true</code> with no points, so its placeholder is the same fixed shape for every row.</p>
+</header>
+
+<section class="mock-sec" id="s1">
+  <h2>1. City page <code>/deals/war</code>: today vs proposed (desktop, 1200px)</h2>
+  <p class="sub">Proposed: one open chart card above the departures board for the day's sample route (Warsaw to Rome), and a new History column on the board.</p>
+  <div class="mock-col"><span class="mock-label"><b>Today</b> · light · 1200</span><div class="scroller"><div class="frame w1200 t-light" data-page="deals" data-variant="today"></div></div></div>
+  <div class="mock-row" style="margin-top:28px">
+    <div class="mock-col"><span class="mock-label"><b>Proposed</b> · light · 1200</span><div class="scroller"><div class="frame w1200 t-light" data-page="deals" data-variant="proposed"></div></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Proposed</b> · dark · 1200</span><div class="scroller"><div class="frame w1200 t-dark" data-page="deals" data-variant="proposed"></div></div></div>
+  </div>
+  <ol class="mock-notes">
+    <li>The chart card sits in the board's <code>section.container</code>, above <code>#deals-board</code>. If <code>/routes/WAR/sample</code> returns 404, or history fails or returns 503, the card is not rendered at all (R6), and the board looks the way it does today.</li>
+    <li>3M is the default range. The dashed rule is the average of the range shown, and the headline compares today with the 3-month average because it is the steadiest one that has data. 1M draws every check; 3M and 1Y draw each day's lowest check, because a 3-month line of every check is too jagged to read. The averages still use every check.</li>
+    <li>Light mode: the line is <code>--navy-blue</code>, the area is a flat 9% tint of it (no gradient), and today's point is a gold fill with a navy outline. Gold is never used for text here. Dark mode: the line is gold, as the design rules allow.</li>
+    <li>The route name is "Warsaw to Rome", not "Warsaw → Rome". U+2192 is outside the self-hosted Bricolage latin subset (only U+2191 and U+2193 are in it).</li>
+  </ol>
+</section>
+
+<section class="mock-sec" id="s1m">
+  <h2>1b. Same page at 390px (mobile)</h2>
+  <p class="sub">On mobile the card stacks: the headline and the comparison lines, then the chart (170px tall), then the caption. Each board row gets a full-width History line above Book.</p>
+  <div class="mock-row">
+    <div class="mock-col"><span class="mock-label"><b>Today</b> · light · 390</span><div class="frame w390 t-light" data-page="deals" data-variant="today"></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Proposed</b> · light · 390</span><div class="frame w390 t-light" data-page="deals" data-variant="proposed"></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Proposed</b> · dark · 390</span><div class="frame w390 t-dark" data-page="deals" data-variant="proposed"></div></div>
+  </div>
+</section>
+
+<section class="mock-sec" id="s2">
+  <h2>2. Locked board rows</h2>
+  <p class="sub">Every destination except the open one shows the same small blurred shape with a lock. It is a fixed decorative SVG, identical in every row, so it cannot be mistaken for data. "See price history with ffly Pro" goes to the board's existing Pro row, <code>#deal-pro</code> (the current <code>#deal-locked</code> row: "Already Pro? Sign in" plus the App Store and "Search routes free" buttons). For a Free visitor that row now always appears and gains one sentence. Rome's own row links up to the open chart.</p>
+  <ol class="mock-notes">
+    <li>New strings: <code>cols.history</code> "History", <code>history.seePro</code> "See price history with ffly Pro", <code>history.above</code> "Price history ↑", <code>locked.history</code> "ffly Pro also shows the price history of every route." These go into all 13 dictionaries.</li>
+    <li>For a Pro visitor, each row's sparkline is that route's real 1M line, unblurred, linking to its route page or opening the card for that route (decided in T3).</li>
+  </ol>
+</section>
+
+<section class="mock-sec" id="s3">
+  <h2>3. Route page block (e.g. <code>/flights/warsaw-rome</code>): open and locked</h2>
+  <p class="sub">Spec 662's route pages are being built in the <code>feat/route-pages</code> worktree by another session, so the dashed boxes stand in for their content and only the chart block is designed here. The block is open when the route is the day's sample route or the visitor is Pro. Otherwise it is locked, and the API sends no data for it.</p>
+  <div class="mock-row">
+    <div class="mock-col"><span class="mock-label"><b>Open</b> · light · 1200</span><div class="scroller"><div class="frame w1200 t-light" data-page="route" data-variant="open"></div></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Locked</b> · light · 1200</span><div class="scroller"><div class="frame w1200 t-light" data-page="route" data-variant="locked"></div></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Open</b> · dark · 1200</span><div class="scroller"><div class="frame w1200 t-dark" data-page="route" data-variant="open"></div></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Locked</b> · dark · 1200</span><div class="scroller"><div class="frame w1200 t-dark" data-page="route" data-variant="locked"></div></div></div>
+  </div>
+  <div class="mock-row" style="margin-top:28px">
+    <div class="mock-col"><span class="mock-label"><b>Open</b> · light · 390</span><div class="frame w390 t-light" data-page="route" data-variant="open"></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Locked</b> · light · 390</span><div class="frame w390 t-light" data-page="route" data-variant="locked"></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Open</b> · dark · 390</span><div class="frame w390 t-dark" data-page="route" data-variant="open"></div></div>
+    <div class="mock-col"><span class="mock-label"><b>Locked</b> · dark · 390</span><div class="frame w390 t-dark" data-page="route" data-variant="locked"></div></div>
+  </div>
+</section>
+
+<section class="mock-sec" id="s4">
+  <h2>4. Accessibility</h2>
+  <div class="mock-a11y">
+    <div>
+      <h3>Open chart: what a screen reader gets</h3>
+      <pre id="a11y-markup"></pre>
+    </div>
+    <ol class="mock-notes" style="margin:0">
+      <li>The chart is <code>&lt;figure&gt;</code> &gt; <code>&lt;svg role="img" aria-label&gt;</code>. The SVG's label is the full spoken summary (above) and changes with the range. The visible headline, comparison lines and caption are inside <code>&lt;figcaption&gt;</code>, so they are read once, as text.</li>
+      <li>The range toggle is a <code>role="group" aria-label="Price history range"</code> of real buttons with <code>aria-pressed</code>. Each shows "1M" and has an <code>aria-label</code> of "1 month". The tap target is 36px tall inside a 42px pill, the same as the board's Book button.</li>
+      <li>The hover crosshair and tooltip are extra detail for pointer users. Keyboard and screen-reader users get the same figures from the summary. The chart has no animation, so there is nothing to handle for <code>prefers-reduced-motion</code>.</li>
+      <li>Locked placeholders are <code>aria-hidden="true"</code>. Only the link text "See price history with ffly Pro" is announced, once per row. The locked route card is a <code>&lt;figure aria-label="Price history for Warsaw to Rome is in ffly Pro"&gt;</code>.</li>
+      <li>Contrast: the axis and caption text use <code>--ink-2</code> on <code>--surface</code> (navy-mute on white, 5.9:1; navy-haze on navy-raised, 7.4:1). The gold point has a navy outline, so it does not rely on gold against white.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="mock-sec" id="s5">
+  <h2>Alternative for decision 3: one shared locked strip (light, 1200)</h2>
+  <p class="sub">There is no History column. One dashed strip under the open chart covers every other route.</p>
+  <div class="scroller"><div class="crop" style="width:1200px; border-radius:10px"><div class="frame w1200 t-light" data-page="deals" data-variant="shared"></div></div></div>
+</section>
+
+<section class="mock-sec" id="s6" style="padding-bottom:48px">
+  <h2>Decisions to confirm</h2>
+  <div class="decisions">
+    <ol>
+      <li><b>Where the chart card goes on <code>/deals/{city}</code>: above the board (mocked) or below it.</b>
+        <span class="rec">Above. It is the only open, unlocked thing on the page, and it explains what "usual" means before the visitor reads the fares. The board stays one scroll away. On mobile the card is compact (170px chart).</span></li>
+      <li><b>Default range: 1M, 3M (mocked) or 1Y.</b>
+        <span class="rec">3M. A month of checks several times a day is noisy, and the 1-year average stays "not enough data yet" for months after launch. The headline always compares with the 3-month average, whichever range is shown.</span></li>
+      <li><b>Locked routes: a blurred placeholder in every board row (mocked), or one shared locked strip (the alternative above).</b>
+        <span class="rec">A placeholder in every row, as mocked. The offer appears exactly where the visitor is looking, and the identical fixed shape reads as decorative. All rows link to the one existing Pro row, so the sign-in and store buttons are not repeated per row.</span></li>
+      <li><b>Label the open chart as "open to everyone today" (mocked in the kicker and caption), or show it unlabelled.</b>
+        <span class="rec">Label it. Without a label, visitors cannot tell why Rome is open and the others are not. The kicker says "Price history · open to everyone today", and the caption says one route from each city opens each day while ffly Pro opens every route. This states a fact, with no countdown and no urgency.</span></li>
+    </ol>
+  </div>
+</section>
+
+<script>
+/* ---------- Sample data: deterministic, tuned so the 1M average is 50 and the 3M average 53.6 (12% and 18% above 44) ---------- */
+const DAY = 864e5, SLOT = DAY / 4, NOW = Date.UTC(2026, 11, 3, 12);
+const PER_DAY = 4, HIST_DAYS = 115, NOW_EUR = 44, TARGET = { m1: 50, m3: 53.6 };
+const MARK = 'data:image/webp;base64,UklGRqQLAABXRUJQVlA4IJgLAABQNACdASqAAIAAPjEYiUMiIaETzdz4IAMEsYBqvRN/VewM994j8mfyA66voLwB+4HTcn77YfxX5VdiT89+iH/Zurl5jf2A/0n+O9570jf8D1AP1a60n0APLX/aT4S/2p/Z72d7va/AfjJ51+EHxv7Sf1/2rMg9ov8Z+z34r+y/s9+YHx13n++z+q/J34C/x7+P/3L8s/zI49sAf5b/WP8l+U/+A/aDpP+vvsAfqx/n/zO9a7wN6AH5o/3H3AfGn/u/5Pzm/R//e/xXwDfyz+qf63+7/4P/s/4r/6fU/7Af3E9kr9iCy7UjGTgchvm62AUPkhepT5HHLUYwQMaUrZtFvqD/jPKCjAdkCDnQASNdVD4XyD0388+TlqP6+LGyfj+HNmT6a44zWnrsZMISw5jirAKe/aavANEtNjTrr+cr57yUQDf/OU9VYDZGw9fQQH2cb84H0gbhFL7I0jX9Ve8PusTjkvo4JeSrWmNxXCfS82eUmFp/8lI3aX78FbdxqvHaM6eNTR7sq7/yuhHAtptOEQzDw2V+F2o2sSA+eA7rE1YfU9q7henPlxEQAP7+sLR+SBrxvFLK27lbdmQpMbP/iZVabm8JDBHHKABLMWo+9ySOq5p76laxy9qXffNU4KdUTAj0ZnUNT7B0nqOc/1MjhxqkM48/pOgTbVQN7clDr0YdPKn0PRG3syGNS7aUMG8WTJx+L6IHZby+u18YB4GtsYiM/EhDl8M4fswj0jZioY+26lEfFHVhtpgshJlpex5f1Po/VEkuANH5LHFngA6nwR9Ir18asoUTPSCRv94h6/GeOf1EsPZf2Im08D/131YTH5UhaLIH7jJ/c7BUUggMYz+QD2o4qsXFeD7OmND/Bnr/2uutbZjeBi/ILXmLlCKvF+WT9Pi/6eM8A1QOte+z+DQhvNxNxQ61KTbzxcAUezimqKJpe431Zta/+FRDPjhYrJRlUpWP9qFwv4ae6EPVWX5zQjUAajstWPIl4I6/65quYpYpLsMRaisSCgJSPOZSShUqnNTLrkMBXpJxIqWH9rQghZ3EeWO3dv9KL4AN8f88VSNyijWMZ+x9hSdeWsNOE8pN8DSWigfiU/8nc1AMH//86uC/8tcxlNn22nW4gYy2yS+9ycV3T9x21Xe2YE7z4Fg7y5p2Hxa4FTK8E+v9FjMty9elKZLtTWqzhi33FFp3BL4Gp7yfQCwloQz7lRcY1GZzHrvOMIY2CtpEP8dDepz4XHSQZ/Zstlu6WEG2C2PRcgqSH72SarPbmh1FPutSOjrTvMxm5wsHUNiGUOzcrBZf0D0QuSa8hc8UAfoF/ebsVbhbnHGq8LSoV988Tm/Y/wOX2s/tMEqwbhuy+0jvfFgplb91jdpUTpDqhvxB/aqhFZOZZ/LRILhL68vGfMCImCRnV3wSHB30VPAXyzPWmmH705B6FVkG3AS5/SqigNs+dyHMq+e5YuE9mgwIsnGk4Js7gaSg4TyCCp0tbfsY0JOm+dKhUGgw7H/gD6h3wRsuox/LYUkIY4DRdfuD0mTlHjUYj+D1IHKkQ33ZIZYO0NRQLBjQUG7LuKlkBB7z81PUnnXDVeYPna/DqxZjZ96ERltGJ1x37/IiaOhetWEsJWelRhdFxuZ3MbU4ecPlLlw+LIpySxxUbryuPb3041Z2HTxulRG7RaU9qFNNqzyp6korCwxJUR+yEV5rfhAagLyiLrevdcUMcs8eAu00o0w1/fTzSgtoTGFyv4jPhyPDTmctWBBORZ8c7PjrvYRTIunLz8H7T2TIixSX9/AJTvHreJv5wUtN2uuvof3TIgX7V8+LkM+9oXuhF+C03r8GtrIpIW34unEtTEgnwR3uF5L+isasdy3M6nk9cFplMI+6459lkXnNZMrDc2tTH8n6bUOet8LuDKfKh/q84WhAjvbR0//jmYW+7Vf5U+10Stk72OepHQv2RvenoKloXZedzCOLU2ID/V4yPtmvqtGcW6MLvFT+ni+w4Do0MtnZcW+RvY8PXAcqNnaSTF/x+XkNZnYTt7ikqgXIadaB22M2w+LGwdVQoC7LFUHqMk2YUCfLWL+tufljRHVJMj5nsiJ/bKBSBoDxS4sxl3BkD4rgSBaGQ0j8l9eTXZ5wgN9dBoCfMf3uWobAFB1gydhb2WuXCIV13p7vPjRypPIPN+zkLs7x1r0G4Zu7Oqglbv57QSfKEOemUCzvHTQHJTFkguVBujYrVM9Jm0X5MY+krLTg/5FnWWNWFLbXW+BjYQdzec18SV5jMxDLGeThyle31nHVCMETn3GH97GLcks06fF7NzXgFsnoOJv/elmb30c27vChmyf7EyGGOhcAKusm0z+MdlcnqXHFBIJdu1uF/dc8pEofIYGdDMlR/fd1q/9GMRzj0/sxcygKOOPZStyc53KOEkMcVqbJmDjrY+GaeQkMrybGj3LHsDlB1bbfX/rOCZ1OZjfwaSRK59J15371uLUdwuayTQQnOJFvEhAnZCXb6hNLBy58VazH5NsUTImGPryMI3w4hLLDJtb+0uF7fuC6lL/1IIpupk8G8nW8s9CZjGpZMd1kWlCtn5SojlhUdwh/7q8pEiG7ony6l3/N2NaKcgmuoW8cY89F/uG0TJ1FRldFSrFe13Y/EAEvy6LpbzgVB20iDuK9SrAsU9kg0A1vZxQhT+bPFMvUtIzXujCCR+L2P03F5Mnjg0YknyTuWbZsfxCF/kU9jBZoUfVz8yh3XcRvTgluZJqjiRKaXyJfHkEGQ+33YWZiJsgtIVYrxfcqNQ9KpVuc4ZHKPyoILm8dgU+i1UQRaMtrL0sy6jTfgYrWXlF59dGtgtFvuE4/jeyN7sFXcobGHd9ZGlrVinDT821VwXc3Dr6fDSU3ck16YIxrNhOyIcTpdv3LIw1YKWYztCUK6bJb1ZtKQAlMb/tSGf9slMDU9IZYwJkTfxuTbJOEL1/sWg7dCKJMLcmCrVNaIe0s40AoVegDxuiFghRZh4fgP66NYywnshWgPwLYbEIckXNz7AKOzHVk0anPmbttlL0+x0iYlgaX2W6P9C/J/jqXyNJqChuQOjNtR9OWEM0nwTf4sDcbbK+NK/QBKwFlI2kbVmVHrW/q5XEpfd/89/8fVJbh/G7zUABRVyd7gCIwZHkCMscevsHpeSV5RFZ2/dw1P7Oe+Gv3O7z13W2lBiMk1yqR0cTopidnnq1pYDqgD/h+mwrbTcq1u3uVaTS4NC6sct4SKqgh9KtfkZslIG++RVSy4qZodkyGP31wsD5G2vTEuppjscnUyX4INsJ1u69soNqME9q24zNIJY46ZbpYqhOLQciUELKHX9EMLZQ20g+0oTB8bDO8BvrvtzR2rOptOdHGnPkJoxUuZfCkYeadvqA41lfBCdb220OHtHWa46xQhUPbm6R7BzwJO3sIt86QUZWH9rH/qzaAjXGjEn299AIGka6Sn/Cgij+/zcRyDzu+/0PRW573wL/f6NLjoUZ1pl3XDI4DwgpEed8Lb0nH8wxND1hRGiRsZ/d3Zn58d676vvq/IxY1CuLD9A9Mqx349HyVxBeDojSwl3BZeFyP483JiRknTkU5PxomefjpVuz8Bt3Xt6ScLQQw/F0fieAsh+bI2A2n5Y3NZrrdZ8xHFrogD/t2LoEamyBfxZwZMNfV3e2DXEE9Ja0feRE0sdaNuKRtkVRbBd3J50TeW8uczYyEBpp3dKAOy/EK4V+WoXZs7WRP3P16MvOxqANH3Og87bwOo6iUUriKqKOoORyqzrMh1Y1AWu1P0NxBckootkmk//vTczPucZI0AB0yQSORg7/Gv0p9QETYYn9chpVk9TrrNeGaonnapaJA7ckIogV1qHQKXVvn3Q9QVCdW5/egM1omsFhVJ4rWv6Sm7JPPVwkgr0VKABiWcZTCPUo1NwI7cBnaMvlZgoPK0k5dsigjCTFL02mN8wYQAAAANrTviQAAAAAA';
+
+function rng(seed) {
+  return () => {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function buildHistory() {
+  const r = rng(21), n = HIST_DAYS * PER_DAY, v = [];
+  let walk = 0;
+  for (let i = 0; i < n; i++) {
+    walk = walk * 0.9 + (r() - 0.5) * 4.2;
+    const d = i / PER_DAY;
+    v.push(60 + 3.5 * Math.sin(d / 8) + walk - Math.max(0, d - (HIST_DAYS - 40)) * 0.22);
+  }
+  for (let k = 1; k <= 6; k++) v[n - k] = v[n - k] * (k / 7) + NOW_EUR * (1 - k / 7);
+  v[n - 1] = NOW_EUR;
+  const m1 = PER_DAY * 30, m3 = PER_DAY * 90;
+  const sum = (a, b) => v.slice(a, b).reduce((s, x) => s + x, 0);
+  const c1 = (TARGET.m1 * m1 - sum(n - m1, n)) / (m1 - 1);
+  for (let i = n - m1; i < n - 1; i++) v[i] += c1;
+  const c0 = (TARGET.m3 * m3 - TARGET.m1 * m1 - sum(n - m3, n - m1)) / (m3 - m1);
+  for (let i = 0; i < n - m1; i++) v[i] += c0;
+  return v.map((x, i) => ({ t: NOW - (n - 1 - i) * SLOT, v: Math.round(x) }));
+}
+
+const HISTORY = buildHistory();
+const mean = (pts) => pts.reduce((s, p) => s + p.v, 0) / pts.length;
+const since = (days) => HISTORY.filter((p) => p.t > NOW - days * DAY);
+const AVG = { '1m': mean(since(30)), '3m': mean(since(90)), '1y': null };
+const dailyLows = () => {
+  const byDay = new Map();
+  for (const p of HISTORY) {
+    const day = Math.floor(p.t / DAY) * DAY + DAY / 2;
+    byDay.set(day, Math.min(byDay.get(day) ?? Infinity, p.v));
+  }
+  return [...byDay].map(([t, v]) => ({ t, v }));
+};
+const RANGES = {
+  '1m': { days: 30, name: '1 month', avgName: '1-month', points: () => since(30) },
+  '3m': { days: 90, name: '3 months', avgName: '3-month', points: dailyLows },
+  '1y': { days: 365, name: '1 year', avgName: '1-year', points: dailyLows },
+};
+const DEFAULT_RANGE = '3m';
+
+const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const timeFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
+const monthLong = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' });
+const pctBelow = (avg) => Math.round(((avg - NOW_EUR) / avg) * 100);
+const vsLine = (key) => AVG[key] == null
+  ? `${RANGES[key].avgName[0].toUpperCase()}${RANGES[key].avgName.slice(1)} average: not enough data yet`
+  : `${pctBelow(AVG[key])}% below the ${RANGES[key].avgName} average`;
+
+function summary(range) {
+  return `Lowest one-way fare from Warsaw to Rome over the last ${RANGES[range].name}. `
+    + `Now ${money.format(NOW_EUR)}, ${pctBelow(AVG['3m'])}% below the 3-month average of ${money.format(AVG['3m'])} `
+    + `and ${pctBelow(AVG['1m'])}% below the 1-month average of ${money.format(AVG['1m'])}. `
+    + 'Not enough data yet for a 1-year average.';
+}
+
+/* ---------- Copy (src/i18n/en.ts; new strings marked) ---------- */
+const T = {
+  nav: ['Why ffly', 'Free and Pro', 'Search', 'Deals', 'How it works', 'Support'],
+  h1: 'Cheap flight deals from Warsaw, below the usual price',
+  cols: ['To', 'Dates', 'Fare', 'Below usual', 'Found'],
+  colHistory: 'History', // new
+  more: "2 more deals with ffly Pro, the moment they're found",
+  lockedBody: "Free shows some deals once they're a few hours old. ffly Pro shows each one the moment it's found.",
+  lockedHistory: 'ffly Pro also shows the price history of every route.', // new
+  fine: "Each fare is the one we found at the time shown. Fares change fast, so check the price on the site you book on. Book opens the airline's site or a booking site.",
+  seePro: 'See price history with ffly Pro', // new
+  above: 'Price history ↑', // new
+  kicker: 'Price history', // new
+  openToday: 'open to everyone today', // new
+  caption: "We check this route's prices several times a day. The line is the lowest one-way fare we found each time; the dashed line is the average for the range shown. One route from each city is open to everyone each day; ffly Pro opens every route.", // new
+  lockedTitle: 'See price history with ffly Pro', // new
+  lockedText: 'ffly Pro shows how the lowest fare on every route has moved over the last month, 3 months and year, and how today compares.', // new
+};
+
+const DEALS = [
+  { dest: 'Milan', country: 'Italy', date: '22 Jan', price: 29, usual: 61, pct: 52, tier: 'Incredible', found: '1 hr ago' },
+  { dest: 'London', country: 'United Kingdom', date: '9 Feb', price: 38, usual: 63, pct: 40, tier: 'Super', found: '2 hr ago' },
+  { dest: 'Rome', country: 'Italy', date: '14 Jan', price: 44, usual: 58, pct: 24, tier: 'Good', found: '3 hr ago', open: true },
+  { dest: 'Barcelona', country: 'Spain', date: '27 Jan', price: 61, usual: 94, pct: 35, tier: 'Super', found: '3 hr ago' },
+  { dest: 'Paris', country: 'France', date: '3 Feb', price: 49, usual: 68, pct: 28, tier: 'Good', found: '5 hr ago' },
+  { dest: 'Athens', country: 'Greece', date: '18 Mar', price: 72, usual: 101, pct: 29, tier: 'Good', found: '6 hr ago' },
+  { dest: 'Lisbon', country: 'Portugal', date: '12 Feb', price: 83, usual: 119, pct: 30, tier: 'Good', found: '8 hr ago' },
+];
+
+/* ---------- Icons ---------- */
+const ICON = {
+  apple: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>',
+  lock: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>`,
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>',
+  globe: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
+  menu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+};
+const PLACEHOLDER_SPARK = 'M2 18 C 10 9, 17 21, 27 14 S 42 3, 52 11 S 70 23, 86 7';
+const PLACEHOLDER_BIG = 'M0 150 C 60 90, 110 170, 170 120 S 280 40, 340 95 S 450 175, 520 110 S 600 60, 640 80';
+
+/* ---------- Page templates ---------- */
+const header = (current) => `
+<header class="site-header"><div class="container bar">
+  <a class="brand" href="#"><img src="${MARK}" width="44" height="44" alt=""><span>ffly</span></a>
+  <nav aria-label="Main"><div class="nav-menu" style="display:contents">
+    ${T.nav.map((label, i) => `<a href="#" class="${i < 2 ? 'wide' : 'nm'}"${label === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+    <a class="nav-sign-in" href="#">${ICON.user}<span class="nav-label">Sign in</span></a>
+    <span class="lang">${ICON.globe}<span>EN</span></span>
+  </div><button type="button" class="menu-button" aria-label="Menu">${ICON.menu}</button></nav>
+</div></header>`;
+
+const ctas = `<div class="ctas"><a class="store" href="#">${ICON.apple}<span>Download on the App Store</span></a><a class="btn" href="#">Search routes free</a></div>`;
+
+function historyCard({ id, kicker }) {
+  return `
+<figure class="history" id="${id}" data-range="${DEFAULT_RANGE}">
+  <div class="history-top">
+    <div><p class="kicker">${kicker}</p><h2>Warsaw to Rome</h2></div>
+    <div class="range" role="group" aria-label="Price history range">
+      ${Object.keys(RANGES).map((key) => `<button type="button" data-range="${key}" aria-label="${RANGES[key].name}" aria-pressed="${key === DEFAULT_RANGE}">${key.toUpperCase()}</button>`).join('')}
+    </div>
+  </div>
+  <div class="history-body">
+    <figcaption>
+      <p class="now"><b>Now ${money.format(NOW_EUR)}</b> · <span class="u">${pctBelow(AVG['3m'])}% below</span> the <span class="nw">3-month</span> average</p>
+      <ul class="vs"><li>${vsLine('1m')}</li><li class="na">${vsLine('1y')}</li></ul>
+    </figcaption>
+    <div class="chart"></div>
+  </div>
+  <p class="cap">${T.caption}</p>
+</figure>`;
+}
+
+function lockedCard() {
+  const grid = [50, 100, 150, 200].map((y) => `<line class="grid" x1="0" x2="640" y1="${y}" y2="${y}"/>`).join('');
+  return `
+<figure class="history" aria-label="Price history for Warsaw to Rome is in ffly Pro">
+  <div class="history-top"><div><p class="kicker">${T.kicker}</p><h2>Warsaw to Rome</h2></div></div>
+  <div class="locked-chart">
+    <svg viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true">${grid}<path class="sl" d="${PLACEHOLDER_BIG}"/></svg>
+    <div class="locked-msg">
+      <span class="lock">${ICON.lock(22)}</span>
+      <b>${T.lockedTitle}</b>
+      <span>${T.lockedText}</span>
+      <a class="pro-sign-in" href="#">Already Pro? Sign in</a>
+      ${ctas}
+    </div>
+  </div>
+</figure>`;
+}
+
+function sparkReal() {
+  const pts = dailyLows().filter((p) => p.t > NOW - 30 * DAY);
+  const w = 88, h = 26, lo = Math.min(...pts.map((p) => p.v)), hi = Math.max(...pts.map((p) => p.v));
+  const x = (t) => ((t - pts[0].t) / (pts.at(-1).t - pts[0].t)) * (w - 4) + 2;
+  const y = (v) => h - 3 - ((v - lo) / (hi - lo || 1)) * (h - 6);
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)} ${y(p.v).toFixed(1)}`).join('');
+  return `<span class="spark"><svg width="${w}" height="${h}" aria-hidden="true"><path class="sl" d="${d}"/><circle class="now-dot" cx="${x(pts.at(-1).t)}" cy="${y(NOW_EUR)}" r="3"/></svg></span>`;
+}
+const sparkLocked = `<span class="spark locked"><svg width="88" height="26" viewBox="0 0 88 26" aria-hidden="true"><path class="sl" d="${PLACEHOLDER_SPARK}"/></svg><span class="lock">${ICON.lock(14)}</span></span>`;
+
+function row(deal, withHistory) {
+  const top = deal.tier === 'Incredible';
+  const hist = !withHistory ? '' : deal.open
+    ? `<td class="c7"><a class="hist" href="#">${sparkReal()}<span>${T.above}</span></a></td>`
+    : `<td class="c7"><a class="hist" href="#">${sparkLocked}<span>${T.seePro}</span></a></td>`;
+  return `<tr class="row">
+    <td class="c1"><div class="city"><span>${deal.dest}</span><small>${deal.country}</small></div></td>
+    <td class="c2"><div class="when"><span>${deal.date}</span><small>one way</small></div></td>
+    <td class="c3"><div class="fare"><span>${money.format(deal.price)}</span><small>usually ${money.format(deal.usual)}</small></div></td>
+    <td class="c4"><div class="below"><div class="pct"><span>${deal.pct}%</span><em class="tier${top ? ' top' : ''}">${deal.tier}</em></div><div class="bar"><i class="${top ? 'top' : ''}" style="width:${Math.min(100, Math.round(deal.pct / 80 * 100))}%"></i></div></div></td>
+    ${hist}
+    <td class="c5"><span class="found">${deal.found}</span></td>
+    <td class="c6"><a class="book" href="#">Book</a><a class="plan" href="#">Plan a trip</a></td>
+  </tr>`;
+}
+
+function dealsPage(variant) {
+  const proposed = variant !== 'today', perRow = variant === 'proposed';
+  const cols = [...T.cols];
+  if (perRow) cols.splice(4, 0, T.colHistory);
+  const span = cols.length + 1;
+  const card = proposed ? historyCard({ id: 'price-history', kicker: `${T.kicker} · ${T.openToday}` }) : '';
+  const shared = variant === 'shared'
+    ? `<div class="shared-lock"><span class="lock">${ICON.lock(16)}</span><span>Price history for every other route from Warsaw is in ffly Pro.</span><a href="#">${T.seePro}</a></div>`
+    : '';
+  return `<div class="page deals-page">${header('Deals')}
+<main>
+  <section class="container deals-head">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="#">ffly</a> / <a href="#">Deals</a> / <span aria-current="page">Warsaw</span></nav>
+    <h1>${T.h1}</h1>
+    <div class="ask"><span>Fares from</span><span class="origin"><b>Warsaw</b> <span class="code">WAR</span></span><button type="button" class="plus">+ city</button><span class="sep">,</span><button type="button" class="pick">one way</button><span class="sep">,</span><button type="button" class="pick">Any deal</button><span class="sep">.</span></div>
+    <div class="keep"><span>Bookmark this page, or keep the link:</span><code>ffly.app/deals/war</code><button type="button">Copy</button></div>
+  </section>
+  <section class="container">
+    ${card}${shared}
+    <div class="board" role="region" aria-label="Deals board">
+      <div class="board-top"><span>Departures · WAR</span><span class="board-count">9 deals</span></div>
+      <table>
+        <thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}<th scope="col"><span class="sr-only">Book</span></th></tr></thead>
+        <tbody>${DEALS.map((d) => row(d, perRow)).join('')}</tbody>
+        <tbody id="deal-pro"><tr class="more"><td colspan="${span}"><div class="msg">
+          <div class="msg-text"><b>${T.more}</b><span>${T.lockedBody}${proposed ? ` ${T.lockedHistory}` : ''}</span><a class="pro-sign-in" href="#">Already Pro? Sign in</a></div>
+          ${ctas}
+        </div></td></tr></tbody>
+      </table>
+    </div>
+    <p class="fine">${T.fine}</p>
+    <p class="fine deal-links"><a href="#">All deal cities</a> · Plan the order: <a href="#">cheapest order to visit cities</a></p>
+  </section>
+  <p class="page-end">The manual (Why Deals exists, How a fare makes the list, Use it, With ffly Pro in the app, FAQ) continues unchanged</p>
+</main></div>`;
+}
+
+function routePage(variant) {
+  const card = variant === 'open' ? historyCard({ id: 'route-history', kicker: `${T.kicker} · ${T.openToday}` }) : lockedCard();
+  return `<div class="page">${header('')}
+<main class="container">
+  <div class="route-head">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="#">ffly</a> / <a href="#">Flights</a> / <span aria-current="page">Warsaw to Rome</span></nav>
+    <h1>Warsaw to Rome flights</h1>
+  </div>
+  <div class="stub tall">Spec 662 route page content (month-by-month low and usual fares, intro copy). Being built in feat/route-pages, not designed here.</div>
+  ${card}
+  <div class="stub short">Rest of the route page (spec 662)</div>
+</main></div>`;
+}
+
+/* ---------- Chart: hand-drawn SVG, the shape T3's src/scripts module would draw ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function xTicks(range) {
+  const ticks = [];
+  if (range === '1m') {
+    for (let back = 28; back >= 0; back -= 7) { const t = NOW - back * DAY; ticks.push({ t, label: dayFmt.format(t) }); }
+    return ticks;
+  }
+  const step = range === '3m' ? 1 : 2;
+  const start = new Date(NOW - RANGES[range].days * DAY);
+  for (let m = 1; m <= 13; m += step) {
+    const t = Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + m, 1);
+    if (t <= NOW) ticks.push({ t, label: monthFmt.format(t) });
+  }
+  return ticks;
+}
+
+function drawChart(box, range) {
+  box.replaceChildren();
+  const compact = box.clientWidth < 500;
+  const W = box.clientWidth, H = compact ? 170 : 220, P = { t: 16, r: 8, b: 24 };
+  const pts = RANGES[range].points().filter((p) => p.t > NOW - RANGES[range].days * DAY);
+  const avg = AVG[range];
+  const vals = pts.map((p) => p.v).concat(avg ?? []);
+  const lo = Math.floor((Math.min(...vals) - 2) / 10) * 10, hi = Math.ceil((Math.max(...vals) + 2) / 10) * 10;
+  const x0 = NOW - RANGES[range].days * DAY;
+  const X = (t) => ((t - x0) / (NOW - x0)) * (W - P.r - 6);
+  const Y = (v) => P.t + ((hi - v) / (hi - lo)) * (H - P.t - P.b);
+
+  const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': summary(range) });
+  for (let v = lo; v <= hi; v += 10) {
+    svg.append(el('line', { class: 'grid', x1: 0, x2: W, y1: Y(v), y2: Y(v) }));
+    if (v > lo) svg.append(el('text', { class: 'axis', x: 0, y: Y(v) - 4 }, money.format(v)));
+  }
+  for (const tick of xTicks(range)) {
+    const tx = X(tick.t);
+    if (tx < 14 || tx > W - 14) continue;
+    svg.append(el('text', { class: 'axis', x: tx, y: H - 6, 'text-anchor': 'middle' }, tick.label));
+  }
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.t).toFixed(1)} ${Y(p.v).toFixed(1)}`).join('');
+  svg.append(el('path', { class: 'area', d: `${line}L${X(pts.at(-1).t).toFixed(1)} ${Y(lo)}L${X(pts[0].t).toFixed(1)} ${Y(lo)}Z` }));
+  svg.append(el('path', { class: 'line', d: line }));
+  if (avg != null) {
+    svg.append(el('line', { class: 'avg', x1: 0, x2: W - P.r, y1: Y(avg), y2: Y(avg) }));
+  } else {
+    const gapEnd = X(pts[0].t);
+    svg.append(el('text', { class: 'empty-note', x: gapEnd / 2, y: (H - P.b + P.t) / 2, 'text-anchor': 'middle' }, `Checks began in ${monthLong.format(pts[0].t)}`));
+  }
+  const cx = X(NOW), cy = Y(NOW_EUR);
+  svg.append(el('circle', { class: 'ring', cx, cy, r: 7 }), el('circle', { class: 'today', cx, cy, r: 5 }));
+
+  const cross = el('line', { class: 'cross', y1: P.t, y2: H - P.b, visibility: 'hidden' });
+  const dot = el('circle', { class: 'hover-dot', r: 4, visibility: 'hidden' });
+  svg.append(cross, dot);
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.hidden = true;
+  const legend = document.createElement('p');
+  legend.className = 'legend';
+  legend.setAttribute('aria-hidden', 'true');
+  const item = (cls, label, value) => {
+    const span = document.createElement('span');
+    const swatch = document.createElement('i');
+    if (cls) swatch.className = cls;
+    span.append(swatch, label);
+    if (value) { const b = document.createElement('b'); b.textContent = value; span.append(' ', b); }
+    return span;
+  };
+  legend.append(item('', 'Lowest fare'));
+  if (avg != null) legend.append(item('dash', `${RANGES[range].avgName} average`, money.format(avg)));
+  box.append(legend, svg, tip);
+
+  const fmt = range === '1m' ? timeFmt : dayFmt;
+  svg.addEventListener('pointermove', (e) => {
+    const t = x0 + (e.offsetX / (W - P.r - 6)) * (NOW - x0);
+    let best = pts[0];
+    for (const p of pts) if (Math.abs(p.t - t) < Math.abs(best.t - t)) best = p;
+    const px = X(best.t), py = Y(best.v);
+    for (const [k, v] of [['x1', px], ['x2', px]]) cross.setAttribute(k, v);
+    dot.setAttribute('cx', px); dot.setAttribute('cy', py);
+    cross.setAttribute('visibility', 'visible'); dot.setAttribute('visibility', 'visible');
+    tip.hidden = false;
+    tip.textContent = `${fmt.format(best.t)} · ${money.format(best.v)}`;
+    tip.style.left = `${Math.min(Math.max(px, 70), W - 70)}px`;
+    tip.style.top = `${py + svg.offsetTop}px`;
+  });
+  svg.addEventListener('pointerleave', () => {
+    cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip.hidden = true;
+  });
+}
+
+/* ---------- Render ---------- */
+for (const frame of document.querySelectorAll('.frame')) {
+  frame.innerHTML = frame.dataset.page === 'deals' ? dealsPage(frame.dataset.variant) : routePage(frame.dataset.variant);
+}
+const drawAll = () => document.querySelectorAll('figure.history[data-range]').forEach((fig) => drawChart(fig.querySelector('.chart'), fig.dataset.range));
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href="#"]')) e.preventDefault();
+  const button = e.target.closest('.range button');
+  if (!button) return;
+  const fig = button.closest('figure');
+  fig.dataset.range = button.dataset.range;
+  fig.querySelectorAll('.range button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+  drawChart(fig.querySelector('.chart'), fig.dataset.range);
+});
+document.fonts.ready.then(drawAll);
+drawAll();
+
+document.getElementById('a11y-markup').textContent =
+`<figure class="history">
+  <h2>Warsaw to Rome</h2>
+  <div role="group" aria-label="Price history range">
+    <button aria-pressed="false" aria-label="1 month">1M</button>
+    <button aria-pressed="true"  aria-label="3 months">3M</button>
+    <button aria-pressed="false" aria-label="1 year">1Y</button>
+  </div>
+  <figcaption>
+    Now ${money.format(NOW_EUR)} · ${vsLine('3m')}
+    ${vsLine('1m')}
+    ${vsLine('1y')}
+  </figcaption>
+  <svg role="img" aria-label="${summary('3m')}"> ... </svg>
+</figure>
+
+Locked row:  <a href="#deal-pro"><span aria-hidden="true">[blurred shape + lock]</span>See price history with ffly Pro</a>`;
+</script>
+</body>
+</html>
