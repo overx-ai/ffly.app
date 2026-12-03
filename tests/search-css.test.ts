@@ -6,7 +6,7 @@ const css = readFileSync(new URL('../src/styles/search.css', import.meta.url), '
 
 const positioned = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
   .filter(([, , body]) => /\bposition:\s*relative\b/.test(body))
-  .flatMap(([, selectors]) => selectors.split(',').map((s) => s.trim()));
+  .flatMap(([, selectors]) => selectors.split(',').map((s) => s.trim().replace(/\s+/g, ' ')));
 
 describe('search.css', () => {
   // Bug 006: the leg menu's anchor lives in the results table, outside the form. Unpositioned, its absolute menu
