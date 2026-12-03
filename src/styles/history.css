@@ -58,7 +58,8 @@
 .chart svg { display: block; overflow: visible; touch-action: pan-y; }
 .chart .grid { stroke: var(--rule); stroke-width: 1; }
 .chart .axis { fill: var(--ink-2); font: 400 11px var(--font-mono); }
-.chart .area { fill: color-mix(in srgb, var(--chart-line) 9%, transparent); }
+/* fill-opacity, not color-mix(): an SVG fill a browser can't parse falls back to solid black. */
+.chart .area { fill: var(--chart-line); fill-opacity: 0.09; }
 .chart .line { fill: none; stroke: var(--chart-line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .chart .avg { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .chart .ring { fill: var(--surface); }
@@ -80,11 +81,11 @@
   font: 500 12px var(--font-mono);
   white-space: nowrap;
 }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; font: 500 12px var(--font-mono); color: var(--ink-2); }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend i { display: inline-block; width: 18px; border-top: 2px solid var(--chart-line); }
-.legend i.dash { border-top: 1.5px dashed var(--ink-2); }
-.legend b { color: var(--ink); font-weight: 600; }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; font: 500 12px var(--font-mono); color: var(--ink-2); }
+.chart .legend span { display: inline-flex; align-items: center; gap: 8px; }
+.chart .legend i { display: inline-block; width: 18px; border-top: 2px solid var(--chart-line); }
+.chart .legend i.dash { border-top: 1.5px dashed var(--ink-2); }
+.chart .legend b { color: var(--ink); font-weight: 600; }
 
 /* The board's History column shows only while the chart card does; a locked row's shape is the same fixed decoration
    in every row, blurred, so it can't be read as data. */

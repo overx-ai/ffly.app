@@ -70,7 +70,7 @@ const el = {
   state: byId('deal-state'),
   message: byId('deal-message'),
   retry: byId<HTMLButtonElement>('deal-retry'),
-  locked: byId('deal-pro'),
+  proRow: byId('deal-pro'),
   more: byId('deal-more'),
   proHistory: byId('deal-pro-history'),
 };
@@ -437,7 +437,7 @@ const routeOf = (row: HTMLElement): HistoryRoute => ({ origin: row.dataset.origi
 function showPro(locked: number | undefined) {
   lockedCount = locked;
   const upsell = shown !== undefined && !pro;
-  el.locked.hidden = locked === undefined || (locked === 0 && !upsell);
+  el.proRow.hidden = locked === undefined || (locked === 0 && !upsell);
   el.more.textContent = locked ? plural(LOCALE, text.more, locked) : text.seePro;
   el.proHistory.hidden = !upsell;
 }

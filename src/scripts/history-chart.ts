@@ -28,7 +28,8 @@ export interface ChartRoute extends HistoryRoute {
   trip: TripKind;
 }
 
-const PAD = { top: 16, right: 8, bottom: 24, plot: 6 };
+// `tick`: a month label's clearance from either edge; `tip`: how near an edge the hover tip's centre may go.
+const PAD = { top: 16, right: 8, bottom: 24, plot: 6, tick: 14, tip: 70 };
 const RANGE_OF = Object.fromEntries(Object.entries(HISTORY.average).map(([range, key]) => [key, range])) as Record<AverageKey, HistoryRange>;
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -176,8 +177,9 @@ export class HistoryCard {
     const line = part(this.root, '.now');
     line.replaceChildren();
     if (now) line.append(html('b', '', now));
-    // A non-breaking hyphen keeps "3-month" whole when the headline wraps.
-    if (now && headline) line.append(' · ', html('span', 'u', headline.replace(/(?<=\S)-(?=\S)/g, '\u2011')));
+    // A non-breaking hyphen keeps "3-month" whole when the headline wraps. No lookbehind: Safari before 16.4 can't parse
+    // one, and a parse error would take the whole deals board down with it.
+    if (now && headline) line.append(' · ', html('span', 'u', headline.replace(/(\S)-(?=\S)/g, '$1\u2011')));
 
     const others = HISTORY.headline
       .filter((key) => key !== lead)
@@ -232,7 +234,7 @@ export class HistoryCard {
     const ticks = range === '1m' ? this.day : this.month;
     for (const t of timeTicks(range, start, end)) {
       const x = X(t);
-      if (x >= 14 && x <= W - 14) chart.append(svg('text', { class: 'axis', x: f(x), y: H - 6, 'text-anchor': 'middle' }, ticks.format(t)));
+      if (x >= PAD.tick && x <= W - PAD.tick) chart.append(svg('text', { class: 'axis', x: f(x), y: H - 6, 'text-anchor': 'middle' }, ticks.format(t)));
     }
     const d = points.map(({ t, v }, i) => `${i ? 'L' : 'M'}${f(X(t))} ${f(Y(v))}`).join('');
     const firstX = X(points[0].t);
@@ -285,7 +287,7 @@ export class HistoryCard {
       dot.setAttribute('cy', f(y));
       hover(true);
       tip.textContent = `${label.format(point.t)} · ${this.money.format(point.v)}`;
-      tip.style.left = `${Math.min(Math.max(x, 70), W - 70)}px`;
+      tip.style.left = `${Math.min(Math.max(x, PAD.tip), W - PAD.tip)}px`;
       tip.style.top = `${y + top}px`;
     });
     chart.addEventListener('pointerleave', () => hover(false));
