@@ -1,5 +1,5 @@
 {
-  "source": "1B-bots apps/ffly-api/contract/openapi.json 1.25.0 (branch fix/ffly-history-usual), verbatim",
+  "source": "1B-bots apps/ffly-api/contract/openapi.json 1.25.0 (4473f0b24), verbatim",
   "schemas": {
     "RouteHistory": {
       "properties": {
@@ -105,7 +105,7 @@
             }
           ],
           "title": "Usual Eur",
-          "description": "The departure month's usual price at that sample: the median of its days' lows, as a deal's usual price; null before 1.25.0 or with too few days"
+          "description": "The usual price at that sample, as a deal's: the median of the departure month's day lows (of every day in the next 180 days without a month); null with too few days, before 1.25.0 or on a backfilled day"
         }
       },
       "type": "object",

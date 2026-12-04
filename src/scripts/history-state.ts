@@ -15,6 +15,7 @@ export const DAY_MS = 86_400_000;
 // A locked answer carries no data, and an open one without points has nothing to draw.
 export const isOpen = (history: RouteHistory | undefined): history is RouteHistory => !!history && !history.locked && history.points.length > 0;
 const dayOf = (t: number) => Math.floor(t / DAY_MS);
+const isPrice = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0;
 
 export const everyCheck = (range: HistoryRange) => (HISTORY.everyCheck as readonly string[]).includes(range);
 
@@ -37,8 +38,8 @@ export function dailyLows(points: readonly ChartPoint[]): ChartPoint[] {
 // The answer's points in time order; today's fare, when the answer has one, is the line's last value.
 export function chartLine(history: Pick<RouteHistory, 'points' | 'current_eur'>, range: HistoryRange): ChartPoint[] {
   const points = history.points
-    // A malformed usual price only drops that line: the lowest fare still draws.
-    .map(({ at, low_eur, usual_eur }) => ({ t: Date.parse(at), v: low_eur, u: Number.isFinite(usual_eur) ? usual_eur : null }))
+    // A malformed or non-positive usual price only drops that line: the lowest fare still draws.
+    .map(({ at, low_eur, usual_eur }) => ({ t: Date.parse(at), v: low_eur, u: isPrice(usual_eur) ? usual_eur : null }))
     .filter(({ t, v }) => Number.isFinite(t) && Number.isFinite(v))
     .sort((a, b) => a.t - b.t);
   const line = everyCheck(range) ? points : dailyLows(points);
@@ -46,8 +47,14 @@ export function chartLine(history: Pick<RouteHistory, 'points' | 'current_eur'>,
   return line;
 }
 
+export interface RangeLine {
+  points: ChartPoint[];
+  start: number;
+  end: number;
+}
+
 // The range on screen: it ends now (or on a later check) and spans the range's days, whatever the answer holds before.
-export function rangeLine(history: Pick<RouteHistory, 'points' | 'current_eur'>, range: HistoryRange, now: number) {
+export function rangeLine(history: Pick<RouteHistory, 'points' | 'current_eur'>, range: HistoryRange, now: number): RangeLine {
   const line = chartLine(history, range);
   const end = Math.max(now, line.at(-1)?.t ?? now);
   const start = end - HISTORY.days[range] * DAY_MS;
@@ -98,7 +105,8 @@ export function usualRuns(points: readonly ChartPoint[]): ChartPoint[][] {
   return runs;
 }
 
-export const latestUsual = (points: readonly ChartPoint[]) => points.at(-1)?.u ?? null;
+// The last usual price drawn, even when the latest check has none.
+export const latestUsual = (points: readonly ChartPoint[]) => usualRuns(points).at(-1)?.at(-1)?.v ?? null;
 
 // The y axis spans the lowest fare, the usual price and the range's average.
 export const chartScale = (points: readonly ChartPoint[], average: number | null) =>

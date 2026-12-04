@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RouteHistory } from '../src/scripts/ffly-api';
-import { chartLine, chartScale, compare, dailyLows, fareScale, headlineKey, historyCell, rangeLine, sparkPath, timeTicks, usualRuns } from '../src/scripts/history-state';
+import { chartLine, chartScale, compare, dailyLows, fareScale, headlineKey, historyCell, latestUsual, rangeLine, sparkPath, timeTicks, usualRuns } from '../src/scripts/history-state';
 
 const at = (iso: string) => Date.parse(iso);
 const history = (points: [string, number, (number | null)?][], over: Partial<RouteHistory> = {}): RouteHistory => ({
@@ -48,14 +48,17 @@ describe('the usual price', () => {
     expect(usualRuns(chartLine(history([['2026-12-01T00:00:00Z', 60], ['2026-12-02T00:00:00Z', 52]]), '1m'))).toEqual([]);
   });
 
-  it('breaks the line at a check without one', () => {
+  it('breaks the line at a check without one, and the summary keeps the last one drawn', () => {
     const gap = history([
       ['2026-12-01T00:00:00Z', 60, 80],
       ['2026-12-01T06:00:00Z', 52, 81],
       ['2026-12-01T12:00:00Z', 55, null],
       ['2026-12-01T18:00:00Z', 50, 79],
+      ['2026-12-01T21:00:00Z', 49, 0],
     ]);
-    expect(usualRuns(chartLine(gap, '1m')).map((run) => run.map(({ v }) => v))).toEqual([[80, 81], [79]]);
+    const line = chartLine(gap, '1m');
+    expect(usualRuns(line).map((run) => run.map(({ v }) => v))).toEqual([[80, 81], [79]]);
+    expect(latestUsual(line)).toBe(79);
   });
 
   it("keeps each day's latest usual price beside its lowest fare", () => {

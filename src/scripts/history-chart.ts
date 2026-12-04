@@ -19,6 +19,7 @@ import {
   usualRuns,
   type ChartPoint,
   type HistoryRoute,
+  type RangeLine,
 } from './history-state';
 
 // The price-history card (src/components/PriceHistory.astro) and the board's small lines: hand-drawn SVG, text only
@@ -89,7 +90,7 @@ export class HistoryCard {
   private summary = '';
   private open = false;
   private range: HistoryRange = HISTORY.defaultRange;
-  private shown?: RouteHistory;
+  private shown?: { history: RouteHistory; view: RangeLine };
   private asked = 0;
   private width = 0;
 
@@ -109,7 +110,7 @@ export class HistoryCard {
     this.buttons = [...root.querySelectorAll<HTMLButtonElement>('.range button')];
     for (const button of this.buttons) button.addEventListener('click', () => void this.pick(button.dataset.range as HistoryRange));
     new ResizeObserver(() => {
-      if (this.shown && this.chart.clientWidth !== this.width) this.draw(this.shown);
+      if (this.shown && this.chart.clientWidth !== this.width) this.draw(this.shown.history, this.shown.view);
     }).observe(this.chart);
   }
 
@@ -148,10 +149,12 @@ export class HistoryCard {
 
   private render(range: HistoryRange, history: RouteHistory) {
     this.range = range;
-    this.shown = history;
+    // One "now" for the caption, the spoken summary and every redraw, so they agree on what the range holds.
+    const view = rangeLine(history, range, Date.now());
+    this.shown = { history, view };
     for (const button of this.buttons) button.setAttribute('aria-pressed', String(button.dataset.range === range));
-    this.describe(history);
-    this.draw(history);
+    this.describe(history, view);
+    this.draw(history, view);
   }
 
   private upper(text: string) {
@@ -171,7 +174,7 @@ export class HistoryCard {
   }
 
   // The figcaption and caption: what a reader sees, and what the SVG's label says in full.
-  private describe(history: RouteHistory) {
+  private describe(history: RouteHistory, { points }: RangeLine) {
     const t = this.text;
     const lead = headlineKey(history);
     const now = history.current_eur === null ? '' : fill(t.now, { price: this.money.format(history.current_eur) });
@@ -190,7 +193,6 @@ export class HistoryCard {
 
     const average = rangeAverage(history, this.range);
     const rangeNames = this.names(HISTORY.average[this.range]);
-    const { points } = rangeLine(history, this.range, Date.now());
     part(this.root, '.cap').textContent = [
       everyCheck(this.range) ? t.caption.every : t.caption.daily,
       usualRuns(points).length ? t.caption.usualLine : '',
@@ -211,7 +213,7 @@ export class HistoryCard {
     this.summary = `${fill(t.summary, { route: this.title, span: t.ranges[this.range].span })} ${sentences.map((s) => this.upper(s)).join('. ')}.`;
   }
 
-  private draw(history: RouteHistory) {
+  private draw(history: RouteHistory, { points, start, end }: RangeLine) {
     const box = this.chart;
     const W = box.clientWidth;
     this.width = W;
@@ -219,7 +221,6 @@ export class HistoryCard {
     if (!W) return;
     const range = this.range;
     const H = W < HISTORY.compactBelow ? HISTORY.height.compact : HISTORY.height.wide;
-    const { points, start, end } = rangeLine(history, range, Date.now());
     if (!points.length) return;
     const average = rangeAverage(history, range);
     const { lo, hi, step } = chartScale(points, average);

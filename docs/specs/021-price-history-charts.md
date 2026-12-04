@@ -92,7 +92,7 @@ Mockup: ios-ffly `docs/design/063-price-history/usual-line.html`, "Website card"
   lines and the average. The x axis, the "First check" note and the caption are unchanged.
 - The range average's rule is now the faint dotted accent rule of the app's mockup (frame 3), so it no longer looks like
   the usual line; its legend swatch matches.
-- The SVG's spoken summary ends with "Usual price: €X", the latest point's, built at runtime like the fares (no price in
+- The SVG's spoken summary ends with "Usual price: €X", the last one drawn, built at runtime like the fares (no price in
   prerendered copy). "Usual price" in all 13 dictionaries, in each language's existing deals wording.
 - The footnote follows the lines (coordinator, 2026-12-04): the average sentences say "dotted line"; while the usual
   line is drawn, "The dashed line is the usual price, the middle of the lowest fares across travel dates." follows the

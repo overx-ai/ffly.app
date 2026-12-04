@@ -87,7 +87,7 @@
 .chart .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .chart .legend i { display: inline-block; width: 18px; border-top: 2px solid var(--chart-line); }
 .chart .legend i.usual { border-top: 2px dashed var(--ink-2); }
-.chart .legend i.avg { border-top: 2px dotted var(--chart-line); opacity: 0.6; }
+.chart .legend i.avg { border-top: 2px dotted var(--chart-line); opacity: 0.5; }
 .chart .legend b { color: var(--ink); font-weight: 600; }
 
 /* The board's History column shows only while the chart card does; a locked row's shape is the same fixed decoration
