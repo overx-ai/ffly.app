@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { RouteHistory } from '../src/scripts/ffly-api';
-import { chartLine, compare, dailyLows, fareScale, headlineKey, historyCell, sparkPath, timeTicks } from '../src/scripts/history-state';
+import { chartLine, chartScale, compare, dailyLows, fareScale, headlineKey, historyCell, sparkPath, timeTicks, usualRuns } from '../src/scripts/history-state';
 
 const at = (iso: string) => Date.parse(iso);
-const history = (points: [string, number][], over: Partial<RouteHistory> = {}): RouteHistory => ({
+const history = (points: [string, number, (number | null)?][], over: Partial<RouteHistory> = {}): RouteHistory => ({
   origin: 'WAR',
   dest: 'ROM',
   trip: 'one_way',
   month: null,
   as_of: '2026-12-03',
   current_eur: points.at(-1)?.[1] ?? null,
-  points: points.map(([iso, low]) => ({ at: iso, low_eur: low })),
+  points: points.map(([iso, low, usual]) => ({ at: iso, low_eur: low, usual_eur: usual ?? null })),
   averages: { m1: 50, m3: null, y1: null },
   locked: false,
   ...over,
@@ -38,6 +38,35 @@ describe('the line', () => {
   it('needs two days for a sparkline', () => {
     expect(sparkPath(history([['2026-12-02T00:00:00Z', 47]]), at('2026-12-03T00:00:00Z'))).toBeUndefined();
     expect(sparkPath(history([['2026-12-01T00:00:00Z', 60], ['2026-12-02T00:00:00Z', 47]]), at('2026-12-03T00:00:00Z'))?.d).toMatch(/^M.*L/);
+  });
+});
+
+describe('the usual price', () => {
+  it('draws one line where the points carry it, and none when every point is null', () => {
+    const usual = history([['2026-12-01T00:00:00Z', 60, 80], ['2026-12-01T06:00:00Z', 52, 82]]);
+    expect(usualRuns(chartLine(usual, '1m')).map((run) => run.map(({ v }) => v))).toEqual([[80, 82]]);
+    expect(usualRuns(chartLine(history([['2026-12-01T00:00:00Z', 60], ['2026-12-02T00:00:00Z', 52]]), '1m'))).toEqual([]);
+  });
+
+  it('breaks the line at a check without one', () => {
+    const gap = history([
+      ['2026-12-01T00:00:00Z', 60, 80],
+      ['2026-12-01T06:00:00Z', 52, 81],
+      ['2026-12-01T12:00:00Z', 55, null],
+      ['2026-12-01T18:00:00Z', 50, 79],
+    ]);
+    expect(usualRuns(chartLine(gap, '1m')).map((run) => run.map(({ v }) => v))).toEqual([[80, 81], [79]]);
+  });
+
+  it("keeps each day's latest usual price beside its lowest fare", () => {
+    const days = history([['2026-12-01T00:00:00Z', 60, 80], ['2026-12-01T06:00:00Z', 52, 84], ['2026-12-02T00:00:00Z', 47, null]]);
+    expect(chartLine(days, '3m').map(({ v, u }) => [v, u ?? null])).toEqual([[52, 84], [47, null]]);
+  });
+
+  it('scales the fares to cover the usual line and the average', () => {
+    const line = chartLine(history([['2026-12-01T00:00:00Z', 15, 38], ['2026-12-02T00:00:00Z', 13, 41]]), '3m');
+    expect(chartScale(line, null)).toMatchObject({ lo: 10, hi: 50 });
+    expect(chartScale(line, 60).hi).toBeGreaterThanOrEqual(60);
   });
 });
 
