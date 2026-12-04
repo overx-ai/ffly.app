@@ -7,6 +7,7 @@ import {
   type KitKind,
   type Leg,
   type OfferKind,
+  type Pin,
   type Route,
   type SearchRequest,
   type SearchView,
@@ -187,6 +188,10 @@ export interface EmptyExplanation {
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const isReason = (value: unknown): value is EmptyReason => EMPTY_REASONS.includes(value as EmptyReason);
+// A day that only looks like one (2027-13-45) would make addDays and the day format throw, and the page render nothing.
+const isDay = (value: unknown): value is string =>
+  typeof value === 'string' && DAY.test(value) && Number.isFinite(Date.parse(value)) && addDays(value, 0) === value;
+const isCode = (value: unknown): value is string => typeof value === 'string' && value.length > 0;
 
 // ffly API 1.27.0: why a finished search found nothing, and the same trip moved to each nearby date with fares, the
 // window keeping its length. A reopened history entry may be days old, so a date already past is no longer offered.
@@ -196,21 +201,28 @@ export function emptyExplanation(
   today: string,
 ): EmptyExplanation | undefined {
   if (view.routes.length || !isReason(view.empty_reason)) return undefined;
-  const leg = view.empty_leg;
-  const named = typeof leg?.from === 'string' && typeof leg.to === 'string';
   const length = daysBetween(request.date_from, request.date_to);
-  const days = [...new Set(view.nearest_dates ?? [])].filter((day) => typeof day === 'string' && DAY.test(day) && day >= today && day !== request.date_from);
+  const nearest: unknown[] = Array.isArray(view.nearest_dates) ? view.nearest_dates : [];
+  const days = [...new Set(nearest)].filter(isDay).filter((day) => day >= today && day !== request.date_from);
   const windows = days.map((day) => ({ date_from: day, date_to: addDays(day, length) }));
   if (view.empty_reason !== 'no_fares_for_leg') return { reason: view.empty_reason, windows };
-  return named ? { reason: 'no_fares_for_leg', leg: { from: leg.from, to: leg.to }, windows } : { reason: 'no_fares', windows };
+  const leg = view.empty_leg;
+  if (!isCode(leg?.from) || !isCode(leg.to)) return { reason: 'no_fares', windows };
+  return { reason: 'no_fares_for_leg', leg: { from: leg.from, to: leg.to }, windows };
 }
 
-// The trip moved to a new window, its date pins moved with it so each stays on the same day of the trip.
+function shiftedPin(pin: Pin, shift: number): Pin {
+  const moved = { ...pin, date_from: addDays(pin.date_from, shift) };
+  if (pin.date_to) moved.date_to = addDays(pin.date_to, shift);
+  return moved;
+}
+
+// The trip moved to a new window, its date pins moved with it so each stays on the same day of the trip. Skipped
+// flights belong to the result they were skipped on, so they stay behind, as on a search from the form.
 export function shiftedRequest(request: SearchRequest, window: DateWindow): SearchRequest {
   const shift = daysBetween(request.date_from, window.date_from);
-  const moved = { ...request, ...window };
-  if (request.pinned) {
-    moved.pinned = request.pinned.map((pin) => ({ ...pin, date_from: addDays(pin.date_from, shift), ...(pin.date_to && { date_to: addDays(pin.date_to, shift) }) }));
-  }
+  const { excluded: _, ...kept } = request;
+  const moved: SearchRequest = { ...kept, ...window };
+  if (request.pinned) moved.pinned = request.pinned.map((pin) => shiftedPin(pin, shift));
   return moved;
 }

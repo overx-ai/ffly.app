@@ -1015,6 +1015,7 @@ function nearbyItem(request: SearchRequest, dates: DateWindow): HTMLElement {
     undo.length = 0;
     fillForm(moved);
     void submit(moved);
+    el.progress.scrollIntoView({ block: 'start' });
   });
   item.append(button);
   return item;
@@ -1040,7 +1041,7 @@ function renderResults(view: SearchView, request: SearchRequest) {
   renderSkipped(request);
   showText(el.insights, view.insights ? insightsLine(view.insights) : '');
   showText(el.appHint, CONTRACT_1_12 ? '' : (appHintLine(view.app_hint, view.routes[0]?.price, formatMoney, TEXT.nudges.appHint) ?? ''));
-  showText(el.noDaytime, rows.length && view.insights?.daytime_available === false ? MESSAGES.noDaytime : '');
+  showText(el.noDaytime, view.routes.length && view.insights?.daytime_available === false ? MESSAGES.noDaytime : '');
   el.routeRows.replaceChildren(
     ...viewed.flatMap((row) => renderRow(row, { route: view.routes[row.rank - 1], request, searched }, row.rank === teaserRank)),
   );

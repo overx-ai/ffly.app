@@ -178,20 +178,23 @@ describe('emptyExplanation (contract 1.27.0)', () => {
   });
 
   it('shifts the window to each nearest date and keeps its length', () => {
-    const view = empty({ empty_reason: 'no_fares', nearest_dates: ['2027-01-14', '2027-01-03', 'soon', '2027-01-14', '2027-02-01'] });
+    const view = empty({ empty_reason: 'no_fares', nearest_dates: ['2027-01-14', '2027-01-03', 'soon', '2027-13-45', '2027-01-14', '2027-02-01'] });
     expect(emptyExplanation(view, request, today)!.windows).toEqual([
       { date_from: '2027-01-14', date_to: '2027-01-24' },
       { date_from: '2027-02-01', date_to: '2027-02-11' },
     ]);
   });
 
-  it('moves the date pins with the window', () => {
-    const pinned = { ...request, pinned: [{ city: 'AMS', date_from: '2027-01-15', date_to: '2027-01-16' }] };
-    expect(shiftedRequest(pinned, { date_from: '2027-01-14', date_to: '2027-01-24' })).toMatchObject({
+  it('moves the date pins with the window and leaves the skipped flights behind', () => {
+    const skipped = { ...request, excluded: [{ source: 's', origin: 'SEA', dest: 'REK', day: '2027-01-10', dep: '07:00' }] };
+    const pinned = { ...skipped, pinned: [{ city: 'AMS', date_from: '2027-01-15', date_to: '2027-01-16' }] };
+    const moved = shiftedRequest(pinned, { date_from: '2027-01-14', date_to: '2027-01-24' });
+    expect(moved).toMatchObject({
       date_from: '2027-01-14',
       date_to: '2027-01-24',
       pinned: [{ city: 'AMS', date_from: '2027-01-19', date_to: '2027-01-20' }],
     });
+    expect(moved).not.toHaveProperty('excluded');
     expect(shiftedRequest(request, { date_from: '2027-01-14', date_to: '2027-01-24' })).not.toHaveProperty('pinned');
   });
 });

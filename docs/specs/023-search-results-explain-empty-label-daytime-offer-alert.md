@@ -1,7 +1,7 @@
 ---
 id: 023
 title: "Search results: explain an empty result, label the daytime route"
-status: approved
+status: done
 priority: p1
 created: 2026-12-04
 updated: 2026-12-04
