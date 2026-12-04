@@ -7,15 +7,18 @@ import {
   DAY_MS,
   averageOf,
   chartLine,
+  chartScale,
   compare,
   everyCheck,
-  fareScale,
   headlineKey,
   isOpen,
+  latestUsual,
   nearest,
   rangeAverage,
   sparkPath,
   timeTicks,
+  usualRuns,
+  type ChartPoint,
   type HistoryRoute,
 } from './history-state';
 
@@ -201,6 +204,8 @@ export class HistoryCard {
       .map((key) => ({ key, value: averageOf(history, key) }))
       .filter(({ value }) => value !== null)
       .map(({ key, value }) => fill(t.avgIs, { ...this.names(key), price: this.money.format(value!) }));
+    const usual = latestUsual(chartLine(history, this.range));
+    if (usual !== null) values.push(fill(t.avgIs, { avg: t.usual, price: this.money.format(usual) }));
     const sentences = [[now, headline].filter(Boolean).join(', '), ...others.map(({ text }) => text), ...values].filter(Boolean);
     this.summary = `${fill(t.summary, { route: this.title, span: t.ranges[this.range].span })} ${sentences.map((s) => this.upper(s)).join('. ')}.`;
   }
@@ -220,7 +225,7 @@ export class HistoryCard {
     const points = line.filter(({ t }) => t >= start);
     if (!points.length) return;
     const average = rangeAverage(history, range);
-    const { lo, hi, step } = fareScale([...points.map(({ v }) => v), ...(average === null ? [] : [average])]);
+    const { lo, hi, step } = chartScale(points, average);
     const plot = W - PAD.right - PAD.plot;
     const X = (t: number) => ((t - start) / (end - start)) * plot;
     const Y = (v: number) => PAD.top + ((hi - v) / (hi - lo)) * (H - PAD.top - PAD.bottom);
@@ -236,12 +241,15 @@ export class HistoryCard {
       const x = X(t);
       if (x >= PAD.tick && x <= W - PAD.tick) chart.append(svg('text', { class: 'axis', x: f(x), y: H - 6, 'text-anchor': 'middle' }, ticks.format(t)));
     }
-    const d = points.map(({ t, v }, i) => `${i ? 'L' : 'M'}${f(X(t))} ${f(Y(v))}`).join('');
+    const pathOf = (line: readonly ChartPoint[]) => line.map(({ t, v }, i) => `${i ? 'L' : 'M'}${f(X(t))} ${f(Y(v))}`).join('');
+    const d = pathOf(points);
+    const usual = usualRuns(points);
     const firstX = X(points[0].t);
     const last = points.at(-1)!;
     const today = { cx: f(X(last.t)), cy: f(Y(last.v)) };
     chart.append(
       svg('path', { class: 'area', d: `${d}L${today.cx} ${f(Y(lo))}L${f(firstX)} ${f(Y(lo))}Z` }),
+      ...usual.map((run) => (run.length > 1 ? svg('path', { class: 'usual', d: pathOf(run) }) : svg('circle', { class: 'usual-dot', cx: f(X(run[0].t)), cy: f(Y(run[0].v)), r: 2 }))),
       svg('path', { class: 'line', d }),
     );
     if (average !== null) {
@@ -260,14 +268,15 @@ export class HistoryCard {
 
     const legend = html('p', 'legend');
     legend.setAttribute('aria-hidden', 'true');
-    const item = (dash: boolean, label: string, value?: number) => {
+    const item = (mark: '' | 'usual' | 'avg', label: string, value?: number) => {
       const span = html('span');
-      span.append(html('i', dash ? 'dash' : ''), label);
+      span.append(html('i', mark), label);
       if (value !== undefined) span.append(' ', html('b', '', this.money.format(value)));
       return span;
     };
-    legend.append(item(false, this.text.lowest));
-    if (average !== null) legend.append(item(true, this.text.ranges[range].avg, average));
+    legend.append(item('', this.text.lowest));
+    if (usual.length) legend.append(item('usual', this.text.usual));
+    if (average !== null) legend.append(item('avg', this.text.ranges[range].avg, average));
     box.append(legend, chart, tip);
 
     const label = everyCheck(range) ? this.time : this.day;

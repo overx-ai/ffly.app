@@ -490,6 +490,7 @@ const sv = {
     },
     na: '{avg}: för lite data än',
     lowest: 'Lägsta pris',
+    usual: 'Vanligt pris',
     summary: '{route}: lägsta pris under {span}.',
     avgIs: '{avg}: {price}',
     since: 'Första kontrollen: {date}',

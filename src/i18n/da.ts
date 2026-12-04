@@ -485,6 +485,7 @@ const da = {
     },
     na: '{avg}: endnu for få data',
     lowest: 'Laveste pris',
+    usual: 'Normalpris',
     summary: '{route}: laveste pris i {span}.',
     avgIs: '{avg}: {price}',
     since: 'Første tjek: {date}',

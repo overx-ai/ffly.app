@@ -3,9 +3,11 @@ import type { AverageKey, HistoryRange, RouteHistory } from './ffly-api';
 
 // The price-history chart's numbers, DOM-free (src/scripts/history-chart.ts draws them).
 
+// `u`: the departure month's usual price at that check (ffly API 1.25.0), null where the API has none.
 export interface ChartPoint {
   t: number;
   v: number;
+  u?: number | null;
 }
 
 export const DAY_MS = 86_400_000;
@@ -16,23 +18,26 @@ const dayOf = (t: number) => Math.floor(t / DAY_MS);
 
 export const everyCheck = (range: HistoryRange) => (HISTORY.everyCheck as readonly string[]).includes(range);
 
-// Each day's lowest check, drawn at noon, except today: its point is the latest check, so the line ends on today's fare.
+// Each day's lowest check and latest usual price, drawn at noon, except today: its point is the latest check, so the
+// line ends on today's fare.
 export function dailyLows(points: readonly ChartPoint[]): ChartPoint[] {
-  const days = new Map<number, number>();
-  for (const { t, v } of points) {
+  const days = new Map<number, ChartPoint>();
+  for (const { t, v, u } of points) {
     const day = dayOf(t);
-    days.set(day, Math.min(days.get(day) ?? Infinity, v));
+    const seen = days.get(day);
+    days.set(day, { t: day * DAY_MS + DAY_MS / 2, v: Math.min(seen?.v ?? Infinity, v), u: u ?? seen?.u });
   }
-  const lows = [...days].map(([day, v]) => ({ t: day * DAY_MS + DAY_MS / 2, v }));
+  const lows = [...days.values()];
   const last = points.at(-1);
-  if (last && lows.length) lows[lows.length - 1] = { t: Math.min(lows.at(-1)!.t, last.t), v: last.v };
+  if (last && lows.length) lows[lows.length - 1] = { ...lows.at(-1)!, t: Math.min(lows.at(-1)!.t, last.t), v: last.v };
   return lows;
 }
 
 // The answer's points in time order; today's fare, when the answer has one, is the line's last value.
 export function chartLine(history: Pick<RouteHistory, 'points' | 'current_eur'>, range: HistoryRange): ChartPoint[] {
   const points = history.points
-    .map(({ at, low_eur }) => ({ t: Date.parse(at), v: low_eur }))
+    // A malformed usual price only drops that line: the lowest fare still draws.
+    .map(({ at, low_eur, usual_eur }) => ({ t: Date.parse(at), v: low_eur, u: Number.isFinite(usual_eur) ? usual_eur : null }))
     .filter(({ t, v }) => Number.isFinite(t) && Number.isFinite(v))
     .sort((a, b) => a.t - b.t);
   const line = everyCheck(range) ? points : dailyLows(points);
@@ -69,6 +74,26 @@ export function fareScale(values: readonly number[]): { lo: number; hi: number; 
   const step = HISTORY.steps.find(fits) ?? HISTORY.steps.at(-1)!;
   return { ...bounds(step), step };
 }
+
+// The usual price as lines of their own, broken wherever a point has none.
+export function usualRuns(points: readonly ChartPoint[]): ChartPoint[][] {
+  const runs: ChartPoint[][] = [];
+  let run: ChartPoint[] = [];
+  for (const { t, u } of points) {
+    if (u == null) {
+      if (run.length) runs.push(run);
+      run = [];
+    } else run.push({ t, v: u });
+  }
+  if (run.length) runs.push(run);
+  return runs;
+}
+
+export const latestUsual = (points: readonly ChartPoint[]) => points.at(-1)?.u ?? null;
+
+// The y axis spans the lowest fare, the usual price and the range's average.
+export const chartScale = (points: readonly ChartPoint[], average: number | null) =>
+  fareScale([...points.map(({ v }) => v), ...usualRuns(points).flat().map(({ v }) => v), ...(average === null ? [] : [average])]);
 
 // Weekly ticks over a month, the first of each month over 3 months and every other month over a year.
 export function timeTicks(range: HistoryRange, start: number, end: number): number[] {

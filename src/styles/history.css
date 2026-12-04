@@ -61,7 +61,9 @@
 /* fill-opacity, not color-mix(): an SVG fill a browser can't parse falls back to solid black. */
 .chart .area { fill: var(--chart-line); fill-opacity: 0.09; }
 .chart .line { fill: none; stroke: var(--chart-line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.chart .avg { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .avg { stroke: var(--chart-line); stroke-opacity: 0.5; stroke-width: 1.5; stroke-dasharray: 2 4; }
+.chart .usual { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 4 3; stroke-linejoin: round; }
+.chart .usual-dot { fill: var(--ink-2); }
 .chart .ring { fill: var(--surface); }
 .chart .today { fill: var(--gold); stroke: var(--on-gold); stroke-width: 1.5; }
 .chart .empty-note { fill: var(--ink-2); font: 500 12px var(--font-body); }
@@ -84,7 +86,8 @@
 .chart .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; font: 500 12px var(--font-mono); color: var(--ink-2); }
 .chart .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .chart .legend i { display: inline-block; width: 18px; border-top: 2px solid var(--chart-line); }
-.chart .legend i.dash { border-top: 1.5px dashed var(--ink-2); }
+.chart .legend i.usual { border-top: 2px dashed var(--ink-2); }
+.chart .legend i.avg { border-top: 2px dotted var(--chart-line); opacity: 0.6; }
 .chart .legend b { color: var(--ink); font-weight: 600; }
 
 /* The board's History column shows only while the chart card does; a locked row's shape is the same fixed decoration

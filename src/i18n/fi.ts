@@ -485,6 +485,7 @@ const fi = {
     },
     na: '{avg}: vielä liian vähän tietoa',
     lowest: 'Alin hinta',
+    usual: 'Tavallinen hinta',
     summary: '{route}: alin hinta {span} ajalta.',
     avgIs: '{avg}: {price}',
     since: 'Ensimmäinen tarkistus: {date}',

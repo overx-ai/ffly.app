@@ -485,6 +485,7 @@ const fr = {
     },
     na: '{avg} : pas encore assez de données',
     lowest: 'Tarif le plus bas',
+    usual: 'Prix habituel',
     summary: '{route} : le tarif le plus bas sur {span}.',
     avgIs: '{avg} : {price}',
     since: 'Premier relevé : {date}',

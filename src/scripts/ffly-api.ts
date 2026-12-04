@@ -464,9 +464,11 @@ export async function getDeals(query: DealsQuery): Promise<DealsOutcome> {
 export type HistoryRange = (typeof HISTORY.ranges)[number];
 export type AverageKey = (typeof HISTORY.headline)[number];
 
+// usual_eur: ffly API 1.25.0; absent from an older server.
 export interface HistoryPoint {
   at: string;
   low_eur: number;
+  usual_eur?: number | null;
 }
 
 export type HistoryAverages = Record<AverageKey, number | null>;

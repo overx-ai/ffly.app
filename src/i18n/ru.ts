@@ -511,6 +511,7 @@ const ru = {
     },
     na: '{avg}: пока мало данных',
     lowest: 'Минимальная цена',
+    usual: 'Обычная цена',
     summary: '{route}: минимальная цена за {span}.',
     avgIs: '{avg}: {price}',
     since: 'Первая проверка: {date}',

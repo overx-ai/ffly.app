@@ -495,6 +495,7 @@ const base = {
     },
     na: '{avg}: not enough data yet',
     lowest: 'Lowest fare',
+    usual: 'Usual price',
     summary: '{route}: the lowest fare over {span}.',
     avgIs: '{avg}: {price}',
     since: 'First check: {date}',

@@ -485,6 +485,7 @@ const nl = {
     },
     na: '{avg}: nog te weinig gegevens',
     lowest: 'Laagste prijs',
+    usual: 'Normale prijs',
     summary: '{route}: de laagste prijs over {span}.',
     avgIs: '{avg}: {price}',
     since: 'Eerste controle: {date}',

@@ -485,6 +485,7 @@ const de = {
     },
     na: '{avg}: noch zu wenige Daten',
     lowest: 'Niedrigster Preis',
+    usual: 'Üblicher Preis',
     summary: '{route}: der niedrigste Preis über {span}.',
     avgIs: '{avg}: {price}',
     since: 'Erste Prüfung: {date}',

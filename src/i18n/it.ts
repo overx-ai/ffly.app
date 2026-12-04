@@ -485,6 +485,7 @@ const it = {
     },
     na: '{avg}: dati ancora insufficienti',
     lowest: 'Tariffa più bassa',
+    usual: 'Prezzo abituale',
     summary: '{route}: la tariffa più bassa durante {span}.',
     avgIs: '{avg}: {price}',
     since: 'Primo controllo: {date}',
