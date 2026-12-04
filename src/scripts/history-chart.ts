@@ -241,12 +241,14 @@ export class HistoryCard {
     const pathOf = (line: readonly ChartPoint[]) => line.map(({ t, v }, i) => `${i ? 'L' : 'M'}${f(X(t))} ${f(Y(v))}`).join('');
     const d = pathOf(points);
     const usual = usualRuns(points);
+    const usualMark = (run: readonly ChartPoint[]) =>
+      run.length > 1 ? svg('path', { class: 'usual', d: pathOf(run) }) : svg('circle', { class: 'usual-dot', cx: f(X(run[0].t)), cy: f(Y(run[0].v)), r: 2 });
     const firstX = X(points[0].t);
     const last = points.at(-1)!;
     const today = { cx: f(X(last.t)), cy: f(Y(last.v)) };
     chart.append(
       svg('path', { class: 'area', d: `${d}L${today.cx} ${f(Y(lo))}L${f(firstX)} ${f(Y(lo))}Z` }),
-      ...usual.map((run) => (run.length > 1 ? svg('path', { class: 'usual', d: pathOf(run) }) : svg('circle', { class: 'usual-dot', cx: f(X(run[0].t)), cy: f(Y(run[0].v)), r: 2 }))),
+      ...usual.map(usualMark),
       svg('path', { class: 'line', d }),
     );
     if (average !== null) {

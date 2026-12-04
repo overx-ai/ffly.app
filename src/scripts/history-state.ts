@@ -29,7 +29,8 @@ export function dailyLows(points: readonly ChartPoint[]): ChartPoint[] {
   }
   const lows = [...days.values()];
   const last = points.at(-1);
-  if (last && lows.length) lows[lows.length - 1] = { ...lows.at(-1)!, t: Math.min(lows.at(-1)!.t, last.t), v: last.v };
+  const today = lows.at(-1);
+  if (last && today) lows[lows.length - 1] = { ...today, t: Math.min(today.t, last.t), v: last.v };
   return lows;
 }
 
