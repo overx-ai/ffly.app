@@ -1,5 +1,17 @@
 import { WEB_SEARCH } from '../app';
-import { KIT_KINDS, type KitKind, type Leg, type OfferKind, type Route, type SearchView, type TripKitOffer } from './ffly-api';
+import { addDays, daysBetween } from './calendar';
+import {
+  EMPTY_REASONS,
+  KIT_KINDS,
+  type EmptyReason,
+  type KitKind,
+  type Leg,
+  type OfferKind,
+  type Route,
+  type SearchRequest,
+  type SearchView,
+  type TripKitOffer,
+} from './ffly-api';
 
 export type Warn = 'stops' | 'early' | 'late';
 
@@ -53,6 +65,7 @@ export interface RouteRow {
   legs: LegRow[];
   proSaving?: number;
   kit: KitGroup[];
+  daytime?: boolean;
 }
 
 const WARNS: Warn[] = ['stops', 'early', 'late'];
@@ -133,9 +146,10 @@ function kindOf(route: Route): RouteRow['kind'] {
 function routeRow(route: Route, rank: number, f: Format, v12: boolean): RouteRow {
   const legs = route.legs ?? [];
   const days = legs.map((l) => l.day).filter((d): d is string => Boolean(d));
+  const kind = kindOf(route);
   return {
     rank,
-    kind: kindOf(route),
+    kind,
     route: (route.places ?? []).map(f.name).join(' → '),
     dates: days.length ? `${f.day(days[0])} – ${f.day(days[days.length - 1])}` : '',
     nights: route.nights?.join(' · ') ?? '',
@@ -148,6 +162,7 @@ function routeRow(route: Route, rank: number, f: Format, v12: boolean): RouteRow
     legs: legs.map((l, i) => legRow(l, f, route.nights?.[i], v12)),
     proSaving: v12 && route.pro_preview && route.pro_preview.saving > 0 ? route.pro_preview.saving : undefined,
     kit: v12 ? kitGroups(route.trip_kit, f) : [],
+    daytime: kind === 'full' && typeof route.daytime === 'boolean' ? route.daytime : undefined,
   };
 }
 
@@ -157,4 +172,45 @@ export function routeRows(view: Pick<SearchView, 'routes' | 'more_routes'>, f: F
   const rows = view.routes.map((route, i) => routeRow(route, i + 1, f, v12));
   const lockedShown = rows.filter((r) => r.kind === 'locked').length;
   return { rows, more: Math.max(0, (view.more_routes ?? 0) - lockedShown) };
+}
+
+export interface DateWindow {
+  date_from: string;
+  date_to: string;
+}
+
+export interface EmptyExplanation {
+  reason: EmptyReason;
+  leg?: { from: string; to: string };
+  windows: DateWindow[];
+}
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const isReason = (value: unknown): value is EmptyReason => EMPTY_REASONS.includes(value as EmptyReason);
+
+// ffly API 1.27.0: why a finished search found nothing, and the same trip moved to each nearby date with fares, the
+// window keeping its length. A reopened history entry may be days old, so a date already past is no longer offered.
+export function emptyExplanation(
+  view: Pick<SearchView, 'routes' | 'empty_reason' | 'empty_leg' | 'nearest_dates'>,
+  request: Pick<SearchRequest, 'date_from' | 'date_to'>,
+  today: string,
+): EmptyExplanation | undefined {
+  if (view.routes.length || !isReason(view.empty_reason)) return undefined;
+  const leg = view.empty_leg;
+  const named = typeof leg?.from === 'string' && typeof leg.to === 'string';
+  const length = daysBetween(request.date_from, request.date_to);
+  const days = [...new Set(view.nearest_dates ?? [])].filter((day) => typeof day === 'string' && DAY.test(day) && day >= today && day !== request.date_from);
+  const windows = days.map((day) => ({ date_from: day, date_to: addDays(day, length) }));
+  if (view.empty_reason !== 'no_fares_for_leg') return { reason: view.empty_reason, windows };
+  return named ? { reason: 'no_fares_for_leg', leg: { from: leg.from, to: leg.to }, windows } : { reason: 'no_fares', windows };
+}
+
+// The trip moved to a new window, its date pins moved with it so each stays on the same day of the trip.
+export function shiftedRequest(request: SearchRequest, window: DateWindow): SearchRequest {
+  const shift = daysBetween(request.date_from, window.date_from);
+  const moved = { ...request, ...window };
+  if (request.pinned) {
+    moved.pinned = request.pinned.map((pin) => ({ ...pin, date_from: addDays(pin.date_from, shift), ...(pin.date_to && { date_to: addDays(pin.date_to, shift) }) }));
+  }
+  return moved;
 }

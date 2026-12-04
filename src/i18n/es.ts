@@ -767,6 +767,15 @@ const es = {
           other: '{n} aterrizajes a medianoche menos',
         },
         daylightGained: '{h} h más de día',
+        emptyReason: {
+          no_fares: 'No hay vuelos para estas fechas.',
+          filtered: 'Tus ajustes descartan todos los vuelos en estas fechas.',
+          no_fares_for_leg: 'No hay vuelos de {from} a {to} en estas fechas.',
+          dates_dont_chain: 'Ninguna vuelta encaja con estas noches en estas fechas.',
+        },
+        nearbyDates: 'Prueba una fecha cercana:',
+        daytime: 'Vuelos de día',
+        noDaytime: 'Ninguna ruta evita los vuelos muy temprano o muy tarde en estas fechas.',
       },
       allAirports: 'Todos los aeropuertos',
       options: {

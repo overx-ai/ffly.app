@@ -736,6 +736,15 @@ const nl = {
         sleepGained: '{h} u meer slaap',
         lateLandings: { one: '{n} landing om middernacht minder', other: '{n} landingen om middernacht minder' },
         daylightGained: '{h} u meer daglicht',
+        emptyReason: {
+          no_fares: 'Geen vluchten gevonden voor deze data.',
+          filtered: 'Je instellingen sluiten op deze data elke vlucht uit.',
+          no_fares_for_leg: 'Geen vluchten van {from} naar {to} op deze data.',
+          dates_dont_chain: 'Op deze data past geen terugvlucht bij deze nachten.',
+        },
+        nearbyDates: 'Probeer een datum in de buurt:',
+        daytime: 'Vluchten overdag',
+        noDaytime: 'Op deze data vermijdt geen enkele route vroege of late vluchten.',
       },
       allAirports: 'Alle luchthavens',
       options: {

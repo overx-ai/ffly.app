@@ -183,6 +183,7 @@ export interface Route {
   legs?: Leg[] | null;
   pro_preview?: ProPreview | null;
   trip_kit?: TripKitOffer[] | null;
+  daytime?: boolean | null;
 }
 
 export interface Insights {
@@ -193,9 +194,13 @@ export interface Insights {
   sleep_saved_h?: number | null;
   hotel_nights_saved?: number | null;
   daylight_gained_h?: number | null;
+  daytime_available?: boolean | null;
 }
 
 export type SearchStatus = 'fetching' | 'planning' | 'done' | 'failed';
+
+export const EMPTY_REASONS = ['no_fares', 'filtered', 'no_fares_for_leg', 'dates_dont_chain'] as const;
+export type EmptyReason = (typeof EMPTY_REASONS)[number];
 
 export interface SearchView {
   id: string;
@@ -209,6 +214,9 @@ export interface SearchView {
   more_routes?: number;
   app_hint?: { price: number } | null;
   updated?: number | null;
+  empty_reason?: EmptyReason | null;
+  empty_leg?: { from: string; to: string } | null;
+  nearest_dates?: string[] | null;
 }
 
 // A field goes out only while /meta's tier_limits.app_only_fields leaves it out; 1.12.0's need CONTRACT_1_12 too. A

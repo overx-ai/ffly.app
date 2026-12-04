@@ -1,0 +1,74 @@
+{
+  "source": "ffly-api 1.27.0 (1B-bots specs 666, 667), transcribed: the published openapi.json is not served by the API. The new fields as published; the older ones only as far as the fixtures use them",
+  "schemas": {
+    "SearchView": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "status": { "$ref": "#/components/schemas/SearchStatus" },
+        "done": { "type": "integer" },
+        "total": { "type": "integer" },
+        "eta_s": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+        "routes": { "type": "array", "items": { "$ref": "#/components/schemas/Route" } },
+        "insights": { "anyOf": [{ "$ref": "#/components/schemas/Insights" }, { "type": "null" }] },
+        "more_routes": { "type": "integer" },
+        "updated": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+        "empty_reason": { "anyOf": [{ "$ref": "#/components/schemas/EmptyReason" }, { "type": "null" }] },
+        "empty_leg": { "anyOf": [{ "$ref": "#/components/schemas/EmptyLeg" }, { "type": "null" }] },
+        "nearest_dates": { "anyOf": [{ "type": "array", "items": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } }, { "type": "null" }] }
+      },
+      "required": ["id", "status", "done", "total", "eta_s", "routes"]
+    },
+    "SearchStatus": { "type": "string", "enum": ["fetching", "planning", "done", "failed"] },
+    "EmptyReason": { "type": "string", "enum": ["no_fares", "filtered", "no_fares_for_leg", "dates_dont_chain"] },
+    "EmptyLeg": {
+      "type": "object",
+      "properties": { "from": { "type": "string" }, "to": { "type": "string" } },
+      "required": ["from", "to"]
+    },
+    "Route": {
+      "type": "object",
+      "properties": {
+        "locked": { "type": "boolean" },
+        "price": { "type": "number" },
+        "n_cities": { "type": "integer" },
+        "places": { "anyOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "null" }] },
+        "nights": { "anyOf": [{ "type": "array", "items": { "type": "integer" } }, { "type": "null" }] },
+        "legs": { "anyOf": [{ "type": "array", "items": { "$ref": "#/components/schemas/Leg" } }, { "type": "null" }] },
+        "daytime": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] }
+      },
+      "required": ["locked", "price", "n_cities"]
+    },
+    "Leg": {
+      "type": "object",
+      "properties": {
+        "from_place": { "type": "string" },
+        "to_place": { "type": "string" },
+        "stops": { "type": "integer" },
+        "origin": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+        "dest": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+        "day": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+        "price": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+        "carrier": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+        "dep": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+        "arr": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+        "flags": { "anyOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "null" }] },
+        "link": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+      },
+      "required": ["from_place", "to_place", "stops"]
+    },
+    "Insights": {
+      "type": "object",
+      "properties": {
+        "fares_compared": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+        "days_searched": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+        "saved_eur": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+        "early_starts_avoided": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+        "sleep_saved_h": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+        "hotel_nights_saved": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+        "daylight_gained_h": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+        "daytime_available": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] }
+      }
+    }
+  }
+}

@@ -736,6 +736,15 @@ const pt = {
         sleepGained: '{h} h a mais de sono',
         lateLandings: { one: '{n} aterragem à meia-noite a menos', other: '{n} aterragens à meia-noite a menos' },
         daylightGained: '{h} h a mais de luz do dia',
+        emptyReason: {
+          no_fares: 'Não encontrámos voos para estas datas.',
+          filtered: 'As suas definições excluem todos os voos nestas datas.',
+          no_fares_for_leg: 'Não há voos de {from} para {to} nestas datas.',
+          dates_dont_chain: 'Nestas datas, nenhum regresso encaixa nestas noites.',
+        },
+        nearbyDates: 'Experimente uma data próxima:',
+        daytime: 'Voos de dia',
+        noDaytime: 'Nestas datas, nenhum itinerário evita voos muito cedo ou muito tarde.',
       },
       allAirports: 'Todos os aeroportos',
       options: {

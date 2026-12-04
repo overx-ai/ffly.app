@@ -14,6 +14,7 @@ export type Schema = {
   maxItems?: number;
   minItems?: number;
   default?: unknown;
+  enum?: unknown[];
 };
 
 // The subset of JSON Schema the pinned ffly API shapes use, over one set of named schemas; every problem is reported by
@@ -35,6 +36,7 @@ export function schemaProblems(schemas: Record<string, Schema>) {
       }
       case 'string': {
         if (typeof value !== 'string') return [`${path}: not a string`];
+        if (schema.enum && !schema.enum.includes(value)) return [`${path}: ${value} is not one of the enum`];
         const bad = (schema.pattern && !new RegExp(schema.pattern).test(value)) || (schema.maxLength !== undefined && value.length > schema.maxLength) || (schema.minLength !== undefined && value.length < schema.minLength);
         return bad ? [`${path}: ${value} breaks the string rules`] : [];
       }

@@ -1,0 +1,14 @@
+{
+  "id": "job-web-empty",
+  "status": "done",
+  "done": 24,
+  "total": 24,
+  "eta_s": null,
+  "routes": [],
+  "insights": null,
+  "more_routes": 0,
+  "updated": 1796380800,
+  "empty_reason": "no_fares_for_leg",
+  "empty_leg": { "from": "SEA", "to": "REK" },
+  "nearest_dates": ["2027-01-14", "2027-01-17"]
+}

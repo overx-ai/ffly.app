@@ -71,7 +71,7 @@ import { addPlace, countryNamer, placeName, removePlace } from './places';
 import { PlacesStore, provisionalMeta, type PlaceSet } from './places-store';
 import { quotaNote, quotaSpent } from './quota';
 import { cookieString, fillPrefs, finishOf, namesPlaces, parseCookies, sameSearch, savedCookies, sharedRequest, shareUrl, type Prefs } from './prefs';
-import { kitGroups, routeRows, type BookLink, type KitGroup, type LegRow, type RouteRow, type Warn } from './results';
+import { emptyExplanation, kitGroups, routeRows, shiftedRequest, type BookLink, type DateWindow, type KitGroup, type LegRow, type RouteRow, type Warn } from './results';
 import { DEFAULT_VIEW, cardPlaces, routeCount, toggleHide, unlockedCount, viewRoutes, type RouteHide, type RouteSort, type RouteView } from './route-view';
 import { glideLinks } from './scroll';
 import { focusBox, isPhone, lockScroll, onPhoneChange, onSheetExit, unlockScroll } from './sheet';
@@ -164,6 +164,11 @@ const el = {
   searchAgain: byId<HTMLButtonElement>('search-again'),
   placeholder: byId('route-placeholder'),
   resultsEmpty: byId('results-empty'),
+  emptyReason: byId('empty-reason'),
+  emptyReasonText: byId('empty-reason-text'),
+  nearbyDates: byId('nearby-dates'),
+  nearbyList: byId<HTMLUListElement>('nearby-list'),
+  noDaytime: byId('no-daytime'),
   insights: byId('insights'),
   appHint: byId('app-hint'),
   routeRows: byId('route-rows'),
@@ -705,7 +710,7 @@ function setSearching(on: boolean) {
 
 // The table stays on the page: before any search it shows the empty state, while one runs its placeholders pulse.
 function showPlaceholder(searching: boolean) {
-  for (const node of [el.resultsTitle, el.resultsTrip, el.searchAgain, el.sortOpen, el.resultsEmpty, el.filteredEmpty, el.insights, el.appHint, el.more, el.coverage, el.visaNote, el.rating]) {
+  for (const node of [el.resultsTitle, el.resultsTrip, el.searchAgain, el.sortOpen, el.resultsEmpty, el.emptyReason, el.filteredEmpty, el.insights, el.appHint, el.noDaytime, el.more, el.coverage, el.visaNote, el.rating]) {
     node.hidden = true;
   }
   el.routeRows.replaceChildren();
@@ -905,6 +910,13 @@ function cardNights(route: Route): string {
   return stays.length ? [...stays.slice(0, -1), count(TEXT.nights, stays[stays.length - 1])].join(' · ') : '';
 }
 
+function daytimeChip(): HTMLElement {
+  const chip = clone('warn-template');
+  chip.textContent = MESSAGES.daytime;
+  chip.classList.add('daytime');
+  return chip;
+}
+
 function renderRow(row: RouteRow, ctx: RouteContext, teaser = false): HTMLElement[] {
   if (row.kind === 'locked') {
     const tr = clone('locked-row-template');
@@ -922,7 +934,9 @@ function renderRow(row: RouteRow, ctx: RouteContext, teaser = false): HTMLElemen
     '.flights': row.flights ? String(row.flights) : '',
     '.total': row.total,
   });
+  const daytime = row.daytime ? [daytimeChip()] : [];
   part(tr, '.warn-chips').replaceChildren(
+    ...daytime,
     ...warnTexts(row, ctx.route, ctx.request).map((text, i) => {
       const chip = clone('warn-template');
       chip.textContent = text;
@@ -978,6 +992,34 @@ function pushAds() {
   for (const _ of slots) w.adsbygoogle.push({});
 }
 
+// ffly API 1.27.0 says why a search found nothing; without a reason the general note stands, as before.
+function renderEmpty(view: SearchView, request: SearchRequest) {
+  const why = emptyExplanation(view, request, localToday());
+  el.resultsEmpty.hidden = view.routes.length > 0 || why !== undefined;
+  el.emptyReason.hidden = !why;
+  if (!why) return;
+  const names = why.leg ? { from: nameOf(why.leg.from), to: nameOf(why.leg.to) } : {};
+  el.emptyReasonText.textContent = fill(MESSAGES.emptyReason[why.reason], names);
+  el.nearbyList.replaceChildren(...why.windows.map((dates) => nearbyItem(request, dates)));
+  el.nearbyDates.hidden = !why.windows.length;
+}
+
+function nearbyItem(request: SearchRequest, dates: DateWindow): HTMLElement {
+  const item = document.createElement('li');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn btn-soon';
+  button.textContent = formatDay(dates.date_from);
+  button.addEventListener('click', () => {
+    const moved = shiftedRequest(withNewRequestId(request), dates);
+    undo.length = 0;
+    fillForm(moved);
+    void submit(moved);
+  });
+  item.append(button);
+  return item;
+}
+
 function renderResults(view: SearchView, request: SearchRequest) {
   shown = { view, request };
   const { rows, more } = routeRows(view, { name: nameOf, money: formatMoney, day: formatDay }, CONTRACT_1_12);
@@ -991,13 +1033,14 @@ function renderResults(view: SearchView, request: SearchRequest) {
   showText(el.resultsTitle, found ? count(MESSAGES.found, found) : MESSAGES.none);
   showText(el.resultsTrip, tripLine(request));
   el.searchAgain.hidden = true;
-  el.resultsEmpty.hidden = rows.length > 0;
+  renderEmpty(view, request);
   const anyUnlocked = unlockedCount(rows) > 0;
   el.sortOpen.hidden = !anyUnlocked;
   el.filteredEmpty.hidden = !anyUnlocked || unlockedCount(viewed) > 0;
   renderSkipped(request);
   showText(el.insights, view.insights ? insightsLine(view.insights) : '');
   showText(el.appHint, CONTRACT_1_12 ? '' : (appHintLine(view.app_hint, view.routes[0]?.price, formatMoney, TEXT.nudges.appHint) ?? ''));
+  showText(el.noDaytime, rows.length && view.insights?.daytime_available === false ? MESSAGES.noDaytime : '');
   el.routeRows.replaceChildren(
     ...viewed.flatMap((row) => renderRow(row, { route: view.routes[row.rank - 1], request, searched }, row.rank === teaserRank)),
   );
@@ -1228,7 +1271,17 @@ function rate(stars: number) {
   paintRating(stars);
 }
 
-const finishedOf = ({ id, routes, more_routes, insights, sources, updated }: SearchView): Finished => ({ id, routes, more_routes, insights, sources, updated });
+const finishedOf = ({ id, routes, more_routes, insights, sources, updated, empty_reason, empty_leg, nearest_dates }: SearchView): Finished => ({
+  id,
+  routes,
+  more_routes,
+  insights,
+  sources,
+  updated,
+  empty_reason,
+  empty_leg,
+  nearest_dates,
+});
 
 function remember(view: SearchView, request: SearchRequest) {
   const entry: HistoryEntry = { key: searchKey(request), request, view: finishedOf(view), currency: meta.currency, searched: searchedSeconds(view) };

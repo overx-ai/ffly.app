@@ -736,6 +736,15 @@ const de = {
         sleepGained: '{h} Std. mehr Schlaf',
         lateLandings: { one: '{n} Landung um Mitternacht weniger', other: '{n} Landungen um Mitternacht weniger' },
         daylightGained: '{h} Std. mehr Tageslicht',
+        emptyReason: {
+          no_fares: 'Für diese Daten haben wir keine Flüge gefunden.',
+          filtered: 'Deine Einstellungen schließen an diesen Daten jeden Flug aus.',
+          no_fares_for_leg: 'An diesen Daten gibt es keine Flüge von {from} nach {to}.',
+          dates_dont_chain: 'An diesen Daten passt kein Rückflug zu diesen Nächten.',
+        },
+        nearbyDates: 'Probier ein Datum in der Nähe:',
+        daytime: 'Flüge tagsüber',
+        noDaytime: 'An diesen Daten kommt keine Route ohne frühe oder späte Flüge aus.',
       },
       allAirports: 'Alle Flughäfen',
       options: {

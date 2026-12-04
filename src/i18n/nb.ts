@@ -736,6 +736,15 @@ const nb = {
         sleepGained: '{h} t mer søvn',
         lateLandings: { one: '{n} midnattslanding færre', other: '{n} midnattslandinger færre' },
         daylightGained: '{h} t mer dagslys',
+        emptyReason: {
+          no_fares: 'Fant ingen fly på disse datoene.',
+          filtered: 'Innstillingene dine utelukker alle fly på disse datoene.',
+          no_fares_for_leg: 'Ingen fly fra {from} til {to} på disse datoene.',
+          dates_dont_chain: 'Ingen hjemreise passer med disse nettene på disse datoene.',
+        },
+        nearbyDates: 'Prøv en dato i nærheten:',
+        daytime: 'Fly på dagtid',
+        noDaytime: 'Ingen rute unngår tidlige eller sene fly på disse datoene.',
       },
       allAirports: 'Alle flyplasser',
       options: {

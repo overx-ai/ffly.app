@@ -736,6 +736,15 @@ const fi = {
         sleepGained: '{h} t enemmän unta',
         lateLandings: { one: '{n} keskiyön laskeutuminen vähemmän', other: '{n} keskiyön laskeutumista vähemmän' },
         daylightGained: '{h} t enemmän päivänvaloa',
+        emptyReason: {
+          no_fares: 'Näille päiville ei löytynyt lentoja.',
+          filtered: 'Asetuksesi rajaavat pois kaikki lennot näinä päivinä.',
+          no_fares_for_leg: 'Ei lentoja näinä päivinä: {from} – {to}.',
+          dates_dont_chain: 'Mikään paluulento ei sovi näihin öihin näinä päivinä.',
+        },
+        nearbyDates: 'Kokeile läheistä päivää:',
+        daytime: 'Päivälennot',
+        noDaytime: 'Näinä päivinä mikään reitti ei vältä aikaisia tai myöhäisiä lentoja.',
       },
       allAirports: 'Kaikki lentokentät',
       options: {

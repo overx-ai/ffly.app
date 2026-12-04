@@ -750,6 +750,15 @@ const base = {
         sleepGained: '{h} h more sleep',
         lateLandings: p({ one: '{n} fewer midnight landing', other: '{n} fewer midnight landings' }),
         daylightGained: '{h} h more daylight',
+        emptyReason: {
+          no_fares: 'No flights found for these dates.',
+          filtered: 'Your settings ruled out every flight on these dates.',
+          no_fares_for_leg: 'No flights from {from} to {to} on these dates.',
+          dates_dont_chain: 'No return fits these nights on these dates.',
+        },
+        nearbyDates: 'Try a nearby date:',
+        daytime: 'Daytime flights',
+        noDaytime: 'No route avoids early or late flights on these dates.',
       },
       allAirports: 'All airports',
       options: {

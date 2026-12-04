@@ -269,6 +269,13 @@ const comboText = { clear: w.clear, back: w.sheetBack, done: w.done };
     </div>
     <p id="results-trip" class="note" hidden></p>
     <p id="results-empty" class="note" hidden>{w.empty}</p>
+    <div id="empty-reason" class="empty-reason" hidden>
+      <p id="empty-reason-text" class="note"></p>
+      <div id="nearby-dates" class="nearby-dates" hidden>
+        <span id="nearby-label" class="note">{w.script.messages.nearbyDates}</span>
+        <ul id="nearby-list" class="nearby-list" aria-labelledby="nearby-label"></ul>
+      </div>
+    </div>
     <div id="filtered-empty" class="filtered-empty" hidden>
       <p class="note">{w.sort.empty}</p>
       <button id="filtered-clear" type="button" class="link-button">{w.clear}</button>
@@ -279,6 +286,7 @@ const comboText = { clear: w.clear, back: w.sheetBack, done: w.done };
       <button id="skipped-undo" type="button" class="btn btn-soon" hidden></button>
     </div>
     <p id="app-hint" class="app-hint" hidden></p>
+    <p id="no-daytime" class="note" hidden></p>
     <div class="table-wrap">
       <table class="results-table">
         <thead>

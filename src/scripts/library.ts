@@ -14,7 +14,7 @@ export interface SavedRoute {
   saved: number;
 }
 
-export type Finished = Pick<SearchView, 'id' | 'routes' | 'more_routes' | 'insights' | 'sources' | 'updated'>;
+export type Finished = Pick<SearchView, 'id' | 'routes' | 'more_routes' | 'insights' | 'sources' | 'updated' | 'empty_reason' | 'empty_leg' | 'nearest_dates'>;
 
 export interface HistoryEntry {
   key: string;

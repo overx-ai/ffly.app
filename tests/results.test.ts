@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Leg, Route, SearchView } from '../src/scripts/ffly-api';
-import { bookLinks, kitGroups, routeRows, safeLink, warningsOf } from '../src/scripts/results';
+import type { Leg, Route, SearchRequest, SearchView } from '../src/scripts/ffly-api';
+import { bookLinks, emptyExplanation, kitGroups, routeRows, safeLink, shiftedRequest, warningsOf } from '../src/scripts/results';
 
 const names: Record<string, string> = { WAW: 'Warsaw', MAD: 'Madrid', AMS: 'Amsterdam' };
 const format = {
@@ -131,5 +131,67 @@ describe('bookLinks and kitGroups (contract 1.12.0)', () => {
       format,
     );
     expect(groups).toEqual([{ kind: 'hotel', links: [{ text: 'Madrid', url: 'https://hotel.example' }] }]);
+  });
+});
+
+describe('daytime (contract 1.27.0)', () => {
+  it('a full route carries its daytime label, a locked one nothing', () => {
+    const rows = routeRows(view([{ ...full, daytime: true }, { ...full, daytime: false }, { ...locked, daytime: true }]), format).rows;
+    expect(rows.map((row) => row.daytime)).toEqual([true, false, undefined]);
+  });
+
+  it('a route from an older answer has no label', () => {
+    expect(routeRows(view([full]), format).rows[0].daytime).toBeUndefined();
+  });
+});
+
+describe('emptyExplanation (contract 1.27.0)', () => {
+  const request: SearchRequest = {
+    start: 'SEA',
+    ends: ['SEA'],
+    cities: ['REK', 'AMS'],
+    date_from: '2027-01-10',
+    date_to: '2027-01-20',
+    min_nights: 2,
+    max_nights: 4,
+    client_request_id: 'r1',
+  };
+  const today = '2027-01-05';
+  const empty = (over: Partial<SearchView>) => ({ routes: [], ...over }) as Pick<SearchView, 'routes' | 'empty_reason' | 'empty_leg' | 'nearest_dates'>;
+
+  it('gives the reason as the message key', () => {
+    for (const reason of ['no_fares', 'filtered', 'dates_dont_chain'] as const) {
+      expect(emptyExplanation(empty({ empty_reason: reason }), request, today)).toEqual({ reason, windows: [] });
+    }
+  });
+
+  it('names the leg that has no fares', () => {
+    const view = empty({ empty_reason: 'no_fares_for_leg', empty_leg: { from: 'SEA', to: 'REK' } });
+    expect(emptyExplanation(view, request, today)).toEqual({ reason: 'no_fares_for_leg', leg: { from: 'SEA', to: 'REK' }, windows: [] });
+    expect(emptyExplanation(empty({ empty_reason: 'no_fares_for_leg' }), request, today)?.reason).toBe('no_fares');
+  });
+
+  it('explains nothing without a known reason, or with routes', () => {
+    expect(emptyExplanation(empty({}), request, today)).toBeUndefined();
+    expect(emptyExplanation(empty({ empty_reason: 'mystery' as never }), request, today)).toBeUndefined();
+    expect(emptyExplanation({ routes: [full], empty_reason: 'no_fares' }, request, today)).toBeUndefined();
+  });
+
+  it('shifts the window to each nearest date and keeps its length', () => {
+    const view = empty({ empty_reason: 'no_fares', nearest_dates: ['2027-01-14', '2027-01-03', 'soon', '2027-01-14', '2027-02-01'] });
+    expect(emptyExplanation(view, request, today)!.windows).toEqual([
+      { date_from: '2027-01-14', date_to: '2027-01-24' },
+      { date_from: '2027-02-01', date_to: '2027-02-11' },
+    ]);
+  });
+
+  it('moves the date pins with the window', () => {
+    const pinned = { ...request, pinned: [{ city: 'AMS', date_from: '2027-01-15', date_to: '2027-01-16' }] };
+    expect(shiftedRequest(pinned, { date_from: '2027-01-14', date_to: '2027-01-24' })).toMatchObject({
+      date_from: '2027-01-14',
+      date_to: '2027-01-24',
+      pinned: [{ city: 'AMS', date_from: '2027-01-19', date_to: '2027-01-20' }],
+    });
+    expect(shiftedRequest(request, { date_from: '2027-01-14', date_to: '2027-01-24' })).not.toHaveProperty('pinned');
   });
 });

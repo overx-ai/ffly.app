@@ -799,6 +799,15 @@ const pl = {
           other: '{n} lądowania o północy mniej',
         },
         daylightGained: '{h} godz. więcej dnia',
+        emptyReason: {
+          no_fares: 'Brak lotów w tych terminach.',
+          filtered: 'Twoje ustawienia wykluczają wszystkie loty w tych terminach.',
+          no_fares_for_leg: 'Brak lotów na trasie {from} → {to} w tych terminach.',
+          dates_dont_chain: 'W tych terminach żaden powrót nie pasuje do tych nocy.',
+        },
+        nearbyDates: 'Spróbuj pobliskiej daty:',
+        daytime: 'Loty w ciągu dnia',
+        noDaytime: 'W tych terminach żadna trasa nie omija wczesnych ani późnych lotów.',
       },
       allAirports: 'Wszystkie lotniska',
       options: {

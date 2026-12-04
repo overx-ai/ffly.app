@@ -29,18 +29,18 @@ tasks: []
 - R1 **Empty state.** When `routes` is empty and `empty_reason` is set, one plain sentence per reason (`no_fares`,
   `filtered`, `no_fares_for_leg` naming {from}→{to}, `dates_dont_chain`), and each of `nearest_dates` as a link that
   re-runs the search shifted to it. Through the site's existing localization. Without `empty_reason`, today's state.
-- R2 **Daytime label.** A route with `daytime: true` (including a locked web route) gets a "Daytime flights" label;
+- R2 **Daytime label.** A route with `daytime: true` (full routes only; the API sends null on a locked route) gets a "Daytime flights" label;
   `insights.daytime_available == false` shows one line above the list.
 - R3 **Alert while refining** moved to spec 022 (owner, 2026-12-04): the web alert flow it opens is not built yet.
 
 ## Cross-Repo Interfaces
 | Direction | Contract | Pinned version | Owner repo/spec | Fallback until available |
 |---|---|---|---|---|
-| consumes | `SearchView.empty_reason`, `empty_leg`, `nearest_dates`; `Route.daytime`; `insights.daytime_available` | ffly-api next minor | 1B-bots 666, 667 | fields absent → today's behaviour |
+| consumes | `SearchView.empty_reason`, `empty_leg`, `nearest_dates`; `Route.daytime`; `insights.daytime_available` | 1.27.0 | 1B-bots 666, 667 | fields absent → today's behaviour |
 
 ## Tasks
 | ID | Description | Agent | Depends On | Status | Files |
 |---|---|---|---|---|---|
-| T1 | Types for the new optional fields | dev | | todo | API types |
-| T2 | Empty state with reason and nearest-date links | dev | T1 | todo | results page, locales |
-| T3 | Daytime label and none-available line | dev | T1 | todo | route card, results page, locales |
+| T1 | Types for the new optional fields | dev | | done | API types |
+| T2 | Empty state with reason and nearest-date links | dev | T1 | done | results page, locales |
+| T3 | Daytime label and none-available line | dev | T1 | done | route card, results page, locales |

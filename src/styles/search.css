@@ -403,6 +403,9 @@
   padding: 1px 8px;
   white-space: nowrap;
 }
+.results-table .warn-chip.daytime { color: var(--accent); }
+.search-ui .nearby-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.search-ui .nearby-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .results-table .details-toggle {
   min-height: 36px;
   padding: 0 12px;

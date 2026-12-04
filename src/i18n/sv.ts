@@ -741,6 +741,15 @@ const sv = {
         sleepGained: '{h} tim mer sömn',
         lateLandings: { one: '{n} landning vid midnatt färre', other: '{n} landningar vid midnatt färre' },
         daylightGained: '{h} tim mer dagsljus',
+        emptyReason: {
+          no_fares: 'Inga flyg hittades för de här datumen.',
+          filtered: 'Dina inställningar utesluter alla flyg de här datumen.',
+          no_fares_for_leg: 'Inga flyg från {from} till {to} de här datumen.',
+          dates_dont_chain: 'Ingen hemresa passar de här nätterna de här datumen.',
+        },
+        nearbyDates: 'Prova ett datum i närheten:',
+        daytime: 'Flyg dagtid',
+        noDaytime: 'Ingen rutt slipper tidiga eller sena flyg de här datumen.',
       },
       allAirports: 'Alla flygplatser',
       options: {
