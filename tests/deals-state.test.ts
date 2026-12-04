@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEAL_CITIES, DEALS } from '../src/app';
 import type { Deal } from '../src/scripts/ffly-api';
-import { addressOf, barWidth, boardOf, bookmarkHint, codesOf, foundAgo, hintSettled, nightsOf, parseState, planLink, readOrigins, safeBookUrl, serialise, settleHint, sortDeals, writeOrigins } from '../src/scripts/deals-state';
+import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, sortDeals, writeOrigins } from '../src/scripts/deals-state';
 
 const q = (query: string) => new URLSearchParams(query);
 const deal = (over: Partial<Deal> = {}): Deal => ({
@@ -33,14 +33,33 @@ describe('URL state', () => {
     expect(codesOf('AAA,BBB,CCC,DDD,EEE,FFF')).toHaveLength(DEALS.maxOrigins);
   });
 
-  it('serialises to a bookmark that parses back, keeping the city page while its city is picked', () => {
+  it('serialises to a bookmark that parses back, on the first city\'s page with the others in from=', () => {
     const state = { origins: ['BER', 'LON'], trip: 'round' as const, min: 'incredible' as const };
-    const path = serialise(state, 'de', 'BER');
+    const path = serialise(state, 'de');
     expect(path).toBe('/de/deals/ber?from=LON&trip=round&min=incredible');
     const [, query] = path.split('?');
     expect(parseState(q(query), 'BER', [])).toEqual(state);
-    expect(serialise({ ...state, origins: ['LON', 'PAR'] }, '', 'BER')).toBe('/deals?from=LON,PAR&trip=round&min=incredible');
-    expect(serialise({ origins: ['BER'], trip: 'oneway', min: 'good' }, '', 'BER')).toBe('/deals/ber');
+    expect(serialise({ origins: ['BER'], trip: 'oneway', min: 'good' }, '')).toBe('/deals/ber');
+  });
+
+  it('moves to the first city\'s page from anywhere, and keeps /deals?from= for a city without one (bug 008)', () => {
+    const one = (origins: string[]) => ({ origins, trip: 'oneway' as const, min: 'good' as const });
+    expect(serialise(one(['WAR']), '')).toBe('/deals/war');
+    expect(serialise(one(['LON', 'WAR']), 'no')).toBe('/no/deals/lon?from=WAR');
+    expect(serialise(one(['KTW', 'WAR']), '')).toBe('/deals?from=KTW,WAR');
+    expect(serialise(one([]), 'pl')).toBe('/pl/deals');
+    expect(cityPage(['KTW'])).toBeUndefined();
+    expect(pathOf('/deals/war?from=LON')).toBe('/deals/war');
+  });
+
+  it('moves on opening, but never on Back or Forward, nor when a deals page linked here (bug 008)', () => {
+    const site = 'https://ffly.app';
+    expect(movesOnOpening('navigate', '', site)).toBe(true);
+    expect(movesOnOpening('navigate', `${site}/search`, site)).toBe(true);
+    expect(movesOnOpening('navigate', 'https://www.google.com/', site)).toBe(true);
+    expect(movesOnOpening('back_forward', '', site)).toBe(false);
+    expect(movesOnOpening('navigate', `${site}/no/deals/war`, site)).toBe(false);
+    expect(movesOnOpening('navigate', `${site}/deals`, site)).toBe(false);
   });
 
   it('keeps parameters that are not its own in the address bar', () => {

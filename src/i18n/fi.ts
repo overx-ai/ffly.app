@@ -354,6 +354,7 @@ const fi = {
     links: {
       all: 'Tarjoukset muista kaupungeista',
       guide: 'Jos matkalla on useampi kaupunki, lue {link}.',
+      hubs: 'Tarjoukset lähtökaupungeittain:',
     },
   },
 

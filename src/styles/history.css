@@ -33,8 +33,9 @@
   cursor: pointer;
 }
 .history .range button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.history .range button:disabled { opacity: 0.4; cursor: default; }
 @media (hover: hover) {
-  .history .range button[aria-pressed="false"]:hover { color: var(--ink); background: var(--fill); }
+  .history .range button[aria-pressed="false"]:not(:disabled):hover { color: var(--ink); background: var(--fill); }
 }
 .history-body { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 16px 32px; align-items: start; }
 .history .now { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }

@@ -64,6 +64,16 @@ export function rangeLine(history: Pick<RouteHistory, 'points' | 'current_eur'>,
 export const averageOf = (history: Pick<RouteHistory, 'averages'>, key: AverageKey) => history.averages?.[key] ?? null;
 export const rangeAverage = (history: Pick<RouteHistory, 'averages'>, range: HistoryRange) => averageOf(history, HISTORY.average[range]);
 
+export const rangesWithAverage = (history: Pick<RouteHistory, 'averages'>): HistoryRange[] =>
+  HISTORY.ranges.filter((range) => rangeAverage(history, range) !== null);
+
+// The range kept across a trip switch while it still has an average; else HISTORY.opening's first with one.
+export function openingRange(history: Pick<RouteHistory, 'averages'>, kept?: HistoryRange): HistoryRange {
+  const usable = rangesWithAverage(history);
+  if (kept && usable.includes(kept)) return kept;
+  return HISTORY.opening.find((range) => usable.includes(range)) ?? HISTORY.defaultRange;
+}
+
 export const headlineKey = (history: Pick<RouteHistory, 'averages'>): AverageKey | undefined =>
   HISTORY.headline.find((key) => averageOf(history, key) !== null);
 

@@ -7,6 +7,7 @@ import PlaceTemplates from '../components/PlaceTemplates.astro';
 import PriceHistory from '../components/PriceHistory.astro';
 import StoreCtas from '../components/StoreCtas.astro';
 import { APP, AUTH, DEALS, HISTORY, SIGN_IN, SITE_HOST, type DealCityCode } from '../app';
+import { SEEDED_CITIES } from '../deal-cities';
 import { cityName } from '../example-city';
 import { localeOf, useLang, type Lang } from '../i18n';
 import { LOCK } from '../icons';
@@ -67,6 +68,14 @@ const payload = {
 // A fixed decorative shape, the same in every locked row: never data.
 const LOCKED_SPARK = 'M2 18 C 10 9, 17 21, 27 14 S 42 3, 52 11 S 70 23, 86 7';
 const HISTORY_ID = 'price-history';
+// /deals links each city that has its own page: the one address for that city's deals (bug 008).
+const hubs = city
+  ? []
+  : SEEDED_CITIES.map((code) => {
+      const hubSlug = dealSlug(code);
+      if (!isSlug(hubSlug)) throw new Error(`Register ${hubSlug} in SITE_PAGES (src/site-pages.ts) before linking it`);
+      return { name: cityName(code, lang), href: pathFor(hubSlug, lang) };
+    });
 const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.guideLinks.cheapestOrder, lang);
 ---
 <BaseLayout
@@ -163,6 +172,9 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
         </table>
       </div>
       <p class="fine">{d.fine}</p>
+      {hubs.length > 0 && (
+        <p class="fine deal-links deal-hubs">{d.links.hubs} {hubs.map(({ name, href }, i) => <>{i > 0 && ' · '}<a href={href}>{name}</a></>)}</p>
+      )}
       {city && (
         <p class="fine deal-links"><a href={pathFor(DEALS_INDEX, lang)}>{d.links.all}</a> · <span set:html={fmt.text(d.links.guide, { link: guideLink })} /></p>
       )}

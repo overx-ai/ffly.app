@@ -364,6 +364,7 @@ const base = {
     links: {
       all: 'Deals from other cities',
       guide: 'For a trip with several cities, read {link}.',
+      hubs: 'Deals from:',
     },
   },
 

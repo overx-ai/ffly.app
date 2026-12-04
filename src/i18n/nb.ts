@@ -354,6 +354,7 @@ const nb = {
     links: {
       all: 'Tilbud fra andre byer',
       guide: 'Skal reisen gå til flere byer, så les {link}.',
+      hubs: 'Tilbud fra:',
     },
   },
 

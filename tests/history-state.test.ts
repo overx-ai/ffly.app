@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RouteHistory } from '../src/scripts/ffly-api';
-import { chartLine, chartScale, compare, dailyLows, fareScale, headlineKey, historyCell, latestUsual, rangeLine, sparkPath, timeTicks, usualRuns } from '../src/scripts/history-state';
+import { chartLine, chartScale, compare, dailyLows, fareScale, headlineKey, historyCell, latestUsual, openingRange, rangeLine, rangesWithAverage, sparkPath, timeTicks, usualRuns } from '../src/scripts/history-state';
 
 const at = (iso: string) => Date.parse(iso);
 const history = (points: [string, number, (number | null)?][], over: Partial<RouteHistory> = {}): RouteHistory => ({
@@ -114,5 +114,27 @@ describe('a board row', () => {
     expect(historyCell({ origin: 'WAR', dest: 'ROM' }, open, false)).toBe('open');
     expect(historyCell({ origin: 'WAR', dest: 'BCN' }, open, false)).toBe('locked');
     expect(historyCell({ origin: 'WAR', dest: 'BCN' }, open, true)).toBe('own');
+  });
+});
+
+describe('the opening range (bug 007, the app\'s spec 063 rule)', () => {
+  const averages = (m1: number | null, m3: number | null, y1: number | null) => ({ averages: { m1, m3, y1 } });
+  it('keeps the picked range while it has an average, else falls back', () => {
+    expect(openingRange(averages(50, 60, null), '1m')).toBe('1m');
+    expect(openingRange(averages(null, 60, null), '1m')).toBe('3m');
+  });
+
+  it('opens at 3M when it has an average, else at the longest range with one, else at 3M', () => {
+    expect(openingRange(averages(50, 60, 70))).toBe('3m');
+    expect(openingRange(averages(50, null, 70))).toBe('1y');
+    expect(openingRange(averages(50, null, null))).toBe('1m');
+    expect(openingRange(averages(null, null, null))).toBe('3m');
+    expect(openingRange({ averages: null }, '1y')).toBe('3m');
+  });
+
+  it('offers only the ranges that have an average', () => {
+    expect(rangesWithAverage(averages(50, null, null))).toEqual(['1m']);
+    expect(rangesWithAverage(averages(50, 60, 70))).toEqual(['1m', '3m', '1y']);
+    expect(rangesWithAverage({ averages: null })).toEqual([]);
   });
 });

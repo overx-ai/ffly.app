@@ -12,8 +12,10 @@ import {
   bookmarkHint,
   foundAgo,
   hintSettled,
+  movesOnOpening,
   nightsOf,
   parseState,
+  pathOf,
   planLink,
   readOrigins,
   safeBookUrl,
@@ -152,8 +154,19 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   return row;
 }
 
-const bookmark = () => serialise(state, prefix, pathCity);
+const bookmark = (of: DealsState = state) => serialise(of, prefix);
 const bookmarkUrl = () => `${location.origin}${bookmark()}`;
+const pagePath = location.pathname;
+const navigation = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
+
+// A city with a page is shown on it (bug 008): /deals?from=WAR, or /deals opening on stored cities, replaces itself
+// with /deals/war; a city picked here is a new entry. An emptied list stays on the page.
+function moveTo(next: DealsState, mode: 'replace' | 'assign'): boolean {
+  const target = bookmark(next);
+  if (!next.origins.length || pathOf(target) === pagePath) return false;
+  location[mode](`${addressOf(target, location.search)}${location.hash}`);
+  return true;
+}
 
 function showMessage(message: string | undefined, retry = false) {
   el.state.hidden = message === undefined;
@@ -238,13 +251,18 @@ function renderControls() {
   renderPick(el.tier, state.min, text.tierLabel, text.tier[state.min]);
   el.copied.textContent = '';
   el.link.textContent = `${SITE_HOST}${bookmark()}`;
+  // A page that did not move on opening (movesOnOpening) keeps its own path rather than name another page's.
+  if (state.origins.length && pathOf(bookmark()) !== pagePath) return;
   const address = addressOf(bookmark(), location.search);
   if (`${location.pathname}${location.search}` !== address) history.replaceState(history.state, '', `${address}${location.hash}`);
 }
 
 function change(next: Partial<DealsState>) {
   const tripChanged = next.trip !== undefined && next.trip !== state.trip;
-  state = { ...state, ...next };
+  // The page left behind keeps its own state: Back restores it from the cache as it was drawn.
+  const updated = { ...state, ...next };
+  if (moveTo(updated, 'assign')) return;
+  state = updated;
   renderOrigins();
   renderControls();
   void load();
@@ -508,12 +526,15 @@ function decorateRows() {
   }
 }
 
-renderOrigins();
-renderControls();
-void (auth?.resume() ?? Promise.resolve())
-  .catch(() => undefined)
-  .then(() => {
-    resumed = true;
-    void refreshAccount().then(showHint);
-    return load();
-  });
+const moved = movesOnOpening(navigation?.type, document.referrer, location.origin) && moveTo(state, 'replace');
+if (!moved) {
+  renderOrigins();
+  renderControls();
+  void (auth?.resume() ?? Promise.resolve())
+    .catch(() => undefined)
+    .then(() => {
+      resumed = true;
+      void refreshAccount().then(showHint);
+      return load();
+    });
+}

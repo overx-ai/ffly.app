@@ -1,4 +1,5 @@
 import { DEALS } from '../app';
+import { SEEDED_CITIES } from '../deal-cities';
 import { DEAL_TIERS, commaQuery, type Deal, type DealTier, type DealsView, type TripKind } from './ffly-api';
 import { QUERY } from './prefs';
 
@@ -39,17 +40,38 @@ export function parseState(search: URLSearchParams, pathCity: string | undefined
 
 const localeBase = (prefix: string) => (prefix ? `/${prefix}` : '');
 
-// A city page stays itself while its city is still picked; without it the bookmark is /deals?from=.
-export function serialise(state: DealsState, prefix: string, pathCity?: string): string {
-  const onCity = pathCity !== undefined && state.origins.includes(pathCity);
-  const path = `${localeBase(prefix)}/deals${onCity ? `/${pathCity.toLowerCase()}` : ''}`;
-  const from = onCity ? state.origins.filter((code) => code !== pathCity) : state.origins;
+// The first picked city's page, when it has one (a seeded hub).
+export const cityPage = (origins: readonly string[]): string | undefined =>
+  (SEEDED_CITIES as readonly string[]).includes(origins[0]) ? origins[0] : undefined;
+
+// One address per view: the first city's page with the other cities in `from=`, else /deals?from= (bug 008).
+export function serialise(state: DealsState, prefix: string): string {
+  const city = cityPage(state.origins);
+  const path = `${localeBase(prefix)}/deals${city ? `/${city.toLowerCase()}` : ''}`;
+  const from = city ? state.origins.slice(1) : state.origins;
   const pairs: [string, string][] = [];
   if (from.length) pairs.push([PARAM.from, from.join(',')]);
   if (state.trip === 'round') pairs.push([PARAM.trip, state.trip]);
   if (state.min !== 'good') pairs.push([PARAM.min, state.min]);
   const query = commaQuery(pairs);
   return query ? `${path}?${query}` : path;
+}
+
+export const pathOf = (bookmark: string) => bookmark.split('?')[0];
+
+const DEALS_PATH = /^(?:\/[a-z]{2})?\/deals(?:\/|$)/;
+
+// Opening on a bookmark whose path is another page's moves there (bug 008), except on Back or Forward, which would move
+// again and trap the visitor, and when one of this site's deals pages linked here ("Deals from other cities", the
+// header): the cities that page stored would send the visitor straight back to it.
+export function movesOnOpening(navigationType: string | undefined, referrer: string, origin: string): boolean {
+  if (navigationType === 'back_forward') return false;
+  try {
+    const from = new URL(referrer);
+    return from.origin !== origin || !DEALS_PATH.test(from.pathname);
+  } catch {
+    return true;
+  }
 }
 
 // The address bar keeps parameters that are not the page's (utm_*, gclid): analytics reads them only after Accept. The

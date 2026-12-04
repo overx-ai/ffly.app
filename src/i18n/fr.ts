@@ -354,6 +354,7 @@ const fr = {
     links: {
       all: 'Offres au départ d’autres villes',
       guide: 'Pour un voyage dans plusieurs villes, découvrez {link}.',
+      hubs: 'Offres au départ de :',
     },
   },
 

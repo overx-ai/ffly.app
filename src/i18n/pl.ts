@@ -380,6 +380,7 @@ const pl = {
     links: {
       all: 'Okazje z innych miast',
       guide: 'Jeśli planujesz kilka miast, przeczytaj, {link}.',
+      hubs: 'Okazje według miasta wylotu:',
     },
   },
 

@@ -12,8 +12,11 @@ import {
   isOpen,
   latestUsual,
   nearest,
+  openingRange,
   rangeAverage,
   rangeLine,
+  rangesWithAverage,
+  sameRoute,
   sparkPath,
   timeTicks,
   usualRuns,
@@ -90,6 +93,11 @@ export class HistoryCard {
   private summary = '';
   private open = false;
   private range: HistoryRange = HISTORY.defaultRange;
+  private usable: HistoryRange[] = [];
+  // A range asked for and not drawn yet: a trip switch keeps it. While a show() is pending a pick would draw the
+  // route it replaces, so the buttons wait.
+  private picking?: HistoryRange;
+  private pending = false;
   private shown?: { history: RouteHistory; view: RangeLine };
   private asked = 0;
   private width = 0;
@@ -114,37 +122,54 @@ export class HistoryCard {
     }).observe(this.chart);
   }
 
-  // The route's chart at the default range, or a hidden card. `open` marks the route anyone may see today.
+  // The route's chart, or a hidden card. `open` marks the route anyone may see today. The same route shown again (a trip
+  // switch) keeps its range while that range has an average; the default answer carries every range's average.
   async show(route: ChartRoute, names: { from: string; to: string }, open: boolean): Promise<RouteHistory | undefined> {
     const asked = ++this.asked;
-    const history = await historyOf(route, HISTORY.defaultRange);
+    const kept = sameRoute(this.route, route) ? (this.picking ?? this.range) : undefined;
+    this.picking = undefined;
+    this.pending = true;
+    const fallback = await historyOf(route, HISTORY.defaultRange);
     if (asked !== this.asked) return undefined;
-    if (!isOpen(history)) {
+    if (!isOpen(fallback)) {
       this.hide();
       return undefined;
     }
+    let range = openingRange(fallback, kept);
+    let history = range === HISTORY.defaultRange ? fallback : await historyOf(route, range);
+    if (asked !== this.asked) return undefined;
+    if (!isOpen(history)) {
+      range = HISTORY.defaultRange;
+      history = fallback;
+    }
+    this.pending = false;
+    this.usable = rangesWithAverage(fallback);
     this.route = route;
     this.open = open;
     this.title = fill(this.text.route, names);
     part(this.root, '.history-route').textContent = this.title;
     part(this.root, '.kicker-open').hidden = !open;
     this.root.hidden = false;
-    this.render(HISTORY.defaultRange, history);
+    this.render(range, history);
     return history;
   }
 
   hide() {
     this.asked++;
+    this.pending = false;
     this.root.hidden = true;
     this.route = undefined;
     this.shown = undefined;
   }
 
   private async pick(range: HistoryRange) {
-    if (!this.route || range === this.range) return;
+    if (!this.route || this.pending || range === this.range || !this.usable.includes(range)) return;
     const asked = ++this.asked;
+    this.picking = range;
     const history = await historyOf(this.route, range);
-    if (asked === this.asked && isOpen(history)) this.render(range, history);
+    if (asked !== this.asked) return;
+    this.picking = undefined;
+    if (isOpen(history)) this.render(range, history);
   }
 
   private render(range: HistoryRange, history: RouteHistory) {
@@ -152,7 +177,13 @@ export class HistoryCard {
     // One "now" for the caption, the spoken summary and every redraw, so they agree on what the range holds.
     const view = rangeLine(history, range, Date.now());
     this.shown = { history, view };
-    for (const button of this.buttons) button.setAttribute('aria-pressed', String(button.dataset.range === range));
+    for (const button of this.buttons) {
+      const on = button.dataset.range === range;
+      const off = !on && !this.usable.includes(button.dataset.range as HistoryRange);
+      button.setAttribute('aria-pressed', String(on));
+      button.disabled = off;
+      button.setAttribute('aria-disabled', String(off));
+    }
     this.describe(history, view);
     this.draw(history, view);
   }

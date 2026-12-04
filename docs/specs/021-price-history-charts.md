@@ -4,7 +4,7 @@ title: "Price history charts on city deal pages and route pages (one open, the r
 status: done
 priority: p1
 created: 2026-12-03
-updated: 2026-12-04
+updated: 2026-12-05
 repo: ffly-site
 release:
 story:
@@ -47,6 +47,8 @@ Mockup: `docs/design/021-price-history/charts.html`. All four recommendations ac
 1. **Placement.** The open chart card goes above the departures board on `/deals/{city}` (170 px chart on mobile).
 2. **Default range.** 3M. The headline always compares today with the 3-month average (the steadiest one with data);
    the dashed rule and legend show the average of the range on screen.
+   Bug 007 (2026-12-05) adopts the app's spec 063 rule: open at 3M when it has an average, else at the longest range
+   with one (`HISTORY.opening`, `openingRange`); a range without an average is disabled; a trip switch keeps the range.
 3. **Locked routes.** A History column: the same fixed blurred shape + lock in every other row, "See price history
    with ffly Pro" → the board's existing Pro row (`#deal-pro`, which now always shows for Free and gains "ffly Pro
    also shows the price history of every route."). The open route's row shows its real sparkline + "Price history ↑".

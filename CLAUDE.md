@@ -118,9 +118,11 @@ Those repos are the source of truth for copy, colours and claims.
   until it flips, and then needs its `deals/{code}` row in `SITE_PAGES` and `LOCALIZED_SLUGS` (a test holds the two to
   `DEAL_CITIES`; the build fails without the row). Each language's `deals.cities` table holds that hub's whole title,
   H1 and description: the one place copy puts a city in a grammatical case. One bundled script, `src/scripts/deals.ts`,
-  over the DOM-free, tested `deals-state.ts`: the URL is the bookmark (path city, then `from=` comma city codes,
-  `trip=round`, `min=super|incredible`, `replaceState` on every change), and `/deals` without `from=` opens on the
-  cities kept under `DEALS.originsKey` (`/privacy` `#website` says so; `check-legal` asserts it). The picker is the
+  over the DOM-free, tested `deals-state.ts`: the URL is the bookmark (the first city in the path when it has a page,
+  `cityPage`, else `/deals`; then `from=` comma city codes, `trip=round`, `min=super|incredible`), and `/deals` without
+  `from=` opens on the cities kept under `DEALS.originsKey` (`/privacy` `#website` says so; `check-legal` asserts it).
+  One address per city (bug 008): a bookmark on another path moves the page there (`location.replace` on opening,
+  `assign` on a change, never on Back nor when a deals page linked to `/deals`, `movesOnOpening`), else `replaceState`; `/deals` links every seeded hub (`deals.links.hubs`). The picker is the
   search form's combobox (`PlaceTemplates`, `place-option.ts`, `search.css`). Rows via `<template>` and `textContent`;
   `airline` never read; Book `rel="sponsored noopener nofollow"`, https only, counted as `EVENTS.book` after Accept;
   Plan a trip opens `/search?from=&cities=`. `locked_count` is the "N more ... with ffly Pro" row with StoreCtas and,
@@ -130,7 +132,9 @@ Those repos are the source of truth for copy, colours and claims.
   direct return with saved cities (`/privacy` `#website` says so). GA4 `EVENTS.bookmark` after Accept.
   **Price history (spec 021, ffly API 1.24.0)** on `/deals/{city}`: `PriceHistory.astro` (prerendered hidden, no figure)
   above the board shows the city's sample route (`getRouteSample`), drawn by `history-chart.ts` over the DOM-free,
-  tested `history-state.ts` (`HISTORY` in `src/app.ts`); ffly API 1.25.0's `usual_eur` adds a dashed "Usual price" line,
+  tested `history-state.ts` (`HISTORY` in `src/app.ts`); it opens at 3M when it has an average, else the longest range
+  with one (`HISTORY.opening`, `openingRange`, the app's spec 063), disables a range without one and keeps the range on
+  a trip switch (bug 007); ffly API 1.25.0's `usual_eur` adds a dashed "Usual price" line,
   broken where a point has none and absent from an older answer. Any failure keeps it hidden and the board as before. While it
   shows, the board's History column gives Free the open route's line and a fixed blurred shape linking `#deal-pro`
   elsewhere, and a Pro account each route's own line. `check-legal` holds the card hidden and every deals page free of

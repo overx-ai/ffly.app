@@ -354,6 +354,7 @@ const nl = {
     links: {
       all: 'Deals vanaf andere steden',
       guide: 'Voor een reis langs meerdere steden: lees {link}.',
+      hubs: 'Deals vanaf:',
     },
   },
 

@@ -354,6 +354,7 @@ const it = {
     links: {
       all: 'Offerte da altre città',
       guide: 'Per un viaggio in più città, leggi {link}.',
+      hubs: 'Offerte da:',
     },
   },
 

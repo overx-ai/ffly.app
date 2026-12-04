@@ -359,6 +359,7 @@ const sv = {
     links: {
       all: 'Erbjudanden från andra städer',
       guide: 'Om du planerar flera städer, läs om {link}.',
+      hubs: 'Erbjudanden från:',
     },
   },
 

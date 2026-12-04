@@ -249,6 +249,7 @@
 
 .deals-page .fine { font-size: 13px; color: var(--ink-2); max-width: 90ch; }
 .deals-page .deal-links { padding-top: 6px; }
+.deals-page .deal-hubs a { white-space: nowrap; }
 
 @media (max-width: 760px) {
   .board thead { display: none; }

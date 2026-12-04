@@ -205,6 +205,8 @@ export const DEALS = {
 export const HISTORY = {
   ranges: ['1m', '3m', '1y'],
   defaultRange: '3m',
+  // The app's rule (ios-ffly spec 063): open at 3M when it has an average, else at the longest range that has one.
+  opening: ['3m', '1y', '1m'],
   days: { '1m': 30, '3m': 90, '1y': 365 },
   everyCheck: ['1m'],
   average: { '1m': 'm1', '3m': 'm3', '1y': 'y1' },
