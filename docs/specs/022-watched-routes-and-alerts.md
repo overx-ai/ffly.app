@@ -1,7 +1,7 @@
 ---
 id: 022
 title: "Watched routes and deal alerts on the web (From, To, Direct only, price), each with its chart"
-status: draft
+status: approved
 priority: p1
 created: 2026-12-04
 updated: 2026-12-04
