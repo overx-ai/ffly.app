@@ -130,7 +130,8 @@ Those repos are the source of truth for copy, colours and claims.
   direct return with saved cities (`/privacy` `#website` says so). GA4 `EVENTS.bookmark` after Accept.
   **Price history (spec 021, ffly API 1.24.0)** on `/deals/{city}`: `PriceHistory.astro` (prerendered hidden, no figure)
   above the board shows the city's sample route (`getRouteSample`), drawn by `history-chart.ts` over the DOM-free,
-  tested `history-state.ts` (`HISTORY` in `src/app.ts`); any failure keeps it hidden and the board as before. While it
+  tested `history-state.ts` (`HISTORY` in `src/app.ts`); ffly API 1.25.0's `usual_eur` adds a dashed "Usual price" line,
+  broken where a point has none and absent from an older answer. Any failure keeps it hidden and the board as before. While it
   shows, the board's History column gives Free the open route's line and a fixed blurred shape linking `#deal-pro`
   elsewhere, and a Pro account each route's own line. `check-legal` holds the card hidden and every deals page free of
   a prerendered fare.

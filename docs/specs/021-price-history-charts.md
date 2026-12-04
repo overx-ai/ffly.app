@@ -4,7 +4,7 @@ title: "Price history charts on city deal pages and route pages (one open, the r
 status: done
 priority: p1
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 repo: ffly-site
 release:
 story:
@@ -16,8 +16,9 @@ tasks: []
 # 021 - Price history charts on city deal pages and route pages (one open, the rest blurred)
 
 > **TL;DR** — `/deals/{city}` now shows one open price-history chart (the API's daily sample route: lowest fare over
-> time, today against the 3-month average, 1M · 3M · 1Y) above the board, and every other row a blurred History
-> placeholder linking to ffly Pro. Hidden until the API has a sample route. Route pages (R3) mount the same card later.
+> time, today against the 3-month average, 1M · 3M · 1Y; since 2026-12-04 also the usual price as a dashed line) above
+> the board, and every other row a blurred History placeholder linking to ffly Pro. Hidden until the API has a sample
+> route. Route pages (R3) mount the same card later.
 
 **Source**: owner, 2026-12-03 ("price charts from the city… price vs avg for last month, 3 month, 1 year… both app,
 back, frontend"; "public also see charts, not all, just one, the rest of charts blurred (without sending real data in
@@ -81,6 +82,20 @@ Also fixed by the mockup:
 - **Pro rows**: each row's real 30-day line, fetched when the row scrolls near (`HISTORY.sparkMargin`); its
   "Price history ↑" link opens that route in the card. The History column and the Pro row's extra sentence show only
   while the card does.
+
+## 2026-12-04: usual-price line (owner-approved mockup)
+Mockup: ios-ffly `docs/design/063-price-history/usual-line.html`, "Website card". Producer: ffly API 1.25.0
+(`HistoryPoint.usual_eur`, nullable; docs/PINS.md).
+- The chart draws the usual price (the month's median of per-departure-day lows, what a deal is judged against) as a
+  dashed `--ink-2` line under the lowest fare, broken where a point has none (a lone point is a dot); 3M and 1Y take each
+  day's latest. A "Usual price" legend entry follows "Lowest fare" only while the range has one. The y axis spans both
+  lines and the average. The x axis, the "First check" note and the caption are unchanged.
+- The range average's rule is now the faint dotted accent rule of the app's mockup (frame 3), so it no longer looks like
+  the usual line; its legend swatch matches.
+- The SVG's spoken summary ends with "Usual price: €X", the latest point's, built at runtime like the fares (no price in
+  prerendered copy). "Usual price" in all 13 dictionaries, in each language's existing deals wording.
+- Open: the caption still says "The dashed line is {avgOf}" / "No dashed line yet", as the mockup keeps it; with a
+  dashed usual line on screen that reads ambiguously. Rewording it is the owner's call.
 
 ## Acceptance Criteria
 - [ ] A city page shows one real chart and blurred placeholders elsewhere; the network shows no locked data.
