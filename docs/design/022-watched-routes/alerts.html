@@ -1,0 +1,181 @@
+<title>ffly.app Watched Routes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: a review sheet of site frames (1200 desktop, 390 mobile) in sideways scrollers; frames carry the site's tokens */
+:root{--m-bg:#E6E8EE;--m-fg:#0B1530;--m-mute:#3A4466;--m-panel:#fff;--m-line:#C9D0E0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--m-bg:#0a1126;--m-fg:#eef1fb;--m-mute:#9aa6cc;--m-panel:#111a36;--m-line:#253158;color-scheme:dark}}
+:root[data-theme="dark"]{--m-bg:#0a1126;--m-fg:#eef1fb;--m-mute:#9aa6cc;--m-panel:#111a36;--m-line:#253158;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--m-bg);color:var(--m-fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.wrap>header h1{font:800 28px/1.15 system-ui,sans-serif;margin:0 0 8px;text-wrap:balance}
+.wrap>header p,.sub{margin:0;max-width:95ch;color:var(--m-mute)}
+section>h2{font:800 22px/1.2 system-ui,sans-serif;margin:0 0 4px}
+.row{display:flex;gap:28px;align-items:flex-start;overflow-x:auto;padding:16px 2px 8px}
+.col{display:grid;gap:6px;flex:none}
+.lbl{font:600 12px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--m-mute)}
+.frame{border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(7,18,48,.08),0 18px 40px -24px rgba(7,18,48,.5);container:page/inline-size}
+.w1200{width:1200px}.w390{width:390px}
+.decide{background:var(--m-panel);border:1px solid var(--m-line);border-radius:10px;padding:18px 24px 6px;max-width:1000px}
+.decide ol{margin:0;padding-left:22px}.decide li{margin-bottom:12px}.decide li b{display:block}
+
+/* Site tokens (src/styles/global.css) */
+.t-light,.t-dark{--navy:#071230;--navy-deep:#040A1C;--navy-raised:#0F1C42;--navy-ink:#0B1530;--navy-mute:#5A6482;--navy-line:#C9D0E0;--navy-fill:#E3E8F2;--navy-mist:#F4F6FB;--navy-haze:#A7B0CC;--navy-land:#18224B;--navy-edge:#26325E;--navy-blue:#2251CC;--gold:#F2C14E;--red:#D93A2B;
+ --bg:var(--navy-mist);--surface:#fff;--fill:var(--navy-fill);--rule:var(--navy-line);--ink:var(--navy-ink);--ink-2:var(--navy-mute);--accent:var(--navy-ink);--on-gold:var(--navy);--chart-line:var(--navy-blue);
+ --font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--font-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ --gutter:clamp(16px,5cqw,48px);color-scheme:light}
+.t-dark{--bg:var(--navy-deep);--surface:var(--navy-raised);--fill:var(--navy-land);--rule:var(--navy-edge);--ink:var(--navy-mist);--ink-2:var(--navy-haze);--accent:var(--gold);--chart-line:var(--gold);color-scheme:dark}
+.page{background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;padding-bottom:32px}
+.page h1,.page h2,.page h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+.page p{margin:0}
+.ct{max-width:calc(1152px + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;height:44px;font:800 24px var(--font-display);letter-spacing:-.03em}
+.brand i{width:32px;height:32px;border-radius:9px;background:var(--navy);position:relative}.brand i::after{content:"";position:absolute;left:7px;top:9px;width:18px;height:12px;background:var(--gold);clip-path:polygon(0 100%,100% 0,70% 100%)}
+.nav{display:flex;gap:20px;align-items:center;font-size:15px;color:var(--ink-2)}.nav .cur{color:var(--ink);text-decoration:underline 2px var(--gold);text-underline-offset:6px}
+.acct{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;font-size:14px}
+.acct b{font:600 11px var(--font-mono);letter-spacing:.08em;background:var(--gold);color:var(--on-gold);padding:3px 6px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:15px;padding:0 20px;min-height:44px;border-radius:999px;white-space:nowrap}
+.btn.ghost{background:none;border:1.5px solid var(--rule);color:var(--ink)}
+.kicker{font:500 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.head{display:grid;gap:10px;padding-block:32px 20px}
+.head h1{font-size:clamp(2rem,4.8cqw,3.1rem);letter-spacing:-.04em}
+.head p{color:var(--ink-2);max-width:62ch}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Alerts list (left) and watching (right) */
+.split{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+@container page (max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.ar{display:grid;gap:2px;padding:14px 16px;border-top:1px solid var(--rule)}.ar:first-child{border-top:0}
+.ar b{font:800 18px/1.2 var(--font-display);letter-spacing:-.02em}
+.ar span{font-size:14px;color:var(--ink-2)}
+.ar .ch{font:500 12px var(--font-mono);letter-spacing:.04em;color:var(--ink-2)}
+.ar.sel{background:var(--fill);box-shadow:inset 3px 0 0 var(--gold)}
+.add{padding:14px 16px;border-top:1px solid var(--rule);font-weight:700;color:var(--accent);text-decoration:underline 2px var(--gold);text-underline-offset:3px}
+.foot{padding:10px 16px 14px;font-size:13px;color:var(--ink-2);border-top:1px solid var(--rule)}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end;margin-bottom:16px}
+.wh h2{font-size:30px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font:500 12px var(--font-mono);letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:var(--fill);color:var(--ink)}
+.tag.on{background:var(--gold);color:var(--on-gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.hc{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;display:grid;gap:8px;min-width:0}
+.hc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hc h3{font-size:20px}
+.rng{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px;font:500 12px var(--font-mono)}
+.rng span{padding:3px 9px;border-radius:999px;color:var(--ink-2)}.rng .s{background:var(--ink);color:var(--bg)}
+.lead{font-weight:600}.lead em{font-style:normal;font-family:var(--font-mono);color:var(--accent)}
+.t-light .lead em{color:var(--navy-blue)}
+.legend{display:flex;gap:14px;font:12px var(--font-mono);color:var(--ink-2)}
+.legend i{display:inline-block;width:18px;border-top:2.5px solid var(--chart-line);vertical-align:middle;margin-right:6px}.legend i.u{border-top:2px dashed var(--ink-2)}
+.hc svg{width:100%;height:auto;display:block}.hc svg text{font:11px var(--font-mono);fill:var(--ink-2)}
+.hc .cal{font-size:14px;font-weight:700;color:var(--accent);text-decoration:underline 2px var(--gold);text-underline-offset:3px}
+.hc.quiet{color:var(--ink-2);font-size:15px}
+.blur svg{filter:blur(6px);opacity:.55}
+
+/* City board row with Watch */
+.board{background:var(--navy);color:var(--navy-mist);border-radius:12px;overflow:hidden}
+.t-dark .board{background:var(--navy-raised)}
+.board .bt{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--navy-edge);font:500 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--navy-haze)}
+.br{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr .8fr auto;gap:12px;align-items:center;padding:14px 18px;border-top:1px solid var(--navy-edge)}
+.br:first-of-type{border-top:0}
+.br .city{font:800 20px/1.1 var(--font-display);letter-spacing:-.02em}.br small{display:block;font:500 13px var(--font-body);color:var(--navy-haze)}
+.br .when{font:400 14px var(--font-mono)}.br .fare{font:600 22px var(--font-mono)}
+.br .acts{display:flex;gap:8px;align-items:center;justify-content:end}
+.watch{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--navy-edge);color:var(--navy-mist);font-weight:700;font-size:14px;white-space:nowrap}
+.watch.on{border-color:var(--gold);color:var(--gold)}
+.watch svg{width:16px;height:16px}
+.book{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px}
+@container page (max-width:760px){.br{grid-template-columns:minmax(0,1fr) auto}.br .when,.br .fare-col{grid-column:1}.br .acts{grid-column:2;grid-row:1/3}}
+@container page (max-width:760px){.nav .wide{display:none}.nav{gap:12px;font-size:14px}}
+.newp{font:600 10px var(--font-mono);letter-spacing:.08em;background:var(--gold);color:var(--navy);padding:2px 5px;border-radius:4px;margin-left:6px;vertical-align:2px}
+
+/* The alert form (a dialog) */
+.dlg{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:24px;display:grid;gap:18px;max-width:560px;margin:24px auto;box-shadow:0 30px 60px -30px rgba(7,18,48,.45)}
+.dlg h2{font-size:26px}
+.fld{display:grid;gap:6px}.fld>label{font-weight:600}
+.fld .hint{font-size:13px;color:var(--ink-2)}
+.inp{min-height:44px;border:1.5px solid var(--rule);border-radius:12px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border-radius:999px;background:var(--fill);font-weight:600;font-size:14px}
+.chip code{font:500 12px var(--font-mono);color:var(--ink-2)}.chip .x{color:var(--ink-2)}
+.inp .ph{color:var(--ink-2);font-size:14px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sw .t{display:grid}.sw .t span{font-size:13px;color:var(--ink-2)}
+.tg{width:46px;height:28px;border-radius:14px;background:var(--rule);position:relative;flex:none}.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.tg.on{background:var(--navy-blue)}.t-dark .tg.on{background:var(--gold)}.tg.on::after{left:21px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@container page (max-width:500px){.two{grid-template-columns:1fr}}
+.mail{font-size:14px;color:var(--ink-2)}.mail b{color:var(--ink);font-weight:600}
+.okc{color:#1d7a46;font-weight:600}.t-dark .okc{color:#5fd08f}
+.dacts{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.del{color:var(--red);font-weight:600}
+.pro{background:var(--navy);color:var(--navy-mist);border-radius:12px;padding:18px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.pro b{font:800 18px var(--font-display);display:block}.pro span{color:var(--navy-haze);font-size:14px}
+</style>
+<div class="wrap">
+<header><h1>ffly.app watched routes and deal alerts (spec 022)</h1>
+<p>The web side of app spec 064. A signed-in ffly Pro user watches a route from a city's deals board, then sees it on <b>Your alerts</b> (<code>/alerts</code>): every alert on the left, the chosen route's price charts on the right (spec 021's card, open for Pro). The form sets From, To, Direct only, max price and email. Same <code>/deal-filters</code> API as the app, so an alert made on the phone shows here. Example data: Warsaw to Barcelona and Lisbon.</p></header>
+<div id="out"></div>
+<section class="decide"><h2 style="font:800 20px system-ui;margin:0 0 10px">To decide</h2><ol>
+<li><b>Where Your alerts lives.</b>A new <code>/alerts</code> page linked from the account menu (shown), or a panel on <code>/deals</code>?</li>
+<li><b>Watch on the city board.</b>A "Watch" button beside Book on every row (shown), or only inside a route page once those land?</li>
+<li><b>Signed-out tap on Watch.</b>Open sign-in, then the prefilled form (shown), or go to the Pro row first?</li>
+<li><b>Mobile layout.</b>The list above the charts (shown), or the list only, with each route opening its own page?</li>
+</ol></section>
+</div>
+<script>
+const eye=`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg>`;
+function chart(low,usual,w=360,h=150){
+  const lo=60,hi=140,L=36,R=8,T=8,B=20,iw=w-L-R,ih=h-T-B,x=i=>L+iw*i/(low.length-1),y=v=>T+ih*(1-(v-lo)/(hi-lo));
+  const p=a=>a.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const avg=low.reduce((s,v)=>s+v,0)/low.length,n=low.length-1;let g="";
+  for(let v=lo;v<=hi;v+=20)g+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">€${v}</text>`;
+  ["Sep","Oct","Nov","Dec"].forEach((t,i)=>g+=`<text x="${L+iw*i/3}" y="${h-4}" text-anchor="${i?i==3?"end":"middle":"start"}">${t}</text>`);
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Lowest fare over three months against the usual price">${g}
+  <line x1="${L}" x2="${w-R}" y1="${y(avg)}" y2="${y(avg)}" stroke="var(--chart-line)" stroke-dasharray="1 4" stroke-linecap="round" opacity=".8"/>
+  <path d="${p(usual)}" fill="none" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="${p(low)}" fill="none" stroke="var(--chart-line)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${x(n)}" cy="${y(low[n])}" r="5" fill="var(--gold)" stroke="var(--navy)" stroke-width="2"/></svg>`;
+}
+const BCN=[112,108,115,104,99,102,96,110,118,106,98,92,95,101,97,90,88,94,86,84],BCNu=[120,120,121,121,122,122,121,121,120,119,119,118,118,117,117,116,116,116,115,115];
+const LIS=[131,128,124,126,119,122,117,114,121,125,118,112,109,113,111,106,108,104,107,102],LISu=[128,128,127,127,127,126,126,126,125,125,124,124,124,123,123,122,122,121,121,121];
+const header=(cur)=>`<div class="ct bar"><span class="brand"><i></i>ffly</span><span class="nav"><span class="wide">How it works</span><span class="${cur=="deals"?"cur":""}">Deals</span><span class="${cur=="alerts"?"cur":""}">Your alerts</span><span class="acct">Anna <b>PRO</b></span></span></div>`;
+const hc=(city,code,low,u,lead,other)=>`<div class="hc"><div class="top"><h3>Warsaw to ${city} <span class="mono" style="font:500 13px var(--font-mono);color:var(--ink-2)">WAW–${code}</span></h3><span class="rng"><span>1M</span><span class="s">3M</span><span>1Y</span></span></div>
+ <p class="lead">${lead}</p><p style="font-size:14px;color:var(--ink-2)">${other}</p><div class="legend"><span><i></i>Lowest fare</span><span><i class="u"></i>Usual price</span></div>${chart(low,u)}<span class="cal">See every day in January</span></div>`;
+const list=`<div class="list">
+ <div class="ar sel"><b>Warsaw to Barcelona, Lisbon</b><span>Direct only · up to €120 · round trip, 2–5 nights</span><span class="ch">PUSH · EMAIL</span></div>
+ <div class="ar"><b>Kraków to Rome</b><span>Up to €90 · good deal or better</span><span class="ch">PUSH</span></div>
+ <div class="ar"><b>Warsaw, Kraków</b><span>Anywhere · up to €120</span><span class="ch">PUSH · EMAIL</span></div>
+ <div class="add">Add alert</div><div class="foot">3 of 10 alerts. Alerts made in the app show here too.</div></div>`;
+const watching=`<div><div class="wh"><div><p class="kicker">Watching · checked daily</p><h2>Warsaw to Barcelona, Lisbon</h2><div class="tags"><span class="tag on">Direct only</span><span class="tag">Up to €120</span><span class="tag">Round · 2–5 nights</span></div></div><span class="btn ghost">Edit alert</span></div>
+ <div class="cards">${hc("Barcelona","BCN",BCN,BCNu,`Now <em>€84</em> · 22% under the 3-month average`,"1M €91 · 1Y €103 · usual €115")}${hc("Lisbon","LIS",LIS,LISu,`Now <em>€102</em> · about the 3-month average`,"1M €108 · 1Y €119 · usual €121")}</div></div>`;
+const alertsPage=(t)=>`<div class="page ${t}">${header("alerts")}<div class="ct"><div class="head"><p class="kicker">ffly Pro</p><h1>Your alerts</h1><p>Routes you watch and the deals we tell you about. Prices are per person, checked daily.</p></div><div class="split">${list}${watching}</div></div></div>`;
+const board=(t,state)=>`<div class="page ${t}">${header("deals")}<div class="ct"><div class="head"><p class="kicker">Deals from Warsaw</p><h1>Cheap flights from Warsaw</h1></div>
+ <div class="board"><div class="bt"><span>Departures · round trip</span><span style="color:var(--gold)">12 deals</span></div>
+ ${[["Barcelona","Spain","Fri 23 Jan – Mon 26","€84",state],["Lisbon","Portugal","Thu 5 Feb – Sun 8","€102",""],["Rome","Italy","Sat 17 Jan – Tue 20","€71",""]].map(r=>`<div class="br"><span class="city">${r[0]}<small>${r[1]} · direct</small></span><span class="when">${r[2]}</span><span class="fare fare-col">${r[3]}</span><span class="acts"><span class="watch ${r[4]}">${eye}${r[4]?"Watching":"Watch"}</span><span class="book">Book</span></span></div>`).join("")}</div></div></div>`;
+const form=(t)=>`<div class="page ${t}" style="padding-block:8px 24px"><div class="ct"><div class="dlg">
+ <div><p class="kicker">New alert</p><h2>Warsaw to Barcelona</h2></div>
+ <div class="fld"><label>Name</label><div class="inp">Warsaw to Barcelona, Lisbon</div></div>
+ <div class="fld"><label>From</label><div class="inp"><span class="chip">Warsaw <code>WAW</code><span class="x">×</span></span><span class="ph">Add a city</span></div></div>
+ <div class="fld"><label>To <span class="newp">NEW</span></label><div class="inp"><span class="chip">Barcelona <code>BCN</code><span class="x">×</span></span><span class="chip">Lisbon <code>LIS</code><span class="x">×</span></span><span class="ph">Add a city</span></div><span class="hint">Leave empty for anywhere.</span></div>
+ <div class="sw"><span class="t"><b>Direct only <span class="newp">NEW</span></b><span>No connections on any flight</span></span><span class="tg on"></span></div>
+ <div class="two"><div class="fld"><label>Max price per person</label><div class="inp mono">€ 120</div></div><div class="fld"><label>Trip</label><div class="inp">Round trip · 2–5 nights</div></div></div>
+ <div class="sw"><span class="t"><b>Email me</b><span class="mail">Sends to <b>anna.kowalska@gmail.com</b> · <span class="okc">Confirmed</span></span></span><span class="tg on"></span></div>
+ <div class="dacts"><span class="del">Delete alert</span><span style="display:flex;gap:10px"><span class="btn ghost">Cancel</span><span class="btn">Save alert</span></span></div></div></div></div>`;
+const gate=(t,signedIn)=>`<div class="page ${t}" style="padding-block:20px"><div class="ct"><div class="pro"><div><b>${signedIn?"Watch routes with ffly Pro":"Sign in to watch this route"}</b><span>${signedIn?"See every route's price history and get an email when it drops.":"Then pick how we tell you: email here, push in the app."}</span></div><span class="btn">${signedIn?"See ffly Pro":"Sign in"}</span></div></div></div>`;
+const col=(label,cls,inner)=>`<div class="col"><span class="lbl">${label}</span><div class="frame ${cls}">${inner}</div></div>`;
+const sec=(h,sub,inner)=>`<section><h2>${h}</h2><p class="sub">${sub}</p><div class="row">${inner}</div></section>`;
+let o=sec("1. Watch on a city's deals board","Each row gets a Watch button beside Book. It opens the alert form (3) prefilled with that route; a watched row reads Watching.",
+ col("Desktop 1200 · light","w1200",board("t-light","on"))+col("Mobile 390 · dark","w390",board("t-dark","on")));
+o+=sec("2. Your alerts","Every alert on the left; the chosen one's routes on the right, one spec 021 chart card per route (open for Pro). On mobile the list sits above the charts.",
+ col("Desktop 1200 · light","w1200",alertsPage("t-light"))+col("Mobile 390 · light","w390",alertsPage("t-light"))+col("Desktop 1200 · dark","w1200",alertsPage("t-dark")));
+o+=sec("3. The alert form","A dialog over the page. To and Direct only are new; the rest are the app's alert fields. Email needs a confirmed address, as in the app.",
+ col("Desktop 1200 · light","w1200",form("t-light"))+col("Mobile 390 · dark","w390",form("t-dark")));
+o+=sec("4. Signed out and Free","Watch never dead-ends: signed out it asks to sign in, then opens the prefilled form; Free sees the Pro row.",
+ col("Signed out · 390 light","w390",gate("t-light",false))+col("Free · 390 dark","w390",gate("t-dark",true)));
+document.getElementById("out").outerHTML=o;
+</script>
