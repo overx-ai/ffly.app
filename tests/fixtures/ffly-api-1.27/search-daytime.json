@@ -9,34 +9,166 @@
       "locked": false,
       "price": 214.5,
       "n_cities": 2,
-      "places": ["WAW", "BCN", "ROM", "WAW"],
-      "nights": [3, 3],
-      "legs": [
-        { "from_place": "WAW", "to_place": "BCN", "stops": 0, "origin": "WMI", "dest": "BCN", "day": "2027-01-11", "price": 71.2, "carrier": "Ryanair", "dep": "09:15", "arr": "12:40", "flags": [], "link": "https://example.com/book/1" },
-        { "from_place": "BCN", "to_place": "ROM", "stops": 0, "origin": "BCN", "dest": "FCO", "day": "2027-01-14", "price": 58.9, "carrier": "Vueling", "dep": "13:05", "arr": "15:00", "flags": [], "link": "https://example.com/book/2" },
-        { "from_place": "ROM", "to_place": "WAW", "stops": 0, "origin": "CIA", "dest": "WMI", "day": "2027-01-17", "price": 84.4, "carrier": "Ryanair", "dep": "11:20", "arr": "14:05", "flags": [], "link": "https://example.com/book/3" }
+      "places": [
+        "WAW",
+        "BCN",
+        "ROM",
+        "WAW"
       ],
-      "daytime": true
+      "nights": [
+        3,
+        3
+      ],
+      "legs": [
+        {
+          "from_place": "WAW",
+          "to_place": "BCN",
+          "stops": 0,
+          "origin": "WMI",
+          "dest": "BCN",
+          "day": "2027-01-11",
+          "price": 71.2,
+          "carrier": "Ryanair",
+          "dep": "09:15",
+          "arr": "12:40",
+          "flags": [],
+          "link": "https://example.com/book/1"
+        },
+        {
+          "from_place": "BCN",
+          "to_place": "ROM",
+          "stops": 0,
+          "origin": "BCN",
+          "dest": "FCO",
+          "day": "2027-01-14",
+          "price": 58.9,
+          "carrier": "Vueling",
+          "dep": "13:05",
+          "arr": "15:00",
+          "flags": [],
+          "link": "https://example.com/book/2"
+        },
+        {
+          "from_place": "ROM",
+          "to_place": "WAW",
+          "stops": 0,
+          "origin": "CIA",
+          "dest": "WMI",
+          "day": "2027-01-17",
+          "price": 84.4,
+          "carrier": "Ryanair",
+          "dep": "11:20",
+          "arr": "14:05",
+          "flags": [],
+          "link": "https://example.com/book/3"
+        }
+      ],
+      "daytime": true,
+      "includes_optional": []
     },
     {
       "locked": false,
       "price": 189.0,
       "n_cities": 2,
-      "places": ["WAW", "ROM", "BCN", "WAW"],
-      "nights": [3, 3],
-      "legs": [
-        { "from_place": "WAW", "to_place": "ROM", "stops": 0, "origin": "WMI", "dest": "CIA", "day": "2027-01-11", "price": 49.0, "carrier": "Ryanair", "dep": "06:05", "arr": "08:20", "flags": [], "link": "https://example.com/book/4" },
-        { "from_place": "ROM", "to_place": "BCN", "stops": 0, "origin": "FCO", "dest": "BCN", "day": "2027-01-14", "price": 61.0, "carrier": "Vueling", "dep": "10:30", "arr": "12:25", "flags": [], "link": "https://example.com/book/5" },
-        { "from_place": "BCN", "to_place": "WAW", "stops": 0, "origin": "BCN", "dest": "WMI", "day": "2027-01-17", "price": 79.0, "carrier": "Ryanair", "dep": "21:40", "arr": "00:35", "flags": ["after_midnight"], "link": "https://example.com/book/6" }
+      "places": [
+        "WAW",
+        "ROM",
+        "BCN",
+        "WAW"
       ],
-      "daytime": false
+      "nights": [
+        3,
+        3
+      ],
+      "legs": [
+        {
+          "from_place": "WAW",
+          "to_place": "ROM",
+          "stops": 0,
+          "origin": "WMI",
+          "dest": "CIA",
+          "day": "2027-01-11",
+          "price": 49.0,
+          "carrier": "Ryanair",
+          "dep": "06:05",
+          "arr": "08:20",
+          "flags": [],
+          "link": "https://example.com/book/4"
+        },
+        {
+          "from_place": "ROM",
+          "to_place": "BCN",
+          "stops": 0,
+          "origin": "FCO",
+          "dest": "BCN",
+          "day": "2027-01-14",
+          "price": 61.0,
+          "carrier": "Vueling",
+          "dep": "10:30",
+          "arr": "12:25",
+          "flags": [],
+          "link": "https://example.com/book/5"
+        },
+        {
+          "from_place": "BCN",
+          "to_place": "WAW",
+          "stops": 0,
+          "origin": "BCN",
+          "dest": "WMI",
+          "day": "2027-01-17",
+          "price": 79.0,
+          "carrier": "Ryanair",
+          "dep": "21:40",
+          "arr": "00:35",
+          "flags": [
+            "after_midnight"
+          ],
+          "link": "https://example.com/book/6"
+        }
+      ],
+      "daytime": false,
+      "includes_optional": []
     },
-    { "locked": true, "price": 240.0, "n_cities": 2, "places": null, "nights": null, "legs": null, "daytime": null }
+    {
+      "locked": true,
+      "price": 240.0,
+      "n_cities": 2,
+      "places": null,
+      "nights": null,
+      "legs": null,
+      "daytime": null,
+      "includes_optional": []
+    }
   ],
-  "insights": { "fares_compared": 1240, "days_searched": 10, "saved_eur": 22.0, "early_starts_avoided": 1, "sleep_saved_h": null, "hotel_nights_saved": 1, "daylight_gained_h": null, "daytime_available": true },
+  "insights": {
+    "fares_compared": 1240,
+    "days_searched": 10,
+    "saved_eur": 22.0,
+    "early_starts_avoided": 1,
+    "sleep_saved_h": null,
+    "hotel_nights_saved": 1,
+    "daylight_gained_h": null,
+    "daytime_available": true
+  },
   "more_routes": 4,
   "updated": 1796380800,
   "empty_reason": null,
   "empty_leg": null,
-  "nearest_dates": null
+  "nearest_dates": null,
+  "request": {
+    "start": "SEA",
+    "ends": [
+      "SEA"
+    ],
+    "cities": [
+      "REK"
+    ],
+    "date_from": "2027-01-10",
+    "date_to": "2027-01-17",
+    "min_nights": 2,
+    "max_nights": 5
+  },
+  "tier": "free",
+  "error": null,
+  "created": 1796392400.0
 }

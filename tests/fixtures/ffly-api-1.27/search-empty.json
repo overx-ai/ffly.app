@@ -9,6 +9,28 @@
   "more_routes": 0,
   "updated": 1796380800,
   "empty_reason": "no_fares_for_leg",
-  "empty_leg": { "from": "SEA", "to": "REK" },
-  "nearest_dates": ["2027-01-14", "2027-01-17"]
+  "empty_leg": {
+    "from": "SEA",
+    "to": "REK"
+  },
+  "nearest_dates": [
+    "2027-01-14",
+    "2027-01-17"
+  ],
+  "request": {
+    "start": "SEA",
+    "ends": [
+      "SEA"
+    ],
+    "cities": [
+      "REK"
+    ],
+    "date_from": "2027-01-10",
+    "date_to": "2027-01-17",
+    "min_nights": 2,
+    "max_nights": 5
+  },
+  "tier": "free",
+  "error": null,
+  "created": 1796392400.0
 }

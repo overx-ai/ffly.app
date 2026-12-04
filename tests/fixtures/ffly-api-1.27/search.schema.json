@@ -1,74 +1,1239 @@
 {
-  "source": "ffly-api 1.27.0 (1B-bots specs 666, 667), transcribed: the published openapi.json is not served by the API. The new fields as published; the older ones only as far as the fixtures use them",
+  "source": "1B-bots apps/ffly-api/contract/openapi.json 1.27.0 (b91a9499a), verbatim",
   "schemas": {
-    "SearchView": {
-      "type": "object",
+    "AppHint": {
       "properties": {
-        "id": { "type": "string" },
-        "status": { "$ref": "#/components/schemas/SearchStatus" },
-        "done": { "type": "integer" },
-        "total": { "type": "integer" },
-        "eta_s": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
-        "routes": { "type": "array", "items": { "$ref": "#/components/schemas/Route" } },
-        "insights": { "anyOf": [{ "$ref": "#/components/schemas/Insights" }, { "type": "null" }] },
-        "more_routes": { "type": "integer" },
-        "updated": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
-        "empty_reason": { "anyOf": [{ "$ref": "#/components/schemas/EmptyReason" }, { "type": "null" }] },
-        "empty_leg": { "anyOf": [{ "$ref": "#/components/schemas/EmptyLeg" }, { "type": "null" }] },
-        "nearest_dates": { "anyOf": [{ "type": "array", "items": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } }, { "type": "null" }] }
+        "price": {
+          "type": "number",
+          "title": "Price"
+        }
       },
-      "required": ["id", "status", "done", "total", "eta_s", "routes"]
+      "type": "object",
+      "required": [
+        "price"
+      ],
+      "title": "AppHint",
+      "description": "Retired: always null since every class plans over every source (spec 619). Shipped builds still decode it."
     },
-    "SearchStatus": { "type": "string", "enum": ["fetching", "planning", "done", "failed"] },
-    "EmptyReason": { "type": "string", "enum": ["no_fares", "filtered", "no_fares_for_leg", "dates_dont_chain"] },
     "EmptyLeg": {
-      "type": "object",
-      "properties": { "from": { "type": "string" }, "to": { "type": "string" } },
-      "required": ["from", "to"]
-    },
-    "Route": {
-      "type": "object",
       "properties": {
-        "locked": { "type": "boolean" },
-        "price": { "type": "number" },
-        "n_cities": { "type": "integer" },
-        "places": { "anyOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "null" }] },
-        "nights": { "anyOf": [{ "type": "array", "items": { "type": "integer" } }, { "type": "null" }] },
-        "legs": { "anyOf": [{ "type": "array", "items": { "$ref": "#/components/schemas/Leg" } }, { "type": "null" }] },
-        "daytime": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] }
+        "from": {
+          "type": "string",
+          "title": "From"
+        },
+        "to": {
+          "type": "string",
+          "title": "To"
+        }
       },
-      "required": ["locked", "price", "n_cities"]
-    },
-    "Leg": {
       "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "title": "EmptyLeg"
+    },
+    "EmptyReason": {
+      "type": "string",
+      "enum": [
+        "no_fares",
+        "filtered",
+        "no_fares_for_leg",
+        "dates_dont_chain"
+      ],
+      "title": "EmptyReason"
+    },
+    "ExcludedFlight": {
       "properties": {
-        "from_place": { "type": "string" },
-        "to_place": { "type": "string" },
-        "stops": { "type": "integer" },
-        "origin": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
-        "dest": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
-        "day": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
-        "price": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
-        "carrier": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
-        "dep": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
-        "arr": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
-        "flags": { "anyOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "null" }] },
-        "link": { "anyOf": [{ "type": "string" }, { "type": "null" }] }
+        "source": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Source"
+        },
+        "origin": {
+          "type": "string",
+          "maxLength": 3,
+          "minLength": 3,
+          "title": "Origin"
+        },
+        "dest": {
+          "type": "string",
+          "maxLength": 3,
+          "minLength": 3,
+          "title": "Dest"
+        },
+        "day": {
+          "type": "string",
+          "format": "date",
+          "title": "Day"
+        },
+        "dep": {
+          "type": "string",
+          "pattern": "^(\\d{2}:\\d{2})?$",
+          "title": "Dep",
+          "default": ""
+        }
       },
-      "required": ["from_place", "to_place", "stops"]
+      "type": "object",
+      "required": [
+        "source",
+        "origin",
+        "dest",
+        "day"
+      ],
+      "title": "ExcludedFlight",
+      "description": "A flight the traveller can't book (sold out, say), named by the fields a Pro leg returns."
+    },
+    "Gap": {
+      "properties": {
+        "arrive": {
+          "type": "string",
+          "maxLength": 3,
+          "minLength": 3,
+          "title": "Arrive"
+        },
+        "depart": {
+          "type": "string",
+          "maxLength": 3,
+          "minLength": 3,
+          "title": "Depart"
+        }
+      },
+      "type": "object",
+      "required": [
+        "arrive",
+        "depart"
+      ],
+      "title": "Gap",
+      "description": "The traveller lands at `arrive`, one of the cities, and flies on from `depart`, reached on their own."
+    },
+    "GroundSegment": {
+      "properties": {
+        "from_place": {
+          "type": "string",
+          "title": "From Place"
+        },
+        "to_place": {
+          "type": "string",
+          "title": "To Place"
+        },
+        "km": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Km"
+        },
+        "after_leg": {
+          "type": "integer",
+          "title": "After Leg"
+        }
+      },
+      "type": "object",
+      "required": [
+        "from_place",
+        "to_place",
+        "after_leg"
+      ],
+      "title": "GroundSegment",
+      "description": "A stretch the traveller covers on their own after leg `after_leg`: from that leg's city to where the next flight leaves.\n\n`km` is the straight line between the two airports; null when either is unplaced."
     },
     "Insights": {
-      "type": "object",
       "properties": {
-        "fares_compared": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
-        "days_searched": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
-        "saved_eur": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
-        "early_starts_avoided": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
-        "sleep_saved_h": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
-        "hotel_nights_saved": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
-        "daylight_gained_h": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
-        "daytime_available": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] }
-      }
+        "fares_compared": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fares Compared"
+        },
+        "days_searched": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Days Searched"
+        },
+        "baseline_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Baseline Price"
+        },
+        "saved_eur": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Saved Eur"
+        },
+        "early_starts_avoided": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Early Starts Avoided"
+        },
+        "sleep_saved_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sleep Saved H"
+        },
+        "hotel_nights_saved": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Hotel Nights Saved"
+        },
+        "daylight_gained_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Daylight Gained H"
+        },
+        "daytime_available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Daytime Available",
+          "description": "Whether a daytime route exists among the fares; when the ranking holds none, the best one is listed last. Null before 1.27.0"
+        }
+      },
+      "type": "object",
+      "title": "Insights",
+      "description": "How routes[0] beats booking the cheapest next flight each time, measured on the search's fares.\n\nThe same for every tier. A gain is null unless it was measured and clears its threshold."
+    },
+    "Leg": {
+      "properties": {
+        "from_place": {
+          "type": "string",
+          "title": "From Place"
+        },
+        "to_place": {
+          "type": "string",
+          "title": "To Place"
+        },
+        "stops": {
+          "type": "integer",
+          "title": "Stops"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Origin"
+        },
+        "dest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dest"
+        },
+        "day": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Day"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Price"
+        },
+        "carrier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Carrier"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source"
+        },
+        "link": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Link"
+        },
+        "dep": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dep"
+        },
+        "arr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Arr"
+        },
+        "checked_at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Checked At"
+        },
+        "lost_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lost H"
+        },
+        "sleep_lost_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sleep Lost H"
+        },
+        "wake_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Wake At"
+        },
+        "free_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Free At"
+        },
+        "flags": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Flags",
+          "description": "early, late, after_midnight, unknown, estimated; outside_window when the leg falls outside the request's schedule"
+        },
+        "offers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/components/schemas/Offer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Offers",
+          "description": "One offer per leg, offers[0].url being `link`: `partner` when Aviasales sells the flight within a price ceiling, else `direct`"
+        },
+        "usual_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Usual Price",
+          "description": "The median daily low for this route and month over the last 90 days; null without a baseline"
+        }
+      },
+      "type": "object",
+      "required": [
+        "from_place",
+        "to_place",
+        "stops"
+      ],
+      "title": "Leg"
+    },
+    "Offer": {
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/OfferKind"
+        },
+        "seller": {
+          "type": "string",
+          "title": "Seller"
+        },
+        "url": {
+          "type": "string",
+          "title": "Url"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Price"
+        }
+      },
+      "type": "object",
+      "required": [
+        "kind",
+        "seller",
+        "url"
+      ],
+      "title": "Offer",
+      "description": "Where this leg can be booked: `direct` with the airline, `partner` through a reseller (today Aviasales).\n\n`price` is the seller's own price for the same flight, cached; null when unknown. The party and sub_id are in `url`."
+    },
+    "OfferKind": {
+      "type": "string",
+      "enum": [
+        "direct",
+        "partner"
+      ],
+      "title": "OfferKind"
+    },
+    "Pin": {
+      "properties": {
+        "city": {
+          "type": "string",
+          "maxLength": 3,
+          "minLength": 3,
+          "title": "City"
+        },
+        "date_from": {
+          "type": "string",
+          "format": "date",
+          "title": "Date From"
+        },
+        "date_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Date To"
+        }
+      },
+      "type": "object",
+      "required": [
+        "city",
+        "date_from"
+      ],
+      "title": "Pin",
+      "description": "The traveller is in `city` for every day of the range, and spends the night after the last one there."
+    },
+    "PlanRequest": {
+      "properties": {
+        "start": {
+          "type": "string",
+          "maxLength": 3,
+          "minLength": 3,
+          "title": "Start"
+        },
+        "ends": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Ends"
+        },
+        "cities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 8,
+          "title": "Cities"
+        },
+        "date_from": {
+          "type": "string",
+          "format": "date",
+          "title": "Date From"
+        },
+        "date_to": {
+          "type": "string",
+          "format": "date",
+          "title": "Date To"
+        },
+        "min_nights": {
+          "type": "integer",
+          "maximum": 42.0,
+          "minimum": 1.0,
+          "title": "Min Nights"
+        },
+        "max_nights": {
+          "type": "integer",
+          "maximum": 42.0,
+          "minimum": 1.0,
+          "title": "Max Nights"
+        },
+        "airports": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object",
+          "title": "Airports",
+          "default": {}
+        },
+        "optional": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Optional",
+          "default": []
+        },
+        "priority": {
+          "type": "string",
+          "title": "Priority",
+          "default": "schedule"
+        },
+        "excluded": {
+          "items": {
+            "$ref": "#/components/schemas/ExcludedFlight"
+          },
+          "type": "array",
+          "maxItems": 50,
+          "title": "Excluded",
+          "default": []
+        },
+        "max_stops_per_leg": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 3.0,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Stops Per Leg"
+        },
+        "max_stops_total": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 6.0,
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Stops Total"
+        },
+        "pinned": {
+          "items": {
+            "$ref": "#/components/schemas/Pin"
+          },
+          "type": "array",
+          "maxItems": 5,
+          "title": "Pinned",
+          "default": []
+        },
+        "schedule": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Schedule"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/components/schemas/Gap"
+          },
+          "type": "array",
+          "maxItems": 8,
+          "title": "Gaps",
+          "default": []
+        },
+        "travellers": {
+          "$ref": "#/components/schemas/Travellers",
+          "description": "Who flies: adults + children at most 9, infants (on a lap) at most one per adult. Prices stay per adult; only the booking links carry the party. Omitted from the `request` echo while it is the default",
+          "default": {
+            "adults": 1,
+            "children": 0,
+            "infants": 0
+          }
+        }
+      },
+      "type": "object",
+      "required": [
+        "start",
+        "ends",
+        "cities",
+        "date_from",
+        "date_to",
+        "min_nights",
+        "max_nights"
+      ],
+      "title": "PlanRequest"
+    },
+    "ProPreview": {
+      "properties": {
+        "price": {
+          "type": "number",
+          "title": "Price"
+        },
+        "saving": {
+          "type": "number",
+          "title": "Saving"
+        }
+      },
+      "type": "object",
+      "required": [
+        "price",
+        "saving"
+      ],
+      "title": "ProPreview",
+      "description": "Retired: always null since every class plans over every source (spec 619). Shipped builds still decode it."
+    },
+    "Route": {
+      "properties": {
+        "locked": {
+          "type": "boolean",
+          "title": "Locked"
+        },
+        "price": {
+          "type": "number",
+          "title": "Price"
+        },
+        "n_cities": {
+          "type": "integer",
+          "title": "N Cities"
+        },
+        "includes_optional": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Includes Optional"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total"
+        },
+        "daylight_lost_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Daylight Lost H"
+        },
+        "sleep_lost_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sleep Lost H"
+        },
+        "daytime": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Daytime",
+          "description": "No leg is early, late, after midnight or untimed; null when locked or planned before 1.27.0"
+        },
+        "places": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Places"
+        },
+        "nights": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nights"
+        },
+        "legs": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/components/schemas/Leg"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Legs"
+        },
+        "pro_preview": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/ProPreview"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ground": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/components/schemas/GroundSegment"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ground",
+          "description": "One per request gap the route passes through; null without one"
+        },
+        "trip_kit": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/components/schemas/TripKitOffer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trip Kit"
+        }
+      },
+      "type": "object",
+      "required": [
+        "locked",
+        "price",
+        "n_cities",
+        "includes_optional"
+      ],
+      "title": "Route"
+    },
+    "Schedule": {
+      "properties": {
+        "short_from": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Short From",
+          "default": "10:00"
+        },
+        "short_to": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Short To",
+          "default": "22:00"
+        },
+        "long_min_air_h": {
+          "type": "number",
+          "maximum": 24.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Long Min Air H",
+          "default": 4.0
+        },
+        "long_overnight": {
+          "type": "boolean",
+          "title": "Long Overnight",
+          "default": true
+        }
+      },
+      "type": "object",
+      "title": "Schedule",
+      "description": "When the traveller likes to fly, in local time: legs outside it rank lower and are flagged, never dropped.\n\nA leg shorter than `long_min_air_h` in the air is short: it should leave from `short_from` on and land by\n`short_to`. With `long_overnight`, a long leg should be a night flight (LONG_NIGHT_DEPART_FROM/ARRIVE_BY)."
+    },
+    "SearchView": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "status": {
+          "$ref": "#/components/schemas/Status"
+        },
+        "done": {
+          "type": "integer",
+          "title": "Done"
+        },
+        "total": {
+          "type": "integer",
+          "title": "Total"
+        },
+        "eta_s": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Eta S"
+        },
+        "request": {
+          "$ref": "#/components/schemas/PlanRequest"
+        },
+        "routes": {
+          "items": {
+            "$ref": "#/components/schemas/Route"
+          },
+          "type": "array",
+          "title": "Routes"
+        },
+        "insights": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Insights"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sources": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/components/schemas/SourceCoverage"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sources"
+        },
+        "more_routes": {
+          "type": "integer",
+          "title": "More Routes",
+          "default": 0
+        },
+        "app_hint": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/AppHint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "share_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Share Key",
+          "description": "GET /searches/shared?key= opens this search with its whole request; null for a Pro-class search"
+        },
+        "tier": {
+          "$ref": "#/components/schemas/Tier"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "empty_reason": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/EmptyReason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why a done search found no route: no_fares (no fare cached for the window), filtered (fares, none passing the request's stops, exclusions or window days), no_fares_for_leg (see empty_leg), dates_dont_chain (every leg has fares, no stay, stop cap or pin fits them); null with routes, before done and on failure"
+        },
+        "empty_leg": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/EmptyLeg"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "With no_fares_for_leg: the first leg the trip needs with no fare, by place code"
+        },
+        "nearest_dates": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string",
+                "format": "date"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Nearest Dates",
+          "description": "With no_fares_for_leg or dates_dont_chain: up to 3 departure days outside the window, nearest first, on which the missing or limiting leg has cached fares; [] when none is known"
+        },
+        "created": {
+          "type": "number",
+          "title": "Created"
+        },
+        "updated": {
+          "type": "number",
+          "title": "Updated"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "done",
+        "total",
+        "eta_s",
+        "request",
+        "routes",
+        "tier",
+        "error",
+        "created",
+        "updated"
+      ],
+      "title": "SearchView"
+    },
+    "SourceCoverage": {
+      "properties": {
+        "source": {
+          "type": "string",
+          "title": "Source"
+        },
+        "status": {
+          "$ref": "#/components/schemas/SourceStatus"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/SourceReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "source",
+        "status"
+      ],
+      "title": "SourceCoverage",
+      "description": "Whether a fare source fed the search: `partial` when some of its fetches failed, `unavailable` when one failed and none fed it."
+    },
+    "SourceReason": {
+      "type": "string",
+      "enum": [
+        "rate_limited",
+        "cooling_down",
+        "proxy_down",
+        "error"
+      ],
+      "title": "SourceReason"
+    },
+    "SourceStatus": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "partial",
+        "unavailable"
+      ],
+      "title": "SourceStatus"
+    },
+    "Status": {
+      "type": "string",
+      "enum": [
+        "fetching",
+        "planning",
+        "done",
+        "failed"
+      ],
+      "title": "Status"
+    },
+    "Tier": {
+      "type": "string",
+      "enum": [
+        "free",
+        "pro"
+      ],
+      "title": "Tier"
+    },
+    "Travellers": {
+      "properties": {
+        "adults": {
+          "type": "integer",
+          "maximum": 9.0,
+          "minimum": 1.0,
+          "title": "Adults",
+          "default": 1
+        },
+        "children": {
+          "type": "integer",
+          "maximum": 9.0,
+          "minimum": 0.0,
+          "title": "Children",
+          "default": 0
+        },
+        "infants": {
+          "type": "integer",
+          "maximum": 9.0,
+          "minimum": 0.0,
+          "title": "Infants",
+          "default": 0
+        }
+      },
+      "type": "object",
+      "title": "Travellers"
+    },
+    "TripKitKind": {
+      "type": "string",
+      "enum": [
+        "hotel",
+        "esim",
+        "insurance",
+        "transfer"
+      ],
+      "title": "TripKitKind"
+    },
+    "TripKitOffer": {
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/TripKitKind"
+        },
+        "seller": {
+          "type": "string",
+          "title": "Seller"
+        },
+        "url": {
+          "type": "string",
+          "title": "Url"
+        },
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "City"
+        },
+        "check_in": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Check In"
+        },
+        "check_out": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Check Out"
+        }
+      },
+      "type": "object",
+      "required": [
+        "kind",
+        "seller",
+        "url"
+      ],
+      "title": "TripKitOffer",
+      "description": "A partner link for the trip: a hotel per visited city, an airport transfer per arrival, the eSIM and the insurance.\n\n`url` is a Travelpayouts partner link with ffly's marker and sub_id; the dates are the stay or the whole trip."
     }
   }
 }
