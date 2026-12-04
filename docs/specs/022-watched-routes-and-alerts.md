@@ -41,6 +41,9 @@ route-page button.
   pair is open for Pro), at most 6 cards; 404/503 hides a card.
 - R4 **Rules.** Prices only in client-rendered data, never prerendered (`check-legal.mjs`); never name a fare source;
   no urgency; no new dependency; CSP-safe; strings in all 13 dictionaries.
+- R6 **Offer on a refined search** (from spec 023, owner 2026-12-04). On the second search in a tab that changes only
+  dates, nights or priority, offer the alert on the result, once per tab (`sessionStorage`). Signed-out and Free
+  visitors get the same sign-in / Pro row as R1.
 - R5 **Tests.** Contract fixtures for `DealFilterView` with `destinations`; form validation; Free/signed-out paths.
 
 ## Cross-Repo Interfaces
