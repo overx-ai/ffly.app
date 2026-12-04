@@ -51,6 +51,6 @@ route-page button.
 ## Tasks
 | ID | Description | Agent | Depends On | Status | Files |
 |---|---|---|---|---|---|
-| T1 | Mockup: Watch button, Your alerts list and form, Watching cards | main | | todo | docs/design/022-watched-routes/ |
+| T1 | Mockup: Watch button, Your alerts list and form, Watching cards | main | | done | docs/design/022-watched-routes/ |
 | T2 | API client for `/deal-filters` + contract fixtures | dev | 1B-bots 665 | todo | src/scripts/ffly-api.ts, tests/ |
 | T3 | `/alerts` page, form, watching cards, entry buttons | dev | T1 approved, T2, route pages on main | todo | src/pages/alerts.astro, src/scripts/alerts.ts |
