@@ -45,6 +45,14 @@ export function chartLine(history: Pick<RouteHistory, 'points' | 'current_eur'>,
   return line;
 }
 
+// The range on screen: it ends now (or on a later check) and spans the range's days, whatever the answer holds before.
+export function rangeLine(history: Pick<RouteHistory, 'points' | 'current_eur'>, range: HistoryRange, now: number) {
+  const line = chartLine(history, range);
+  const end = Math.max(now, line.at(-1)?.t ?? now);
+  const start = end - HISTORY.days[range] * DAY_MS;
+  return { points: line.filter(({ t }) => t >= start), start, end };
+}
+
 export const averageOf = (history: Pick<RouteHistory, 'averages'>, key: AverageKey) => history.averages?.[key] ?? null;
 export const rangeAverage = (history: Pick<RouteHistory, 'averages'>, range: HistoryRange) => averageOf(history, HISTORY.average[range]);
 

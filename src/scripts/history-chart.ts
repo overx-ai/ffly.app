@@ -4,9 +4,7 @@ import { fill } from '../i18n/text';
 import { part } from './dom';
 import { getRouteHistory, type AverageKey, type HistoryRange, type RouteHistory, type TripKind } from './ffly-api';
 import {
-  DAY_MS,
   averageOf,
-  chartLine,
   chartScale,
   compare,
   everyCheck,
@@ -15,6 +13,7 @@ import {
   latestUsual,
   nearest,
   rangeAverage,
+  rangeLine,
   sparkPath,
   timeTicks,
   usualRuns,
@@ -191,8 +190,10 @@ export class HistoryCard {
 
     const average = rangeAverage(history, this.range);
     const rangeNames = this.names(HISTORY.average[this.range]);
+    const { points } = rangeLine(history, this.range, Date.now());
     part(this.root, '.cap').textContent = [
       everyCheck(this.range) ? t.caption.every : t.caption.daily,
+      usualRuns(points).length ? t.caption.usualLine : '',
       fill(average === null ? t.caption.noAvg : t.caption.avg, rangeNames),
       t.caption.usual,
       this.open ? t.caption.open : '',
@@ -204,7 +205,7 @@ export class HistoryCard {
       .map((key) => ({ key, value: averageOf(history, key) }))
       .filter(({ value }) => value !== null)
       .map(({ key, value }) => fill(t.avgIs, { ...this.names(key), price: this.money.format(value!) }));
-    const usual = latestUsual(chartLine(history, this.range));
+    const usual = latestUsual(points);
     if (usual !== null) values.push(fill(t.avgIs, { avg: t.usual, price: this.money.format(usual) }));
     const sentences = [[now, headline].filter(Boolean).join(', '), ...others.map(({ text }) => text), ...values].filter(Boolean);
     this.summary = `${fill(t.summary, { route: this.title, span: t.ranges[this.range].span })} ${sentences.map((s) => this.upper(s)).join('. ')}.`;
@@ -218,11 +219,7 @@ export class HistoryCard {
     if (!W) return;
     const range = this.range;
     const H = W < HISTORY.compactBelow ? HISTORY.height.compact : HISTORY.height.wide;
-    const line = chartLine(history, range);
-    if (!line.length) return;
-    const end = Math.max(Date.now(), line.at(-1)!.t);
-    const start = end - HISTORY.days[range] * DAY_MS;
-    const points = line.filter(({ t }) => t >= start);
+    const { points, start, end } = rangeLine(history, range, Date.now());
     if (!points.length) return;
     const average = rangeAverage(history, range);
     const { lo, hi, step } = chartScale(points, average);

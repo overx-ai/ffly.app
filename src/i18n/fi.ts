@@ -492,9 +492,10 @@ const fi = {
     caption: {
       every: 'Viiva on alin hinta, jonka löysimme kullakin tarkistuskerralla, useita kertoja päivässä.',
       daily: 'Viiva on kunkin päivän alin hinta.',
-      avg: 'Katkoviiva on {avg}.',
-      noAvg: 'Katkoviivaa ei vielä ole: {avgOf} laskemiseen tarvitaan enemmän tarkistuspäiviä.',
-      usual: 'Viiva seuraa reitin alinta hintaa millä tahansa matkapäivällä, joten se voi poiketa tarjouksen tavallisesta hinnasta, joka koskee tarjouksen omia päiviä.',
+      usualLine: 'Katkoviiva on tavallinen hinta: alimpien hintojen mediaani eri matkapäivinä.',
+      avg: 'Pisteviiva on {avg}.',
+      noAvg: 'Pisteviivaa ei vielä ole: {avgOf} laskemiseen tarvitaan enemmän tarkistuspäiviä.',
+      usual: 'Kaavio kattaa kaikki matkapäivät, joten se voi poiketa tarjouksen tavallisesta hinnasta, joka koskee tarjouksen omia päiviä.',
       open: `Joka päivä yksi reitti kustakin kaupungista on kaikille avoin; ${APP.proName} avaa kaikki reitit.`,
     },
     board: {

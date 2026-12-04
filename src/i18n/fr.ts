@@ -492,9 +492,10 @@ const fr = {
     caption: {
       every: 'La ligne suit le tarif le plus bas trouvé à chaque relevé, plusieurs fois par jour.',
       daily: 'La ligne suit le tarif le plus bas de chaque jour.',
+      usualLine: 'La ligne en tirets indique le prix habituel : la valeur médiane des tarifs les plus bas selon les dates de voyage.',
       avg: 'La ligne en pointillés indique {avgOf}.',
       noAvg: 'Pas encore de ligne en pointillés : {avgOf} demande plus de jours de relevés.',
-      usual: 'Elle suit le tarif le plus bas du trajet, toutes dates de voyage confondues : elle peut donc différer du prix habituel d’une offre, calculé pour ses propres dates.',
+      usual: 'Le graphique couvre toutes les dates de voyage : il peut donc différer du prix habituel d’une offre, calculé pour ses propres dates.',
       open: `Chaque jour, un trajet par ville est ouvert à tous ; ${APP.proName} ouvre tous les trajets.`,
     },
     board: {

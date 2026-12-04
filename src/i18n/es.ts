@@ -502,9 +502,10 @@ const es = {
     caption: {
       every: 'La línea es la tarifa más baja que encontramos en cada comprobación, varias veces al día.',
       daily: 'La línea es la tarifa más baja de cada día.',
-      avg: 'La línea discontinua es {avgOf}.',
-      noAvg: 'Aún no hay línea discontinua: para {avgOf} necesitamos más días de comprobaciones.',
-      usual: 'Sigue la tarifa más baja de la ruta para cualquier fecha de viaje, así que puede no coincidir con el precio habitual de una oferta, que es el de sus propias fechas.',
+      usualLine: 'La línea discontinua es el precio habitual: el valor central de las tarifas más bajas según la fecha de viaje.',
+      avg: 'La línea punteada es {avgOf}.',
+      noAvg: 'Aún no hay línea punteada: para {avgOf} necesitamos más días de comprobaciones.',
+      usual: 'El gráfico abarca todas las fechas de viaje, así que puede no coincidir con el precio habitual de una oferta, que es el de sus propias fechas.',
       open: `Cada día, una ruta de cada ciudad está abierta a todos; ${APP.proName} abre todas las rutas.`,
     },
     board: {

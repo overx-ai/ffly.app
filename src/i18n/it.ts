@@ -492,9 +492,10 @@ const it = {
     caption: {
       every: 'La linea è la tariffa più bassa trovata a ogni controllo, più volte al giorno.',
       daily: 'La linea è la tariffa più bassa di ogni giorno.',
-      avg: 'La linea tratteggiata è {avgOf}.',
-      noAvg: 'Ancora nessuna linea tratteggiata: per {avgOf} servono più giorni di controlli.',
-      usual: 'Segue la tariffa più bassa della tratta per qualsiasi data di viaggio, quindi può differire dal prezzo abituale di un’offerta, che vale per le sue date.',
+      usualLine: 'La linea tratteggiata è il prezzo abituale: il valore centrale delle tariffe più basse tra le date di viaggio.',
+      avg: 'La linea punteggiata è {avgOf}.',
+      noAvg: 'Ancora nessuna linea punteggiata: per {avgOf} servono più giorni di controlli.',
+      usual: 'Il grafico copre tutte le date di viaggio, quindi può differire dal prezzo abituale di un’offerta, che vale per le sue date.',
       open: `Ogni giorno una tratta per città è aperta a tutti; ${APP.proName} le apre tutte.`,
     },
     board: {

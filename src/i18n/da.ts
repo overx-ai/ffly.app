@@ -492,9 +492,10 @@ const da = {
     caption: {
       every: 'Linjen er den laveste pris, vi fandt ved hvert tjek, flere gange om dagen.',
       daily: 'Linjen er hver dags laveste pris.',
-      avg: 'Den stiplede linje er {avgOf}.',
-      noAvg: 'Ingen stiplet linje endnu: {avgOf} kræver flere dage med tjek.',
-      usual: 'Den følger rutens laveste pris for alle rejsedatoer, så den kan afvige fra et tilbuds normalpris, som gælder tilbuddets egne datoer.',
+      usualLine: 'Den stiplede linje er normalprisen: midterværdien af de laveste priser på tværs af rejsedatoer.',
+      avg: 'Den prikkede linje er {avgOf}.',
+      noAvg: 'Ingen prikket linje endnu: {avgOf} kræver flere dage med tjek.',
+      usual: 'Grafen dækker alle rejsedatoer, så den kan afvige fra et tilbuds normalpris, som gælder tilbuddets egne datoer.',
       open: `Hver dag er én rute fra hver by åben for alle; ${APP.proName} åbner alle ruter.`,
     },
     board: {

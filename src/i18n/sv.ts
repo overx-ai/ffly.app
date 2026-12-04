@@ -497,9 +497,10 @@ const sv = {
     caption: {
       every: 'Linjen är det lägsta pris vi hittade vid varje kontroll, flera gånger om dagen.',
       daily: 'Linjen är varje dags lägsta pris.',
-      avg: 'Den streckade linjen är {avgOf}.',
-      noAvg: 'Ingen streckad linje än: {avgOf} behöver fler dagar med kontroller.',
-      usual: 'Den följer ruttens lägsta pris för alla resdatum, så den kan skilja sig från ett erbjudandes vanliga pris, som gäller erbjudandets egna datum.',
+      usualLine: 'Den streckade linjen är det vanliga priset: mittvärdet av de lägsta priserna över resdatumen.',
+      avg: 'Den prickade linjen är {avgOf}.',
+      noAvg: 'Ingen prickad linje än: {avgOf} behöver fler dagar med kontroller.',
+      usual: 'Diagrammet täcker alla resdatum, så det kan skilja sig från ett erbjudandes vanliga pris, som gäller erbjudandets egna datum.',
       open: `Varje dag är en rutt från varje stad öppen för alla; ${APP.proName} öppnar alla rutter.`,
     },
     board: {

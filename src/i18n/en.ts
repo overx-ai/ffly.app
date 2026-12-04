@@ -502,9 +502,10 @@ const base = {
     caption: {
       every: 'The line is the lowest fare we found at each check, several times a day.',
       daily: "The line is each day's lowest fare.",
-      avg: 'The dashed line is {avgOf}.',
-      noAvg: 'No dashed line yet: {avgOf} needs more days of checks.',
-      usual: "It follows the route's lowest fare for any travel date, so it can differ from a deal's usual price, which is for that deal's own dates.",
+      usualLine: 'The dashed line is the usual price, the middle of the lowest fares across travel dates.',
+      avg: 'The dotted line is {avgOf}.',
+      noAvg: 'No dotted line yet: {avgOf} needs more days of checks.',
+      usual: "The chart covers every travel date, so it can differ from a deal's usual price, which is for that deal's own dates.",
       open: `One route from each city is open to everyone each day; ${APP.proName} opens every route.`,
     },
     board: {

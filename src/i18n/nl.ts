@@ -492,9 +492,10 @@ const nl = {
     caption: {
       every: 'De lijn is de laagste prijs die we bij elke controle vonden, meerdere keren per dag.',
       daily: 'De lijn is de laagste prijs van elke dag.',
-      avg: 'De stippellijn is {avgOf}.',
-      noAvg: 'Nog geen stippellijn: voor {avgOf} hebben we meer dagen met controles nodig.',
-      usual: 'De lijn volgt de laagste prijs van de route voor elke reisdatum, dus die kan afwijken van de normale prijs van een deal, die voor de eigen data van die deal geldt.',
+      usualLine: 'De streepjeslijn is de normale prijs: de middelste waarde van de laagste prijzen over alle reisdata.',
+      avg: 'De gestippelde lijn is {avgOf}.',
+      noAvg: 'Nog geen gestippelde lijn: voor {avgOf} hebben we meer dagen met controles nodig.',
+      usual: 'De grafiek beslaat alle reisdata, dus die kan afwijken van de normale prijs van een deal, die voor de eigen data van die deal geldt.',
       open: `Elke dag staat per stad één route voor iedereen open; ${APP.proName} opent elke route.`,
     },
     board: {

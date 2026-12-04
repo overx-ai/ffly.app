@@ -518,9 +518,10 @@ const pl = {
     caption: {
       every: 'Linia to najniższa cena znaleziona przy każdym sprawdzeniu, kilka razy dziennie.',
       daily: 'Linia to najniższa cena z każdego dnia.',
-      avg: 'Linia przerywana pokazuje poziom {avgOf}.',
-      noAvg: 'Linii przerywanej jeszcze nie ma: do wyliczenia {avgOf} potrzeba więcej dni sprawdzeń.',
-      usual: 'Linia śledzi najniższą cenę na trasie dla dowolnej daty podróży, więc może różnić się od zwykłej ceny okazji, która dotyczy jej własnych dat.',
+      usualLine: 'Linia przerywana to zwykła cena: środkowa wartość najniższych cen dla różnych dat podróży.',
+      avg: 'Linia kropkowana pokazuje poziom {avgOf}.',
+      noAvg: 'Linii kropkowanej jeszcze nie ma: do wyliczenia {avgOf} potrzeba więcej dni sprawdzeń.',
+      usual: 'Wykres obejmuje wszystkie daty podróży, więc może różnić się od zwykłej ceny okazji, która dotyczy jej własnych dat.',
       open: `Każdego dnia jedna trasa z każdego miasta jest otwarta dla wszystkich; ${APP.proName} otwiera wszystkie trasy.`,
     },
     board: {

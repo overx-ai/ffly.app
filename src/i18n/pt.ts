@@ -492,9 +492,10 @@ const pt = {
     caption: {
       every: 'A linha é a tarifa mais baixa que encontrámos em cada verificação, várias vezes por dia.',
       daily: 'A linha é a tarifa mais baixa de cada dia.',
-      avg: 'A linha tracejada é a {avgOf}.',
-      noAvg: 'Ainda não há linha tracejada: a {avgOf} precisa de mais dias de verificações.',
-      usual: 'Segue a tarifa mais baixa da rota para qualquer data de viagem, por isso pode ser diferente do preço habitual de uma oferta, que é o das suas próprias datas.',
+      usualLine: 'A linha tracejada é o preço habitual: o valor central das tarifas mais baixas nas várias datas de viagem.',
+      avg: 'A linha pontilhada é a {avgOf}.',
+      noAvg: 'Ainda não há linha pontilhada: a {avgOf} precisa de mais dias de verificações.',
+      usual: 'O gráfico abrange todas as datas de viagem, por isso pode ser diferente do preço habitual de uma oferta, que é o das suas próprias datas.',
       open: `Todos os dias, uma rota de cada cidade fica aberta a todos; o ${APP.proName} abre todas as rotas.`,
     },
     board: {

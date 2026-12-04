@@ -492,9 +492,10 @@ const de = {
     caption: {
       every: 'Die Linie zeigt den niedrigsten Preis, den wir bei jeder Prüfung gefunden haben, mehrmals am Tag.',
       daily: 'Die Linie zeigt den niedrigsten Preis jedes Tages.',
-      avg: 'Die gestrichelte Linie entspricht {avgOf}.',
-      noAvg: 'Noch keine gestrichelte Linie: Für den {avg} brauchen wir mehr Tage mit Prüfungen.',
-      usual: 'Sie folgt dem niedrigsten Preis der Strecke für jedes Reisedatum und kann deshalb vom üblichen Preis eines Angebots abweichen, der für dessen eigene Daten gilt.',
+      usualLine: 'Die gestrichelte Linie ist der übliche Preis: der mittlere Wert der niedrigsten Preise über alle Reisedaten.',
+      avg: 'Die gepunktete Linie entspricht {avgOf}.',
+      noAvg: 'Noch keine gepunktete Linie: Für den {avg} brauchen wir mehr Tage mit Prüfungen.',
+      usual: 'Das Diagramm umfasst alle Reisedaten und kann deshalb vom üblichen Preis eines Angebots abweichen, der für dessen eigene Daten gilt.',
       open: `Jeden Tag ist pro Stadt eine Strecke für alle offen; ${APP.proName} öffnet jede Strecke.`,
     },
     board: {

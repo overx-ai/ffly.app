@@ -94,8 +94,10 @@ Mockup: ios-ffly `docs/design/063-price-history/usual-line.html`, "Website card"
   the usual line; its legend swatch matches.
 - The SVG's spoken summary ends with "Usual price: €X", the latest point's, built at runtime like the fares (no price in
   prerendered copy). "Usual price" in all 13 dictionaries, in each language's existing deals wording.
-- Open: the caption still says "The dashed line is {avgOf}" / "No dashed line yet", as the mockup keeps it; with a
-  dashed usual line on screen that reads ambiguously. Rewording it is the owner's call.
+- The footnote follows the lines (coordinator, 2026-12-04): the average sentences say "dotted line"; while the usual
+  line is drawn, "The dashed line is the usual price, the middle of the lowest fares across travel dates." follows the
+  lowest-fare sentence (`caption.usualLine`, all 13 languages); the deal sentence now starts "The chart covers every
+  travel date", since "It" no longer named one line.
 
 ## Acceptance Criteria
 - [ ] A city page shows one real chart and blurred placeholders elsewhere; the network shows no locked data.
