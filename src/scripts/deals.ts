@@ -408,9 +408,12 @@ const shareBookmark = () =>
     () => undefined,
   );
 hint.share.addEventListener('click', shareBookmark);
-// On a phone the share sheet replaces the bookmark line (Copy is in it too), so the head fits one screen line.
-document.querySelector('.deals-head')?.classList.toggle('can-share', canShare);
-byId('deal-share').addEventListener('click', shareBookmark);
+// On a phone the share button replaces the bookmark line (deals.css, by pointer, known at first paint); a phone browser
+// without a share sheet copies the link instead.
+byId('deal-share').addEventListener('click', () => {
+  if (canShare) void shareBookmark();
+  else el.copy.click();
+});
 byId('deal-hint-close').addEventListener('click', () => closeHint('closed'));
 // The browser still makes the bookmark: the key press is only watched. Chrome's autofill sends keydowns with no key.
 document.addEventListener('keydown', (event) => {
@@ -463,6 +466,7 @@ const sample = card && pathCity ? sampleOf(pathCity) : Promise.resolve(undefined
 let pro = false;
 let boardShown = false;
 let shown: { route: HistoryRoute; answer: RouteHistory } | undefined;
+let historyKnown = false;
 let historyAsked = 0;
 
 const chartRoute = (route: HistoryRoute): ChartRoute => ({ origin: route.origin, dest: route.dest, trip: apiTrip(state.trip) });
@@ -483,6 +487,7 @@ async function showHistory() {
   // Decided on the answer itself: card.show() also yields nothing when a range pick or a row link supersedes it.
   const answer = route ? await historyOf(chartRoute(route), HISTORY.defaultRange) : undefined;
   if (asked !== historyAsked) return;
+  historyKnown = true;
   shown = route && isOpen(answer) ? { route, answer } : undefined;
   if (shown) void card.show(chartRoute(shown.route), routeNames(shown.route), !pro);
   else card.hide();
@@ -514,7 +519,8 @@ async function ownSpark(row: HTMLElement) {
 
 function decorateRows() {
   sparks?.disconnect();
-  board.classList.toggle('with-history', shown !== undefined);
+  // The column is prerendered on a city page and kept until the card's first answer, so it never comes and goes.
+  board.classList.toggle('with-history', shown !== undefined || (card !== undefined && !historyKnown));
   if (!shown || !card) return;
   for (const row of el.rows.querySelectorAll<HTMLElement>('tr.row[data-dest]')) {
     const cell = part(row, 'td.c7');

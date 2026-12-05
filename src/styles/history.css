@@ -55,6 +55,20 @@
 .history .vs li.na { color: var(--ink-2); }
 .history .cap { margin: 0; font-size: 13px; color: var(--ink-2); padding-top: 12px; border-top: 1px solid var(--rule); }
 
+/* PriceHistory `loading`: the card's own slots hold bones (.sk, deals.css) until the first answer. The chart bone is the
+   legend plus the chart's height (HISTORY.height, compact below HISTORY.compactBelow of chart width). */
+.history { --bone: var(--fill); --bone-shine: var(--surface); }
+.history.loading .range { pointer-events: none; }
+.history.loading .now .sk { font: 600 26px var(--font-mono); }
+.history .chart-sk { display: block; height: calc(var(--chart-wide) + 28px); border-radius: var(--radius-sm); }
+@media (max-width: 560px) {
+  .history .chart-sk { height: calc(var(--chart-compact) + 48px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .history:not(.loading) :is(.history-route, .now, .vs, .chart, .cap) { animation: history-in 320ms ease-out both; }
+}
+@keyframes history-in { from { opacity: 0; } }
+
 .chart { position: relative; min-width: 0; }
 .chart svg { display: block; overflow: visible; touch-action: pan-y; }
 .chart .grid { stroke: var(--rule); stroke-width: 1; }

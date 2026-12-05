@@ -97,19 +97,31 @@
   text-underline-offset: 3px;
 }
 #deal-copied { color: var(--ink); }
+/* The bookmark tip floats over the page where the consent banner does, so showing it moves nothing; it waits for that
+   banner to close. */
 .deal-hint {
+  position: fixed;
+  z-index: 19;
+  inset-inline: var(--space-sm);
+  bottom: calc(var(--space-sm) + var(--safe-bottom));
+  max-width: 560px;
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  max-width: 560px;
   padding: 8px 8px 8px 14px;
   border: 1px solid var(--rule);
   border-left: 0;
   border-radius: var(--radius-md);
   background: var(--surface);
-  box-shadow: inset 3px 0 0 var(--gold);
+  box-shadow: inset 3px 0 0 var(--gold), var(--shadow);
 }
+body:has(.consent:not([hidden])) .deal-hint { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .deal-hint { animation: deal-hint-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@keyframes deal-hint-in { from { opacity: 0; transform: translateY(16px); } }
 .deal-hint .mark { flex: none; color: var(--accent); }
 .deal-hint p { flex: 1 1 200px; min-width: 0; margin: 0; font-size: 14px; color: var(--ink); }
 .deal-hint p span { color: var(--ink-2); }
@@ -159,6 +171,8 @@
   --board-raised: var(--navy-raised);
   --store-bg: var(--on-board);
   --store-ink: var(--board);
+  --bone: var(--board-rule);
+  --bone-shine: color-mix(in srgb, var(--board-rule), var(--on-board) 22%);
   background: var(--board);
   color: var(--on-board);
   border-radius: var(--radius-md);
@@ -229,16 +243,33 @@
   .board .plan:hover { color: var(--on-board); text-decoration-color: var(--gold); }
 }
 
-/* Loading rows hold the height of real ones, so nothing moves when the deals arrive. */
-.board .bone { display: block; height: 12px; width: 70%; margin-block: 4px; border-radius: 3px; background: var(--board-rule); }
-.board .bone.wide { width: 90%; height: 18px; }
-.board .bone.short { width: 45%; }
-.board .bone.pill { width: 64px; height: 30px; margin-left: auto; border-radius: var(--radius-pill); }
-.board .bone.bar-bone { height: 6px; width: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  .board .ph .bone { animation: deal-pulse 1.6s ease-in-out infinite; }
+/* Loading parts (DealRow, PriceHistory `loading`): blank text drawn as a bone, a light sweeping across it row by row.
+   Real rows fade in over them. */
+.sk {
+  color: transparent;
+  background-color: var(--bone);
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-@keyframes deal-pulse { 50% { opacity: 0.5; } }
+.board .ph .book.sk { display: inline-block; min-width: 64px; background-color: var(--bone); }
+.board tr.ph .dest::after { visibility: hidden; }
+.board tr.ph .bar i { width: 0; }
+.board .hist .sk:not(.spark) { width: fit-content; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The Book bone outranks `.board .book`, whose `background` shorthand would clear the sweep. */
+  .sk,
+  .board .ph .book.sk {
+    background-image: linear-gradient(100deg, transparent 35%, var(--bone-shine) 50%, transparent 65%);
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    animation: sk-sweep 1.8s ease-in-out infinite;
+    animation-delay: calc(var(--row, 0) * 90ms);
+  }
+  .board tr.row:not(.ph) { animation: deal-in 320ms ease-out both; }
+}
+@keyframes sk-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes deal-in { from { opacity: 0; } }
 
 .board .state td { height: auto; padding-block: 22px; text-align: left; }
 .board .state td > * + * { margin-top: 12px; }
@@ -260,25 +291,13 @@
   .board tbody,
   .board tr,
   .board td { display: block; width: 100%; }
-  .board tr.row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "city fare" "below act";
-    gap: 6px 12px;
-    padding: 12px 16px;
-    border-top: 1px solid var(--board-rule);
-  }
+  .board tr.row { padding: 12px 16px; border-top: 1px solid var(--board-rule); }
   .board tr.row td { height: auto; border: 0; padding: 0; text-align: left; }
-  .board td.c1 { grid-area: city; }
-  .board td.c3 { grid-area: fare; text-align: right; }
-  .board td.c4 { grid-area: below; min-width: 0; }
-  .board td.c6 { grid-area: act; display: flex; align-items: center; gap: 14px; }
-  .board td.c6 .plan { margin: 0; }
+  .board td.c6 { display: flex; align-items: center; }
   .board .below { min-width: 0; }
-  .board .bone.pill { margin-left: 0; }
   .board :is(.more, .state) td { padding-inline: 16px; }
 
-  /* Phone head: two-line title, the filter wrapping when it does not fit, the share sheet in place of the bookmark line. */
+  /* Phone head: two-line title, the filter wrapping when it does not fit. */
   .deals-head { gap: 10px; padding-block: 20px 14px; }
   .deals-head h1 { font-size: 26px; line-height: 1.08; }
   .ask { align-items: center; gap: 10px; font-size: 16px; line-height: 1.4; padding-block: 2px; }
@@ -286,31 +305,16 @@
   .ask .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .ask .plus { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; border-radius: 50%; font-size: 0; }
   .ask .plus::before { content: "+"; font-size: 18px; }
-  .can-share .ask .share {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 34px;
-    height: 34px;
-    margin-left: auto;
-    padding: 0;
-    border: 1.5px solid var(--rule);
-    border-radius: 50%;
-    background: none;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .can-share .keep { display: none; }
 
   /* Phone deal row, three flex lines: city and fare; one line of small print (.meta) and the usual fare; the meter, then
      Plan and Book. The cells' wrappers dissolve (display: contents) so their parts line up directly; the row's two
      pseudo-elements, ordered between them, break the lines. A line too long for the phone wraps rather than overlaps. */
-  .board tr.row:not(.ph) { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
-  .board tr.row:not(.ph)::before,
-  .board tr.row:not(.ph)::after { content: ""; flex-basis: 100%; height: 0; }
-  .board tr.row:not(.ph)::before { order: 2; }
-  .board tr.row:not(.ph)::after { order: 4; }
-  .board tr.row:not(.ph) :is(.c1, .c3, .city, .fare) { display: contents; }
+  .board tr.row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .board tr.row::before,
+  .board tr.row::after { content: ""; flex-basis: 100%; height: 0; }
+  .board tr.row::before { order: 2; }
+  .board tr.row::after { order: 4; }
+  .board tr.row :is(.c1, .c3, .city, .fare) { display: contents; }
   .board tr.row :is(.c2, .c5, .country) { display: none; }
   .board tr.row .dest { order: 1; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; line-height: 1.2; }
   .board tr.row .price { order: 1; font-size: 19px; }
@@ -325,7 +329,26 @@
   .board tr.row .dest::after { content: " \203A"; color: var(--board-2); }
   .board tr.row .book { min-height: 32px; padding: 0 14px; }
   .board tr.row td.c7 { order: 7; padding-top: 6px; }
-  .board tr.ph .c7 { display: none; }
+}
+
+/* A touch screen gets the share button (the share sheet, or a copied link) in place of the bookmark line: decided by
+   pointer, as deals.ts's `phone` is, so it holds at first paint. */
+@media (max-width: 760px) and (pointer: coarse) {
+  .ask .share {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    padding: 0;
+    border: 1.5px solid var(--rule);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .keep { display: none; }
 }
 
 /* The manual under the board. */

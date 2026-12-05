@@ -1,0 +1,24 @@
+---
+import Bone from './Bone.astro';
+
+// One deals-board row: the <template> deals.ts fills, and, with `placeholder`, a loading row of the very same shape.
+// A placeholder's parts hold blank text (figure spaces, never data) at the real font sizes, so the line boxes, and so the
+// row heights, match a real row's on every layout and nothing moves when the deals arrive. The History cell holds the
+// locked label as blank text until decorateRows fills it, which keeps its wrapping in every language.
+interface Props {
+  histText: string;
+  placeholder?: boolean;
+  index?: number;
+}
+
+const { histText, placeholder = false, index = 0 } = Astro.props;
+---
+<tr class:list={['row', { ph: placeholder }]} aria-hidden={placeholder ? 'true' : undefined} style={placeholder ? `--row: ${index}` : undefined}>
+  <td class="c1"><div class="city"><a class="dest">{placeholder && <Bone width={9} />}</a><small class="country">{placeholder && <Bone width={7} />}</small><small class="meta">{placeholder && <Bone width={22} />}</small></div></td>
+  <td class="c2"><div class="when"><span class="dates">{placeholder && <Bone width={13} />}</span><small class="nights">{placeholder && <Bone width={8} />}</small></div></td>
+  <td class="c3"><div class="fare"><span class="price">{placeholder && <Bone width={4} />}</span><small class="usual">{placeholder && <Bone width={9} />}</small></div></td>
+  <td class="c4"><div class="below"><div class="pct"><span class="pct-n">{placeholder && <Bone width={3} />}</span><em class="tier">{placeholder && <Bone width={7} />}</em></div><div class="bar"><i></i></div></div></td>
+  <td class="c7"><span class="hist" aria-hidden="true"><span class="spark sk"></span><span class="sk">{histText}</span></span></td>
+  <td class="c5"><span class="found">{placeholder && <Bone width={9} />}</span></td>
+  <td class="c6">{placeholder ? <Bone class="book" width={4} /> : <a class="book" target="_blank" rel="sponsored noopener nofollow"></a>}<a class="plan">{placeholder && <Bone width={9} />}</a></td>
+</tr>

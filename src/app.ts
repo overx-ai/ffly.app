@@ -197,7 +197,7 @@ export const DEALS = {
   maxOrigins: 5,
   tiers: { good: 20, super: 35, incredible: 50 },
   barFullPct: 80,
-  placeholderRows: 4,
+  placeholderRows: 8,
 } as const;
 
 // Price history (ffly API 1.24.0, spec 021). `everyCheck` ranges draw each check, the others each day's lowest; the

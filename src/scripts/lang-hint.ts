@@ -14,13 +14,24 @@ const POPOVERS = CSS.supports('selector(:popover-open)');
 
 const openMenu = () => document.querySelector<HTMLDetailsElement>('.lang-menu[open]');
 
+const targetElement = (event: Event) => (event.target instanceof Element ? event.target : null);
+
 const closeMenuOutside = (target: EventTarget | null) => {
   const menu = openMenu();
   if (menu && target instanceof Node && !menu.contains(target)) menu.open = false;
 };
 
+// The same page in another language keeps its query (a deals board's cities, a search), read at the click because the
+// page rewrites its address as it goes.
+function keepQuery(target: Element | null) {
+  const link = target?.closest<HTMLAnchorElement>('a[data-same-page]');
+  if (link) link.search = location.search;
+}
+
+document.addEventListener('auxclick', (event) => keepQuery(targetElement(event)));
 document.addEventListener('click', (event) => {
-  const target = event.target instanceof Element ? event.target : null;
+  const target = targetElement(event);
+  keepQuery(target);
   const pick = target?.closest<HTMLElement>('[data-lang-pick]');
   if (pick?.dataset.langPick) settle(storage, pick.dataset.langPick);
   closeMenuOutside(target);

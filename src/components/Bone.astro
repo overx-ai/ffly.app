@@ -1,0 +1,11 @@
+---
+import { blank } from '../placeholder';
+
+interface Props {
+  width: number;
+  class?: string;
+}
+
+const { width, class: className } = Astro.props;
+---
+<span class:list={[className, 'sk']} aria-hidden="true">{blank(width)}</span>

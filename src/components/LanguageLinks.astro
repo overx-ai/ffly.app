@@ -16,16 +16,18 @@ const switchTo = (code: Lang): Slug => {
 };
 const links = LANGS.map((l) => {
   const target = switchTo(l.code);
+  const samePage = slug !== undefined && target === slug;
   return {
     locale: l,
     href: pathFor(target, l.code),
-    current: l.code === lang ? (target === slug ? 'page' : 'true') : undefined,
+    current: l.code === lang ? (samePage ? 'page' : 'true') : undefined,
     script: otherScript(l, lang) ? 'other-script' : undefined,
+    samePage,
   };
 });
 ---
-{links.map(({ locale: l, href, current, script }) => (
-  <a href={href} lang={l.tag} hreflang={l.hreflang} aria-current={current} class={script} data-lang-pick={l.code}>{l.name}</a>
+{links.map(({ locale: l, href, current, script, samePage }) => (
+  <a href={href} lang={l.tag} hreflang={l.hreflang} aria-current={current} class={script} data-lang-pick={l.code} data-same-page={samePage || undefined}>{l.name}</a>
 ))}
 
 <style>
