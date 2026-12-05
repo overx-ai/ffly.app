@@ -32,6 +32,11 @@ Owner, 2026-12-06:
   English guides on ffly.app instead of copying them.
 - Sign-in is off on ffly.by at launch: "Already Pro? Sign in" goes to ffly.app.
 - /privacy, /terms and /support stay on ffly.app only, and ffly.by links to them.
+- **Owner, 2026-12-06: the Travelpayouts Drive script loads by default on ffly.by**, with no EU-style blocking. The
+  cookie banner stays, but only for analytics. ffly.by has its own Travelpayouts site script,
+  `https://tpembars.com/NjEyMTY3.js?t=612167` (`data-cmp-ab="2"`); ffly.app keeps `NTgxNDYy.js?t=581462`, still loaded
+  only after Accept. This is the owner decision CLAUDE.md requires before ungating the partner script, and it covers
+  ffly.by only.
 
 ## Architecture
 **One repo, two builds.** The edition comes from the host of `import.meta.env.SITE` (Astro `site`, set by
@@ -139,7 +144,8 @@ Owner, 2026-12-06:
 | T2 | Deals hubs per host: `DEAL_CITIES.hosts`, the 13 new codes, `ru.ts` `deals.cities` for the 5 seeded ones, `SEEDED_CITIES` and paths per host, `SITE_PAGES`/`LOCALIZED_SLUGS` rows, the shape and deals-state tests | dev | T1 | pending | `src/app.ts`, `src/deal-cities.ts`, `src/i18n/ru.ts`, `src/site-pages.ts`, `tests/deals-state.test.ts`, `tests/i18n.test.ts` |
 | T3 | Guides and cross-links: Russian guide canonical on ffly.by and its links, the GuidesIndex English list, GuideLayout siblings, footer Guides, the English guide links in views, `LanguageLinks`/`LangHint`, legal and support links absolute on ffly.by, `SIGN_IN` off on ffly.by, privacy/terms/support copy naming both domains (lastmod) | dev | T1 | pending | `src/content/guides/ru/*.md`, `src/views/*.astro`, `src/layouts/GuideLayout.astro`, `src/components/{Footer,Header,LanguageLinks,LangHint,ConsentBanner}.astro`, `src/app.ts`, `src/data/{privacy,terms,support}.ts`, `src/i18n/ru.ts` |
 | T4 | Host files and checks: `llms.txt` and `robots.txt` endpoints, `vercel.json` host-gated legal redirects, `check-legal` edition-aware, `npm test` over both editions | dev | T1, T2, T3 | pending | `src/pages/llms.txt.ts`, `src/pages/robots.txt.ts`, `public/llms.txt`, `public/robots.txt`, `vercel.json`, `scripts/check-legal.mjs`, `package.json` |
-| T5 | Docs: CLAUDE.md (Languages, Deploy, Deals, Guides) and the owner's launch checklist in this spec | dev | T4 | pending | `CLAUDE.md`, `docs/specs/025-ffly-by-russian-edition.md` |
+| T6 | Partner script per host: `AD_NETWORK_SCRIPT` per host (ffly.by `NjEyMTY3.js?t=612167`); on ffly.by `consent.ts` loads it on every page view regardless of choice or GPC, and GA stays gated; the ffly.by banner drops the partner sentence and the "nothing loads until you agree" line (`ru.ts` consent copy per host); `/privacy` `#website` and `#legal-bases` say the partner script loads on every visit on ffly.by and only after Accept on ffly.app (bump lastmod); check-legal per host | dev | T4 | pending | `src/app.ts`, `src/scripts/consent.ts`, `src/scripts/consent-state.ts`, `src/components/ConsentBanner.astro`, `src/i18n/ru.ts`, `src/data/privacy.ts`, `src/site-pages.ts`, `scripts/check-legal.mjs`, `tests/consent*.test.ts` |
+| T5 | Docs: CLAUDE.md (Languages, Deploy, Deals, Guides, partner script per host) and the owner's launch checklist in this spec | dev | T4, T6 | pending | `CLAUDE.md`, `docs/specs/025-ffly-by-russian-edition.md` |
 
 ## Owner launch checklist (in order)
 1. 1B-bots#670 (CORS) is deployed: `curl -sI -H 'Origin: https://ffly.by' 'https://api.overx.ai/ffly/deals?origins=MSQ&trip=one_way'` shows `access-control-allow-origin: https://ffly.by`.
@@ -169,5 +175,7 @@ Owner, 2026-12-06:
 - [ ] The language switcher on ffly.app sends Русский to ffly.by, and ffly.by's sends the other 12 to ffly.app, keeping
       the query.
 - [ ] `/privacy` names both domains.
+- [ ] On ffly.by, the partner script (`NjEyMTY3.js`) loads on first page view with no choice made, analytics loads only
+      after Accept, and the banner asks about analytics only. On ffly.app nothing changes.
 - [ ] `npm test` passes for both editions.
 - [ ] Code review clean.
