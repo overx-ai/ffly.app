@@ -496,10 +496,12 @@ for (const [file, html] of htmlPages) {
   else check(/\shidden[\s>=]/.test(card), `${file}: the price history card must be prerendered hidden`);
 }
 
-// Astro's compiler re-opens an <a> after </template> when the template's link holds an {expression} child: the stray
-// tag then wraps the whole footer (bug 011). Such links take their text by set:text.
+// Astro's compiler re-opens a formatting element (<a>, <b>, <em>...) holding an {expression} child inside a <template>:
+// the empty copy lands after the template's last element or after </template>, where it once wrapped the footer (bug 011).
+const FORMATTING = '(?:a|b|code|em|i|s|small|strong|u)';
+const STRAY_FORMATTING = new RegExp(`<\\/template>\\s*<${FORMATTING}\\b|<\\/[a-z]+>\\s*<(${FORMATTING})\\b[^>]*>\\s*<\\/\\1>\\s*<\\/template>`);
 for (const [file, html] of htmlPages) {
-  check(!/<\/template>\s*<a\b/.test(html), `${file}: a stray <a> after a </template> (use set:text inside a template's link)`);
+  check(!STRAY_FORMATTING.test(html), `${file}: a stray "${html.match(STRAY_FORMATTING)?.[0]}" at a </template> (give the element its text by set:text)`);
 }
 
 for (const [file, html] of htmlPages) {

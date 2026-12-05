@@ -460,7 +460,7 @@ const LOCKED_CHART = {
         <button type="button" class="leg-path leg-path-toggle" aria-expanded="false"><span class="leg-from"></span> <code class="leg-from-code"></code> &rarr; <span class="leg-to"></span> <code class="leg-to-code"></code><span class="sr-only"> · {h.kicker}</span></button>
         <span class="leg-nights"></span>
         <span class="leg-meta"><span class="leg-carrier"></span><span class="leg-stops"></span><span class="leg-price"></span></span>
-        <a class="btn book" target="_blank" rel="sponsored noopener">{w.book}</a>
+        <a class="btn book" target="_blank" rel="sponsored noopener" set:text={w.book} />
         <span class="leg-warn" hidden></span>
         <span class="leg-menu popover-anchor" hidden><button type="button" class="leg-more" aria-haspopup="menu" aria-expanded="false">&middot;&middot;&middot;</button><span class="menu" role="menu" hidden><button type="button" class="menu-item leg-skip" role="menuitem"></button></span></span>
       </div>
@@ -512,7 +512,7 @@ const LOCKED_CHART = {
       <span class="locked-text"></span>
     </td>
     <td class="total" data-label={col.total}></td>
-    <td class="details"><a class="open-app" href={APP_STORE_URL} rel="noopener" data-store="results">{w.openApp}</a></td>
+    <td class="details"><a class="open-app" href={APP_STORE_URL} rel="noopener" data-store="results" set:text={w.openApp} /></td>
   </tr>
 </template>
 

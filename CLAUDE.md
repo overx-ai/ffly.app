@@ -25,7 +25,9 @@ Those repos are the source of truth for copy, colours and claims.
   `nudges`, `results`, `notify`, `scroll`, `ticker`, `places`, `places-store`, `filters`, `library`, `share-text`, `visa`)
   that `tests/` covers. Plain TypeScript, no framework, custom controls
   only (no `<select>`, `<datalist>`, date, time or number input), rendering via `textContent`/`<template>` only (never
-  `innerHTML` with API data). It calls `FFLY_API_BASE` (contract pinned in `docs/PINS.md`) anonymously and with no
+  `innerHTML` with API data). **Inside a `<template>`, a formatting element (`a`, `b`, `em`, `small`, …) takes its text by
+  `set:text`, never an `{expression}` child**: Astro's compiler re-opens such an element after the template (bug 011,
+  once wrapping every deals page's footer); `check-legal` `STRAY_FORMATTING` fails the build on it. It calls `FFLY_API_BASE` (contract pinned in `docs/PINS.md`) anonymously and with no
   custom header (no `X-Platform`, never `X-Client-Id`): the API's default channel is web, so its GETs are simple CORS
   requests with no preflight. The pages carrying it preconnect to the API origin
   (`BaseLayout` `preconnectApi`). Its cookies and scroll time live in `src/app.ts`, its copy in `src/i18n/en.ts`
@@ -138,7 +140,7 @@ Those repos are the source of truth for copy, colours and claims.
   shape holding blank text (`src/placeholder.ts`, figure spaces drawn as `.sk` bones with a sweep), so they match a real
   row on every layout; a city page prerenders the price history card `loading` (bones in its own slots, `aria-busy`) and
   the board `.with-history`, kept until the card's first answer; `DEALS.placeholderRows` keeps the copy under the board
-  below the fold. Only a failed or absent card still collapses. A language link to the same page keeps its query (`lang-hint.ts`).
+  below the fold. Only a failed or absent card still collapses.
   A bookmark tip (`#deal-hint`, floating at the foot of the screen, after the consent banner: ⌘D/Ctrl D, or the share sheet on a touch screen) shows to every visitor but Pro, unless
   `bookmarkHint` rules it out: settled under `DEALS.hintKey` (×, the shortcut, Copy or share), a home-screen window, or a
   direct return with saved cities (`/privacy` `#website` says so). GA4 `EVENTS.bookmark` after Accept.
@@ -240,7 +242,7 @@ Those repos are the source of truth for copy, colours and claims.
   set in the sitemap (`alternates()` in `src/site-pages.ts`). English-only pages: no alternates.
 - Never redirect by browser language or IP. Instead (spec 012): the header and the footer carry one switcher
   (`LanguageMenu.astro` over `LanguageLinks.astro`, one list for both, opening upward in the footer, the same page in each language where it has one, else that language's
-  home) as a globe `<details>` menu, and on localized pages only a hidden card (`LangHint.astro`, every language's
+  home; the same page keeps its query, read at the click, `lang-hint.ts` `keepQuery`) as a globe `<details>` menu, and on localized pages only a hidden card (`LangHint.astro`, every language's
   `common.langHint` and target in `data-hints`) offers the first of `navigator.languages` the site has when it is not
   the page's, in that language. It never shows again once dismissed or once any language link is clicked
   (`LANG_HINT.storageKey` in `localStorage`, `/privacy` `#website` says so). A hint in another script than the page's
