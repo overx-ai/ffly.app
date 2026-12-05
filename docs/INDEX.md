@@ -7,7 +7,7 @@
 - [002 - Design, palette and guides](002-design-and-guides.md): Night palette, route map, boarding pass, `/guides` and the `seo/` pipeline
 - [Spec 001 - Web search](specs/001-search-web-app.md): `/search`, the free web search on ffly API v1.2
 - [000 - Tasks](000-tasks.md): low-severity backlog from the 2026-10-04 audit
-- [Bugs](bugs/): one doc per broken thing, 001 to 010 (latest: 010, the deals pages jumping while they load)
+- [Bugs](bugs/): one doc per broken thing, 001 to 011 (latest: 011, the deals footer wrapped in a stray link)
 - [Spec 002 - Privacy: feedback form](specs/002-privacy-feedback.md): `/privacy` Section 8, linked Email Address and Customer Support
 - [Spec 003 - Search on home, results table, nudges](specs/003-search-home-table-nudges.md): `#search` on `/`, custom controls, cookies, notifications, consent-gated ads, light/dark map
 - [Spec 004 - Eight languages, analytics behind consent](specs/004-localization-and-analytics.md): `/de` … `/pt` for home, `/search` and `/guides`, canonicals and hreflang, GA4 after Accept
