@@ -127,6 +127,12 @@ Those repos are the source of truth for copy, colours and claims.
   `airline` never read; Book `rel="sponsored noopener nofollow"`, https only, counted as `EVENTS.book` after Accept;
   Plan a trip opens `/search?from=&cities=`. `locked_count` is the "N more ... with ffly Pro" row with StoreCtas and,
   while `SIGN_IN`, "Already Pro? Sign in" (hidden once signed in); a signed-in caller sends `Authorization`. No free-deal count anywhere.
+  How many deals Free sees, and which origins show all of theirs (Minsk), is the API's (`OX_DEALS_FREE_COUNT`,
+  `OX_DEALS_OPEN_ORIGINS` in infra-config): the site renders whatever `deals` and `locked_count` say.
+  **Phones (max-width 760px, `deals.css`)**: the filter wraps (never scrolls sideways; owner 2026-12-05), the bookmark line
+  gives way to a share button where `navigator.share` exists (`.can-share`), and a deal is three flex lines (city and
+  fare; the phone-only `.meta` small print and the usual fare; meter, tier and Book), the city name being the Plan a
+  trip link. Desktop is the table, unchanged. An empty city field closes with its sheet (bug 009).
   A bookmark tip (`#deal-hint`: ⌘D/Ctrl D, or the share sheet on a touch screen) shows to every visitor but Pro, unless
   `bookmarkHint` rules it out: settled under `DEALS.hintKey` (×, the shortcut, Copy or share), a home-screen window, or a
   direct return with saved cities (`/privacy` `#website` says so). GA4 `EVENTS.bookmark` after Accept.
