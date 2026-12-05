@@ -1,9 +1,10 @@
 ---
 import GuideLayout from '../../layouts/GuideLayout.astro';
 import { getGuides, guideName, type Guide } from '../../guides';
+import { ROOT_LANG } from '../../site';
 
 export async function getStaticPaths() {
-  return (await getGuides()).map((guide) => ({ params: { slug: guideName(guide) }, props: { guide } }));
+  return (await getGuides(ROOT_LANG)).map((guide) => ({ params: { slug: guideName(guide) }, props: { guide } }));
 }
 
 interface Props { guide: Guide; }

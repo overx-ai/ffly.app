@@ -4,6 +4,7 @@ import type { Dict } from './index';
 const pl = {
   common: {
     skipLink: 'Przejdź do treści',
+    notFound: { title: 'Nie znaleziono strony', description: 'Tej strony nie ma.', body: 'Tej strony nie ma. Twoja następna podróż wciąż może się odbyć.', home: 'Wróć na stronę główną' },
     appForIphone: `${APP.name} na iPhone’a`,
     searchFree: 'Szukaj tras za darmo',
     nights: { one: '{n} noc', few: '{n} noce', many: '{n} nocy', other: '{n} nocy' },
@@ -179,6 +180,7 @@ const pl = {
     by: 'Autor: {name}',
     breadcrumb: 'Ścieżka nawigacji',
     otherLanguages: 'W innych językach',
+    inEnglish: 'Artykuły po angielsku',
     cta: `Wybierz miasta. ${APP.name} znajdzie kolejność i daty, przy których cała podróż kosztuje najmniej.`,
   },
 

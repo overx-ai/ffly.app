@@ -4,6 +4,7 @@ import type { Dict } from './index';
 const fi = {
   common: {
     skipLink: 'Siirry sisältöön',
+    notFound: { title: 'Sivua ei löytynyt', description: 'Tätä sivua ei ole.', body: 'Tätä sivua ei ole. Seuraava matkasi voi silti toteutua.', home: 'Takaisin etusivulle' },
     appForIphone: `${APP.name} iPhonelle`,
     searchFree: 'Hae reittejä ilmaiseksi',
     nights: { one: '{n} yö', other: '{n} yötä' },
@@ -160,6 +161,7 @@ const fi = {
     by: 'Kirjoittanut {name}',
     breadcrumb: 'Murupolku',
     otherLanguages: 'Muilla kielillä',
+    inEnglish: 'Artikkelit englanniksi',
     cta: `Valitse kaupungit. ${APP.name} löytää järjestyksen ja päivät, joilla koko matka maksaa vähiten.`,
   },
 

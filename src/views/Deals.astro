@@ -7,14 +7,15 @@ import PlaceTemplates from '../components/PlaceTemplates.astro';
 import DealRow from '../components/DealRow.astro';
 import PriceHistory from '../components/PriceHistory.astro';
 import StoreCtas from '../components/StoreCtas.astro';
-import { APP, AUTH, DEALS, HISTORY, SIGN_IN, SITE_HOST, type DealCityCode } from '../app';
+import { APP, DEALS, HISTORY, SIGN_IN_LINKED, SITE_HOST, type DealCityCode } from '../app';
 import { SEEDED_CITIES } from '../deal-cities';
 import { cityName } from '../example-city';
-import { localeOf, useLang, type Lang } from '../i18n';
+import { useLang, type Lang } from '../i18n';
 import { LOCK } from '../icons';
 import { faqSchema } from '../schema';
 import { DEAL_TIERS } from '../scripts/ffly-api';
-import { DEALS_INDEX, dealSlug, isSlug, pageLink, pathFor } from '../site-pages';
+import { DEALS_INDEX, dealSlug, isSlug, pageLink, pathFor, signInHref } from '../site-pages';
+import { prefixOn } from '../site';
 import '../styles/search.css';
 import '../styles/deals.css';
 import '../styles/history.css';
@@ -31,7 +32,8 @@ const h = t.history.board;
 const slug = city ? dealSlug(city) : DEALS_INDEX;
 if (!isSlug(slug)) throw new Error(`Register ${slug} in SITE_PAGES (src/site-pages.ts) before building its page`);
 const page = city ? d.cities[city] : d.hub;
-const { prefix } = localeOf(lang);
+if (!page) throw new Error(`Write deals.cities.${city} in src/i18n/${lang}.ts before building its page`);
+const prefix = prefixOn(lang);
 const cityLabel = city ? cityName(city, lang) : undefined;
 
 const { title: faqTitle, ...faqItems } = d.manual.faq;
@@ -155,7 +157,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
                   <div class="msg-text">
                     <b>{h.seePro}</b>
                     <span>{h.proBody}</span>
-                    {SIGN_IN && <a class="pro-sign-in" href={`${pathFor('search', lang)}${AUTH.signInHash}`}>{d.locked.signIn}</a>}
+                    {SIGN_IN_LINKED && <a class="pro-sign-in" href={signInHref(lang)}>{d.locked.signIn}</a>}
                   </div>
                   <StoreCtas lang={lang} placement="deals" />
                 </div>

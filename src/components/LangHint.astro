@@ -1,6 +1,6 @@
 ---
 import { DEFAULT_LANG, LANGS, otherScript, useLang, type Lang } from '../i18n';
-import { isLocalized, pathFor, type Slug } from '../site-pages';
+import { isLocalized, langHref, sameOrHome, type Slug } from '../site-pages';
 import type { LangHintEntry } from '../scripts/lang-hint-state';
 
 interface Props {
@@ -17,7 +17,7 @@ const hints: LangHintEntry[] =
         code: l.code,
         tag: l.tag,
         hreflang: l.hreflang,
-        href: pathFor(page, l.code),
+        href: langHref(sameOrHome(page, l.code), l.code),
         system: otherScript(l, lang),
         ...useLang(l.code).t.common.langHint,
       }));

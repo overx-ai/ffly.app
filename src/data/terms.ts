@@ -5,7 +5,7 @@ import {
   GOVERNING_LAW,
   OPERATOR,
   OPERATOR_COUNTRY,
-  SITE_HOST,
+  siteHosts,
   externalLink,
   mailto,
 } from '../app';
@@ -45,7 +45,7 @@ export const TERMS: LegalDocument = {
     agreement: {
       title: 'Agreement',
       content: `
-        <p>These Terms of Use ("Terms") govern your use of the ffly iPhone app, the web search on ${SITE_HOST} and the
+        <p>These Terms of Use ("Terms") govern your use of the ffly iPhone app, the web search on ${siteHosts()} and the
         ffly service (together, "ffly"). ffly is offered by <strong>${OPERATOR}</strong> ("we", "us"), an individual
         trader based in ${OPERATOR_COUNTRY}; our contact details are in ${ref('contact')}. By downloading or using
         ffly you agree to these Terms. If you do not agree, do not use ffly.</p>
@@ -103,9 +103,9 @@ export const TERMS: LegalDocument = {
           subscription (${ref('subscriptions')}) or a one-time ${APP.lifetimeName} purchase (${ref('lifetime')}).
           ${APP.proName} is subject to fair use: a daily search limit protects ffly and the sites we check fares
           on.</li>
-          <li><strong>Web search:</strong> searches at
-          <a href="${pathFor('search')}">${SITE_HOST}${pathFor('search')}</a> are free, within the limits shown there.
-          ${APP.proName} also applies to the web search on ${SITE_HOST} if you sign in with the same account.</li>
+          <li><strong>Web search:</strong> the <a href="${pathFor('search')}">web search</a> on ${siteHosts()} is
+          free, within the limits shown there.
+          ${APP.proName} also applies to the web search if you sign in with the same account.</li>
         </ul>
         <p>We may change the features of Free and ${APP.proName} over time. A change that reduces what a paid plan
         includes takes effect only from your next renewal, after the notice in ${ref('changes')}.</p>`,
@@ -171,7 +171,7 @@ export const TERMS: LegalDocument = {
       content: `
         <p>You agree not to:</p>
         <ul>
-          <li>use ffly other than through the ffly app or ${SITE_HOST}, or scrape, crawl or resell ffly's
+          <li>use ffly other than through the ffly app, ${siteHosts('or')}, or scrape, crawl or resell ffly's
           results;</li>
           <li>work around search limits or any security measure;</li>
           <li>reverse engineer the app, except where the law allows it;</li>

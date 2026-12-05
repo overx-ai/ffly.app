@@ -1,16 +1,24 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import en from '../src/i18n/en';
-import { DICTIONARIES, LANGS, editionOf, useLang, type Dict } from '../src/i18n';
+import { DEAL_CITIES } from '../src/app';
+import { DICTIONARIES, LANGS, editionOf, localeOf, useLang, type Dict, type Lang } from '../src/i18n';
 import { overlay } from '../src/i18n/edition';
 import { fill, plural, type Plural } from '../src/i18n/text';
 import { APP_CLAIM, stringsOf } from '../scripts/copy-rules.mjs';
 
 const ORIGIN = 'https://ffly.app';
+const BY = 'https://ffly.by';
 
-let site: typeof import('../src/site-pages');
+type SitePages = typeof import('../src/site-pages');
+const edition = async (origin: string): Promise<SitePages> => {
+  vi.resetModules();
+  vi.stubEnv('SITE', origin);
+  return import('../src/site-pages');
+};
+
+let site: SitePages;
 beforeAll(async () => {
-  vi.stubEnv('SITE', ORIGIN);
-  site = await import('../src/site-pages');
+  site = await edition(ORIGIN);
 });
 
 describe('pathFor and urlFor', () => {
@@ -32,14 +40,33 @@ describe('pathFor and urlFor', () => {
     }
     expect(site.hreflangOf('search', 'fr')).toBeUndefined();
   });
+
+  it('keeps the Russian copy at /ru on ffly.app, canonical on ffly.by, and links Russian from another language there', () => {
+    expect(site.pathFor('search', 'ru')).toBe('/ru/search');
+    expect(site.urlFor('search', 'ru')).toBe(`${BY}/search`);
+    expect(site.isCanonicalHere('search', 'ru')).toBe(false);
+    expect(site.pathFor('ru/guides/kak-sostavit-marshrut-po-evrope')).toBe('/ru/guides/kak-sostavit-marshrut-po-evrope');
+    expect(site.urlFor('ru/guides/kak-sostavit-marshrut-po-evrope')).toBe(`${BY}/guides/kak-sostavit-marshrut-po-evrope`);
+    expect(site.langHref('search', 'ru')).toBe(`${BY}/search`);
+    expect(site.langHref('search', 'de')).toBe('/de/search');
+  });
+
+  it('sends the switcher\'s Русский to ffly.by and leaves guide markdown links as written', () => {
+    expect(site.langHref('', 'ru')).toBe(`${BY}/`);
+    expect(site.langHref('guides', 'ru')).toBe(`${BY}/guides`);
+    expect(site.markdownHref('/ru/search')).toBe('/ru/search');
+    expect(site.markdownHref('/guides/open-jaw-flights-europe')).toBe('/guides/open-jaw-flights-europe');
+    expect(site.markdownHref('/de/guides/gabelflug-europa-billigflieger')).toBe('/de/guides/gabelflug-europa-billigflieger');
+  });
 });
 
 describe('alternates', () => {
-  it('lists every language plus x-default, pointing at the English root URL', () => {
+  it('lists every language plus x-default, Russian on ffly.by and the rest on ffly.app', () => {
     const links = site.alternates('search');
     expect(links.map((l) => l.hreflang)).toEqual(['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'pt-PT', 'ru', 'sv', 'da', 'nb', 'fi', 'x-default']);
     expect(links.find((l) => l.hreflang === 'pt-PT')?.href).toBe(`${ORIGIN}/pt/search`);
     expect(links.find((l) => l.hreflang === 'nb')?.href).toBe(`${ORIGIN}/no/search`);
+    expect(links.find((l) => l.hreflang === 'ru')?.href).toBe(`${BY}/search`);
     expect(links.at(-1)?.href).toBe(`${ORIGIN}/search`);
     expect(site.alternates('').at(-1)?.href).toBe(`${ORIGIN}/`);
   });
@@ -57,6 +84,43 @@ describe('alternates', () => {
     expect(langs).not.toContain(without.hreflang);
     expect(site.isIndexed('guides', without.code)).toBe(false);
     expect(site.isIndexed('search', without.code)).toBe(true);
+  });
+
+  it('leaves Russian out of the ffly.app sitemap', () => {
+    expect(site.sitemapLangs('search')).not.toContain('ru');
+    expect(site.sitemapLangs('search')).toContain('en');
+    expect(site.sitemapLangs('ru/guides/kak-sostavit-marshrut-po-evrope')).toEqual([]);
+  });
+});
+
+describe('the ffly.by edition (spec 025)', () => {
+  let by: SitePages;
+  beforeAll(async () => {
+    by = await edition(BY);
+  });
+
+  it('serves Russian at the root, self-canonical, and every other page at ffly.app', () => {
+    expect(by.pathFor('')).toBe('/');
+    expect(by.pathFor('search')).toBe('/search');
+    expect(by.urlFor('search')).toBe(`${BY}/search`);
+    expect(by.pathFor('ru/guides/kak-sostavit-marshrut-po-evrope')).toBe('/guides/kak-sostavit-marshrut-po-evrope');
+    expect(by.pathFor('search', 'de')).toBe(`${ORIGIN}/de/search`);
+    expect(by.pathFor('privacy')).toBe(`${ORIGIN}/privacy`);
+    expect(by.pathFor('guides/cheapest-order-to-visit-cities')).toBe(`${ORIGIN}/guides/cheapest-order-to-visit-cities`);
+  });
+
+  it('lists the same cluster as ffly.app', () => {
+    expect(by.alternates('search')).toEqual(site.alternates('search'));
+    expect(by.sitemapLangs('search')).toEqual(['ru']);
+    expect(by.sitemapLangs('privacy')).toEqual([]);
+  });
+
+  it('links the English guides at ffly.app and resolves its own guide\'s links at the root', () => {
+    expect(by.pathFor('guides/open-jaw-flights-europe')).toBe(`${ORIGIN}/guides/open-jaw-flights-europe`);
+    expect(by.hreflangOf('guides/open-jaw-flights-europe')).toBe('en');
+    expect(by.markdownHref('/ru')).toBe('/');
+    expect(by.markdownHref('/ru/search#x')).toBe('/search#x');
+    expect(by.markdownHref('/guides/open-jaw-flights-europe')).toBe(`${ORIGIN}/guides/open-jaw-flights-europe`);
   });
 });
 
@@ -92,10 +156,21 @@ describe('dictionaries', () => {
         ? Object.fromEntries(Object.entries(value).filter(([k]) => !['one', 'two', 'few', 'many', 'zero'].includes(k)).map(([k, v]) => [k, shape(v)]))
         : typeof value;
 
-  // Against English's served edition: v2 swaps the rotation's plural tip for a plain one.
+  // Against English's served edition: v2 swaps the rotation's plural tip for a plain one. deals.cities may also hold
+  // the hubs only its own host has (ru on ffly.by), each shaped as an English row.
   it('give every language the keys of English', () => {
     const english = shape(useLang('en').t);
-    for (const { code } of LANGS) expect(shape(useLang(code).t), code).toEqual(english);
+    const onHost = (code: string, lang: Lang) =>
+      (DEAL_CITIES.find((c) => c.code === code)?.hosts as readonly string[] | undefined)?.includes(localeOf(lang).host) ?? false;
+    for (const { code } of LANGS) {
+      const t = useLang(code).t;
+      const [shared, own] = [true, false].map((inEnglish) => Object.entries(t.deals.cities).filter(([hub]) => hub in en.deals.cities === inEnglish));
+      expect(shape({ ...t, deals: { ...t.deals, cities: Object.fromEntries(shared) } }), code).toEqual(english);
+      for (const [hub, row] of own) {
+        expect(onHost(hub, code), `${code} ${hub} is a hub of its host`).toBe(true);
+        expect(shape(row), `${code} ${hub}`).toEqual(shape(en.deals.cities.WAR));
+      }
+    }
   });
 
   it('label a city with several airports in every language', () => {

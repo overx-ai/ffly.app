@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/vercel-runtime.mjs",
-    "test": "vitest run && npm run build && node scripts/check-legal.mjs",
+    "test": "vitest run && npm run check:by && npm run check:app",
+    "check": "npm run build && node scripts/check-legal.mjs",
+    "check:app": "PUBLIC_SITE_URL=https://ffly.app npm run check",
+    "check:by": "PUBLIC_SITE_URL=https://ffly.by npm run check",
     "preview": "node scripts/preview.mjs",
     "places": "node scripts/places.mjs"
   },

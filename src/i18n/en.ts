@@ -1,4 +1,5 @@
 import { APP, SITE_HOST } from '../app';
+import type { DealCities } from '../deal-cities';
 import type { Override } from './edition';
 import type { Plural } from './text';
 
@@ -11,6 +12,7 @@ const p = (forms: Plural) => forms;
 const base = {
   common: {
     skipLink: 'Skip to content',
+    notFound: { title: 'Page not found', description: 'That page does not exist.', body: 'That page does not exist. Your next trip, however, still might.', home: 'Back to the home page' },
     appForIphone: `${APP.name} for iPhone`,
     searchFree: 'Search routes free',
     nights: p({ one: '{n} night', other: '{n} nights' }),
@@ -168,6 +170,7 @@ const base = {
     by: 'By {name}',
     breadcrumb: 'Breadcrumb',
     otherLanguages: 'In other languages',
+    inEnglish: 'Articles in English',
     cta: `Pick the cities. ${APP.name} finds the order and dates where the whole trip costs least.`,
   },
 
@@ -247,7 +250,7 @@ const base = {
         h1: 'Cheap flight deals from Lisbon, below the usual price',
         description: "Lisbon to anywhere for less than usual: each fare beside what the route normally costs, one way or return.",
       },
-    },
+    } satisfies DealCities as DealCities,
     filter: {
       lead: 'Fares from',
       add: '+ city',

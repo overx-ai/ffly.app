@@ -1,4 +1,4 @@
-# ffly-site (ffly.app)
+# ffly-site (ffly.app and ffly.by)
 
 Marketing, support and legal site for **ffly** (`ai.overx.ffly`), the iPhone app for cheap
 multi-city trips. Astro 4, hybrid output on Vercel: every page prerendered, only the sign-in routes run on a server (spec 014). Client JavaScript only in the search widget (`/` and `/search`), the deals board (`/deals`, `/deals/{city}`), the consent banner and the language module (every page).
@@ -14,6 +14,22 @@ Those repos are the source of truth for copy, colours and claims.
   (`src/server/no-image.ts`; the site has no `astro:assets` images). The build writes `.vercel/output/` (`static/` is what
   `check-legal` reads, `config.json` the routes it checks); `npm run preview` is `scripts/preview.mjs`, because
   `astro preview` does not support the adapter.
+- **Two editions (spec 025): ffly.app and ffly.by, the Russian site.** Two Vercel projects build the same commit; the
+  edition comes from `PUBLIC_SITE_URL` (Astro `site`) alone, read in `src/site.ts`: `SITE_HOST`, `BUILD_LANGS` (all 13 on
+  ffly.app, only `ru` on ffly.by), `ROOT_LANG` (`en` / `ru`, the language at `/`) and `prefixOn`. Each `LANGS` row has
+  a `host`, its canonical one. ffly.app keeps a `/ru` copy whose canonical is on ffly.by, with `noindex, follow` (owner, 2026-12-06; never a
+  robots.txt Disallow, which would hide the noindex), no hreflang and no sitemap entry (owner: the later wind-off is a
+  host-gated 301 of `/ru/:path*`). Links go through `src/site-pages.ts`: `pathFor`
+  (a path when built here, else the canonical URL), `langHref` (a language's canonical page: Русский on ffly.app links
+  ffly.by), `hasPage` (a page exists for a language when its host has it). English-only pages (support, privacy, terms)
+  are `src/pages/[page].astro`, built on ffly.app only; ffly.by links them there, and `vercel.json` 308s its
+  `/privacy`, `/terms`, `/support` to ffly.app (`has` host `ffly.by`). Guide markdown links pages by their ffly.app path,
+  rewritten per build by `markdownHref` (GuideLayout). Sign-in is ffly.app's alone: `SIGN_IN` is off on ffly.by, while
+  `SIGN_IN_LINKED` (a provider is ready) shows its Sign in links, which go to ffly.app (`signInHref`). ffly.by's guides
+  hub lists the English guides at ffly.app under `guides.inEnglish`; the 404 is in the root language (`common.notFound`).
+  `robots.txt` and `llms.txt` are endpoints (`src/pages/*.txt.ts`) per edition; `llms.txt` is English on both, so
+  `check-legal`'s copy rules read it. `npm test` = vitest once, then build and `check-legal` for `check:by` and `check:app`
+  (`check-legal` reads the edition from `PUBLIC_SITE_URL`, as the site does).
 - **Zero client JavaScript, except the search widget, the deals board, the consent module and the language module.** Theme switching
   is pure CSS, the FAQ and the header language menu are `<details>`; on phones the header links sit in a `popover` menu. `ConsentBanner.astro` (in `BaseLayout`, every page)
   loads `src/scripts/consent.ts`, whose logic is the DOM-free, tested `consent-state.ts`. `LangHint.astro` (in
@@ -116,7 +132,10 @@ Those repos are the source of truth for copy, colours and claims.
   the old single field), sent as `ends` and as `back=A,B` in the URL and cookie; chip rules live in `places.ts`.
   Every place field has a clear button shown by CSS only while it has text (`PlaceCombo`).
 - **Deals (ffly API 1.17.0, `docs/PINS.md`).** `src/views/Deals.astro` at `/deals` and one page per seeded hub in
-  `DEAL_CITIES` (`src/app.ts`) at `/deals/{code lowercase}`, all 13 languages. A hub with `seeded: false` gets no page
+  `DEAL_CITIES` (`src/app.ts`) at `/deals/{code lowercase}`, in every language of each host in its `hosts` (spec 025):
+  the 13 European hubs on both, the Russian and Belarusian ones (MSQ, MOW, LED, KZN, AER seeded) on ffly.by alone, so
+  they carry only `ru` in hreflang, no `x-default`; `ru.ts` `deals.cities` holds them too (`SeededHubOf`,
+  `DealCitiesOf<'ru'>`), the other dictionaries only the shared hubs. A hub with `seeded: false` gets no page
   until it flips, and then needs its `deals/{code}` row in `SITE_PAGES` and `LOCALIZED_SLUGS` (a test holds the two to
   `DEAL_CITIES`; the build fails without the row). Each language's `deals.cities` table holds that hub's whole title,
   H1 and description: the one place copy puts a city in a grammatical case. One bundled script, `src/scripts/deals.ts`,
@@ -167,15 +186,18 @@ Those repos are the source of truth for copy, colours and claims.
   from `public/img/app/{lang}/{scene}-{width}.{avif,webp}` (`APP_SHOTS`, English standing in), and `missingShots()`
   in `src/app-shots.ts` lists the files still to make: none, in any language, while `APP_SHOTS_REQUIRED` is on (a test and
   `check-legal`). They are cached immutable, so a replaced screenshot needs a new name.
-- **Analytics and the partner script only after consent.** GA4 loads only after Accept in the first-party banner (spec
+- **Analytics only after consent; the partner script per edition.** GA4 loads only after Accept in the first-party banner (spec
   004): `GA_MEASUREMENT_ID` and `CONSENT` in `src/app.ts`, `GA_CSP` in `scripts/check-legal.mjs`. gtag is defined in
   `consent.ts` and `gtag/js` injected only after Accept (Consent Mode v2 basic, ad storage and signals off); no page HTML
-  may reference it, and the footer "Cookie settings" reopens the banner. `AD_NETWORK_SCRIPT` (the flight booking
-  partner's loader) is gated the same way (founder, 2026-10-15, spec 013: the network's site verification is done):
-  `consent.ts` `loadConsented` injects both after Accept and on every later page with a stored Accept; Reject and GPC
-  load neither. The banner, its Cookie settings control and the consent cookie exist while either is set
-  (`CONSENT_NEEDED`), and the banner says one sentence per purpose (`consent.analytics`, `consent.partner`, then
-  `consent.ask`, in all 13 languages). Unset one and its CSP host, banner sentence and `/privacy` copy go. The cookie
+  may reference it, and the footer "Cookie settings" reopens the banner. The flight booking partner's loader is
+  `AD_NETWORK` (`src/app.ts`), one row per host with its own script and a `consent` flag; `AD_NETWORK_SCRIPT` and
+  `PARTNER_NEEDS_CONSENT` are this edition's. ffly.app's waits for Accept (founder, 2026-10-15, spec 013); **ffly.by's
+  loads on every page view, whatever the choice or GPC (owner, 2026-12-06, spec 025)**. `consent-state.ts` `loadsFor`
+  decides what a choice loads; `consent.ts` loads it on start and after a choice. The banner, its Cookie settings
+  control and the consent cookie exist while anything waits for consent (`CONSENT_NEEDED`), and the banner says one
+  sentence per purpose that waits (`consent.analytics`, `consent.partner`, then `consent.ask` only while nothing loads
+  without consent, in all 13 languages), so ffly.by's asks about analytics alone. Remove a row or GA and its CSP host,
+  banner sentence and `/privacy` copy go. The cookie
   stores the choice with `CONSENT.revision` (`granted.2`): **raise it whenever the banner gains a purpose**, so a choice
   stored before is asked again (consent is specific). A browser sending Global Privacy Control counts as Reject until the
   visitor accepts in Cookie settings (`initialChoice`), as `/privacy` `#ccpa` promises. When ads go on, AdSense in the EEA needs a Google-certified CMP, so
@@ -183,15 +205,16 @@ Those repos are the source of truth for copy, colours and claims.
 - **Ads only after consent.** While `ADSENSE_CLIENT` in `src/app.ts` is undefined, no consent or ad script loads
   and `AdSlot` renders nothing (`npm test` asserts it). Set it, and `AD_SLOTS`, to load Google's consent message
   and then AdSense; `/privacy` switches its ad copy on the same constant.
-  No page's HTML may reference the `AD_NETWORK_SCRIPT` host; the bundle carries it while it is set, its host stays in
-  the CSP `script-src`, and `/privacy` `#website` and `#legal-bases` put it on consent; `npm test` checks all of it. If
-  the network's verification ever needs it ungated again, that is a new owner decision, never a silent change.
+  No page's HTML may reference the `AD_NETWORK_SCRIPT` host; the bundle carries the edition's loader, its host stays in
+  the CSP `script-src`, and `/privacy` `#website` and `#legal-bases` say per domain whether it waits for Accept (consent)
+  or loads on every visit (legitimate interests); `npm test` checks all of it. Ungating it on another host is a new owner
+  decision, never a silent change.
 - Deploy: `git push origin main`, then Vercel builds. `vercel.json` holds clean URLs, the
   security headers (CSP, nosniff, Referrer-Policy), immutable caching of `/_astro/`, `/fonts/` and `/places.json`, a week's caching
   of the icons and images, and the `Speculation-Rules` header naming `public/speculation-rules.json` (prefetch on
   hover or touch, never prerender; served as `application/speculationrules+json`); `npm test` checks them. The CSP
   allows no inline script and no third-party host but `api.overx.ai`, the analytics hosts (`GA_CSP`, only while
-  `GA_MEASUREMENT_ID` is set) and the `AD_NETWORK_SCRIPT` host: add any new one there.
+  `GA_MEASUREMENT_ID` is set) and the `AD_NETWORK` host: add any new one there. One `vercel.json` serves both editions.
   The ad and consent hosts (`AD_CSP` in `scripts/check-legal.mjs`) go in only with `ADSENSE_CLIENT`; `npm test`
   fails if the CSP and the constant disagree.
   Hosting and DNS: [docs/001-deployment.md](docs/001-deployment.md).
@@ -231,15 +254,19 @@ Those repos are the source of truth for copy, colours and claims.
 - Footer of every page carries "Created by overx.ai" linking to `https://overx.ai` (followed).
 
 ## Languages (spec 004)
-- en at the root; de, fr, es, it, nl, pl, pt (pt-PT), ru, sv, da, nb (prefix `/no`), fi under their prefix (spec 010).
-  Rows in `src/i18n/locales.ts`, fields in the order `code, prefix, hreflang, tag, og` (two regexes read it). Norwegian
+- On ffly.app, en at the root; de, fr, es, it, nl, pl, pt (pt-PT), ru, sv, da, nb (prefix `/no`), fi under their prefix
+  (spec 010). On ffly.by, ru at the root and nothing else (spec 025). Rows in `src/i18n/locales.ts`, fields in the order
+  `code, prefix, hreflang, tag, og, host` (two regexes read it). Norwegian
   is `nb` in code, tag and hreflang (the API's names and the app's strings), `/no` in the URL.
 - Localized: `/`, `/search`, `/guides`, `/deals`, `/deals/{city}` and `/how-it-works` only (views in `src/views`, routes in `src/pages/[lang]`).
-  Support, privacy, terms and the 404 stay English at the root. Guide articles (spec 018) are English at
-  `/guides/{slug}`, or written natively at `/{prefix}/guides/{slug}`: self-canonical, no alternates, never translations.
-  `/{prefix}/guides` lists that language's guides first, then the English ones marked "In English".
-- Every page self-canonical. Localized pages: reciprocal hreflang for all 13 plus `x-default` → root, same
-  set in the sitemap (`alternates()` in `src/site-pages.ts`). English-only pages: no alternates.
+  Support, privacy and terms stay English at ffly.app's root; the 404 is in the root language. Guide articles (spec 018)
+  are English at `/guides/{slug}`, or written natively at `/{prefix}/guides/{slug}` (Russian at ffly.by's
+  `/guides/{slug}`): canonical on their language's host, no alternates, never translations. A language's guides hub
+  lists its own guides; ffly.by's also lists the English ones at ffly.app (`guides.inEnglish`).
+- Every page canonical on its language's host (`urlFor`): self-canonical, except ffly.app's `/ru` copies, canonical on
+  ffly.by, `noindex, follow`, with no hreflang. Localized pages: one reciprocal hreflang cluster for all 13, each at its canonical URL, plus
+  `x-default` → ffly.app's English page, the same set in each host's sitemap (`alternates()` in `src/site-pages.ts`),
+  which lists only the pages canonical on that host. English-only pages: no alternates.
 - Never redirect by browser language or IP. Instead (spec 012): the header and the footer carry one switcher
   (`LanguageMenu.astro` over `LanguageLinks.astro`, one list for both, opening upward in the footer, the same page in each language where it has one, else that language's
   home; the same page keeps its query, read at the click, `lang-hint.ts` `keepQuery`) as a globe `<details>` menu, and on localized pages only a hidden card (`LangHint.astro`, every language's

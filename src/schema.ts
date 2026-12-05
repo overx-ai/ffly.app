@@ -1,7 +1,8 @@
 import { APP, APP_STORE_URL, DEVELOPER, PUBLISHER } from './app';
 import type { HowTo } from './guide-markdown';
 import { DEFAULT_LANG, localeOf, useLang, type Lang } from './i18n';
-import { isoDate, siteOrigin, urlFor, type Slug } from './site-pages';
+import { isoDate, urlFor, type Slug } from './site-pages';
+import { siteOrigin } from './site';
 
 // No offers.price and no aggregateRating. Prices are territory-set and the app has no
 // ratings yet, so quoting either would be a claim the store does not back.

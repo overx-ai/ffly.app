@@ -4,6 +4,7 @@ import type { Dict } from './index';
 const nl = {
   common: {
     skipLink: 'Naar de inhoud',
+    notFound: { title: 'Pagina niet gevonden', description: 'Deze pagina bestaat niet.', body: 'Deze pagina bestaat niet. Je volgende reis misschien wel.', home: 'Terug naar de startpagina' },
     appForIphone: `${APP.name} voor iPhone`,
     searchFree: 'Zoek gratis routes',
     nights: { one: '{n} nacht', other: '{n} nachten' },
@@ -160,6 +161,7 @@ const nl = {
     by: 'Door {name}',
     breadcrumb: 'Kruimelpad',
     otherLanguages: 'In andere talen',
+    inEnglish: 'Artikelen in het Engels',
     cta: `Kies de steden. ${APP.name} vindt de volgorde en de data waarop de hele reis het minst kost.`,
   },
 

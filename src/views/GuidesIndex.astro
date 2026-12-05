@@ -3,21 +3,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import NoBreak from '../components/NoBreak.astro';
-import { useLang, type Lang } from '../i18n';
-import { formatDate, isoDate, pathFor } from '../site-pages';
+import { DEFAULT_LANG, localeOf, useLang, type Lang } from '../i18n';
+import { formatDate, hreflangOf, isoDate, pathFor } from '../site-pages';
+import { isBuilt } from '../site';
 import { parseGuide } from '../guide-markdown';
-import { GUIDES_INDEX, getGuides, guidePageSlug } from '../guides';
+import { GUIDES_INDEX, getGuides, guidePageSlug, type Guide } from '../guides';
 
 interface Props { lang: Lang; }
 
 const { lang } = Astro.props;
 const { t, fmt } = useLang(lang);
 const { guides: copy } = t;
-const guides = (await getGuides(lang)).map((guide) => ({
+const item = (guide: Guide) => ({
   ...guide.data,
   href: pathFor(guidePageSlug(guide)),
+  hreflang: hreflangOf(guidePageSlug(guide), lang),
   minutes: parseGuide(guide.body).minutes,
-}));
+});
+const guides = (await getGuides(lang)).map(item);
+// An edition without English (ffly.by) lists the English guides at ffly.app, never copies of them (spec 025).
+const english = isBuilt(DEFAULT_LANG) ? [] : (await getGuides(DEFAULT_LANG)).map(item);
+const groups = [
+  { guides },
+  ...(english.length ? [{ heading: copy.inEnglish, guides: english, tag: localeOf(DEFAULT_LANG).tag }] : []),
+];
 ---
 <BaseLayout title={copy.title} description={copy.description} slug={GUIDES_INDEX} lang={lang}>
   <Header lang={lang} slug={GUIDES_INDEX} />
@@ -25,17 +34,25 @@ const guides = (await getGuides(lang)).map((guide) => ({
     <h1>{copy.h1}</h1>
     <p class="lead">{copy.lead}</p>
 
-    <ul class="list">
-      {guides.map((g) => (
-        <li>
-          <h2><a href={g.href}><NoBreak text={g.title} /></a></h2>
-          <p>{g.description}</p>
-          <p class="meta">
-            <time datetime={isoDate(g.published)}>{formatDate(g.published, lang)}</time> · {fmt.text(copy.minRead, { n: g.minutes })}
-          </p>
-        </li>
-      ))}
-    </ul>
+    {groups.map(({ heading, guides, tag }) => {
+      const Title = heading ? 'h3' : 'h2';
+      return (
+        <>
+          {heading && <h2 class="group">{heading}</h2>}
+          <ul class="list">
+            {guides.map((g) => (
+              <li>
+                <Title lang={tag}><a href={g.href} hreflang={g.hreflang}><NoBreak text={g.title} /></a></Title>
+                <p lang={tag}>{g.description}</p>
+                <p class="meta">
+                  <time datetime={isoDate(g.published)}>{formatDate(g.published, lang)}</time> · {fmt.text(copy.minRead, { n: g.minutes })}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      );
+    })}
   </main>
   <Footer lang={lang} slug={GUIDES_INDEX} />
 </BaseLayout>
@@ -44,9 +61,11 @@ const guides = (await getGuides(lang)).map((guide) => ({
   .list { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; }
   .list li { border-top: 1px solid var(--rule); padding-block: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
   .list li:last-child { border-bottom: 1px solid var(--rule); }
-  .list h2 { font-size: clamp(1.4rem, 3.4vw, 1.75rem); line-height: 1.15; }
-  .list h2 a { color: var(--ink); text-decoration: none; }
-  .list h2 a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+  .group { margin-top: var(--space-2xl); font-size: clamp(1.5rem, 3.8vw, 2rem); }
+  .group + .list { margin-top: var(--space-lg); }
+  .list :is(h2, h3) { font-size: clamp(1.4rem, 3.4vw, 1.75rem); line-height: 1.15; }
+  .list :is(h2, h3) a { color: var(--ink); text-decoration: none; }
+  .list :is(h2, h3) a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
   .list p { color: var(--ink-2); }
   .list .meta { font: 400 13px var(--font-mono); }
 </style>

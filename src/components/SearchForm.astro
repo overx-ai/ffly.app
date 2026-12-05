@@ -8,6 +8,7 @@ import PriceHistory from './PriceHistory.astro';
 import { APP_STORE_URL, CONTRACT_1_12, LIBRARY, SIGN_IN, SIGN_IN_PROVIDERS } from '../app';
 import { APPLE_LOGO, LOCK } from '../icons';
 import { DEFAULT_LANG, useLang, type Lang } from '../i18n';
+import { hreflangOf, pathFor } from '../site-pages';
 import type { OptionField } from '../scripts/ffly-api';
 import { TRAVELLER_KINDS, TRIP_TYPES } from '../scripts/filters';
 import { webNudges } from '../scripts/nudges';
@@ -328,7 +329,7 @@ const LOCKED_CHART = {
           </button>
         ))}
       </div>
-      <a id="rating-support" href="/support" hidden>{w.rating.support}</a>
+      <a id="rating-support" href={pathFor('support', lang)} hreflang={hreflangOf('support', lang)} hidden>{w.rating.support}</a>
       <button id="rating-dismiss" type="button" class="link-button">{w.notifyNo}</button>
     </div>
     <p class="quiet">{w.disclosure}</p>

@@ -1,5 +1,5 @@
 ---
-import { AD_NETWORK_SCRIPT, CONSENT_NEEDED, GA_MEASUREMENT_ID } from '../app';
+import { AD_NETWORK_SCRIPT, CONSENT_NEEDED, GA_MEASUREMENT_ID, PARTNER_NEEDS_CONSENT } from '../app';
 import { DEFAULT_LANG, useLang, type Lang } from '../i18n';
 import { hreflangOf, pathFor } from '../site-pages';
 
@@ -9,10 +9,12 @@ interface Props {
 
 const { lang = DEFAULT_LANG } = Astro.props;
 const { consent } = useLang(lang).t;
-// One sentence per purpose that waits for consent, so the banner never asks about something the site does not load.
-const text = [GA_MEASUREMENT_ID && consent.analytics, AD_NETWORK_SCRIPT && consent.partner, consent.ask].filter(Boolean).join(' ');
+// One sentence per purpose that waits for consent, so the banner never asks about something the site does not load;
+// "nothing loads" only while nothing loads without it (ffly.by loads the partner script on every page view).
+const partnerAlways = Boolean(AD_NETWORK_SCRIPT) && !PARTNER_NEEDS_CONSENT;
+const text = [GA_MEASUREMENT_ID && consent.analytics, PARTNER_NEEDS_CONSENT && consent.partner, !partnerAlways && consent.ask].filter(Boolean).join(' ');
 // The slim phone line names both purposes, so it shows only while both wait for consent.
-const short = GA_MEASUREMENT_ID && AD_NETWORK_SCRIPT ? consent.short : text;
+const short = GA_MEASUREMENT_ID && PARTNER_NEEDS_CONSENT ? consent.short : text;
 ---
 {CONSENT_NEEDED && (
   <div id="consent" class="consent" role="region" aria-label={consent.label} hidden>

@@ -16,7 +16,7 @@ redirect.
 npm install
 npm run dev      # localhost:4321; add `-- --host` to reach it from a phone on the LAN
 npm run build    # -> .vercel/output/ (static/ pages, functions/ the sign-in routes)
-npm test         # vitest (tests/), build, then scripts/check-legal.mjs over .vercel/output/static (legal facts)
+npm test         # vitest (tests/), then per edition (ffly.by, then ffly.app) build and scripts/check-legal.mjs over .vercel/output/static
 npm run preview  # serves .vercel/output as Vercel does; `astro preview` does not support the adapter
 ```
 
@@ -24,16 +24,16 @@ npm run preview  # serves .vercel/output as Vercel does; `astro preview` does no
 | Route | Source |
 |---|---|
 | `/` | `src/pages/index.astro` + `src/views/Home.astro`, the search under `#search` (`src/components/SearchForm.astro`) |
-| `/support` | `src/pages/support.astro` + `src/data/support.ts` |
-| `/privacy` | `src/layouts/LegalLayout.astro` + `src/data/privacy.ts` |
-| `/terms` | `src/layouts/LegalLayout.astro` + `src/data/terms.ts` |
+| `/support` | `src/pages/[page].astro` + `src/views/Support.astro` + `src/data/support.ts` (ffly.app only) |
+| `/privacy` | `src/pages/[page].astro` + `src/layouts/LegalLayout.astro` + `src/data/privacy.ts` (ffly.app only) |
+| `/terms` | `src/pages/[page].astro` + `src/layouts/LegalLayout.astro` + `src/data/terms.ts` (ffly.app only) |
 | `/search` | `src/pages/search.astro` + `src/views/Search.astro` + `src/components/SearchForm.astro` + `src/scripts/*.ts`, the free web search |
 | `/guides` | `src/pages/guides/index.astro` + `src/views/GuidesIndex.astro` |
 | `/{lang}`, `/{lang}/search`, `/{lang}/guides` | `src/pages/[lang]/*.astro`, the same views with `src/i18n/{lang}.ts` |
 | `/guides/{slug}`, `/{lang}/guides/{slug}` | `src/content/guides/{lang}/{slug}.md` via `src/pages/guides/[slug].astro` or `src/pages/[lang]/guides/[slug].astro` + `src/layouts/GuideLayout.astro` |
 | `/404` | `src/pages/404.astro`, noindex |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts`, from `src/site-pages.ts` |
-| `/robots.txt`, `/llms.txt` | `public/` |
+| `/robots.txt`, `/llms.txt` | `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts`, one per edition (ffly.app, ffly.by) |
 
 The app and the App Store listing link `/`, `/support`, `/privacy` and `/terms`. They must stay
 at those exact paths.

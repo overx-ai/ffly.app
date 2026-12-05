@@ -4,6 +4,7 @@ import type { Dict } from './index';
 const sv = {
   common: {
     skipLink: 'Hoppa till innehållet',
+    notFound: { title: 'Sidan hittades inte', description: 'Sidan finns inte.', body: 'Sidan finns inte. Din nästa resa kanske gör det.', home: 'Till startsidan' },
     appForIphone: `${APP.name} för iPhone`,
     searchFree: 'Sök rutter gratis',
     nights: { one: '{n} natt', other: '{n} nätter' },
@@ -160,6 +161,7 @@ const sv = {
     by: 'Av {name}',
     breadcrumb: 'Brödsmulor',
     otherLanguages: 'På andra språk',
+    inEnglish: 'Artiklar på engelska',
     cta: `Välj städerna. ${APP.name} hittar ordningen och datumen där hela resan kostar minst.`,
   },
 

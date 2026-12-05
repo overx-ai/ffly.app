@@ -4,6 +4,7 @@ import type { Dict } from './index';
 const pt = {
   common: {
     skipLink: 'Saltar para o conteúdo',
+    notFound: { title: 'Página não encontrada', description: 'Esta página não existe.', body: 'Esta página não existe. A sua próxima viagem, talvez sim.', home: 'Voltar à página inicial' },
     appForIphone: `${APP.name} para iPhone`,
     searchFree: 'Pesquisar itinerários grátis',
     nights: { one: '{n} noite', other: '{n} noites' },
@@ -160,6 +161,7 @@ const pt = {
     by: 'Por {name}',
     breadcrumb: 'Trilho de navegação',
     otherLanguages: 'Noutras línguas',
+    inEnglish: 'Artigos em inglês',
     cta: `Escolha as cidades. ${APP.name} encontra a ordem e as datas em que a viagem inteira custa menos.`,
   },
 

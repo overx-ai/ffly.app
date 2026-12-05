@@ -4,6 +4,7 @@ import type { Dict } from './index';
 const fr = {
   common: {
     skipLink: 'Aller au contenu',
+    notFound: { title: 'Page introuvable', description: 'Cette page n’existe pas.', body: 'Cette page n’existe pas. Votre prochain voyage, lui, existe peut-être déjà.', home: 'Retour à l’accueil' },
     appForIphone: `${APP.name} pour iPhone`,
     searchFree: 'Rechercher gratuitement',
     nights: { one: '{n} nuit', other: '{n} nuits' },
@@ -160,6 +161,7 @@ const fr = {
     by: 'Par {name}',
     breadcrumb: 'Fil d’Ariane',
     otherLanguages: 'Dans d’autres langues',
+    inEnglish: 'Articles en anglais',
     cta: `Choisissez les villes. ${APP.name} trouve l'ordre et les dates où le voyage complet coûte le moins.`,
   },
 

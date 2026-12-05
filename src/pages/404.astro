@@ -2,16 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { useLang } from '../i18n';
 import { pathFor } from '../site-pages';
+import { ROOT_LANG } from '../site';
+
+const lang = ROOT_LANG;
+const { notFound } = useLang(lang).t.common;
 ---
-<BaseLayout title="Page not found" description="That page does not exist.">
-  <Header />
+<BaseLayout title={notFound.title} description={notFound.description} lang={lang}>
+  <Header lang={lang} />
   <main id="main" class="container page">
-    <h1>Page not found</h1>
-    <p class="msg">That page does not exist. Your next trip, however, still might.</p>
-    <a class="btn" href={pathFor('')}>Back to the home page</a>
+    <h1>{notFound.title}</h1>
+    <p class="msg">{notFound.body}</p>
+    <a class="btn" href={pathFor('', lang)}>{notFound.home}</a>
   </main>
-  <Footer />
+  <Footer lang={lang} />
 </BaseLayout>
 
 <style>

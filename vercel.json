@@ -1,6 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:page(privacy|terms|support)",
+      "has": [{ "type": "host", "value": "ffly.by" }],
+      "destination": "https://ffly.app/:page",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

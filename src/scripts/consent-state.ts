@@ -19,6 +19,13 @@ export const choiceCookie = (choice: Choice) => cookieString(CONSENT, cookieValu
 
 export const shouldShowBanner = (consentNeeded: boolean, choice: Choice | undefined) => consentNeeded && choice === undefined;
 
+// What a choice loads: analytics only after Accept; the partner script after Accept, or on every page view where it
+// needs no consent (ffly.by, owner 2026-12-06), whatever the choice or Global Privacy Control.
+export const loadsFor = (choice: Choice | undefined, partnerNeedsConsent: boolean) => ({
+  analytics: choice === 'granted',
+  partner: choice === 'granted' || !partnerNeedsConsent,
+});
+
 export const mustReload = (previous: Choice | undefined, next: Choice) => previous === 'granted' && next === 'denied';
 
 const GA_COOKIE = /^_ga(?:_|$)/;

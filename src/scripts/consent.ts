@@ -1,5 +1,5 @@
-import { AD_NETWORK_SCRIPT, CONSENT_NEEDED, EVENTS, GA_MEASUREMENT_ID, GTAG_SCRIPT } from '../app';
-import { CHOICES, analyticsCookies, choiceCookie, expiryCookies, initialChoice, mustReload, readChoice, setAnalytics, shouldShowBanner, type Choice, type Gtag } from './consent-state';
+import { AD_NETWORK_SCRIPT, CONSENT_NEEDED, EVENTS, GA_MEASUREMENT_ID, GTAG_SCRIPT, PARTNER_NEEDS_CONSENT } from '../app';
+import { CHOICES, analyticsCookies, choiceCookie, expiryCookies, initialChoice, loadsFor, mustReload, readChoice, setAnalytics, shouldShowBanner, type Choice, type Gtag } from './consent-state';
 import { loadScript } from './load-script';
 import { track } from './track';
 
@@ -34,9 +34,14 @@ function loadAnalytics(id: string) {
   appendScript(GTAG_SCRIPT(id));
 }
 
-function loadConsented() {
-  if (GA_MEASUREMENT_ID) loadAnalytics(GA_MEASUREMENT_ID);
-  if (AD_NETWORK_SCRIPT) appendScript(AD_NETWORK_SCRIPT, { cmpAb: '2' });
+const loaded = { analytics: false, partner: false };
+
+function load(choice: Choice | undefined) {
+  const next = loadsFor(choice, PARTNER_NEEDS_CONSENT);
+  if (next.analytics && !loaded.analytics && GA_MEASUREMENT_ID) loadAnalytics(GA_MEASUREMENT_ID);
+  if (next.partner && !loaded.partner && AD_NETWORK_SCRIPT) appendScript(AD_NETWORK_SCRIPT, { cmpAb: '2' });
+  loaded.analytics ||= next.analytics;
+  loaded.partner ||= next.partner;
 }
 
 function start() {
@@ -63,7 +68,7 @@ function start() {
     banner.hidden = true;
     if (hadFocus) restoreFocus();
     if (mustReload(previous, next)) location.reload();
-    else if (next === 'granted' && previous !== 'granted') loadConsented();
+    else load(next);
   };
 
   for (const option of CHOICES) {
@@ -78,12 +83,13 @@ function start() {
   }
 
   // Withdrawal reloads the page: gtag rewrites its cookies as the old page unloads, so they are expired on the new one.
-  if (choice === 'granted') loadConsented();
-  else for (const cookie of expiryCookies(analyticsCookies(document.cookie), location.hostname)) document.cookie = cookie;
+  load(choice);
+  if (choice !== 'granted') for (const cookie of expiryCookies(analyticsCookies(document.cookie), location.hostname)) document.cookie = cookie;
   banner.hidden = !shouldShowBanner(CONSENT_NEEDED, choice);
 }
 
 if (CONSENT_NEEDED) start();
+else load(undefined);
 
 // Delegated, because result rows are cloned in after load.
 document.addEventListener('click', (event) => {

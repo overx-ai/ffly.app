@@ -4,6 +4,7 @@ import type { Dict } from './index';
 const da = {
   common: {
     skipLink: 'Spring til indholdet',
+    notFound: { title: 'Siden blev ikke fundet', description: 'Siden findes ikke.', body: 'Siden findes ikke. Din næste rejse gør måske.', home: 'Til forsiden' },
     appForIphone: `${APP.name} til iPhone`,
     searchFree: 'Søg ruter gratis',
     nights: { one: '{n} nat', other: '{n} nætter' },
@@ -160,6 +161,7 @@ const da = {
     by: 'Af {name}',
     breadcrumb: 'Brødkrummesti',
     otherLanguages: 'På andre sprog',
+    inEnglish: 'Artikler på engelsk',
     cta: `Vælg byerne. ${APP.name} finder rækkefølgen og datoerne, hvor hele rejsen koster mindst.`,
   },
 

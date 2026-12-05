@@ -2,6 +2,8 @@
 // Source of truth: ../../0E-extensions/ios-ffly (fastlane/metadata/en-US, PrivacyInfo.xcprivacy,
 // docs/compliance/data-inventory.yaml) and the ffly API in 1B-bots apps/ffly-api.
 import type { Provider } from './server/auth-session';
+import { DEFAULT_LANG, localeOf, type Host, type Locale } from './i18n/locales';
+import { HOSTS, SITE_HOST } from './site';
 
 export const APP = {
   name: 'ffly',
@@ -44,8 +46,11 @@ export function campaignUrl(ct: string, pt: string = APP_STORE_PROVIDER_TOKEN): 
   return pt && CAMPAIGN.test(ct) ? `${APP_STORE_URL}?pt=${pt}&ct=${ct}&mt=8` : APP_STORE_URL;
 }
 
-// The domain as named in copy. Not the build's `site` (astro.config.mjs), which PUBLIC_SITE_URL overrides.
-export const SITE_HOST = 'ffly.app';
+// The domain as named in copy is the edition's (spec 025): ffly.by when PUBLIC_SITE_URL is on it, else ffly.app.
+export { SITE_HOST };
+
+// Every edition's domain, as legal copy names the websites: each runs the same search, storage and consent (spec 025).
+export const siteHosts = (joiner = 'and') => HOSTS.join(` ${joiner} `);
 
 // The controller of personal data on /privacy and the trader on /terms: a person, never a company name (owner, 2026-10-07).
 export const OPERATOR = 'Yauheni Malashchytski';
@@ -99,8 +104,11 @@ export function signInProviders(contract: boolean, auth: Pick<typeof AUTH, 'appl
   const ready: Record<Provider, boolean> = { apple: Boolean(auth.appleServiceId) && auth.appleRegistered, google: Boolean(auth.googleClientId) };
   return (['apple', 'google'] as const).filter((provider) => ready[provider]);
 }
-export const SIGN_IN_PROVIDERS = signInProviders(CONTRACT_1_12, AUTH);
+// Accounts live on ffly.app alone (spec 025): ffly.by loads no sign-in, and its Sign in links go to ffly.app's.
+const READY_PROVIDERS = signInProviders(CONTRACT_1_12, AUTH);
+export const SIGN_IN_PROVIDERS = SITE_HOST === localeOf(DEFAULT_LANG).host ? READY_PROVIDERS : [];
 export const SIGN_IN = SIGN_IN_PROVIDERS.length > 0;
+export const SIGN_IN_LINKED = READY_PROVIDERS.length > 0;
 export const APPLE_JS = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
 export const GOOGLE_JS = 'https://accounts.google.com/gsi/client';
 
@@ -170,23 +178,42 @@ export const WEB_SEARCH = {
 
 // Deals from your city (ffly API 1.17.0 GET /deals; ios-ffly specs 039-045). Origins are city codes (WAR covers WAW and
 // WMI). A hub's page exists only once its feed returns deals: unseeded hubs (1B-bots spec 643) get no page and no
-// sitemap entry until `seeded` flips, and SITE_PAGES must list `deals/{code}` for each seeded one.
+// sitemap entry until `seeded` flips, and SITE_PAGES must list `deals/{code}` for each seeded one. `hosts` are the
+// editions with a page for the hub (spec 025): the Russian and Belarusian hubs are ffly.by's alone.
 export const DEAL_CITIES = [
-  { code: 'WAR', seeded: true },
-  { code: 'LON', seeded: true },
-  { code: 'BER', seeded: true },
-  { code: 'PAR', seeded: true },
-  { code: 'BCN', seeded: true },
-  { code: 'MAD', seeded: true },
-  { code: 'ROM', seeded: true },
-  { code: 'AMS', seeded: true },
-  { code: 'STO', seeded: true },
-  { code: 'CPH', seeded: true },
-  { code: 'OSL', seeded: true },
-  { code: 'HEL', seeded: true },
-  { code: 'LIS', seeded: true },
-] as const;
+  { code: 'WAR', seeded: true, hosts: HOSTS },
+  { code: 'LON', seeded: true, hosts: HOSTS },
+  { code: 'BER', seeded: true, hosts: HOSTS },
+  { code: 'PAR', seeded: true, hosts: HOSTS },
+  { code: 'BCN', seeded: true, hosts: HOSTS },
+  { code: 'MAD', seeded: true, hosts: HOSTS },
+  { code: 'ROM', seeded: true, hosts: HOSTS },
+  { code: 'AMS', seeded: true, hosts: HOSTS },
+  { code: 'STO', seeded: true, hosts: HOSTS },
+  { code: 'CPH', seeded: true, hosts: HOSTS },
+  { code: 'OSL', seeded: true, hosts: HOSTS },
+  { code: 'HEL', seeded: true, hosts: HOSTS },
+  { code: 'LIS', seeded: true, hosts: HOSTS },
+  { code: 'MSQ', seeded: true, hosts: ['ffly.by'] },
+  { code: 'MOW', seeded: true, hosts: ['ffly.by'] },
+  { code: 'LED', seeded: true, hosts: ['ffly.by'] },
+  { code: 'KZN', seeded: true, hosts: ['ffly.by'] },
+  { code: 'AER', seeded: true, hosts: ['ffly.by'] },
+  { code: 'SVX', seeded: false, hosts: ['ffly.by'] },
+  { code: 'OVB', seeded: false, hosts: ['ffly.by'] },
+  { code: 'KRR', seeded: false, hosts: ['ffly.by'] },
+  { code: 'KGD', seeded: false, hosts: ['ffly.by'] },
+  { code: 'UFA', seeded: false, hosts: ['ffly.by'] },
+  { code: 'GOJ', seeded: false, hosts: ['ffly.by'] },
+  { code: 'ROV', seeded: false, hosts: ['ffly.by'] },
+  { code: 'KUF', seeded: false, hosts: ['ffly.by'] },
+] as const satisfies readonly { code: string; seeded: boolean; hosts: readonly Host[] }[];
 export type DealCityCode = (typeof DEAL_CITIES)[number]['code'];
+type HostOf<L> = Extract<Locale, { code: L }>['host'];
+// The seeded hubs with a page on a language's host: the deals.cities rows that language's dictionary must write.
+export type SeededHubOf<L> = (typeof DEAL_CITIES)[number] extends infer C
+  ? C extends { code: infer K; seeded: true; hosts: readonly (infer H)[] } ? (HostOf<L> extends H ? K : never) : never
+  : never;
 
 // maxOrigins is the contract's cap (tests/contract/ffly-api-1.17.test.ts), never a plan limit. `tiers` is how far below
 // the usual price each label starts (ffly-api DEAL_TIERS). The bar is full at barFullPct.
@@ -278,10 +305,15 @@ export const AD_SIZES = {
 } as const;
 export const CONSENT_SCRIPT = (client: string) => `https://fundingchoicesmessages.google.com/i/${client.replace(/^ca-/, '')}?ers=1`;
 export const ADSENSE_SCRIPT = (client: string) => `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
-// The flight booking partner's loader, injected by the consent module only after Accept (founder, 2026-10-15: the
-// network's site verification is done, so it waits for consent like analytics). Undefined removes the script, its CSP
-// host and its /privacy copy.
-export const AD_NETWORK_SCRIPT: string | undefined = 'https://tpembars.com/NTgxNDYy.js?t=581462';
+// The flight booking partner's loader per edition, injected by the consent module. On ffly.app it waits for Accept
+// (founder, 2026-10-15, spec 013); on ffly.by it loads on every page view (owner, 2026-12-06, spec 025). A host without
+// a row loads none, and its banner and /privacy copy drop it.
+export const AD_NETWORK: Record<Host, { script: string; consent: boolean } | undefined> = {
+  'ffly.app': { script: 'https://tpembars.com/NTgxNDYy.js?t=581462', consent: true },
+  'ffly.by': { script: 'https://tpembars.com/NjEyMTY3.js?t=612167', consent: false },
+};
+export const AD_NETWORK_SCRIPT = AD_NETWORK[SITE_HOST]?.script;
+export const PARTNER_NEEDS_CONSENT = AD_NETWORK[SITE_HOST]?.consent === true;
 
 // Google Analytics 4, loaded only after Accept in the consent banner (src/scripts/consent.ts). Undefined turns
 // off analytics; /privacy switches its copy on it too.
@@ -290,7 +322,7 @@ export const GA_MEASUREMENT_ID: string | undefined = 'G-JYLD2DWSJG';
 // whenever the banner gains a purpose: consent must be specific, so a choice stored before it is asked again.
 export const CONSENT = { cookie: 'ffly_consent', days: 182, revision: 2 } as const satisfies Pref & { revision: number };
 // The banner, the footer "Cookie settings" and the consent cookie exist while anything waits for consent.
-export const CONSENT_NEEDED = Boolean(GA_MEASUREMENT_ID || AD_NETWORK_SCRIPT);
+export const CONSENT_NEEDED = Boolean(GA_MEASUREMENT_ID || PARTNER_NEEDS_CONSENT);
 export const GTAG_SCRIPT = (id: string) => `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
 
 // The articles at /guides (src/content/guides).

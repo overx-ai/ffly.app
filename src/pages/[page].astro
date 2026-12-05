@@ -1,0 +1,20 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import Support from '../views/Support.astro';
+import { PRIVACY } from '../data/privacy';
+import { TERMS } from '../data/terms';
+import type { LegalDocument } from '../data/types';
+import { pageLang, type Slug } from '../site-pages';
+import { isBuilt } from '../site';
+
+// The English-only pages: a dynamic route, so that a host without English (ffly.by) builds none of them (spec 025).
+export function getStaticPaths() {
+  const pages: { slug: Slug; legal?: LegalDocument }[] = [{ slug: 'support' }, { slug: 'privacy', legal: PRIVACY }, { slug: 'terms', legal: TERMS }];
+  return pages.filter(({ slug }) => isBuilt(pageLang(slug))).map(({ slug, legal }) => ({ params: { page: slug }, props: { slug, legal } }));
+}
+
+interface Props { slug: Slug; legal?: LegalDocument; }
+
+const { slug, legal } = Astro.props;
+---
+{legal ? <LegalLayout slug={slug} {...legal} /> : <Support />}

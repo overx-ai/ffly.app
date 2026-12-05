@@ -2,7 +2,7 @@
 import { APP, APP_STORE_URL, CONSENT_NEEDED, CONTACT_EMAIL, DEVELOPER, PUBLISHER } from '../app';
 import LanguageMenu from './LanguageMenu.astro';
 import { DEFAULT_LANG, LANGS, otherScript, useLang, type Lang } from '../i18n';
-import { DEALS_INDEX, GUIDES_INDEX, hasGuides, hreflangOf, pathFor, type Slug } from '../site-pages';
+import { DEALS_INDEX, GUIDES_INDEX, hasGuides, hreflangOf, langHref, pathFor, type Slug } from '../site-pages';
 
 interface Props {
   lang?: Lang;
@@ -28,7 +28,7 @@ const legalLinks = (['privacy', 'terms'] as const).map((page) => ({
 }));
 const hubs = LANGS.filter((l) => hasGuides(l.code)).map((l) => ({
   locale: l,
-  href: pathFor(GUIDES_INDEX, l.code),
+  href: langHref(GUIDES_INDEX, l.code),
   current: l.code === lang ? (slug === GUIDES_INDEX ? 'page' : 'true') : undefined,
   script: otherScript(l, lang) ? 'other-script' : undefined,
 }));

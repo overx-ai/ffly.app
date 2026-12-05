@@ -120,13 +120,39 @@ describe('board decisions', () => {
 });
 
 describe('city pages', () => {
-  it('registers exactly the seeded hubs', async () => {
-    vi.stubEnv('SITE', 'https://ffly.app');
-    const { LOCALIZED_SLUGS, SITE_PAGES, dealSlug } = await import('../src/site-pages');
+  const edition = async (origin: string) => {
+    vi.resetModules();
+    vi.stubEnv('SITE', origin);
+    return { ...(await import('../src/site-pages')), ...(await import('../src/deal-cities')) };
+  };
+  const hubs = (slugs: readonly string[]) => slugs.filter((slug) => slug.startsWith('deals/')).sort();
+  const paths = (built: { params: { city: string } }[]) => built.map((p) => p.params.city);
+
+  it('registers exactly the seeded hubs, whichever host has them', async () => {
+    const { LOCALIZED_SLUGS, SITE_PAGES, dealSlug } = await edition('https://ffly.app');
     const seeded = DEAL_CITIES.filter((c) => c.seeded).map((c) => dealSlug(c.code)).sort();
-    const hubs = (slugs: readonly string[]) => slugs.filter((slug) => slug.startsWith('deals/')).sort();
     expect(hubs(SITE_PAGES.map((p) => p.slug))).toEqual(seeded);
     expect(hubs(LOCALIZED_SLUGS)).toEqual(seeded);
+  });
+
+  it('builds no page for ffly.by\'s own hubs on ffly.app, the /ru copies included', async () => {
+    const site = await edition('https://ffly.app');
+    expect(site.SEEDED_CITIES).toContain('WAR');
+    expect(site.SEEDED_CITIES).not.toContain('MSQ');
+    expect(paths(site.dealCityPaths(['en', 'ru']))).not.toContain('msq');
+    expect(site.sitemapLangs('deals/msq')).toEqual([]);
+    expect(site.alternates('deals/war').map((a) => a.hreflang)).toHaveLength(14);
+  });
+
+  it('gives ffly.by its seeded hubs at the root, in Russian alone, with no x-default', async () => {
+    const site = await edition('https://ffly.by');
+    expect(site.SEEDED_CITIES).toEqual(expect.arrayContaining(['WAR', 'MSQ', 'MOW', 'LED', 'KZN', 'AER']));
+    expect(site.SEEDED_CITIES).not.toContain('SVX');
+    expect(site.dealCityPaths(['ru'])).toContainEqual({ params: { city: 'msq' }, props: { lang: 'ru', city: 'MSQ' } });
+    expect(site.alternates('deals/msq')).toEqual([{ hreflang: 'ru', href: 'https://ffly.by/deals/msq' }]);
+    expect(site.sitemapLangs('deals/msq')).toEqual(['ru']);
+    expect(site.hasPage('deals/msq', 'de')).toBe(false);
+    expect(site.hasPage('deals/war', 'de')).toBe(true);
   });
 });
 

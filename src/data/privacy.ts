@@ -1,5 +1,5 @@
 import {
-  AD_NETWORK_SCRIPT,
+  AD_NETWORK,
   ADSENSE_CLIENT,
   APP,
   AUTH,
@@ -16,12 +16,13 @@ import {
   SERVICE,
   SIGN_IN,
   SIGN_IN_PROVIDERS,
-  SITE_HOST,
+  siteHosts,
   UK_REPRESENTATIVE,
   externalLink,
   mailto,
 } from '../app';
 import { pathFor } from '../site-pages';
+import { HOSTS } from '../site';
 import { ADDRESS_ON_REQUEST, legalSections } from './sections';
 import type { LegalDocument } from './types';
 
@@ -29,10 +30,13 @@ import type { LegalDocument } from './types';
 // names: scripts/check-legal.mjs reads the inventory and fails on any difference. Change one, change all three, and
 // the App Store Connect privacy answers. Only this page and /terms name processors (Apple, RevenueCat, AppsFlyer,
 // Google); every other recipient is a category, and no partner is ever named. The website's ad copy follows
-// ADSENSE_CLIENT, its booking-partner script copy AD_NETWORK_SCRIPT, its analytics copy GA_MEASUREMENT_ID. Spec 013:
+// ADSENSE_CLIENT, its booking-partner script copy AD_NETWORK (per domain), its analytics copy GA_MEASUREMENT_ID. Spec 013:
 // every line holds for app 1.0 (no accounts) and v2, so sign-in and partner offers are always conditional.
 const ADS = Boolean(ADSENSE_CLIENT);
-const PARTNER = Boolean(AD_NETWORK_SCRIPT);
+const partnerHosts = (consent: boolean) => HOSTS.filter((host) => AD_NETWORK[host]?.consent === consent).join(' and ');
+const PARTNER_ON_CONSENT = partnerHosts(true);
+const PARTNER_ALWAYS = partnerHosts(false);
+const PARTNER = Boolean(PARTNER_ON_CONSENT || PARTNER_ALWAYS);
 const ANALYTICS = Boolean(GA_MEASUREMENT_ID);
 const GOOGLE = ADS || ANALYTICS;
 const CONSENT_MONTHS = Math.round(CONSENT.days / 30);
@@ -66,7 +70,7 @@ const CONSENT_BASES = [
   "Apple's advertising identifier, only after you choose <strong>Allow</strong> when ffly asks (App Tracking Transparency)",
   `attribution with AppsFlyer in the EEA, the UK and Switzerland, only after you turn on ${AD_MEASUREMENT}`,
   ...(ANALYTICS ? ['we measure visits to this website only with your consent'] : []),
-  ...(PARTNER ? ["we load our flight booking partner's script on this website only with your consent"] : []),
+  ...(PARTNER_ON_CONSENT ? [`we load our flight booking partner's script on ${PARTNER_ON_CONSENT} only with your consent`] : []),
   ...(ADS ? ['we show personalised ads on this website only with your consent'] : []),
 ];
 
@@ -100,7 +104,7 @@ const CONTACT_ROWS = `
 
 export const PRIVACY: LegalDocument = {
   pageTitle: 'Privacy Policy',
-  description: `How the ffly iPhone app and ${SITE_HOST} handle your data: no account needed, sign-in only if you choose it, no location, the advertising identifier only if you allow tracking, and searches in the app deleted within ${SERVICE.searchRetentionHours} hours.`,
+  description: `How the ffly iPhone app and the websites ${siteHosts()} handle your data: no account needed, sign-in only if you choose it, no location, the advertising identifier only if you allow tracking, and searches in the app deleted within ${SERVICE.searchRetentionHours} hours.`,
   summaryTitle: 'The short version',
   summaryText: `ffly works without an account. If you choose to sign in with Apple or Google, we keep your email
     address and an account identifier, so your plan applies wherever you sign in. We don't collect your name, phone
@@ -118,7 +122,8 @@ export const PRIVACY: LegalDocument = {
       content: `
         <p>ffly is an iPhone app that finds cheap multi-city trips. The controller of your personal data, who decides
         how it is used and is responsible for it, is <strong>${OPERATOR}</strong> ("we", "us"), an individual based in
-        ${OPERATOR_COUNTRY}. This policy covers the ffly app, the web search on ${SITE_HOST} and this website.</p>
+        ${OPERATOR_COUNTRY}. This policy covers the ffly app and the websites ${siteHosts()}, with their web search; "this
+        website" below means either of them.</p>
         <ul>${CONTACT_ROWS}
         </ul>`,
     },
@@ -362,7 +367,7 @@ export const PRIVACY: LegalDocument = {
         removes the website's sign-in cookie.</p>`,
     },
     'web-search': {
-      title: `Web Search on ${SITE_HOST}`,
+      title: `Web Search on ${siteHosts()}`,
       content: `
         <p>You can search on the home page and on the <a href="${pathFor('search')}">web search</a> page. A web
         search sends us your places, dates and nights. It sends no app identifier, and your search isn't stored
@@ -372,7 +377,7 @@ export const PRIVACY: LegalDocument = {
         <p>When a web search finishes, we keep its result without anything that identifies you, so anyone who opens
         the link to the same search sees that result until the trip's first day. Searches from the app are still
         deleted within ${SERVICE.searchRetentionHours} hours, unless you follow them (${ref('search-alerts')}).</p>
-        <p>If you choose <strong>Notify me</strong>, your browser asks whether ${SITE_HOST} may send you
+        <p>If you choose <strong>Notify me</strong>, your browser asks whether this website may send you
         notifications, and tells you when your routes are ready while the tab is open. Nothing is asked until you
         choose it, the notification comes from your browser itself, and you can turn it off in your browser's
         settings.</p>
@@ -408,8 +413,10 @@ export const PRIVACY: LegalDocument = {
           : ''}
         ${ADS ? '' : `<p>This website shows no ads, apart from the partner offers ffly may show for your trip (${ref('partner-offers')}).</p>`}
         ${PARTNER
-          ? `<p>This website loads our flight booking partner's script only if you choose <strong>Accept</strong> in
-        the banner. The partner can pay ffly a commission when you book with it, at no extra cost to you. Loading the
+          ? `<p>${PARTNER_ON_CONSENT ? `On ${PARTNER_ON_CONSENT}, this website loads our flight booking partner's script only if you
+        choose <strong>Accept</strong> in the banner. ` : ''}${PARTNER_ALWAYS ? `On ${PARTNER_ALWAYS}, this website loads our flight
+        booking partner's script on every visit, whatever you choose in the banner and whether or not your browser sends
+        the Global Privacy Control signal. ` : ''}The partner can pay ffly a commission when you book with it, at no extra cost to you. Loading the
         script sends the partner your IP address and details of your browser and device, and it keeps a small note in
         your browser's storage. It sets no cookies.</p>`
           : ''}
@@ -445,7 +452,8 @@ export const PRIVACY: LegalDocument = {
           <li><strong>Our legitimate interests</strong>: usage analytics, crash and performance data, to improve ffly
           and fix faults; your IP address and search limits, to keep ffly fair and protect it from abuse; the Apple
           Search Ads campaign report, to learn which ads work; feedback and any email address you add, to answer you
-          and fix what you report; and remembering your search choices on this website. We have weighed these against your interests, and you can object at any time (${ref('rights')}).</li>
+          and fix what you report; ${PARTNER_ALWAYS ? '' : 'and '}remembering your search choices on this website${PARTNER_ALWAYS ? `; and loading our
+          flight booking partner's script on ${PARTNER_ALWAYS}, which helps fund ffly` : ''}. We have weighed these against your interests, and you can object at any time (${ref('rights')}).</li>
           <li><strong>Legal obligations</strong>: keeping the records the law requires and answering lawful requests
           from authorities.</li>
         </ul>`,
@@ -475,7 +483,7 @@ export const PRIVACY: LegalDocument = {
           <li><strong>Our partners</strong>, a flight booking partner and hotel, eSIM, travel insurance and airport
           transfer partners, receive what you do on their sites once you open a partner link or offer
           (${ref('booking-links')}, ${ref('partner-offers')})${PARTNER ? `, and the flight booking partner receives your
-          IP address and browser details through its script on this website, if you accept (${ref('website')})` : ''}.</li>
+          IP address and browser details through its script on this website, as ${ref('website')} describes` : ''}.</li>
           <li><strong>Airline and fare-search websites</strong> receive the airports and dates of your search, never
           anything that identifies you (${ref('searches')}).</li>
         </ul>
@@ -575,7 +583,7 @@ export const PRIVACY: LegalDocument = {
           keep them as ${ref('retention')} says.</li>
           <li><strong>Categories we disclose</strong> for business purposes: identifiers and commercial information to
           RevenueCat and our hosting providers; identifiers and internet activity to AppsFlyer${ANALYTICS ? ', and on this website to Google if you agree' : ''}${PARTNER
-            ? '; and on this website, if you agree, identifiers and internet activity to our flight booking partner' : ''}.</li>
+            ? `; and identifiers and internet activity to our flight booking partner${PARTNER_ON_CONSENT ? ` on ${PARTNER_ON_CONSENT} if you agree` : ''}${PARTNER_ON_CONSENT && PARTNER_ALWAYS ? ' and' : ''}${PARTNER_ALWAYS ? ` on ${PARTNER_ALWAYS} on every visit` : ''}` : ''}.</li>
           <li><strong>Sharing.</strong> Giving AppsFlyer your advertising identifier and related identifiers to
           measure which ads bring people to ffly counts as "sharing" for cross-context behavioural advertising under
           California law. To opt out, choose <strong>Ask App Not to Track</strong> when ffly asks, turn off tracking

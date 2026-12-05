@@ -5,6 +5,7 @@ import {
   choiceCookie,
   expiryCookies,
   initialChoice,
+  loadsFor,
   mustReload,
   readChoice,
   shouldShowBanner,
@@ -111,5 +112,20 @@ describe('Global Privacy Control', () => {
   it('never overrides a stored choice, and is nothing without the signal', () => {
     expect(initialChoice('granted', true)).toBe('granted');
     expect(initialChoice(undefined, false)).toBeUndefined();
+  });
+});
+
+describe('what loads', () => {
+  it('on ffly.by loads the partner script with no choice, after Reject and under GPC, and analytics only after Accept', () => {
+    for (const choice of [undefined, 'denied' as const, initialChoice(undefined, true)]) {
+      expect(loadsFor(choice, false)).toEqual({ analytics: false, partner: true });
+    }
+    expect(loadsFor('granted', false)).toEqual({ analytics: true, partner: true });
+  });
+
+  it('on ffly.app loads nothing until Accept', () => {
+    expect(loadsFor(undefined, true)).toEqual({ analytics: false, partner: false });
+    expect(loadsFor(initialChoice(undefined, true), true)).toEqual({ analytics: false, partner: false });
+    expect(loadsFor('granted', true)).toEqual({ analytics: true, partner: true });
   });
 });
