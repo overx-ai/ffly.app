@@ -278,11 +278,10 @@
   .board .bone.pill { margin-left: 0; }
   .board :is(.more, .state) td { padding-inline: 16px; }
 
-  /* Phone head: two-line title, the filter on one scrolling line, the share sheet in place of the bookmark line. */
+  /* Phone head: two-line title, the filter wrapping when it does not fit, the share sheet in place of the bookmark line. */
   .deals-head { gap: 10px; padding-block: 20px 14px; }
   .deals-head h1 { font-size: 26px; line-height: 1.08; }
-  .ask { flex-wrap: nowrap; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: 16px; line-height: 1.4; padding-block: 2px; }
-  .ask::-webkit-scrollbar { display: none; }
+  .ask { align-items: center; gap: 10px; font-size: 16px; line-height: 1.4; padding-block: 2px; }
   .ask > span:first-child,
   .ask .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .ask .plus { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; border-radius: 50%; font-size: 0; }

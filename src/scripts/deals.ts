@@ -368,6 +368,13 @@ part(el.combo, '.combo-clear').addEventListener('click', () => {
   el.input.focus();
   comboBox.close();
 });
+// Back and Done keep the focus in the closing sheet, so focusout never hides an empty field. After Combobox's own
+// handlers: "+" takes the focus from the sheet box they refocus.
+for (const button of el.combo.querySelectorAll('.combo-back, .combo-done')) {
+  button.addEventListener('click', () => {
+    if (!el.input.value) closeCombo();
+  });
+}
 el.combo.addEventListener('focusout', (event) => {
   const next = event.relatedTarget as Node | null;
   if (!el.input.value && !el.combo.contains(next) && !el.combo.querySelector('.sheet-open')) hideCombo();
