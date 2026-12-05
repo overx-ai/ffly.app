@@ -123,11 +123,14 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   row.dataset.dest = deal.dest;
   const place = placeOf(deal.dest);
   part(row, '.dest').textContent = nameOf(deal.dest);
-  part(row, '.country').textContent = place ? countryName(place.country) : '';
-  part(row, '.dates').textContent = dateText(deal);
+  const country = place ? countryName(place.country) : '';
+  part(row, '.country').textContent = country;
+  const when = dateText(deal);
+  part(row, '.dates').textContent = when;
   const nights = nightsOf(deal);
-  const trip = nights === undefined ? text.oneWay : plural(LOCALE, text.nights, nights);
-  part(row, '.nights').textContent = state.origins.length > 1 ? `${trip} · ${fill(text.fromCity, { city: nameOf(deal.origin) })}` : trip;
+  const stay = nights === undefined ? text.oneWay : plural(LOCALE, text.nights, nights);
+  const from = state.origins.length > 1 ? fill(text.fromCity, { city: nameOf(deal.origin) }) : '';
+  part(row, '.nights').textContent = [stay, from].filter(Boolean).join(' · ');
   part(row, '.price').textContent = money(deal.price, deal.currency);
   part(row, '.usual').textContent = fill(text.usually, { price: money(deal.usual_price, deal.currency) });
   part(row, '.pct-n').textContent = percent.format(deal.discount_pct / 100);
@@ -138,7 +141,11 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   const bar = part(row, '.bar i');
   bar.style.width = `${barWidth(deal.discount_pct)}%`;
   bar.classList.toggle('top', top);
-  part(row, '.found').textContent = foundAgo(deal.found_at, now, LOCALE);
+  const found = foundAgo(deal.found_at, now, LOCALE);
+  part(row, '.found').textContent = found;
+  // The phone row's second line: the desktop columns' small print as one line, less "one way" when the filter says it.
+  const phoneTrip = state.trip === 'oneway' ? from : [stay, from].filter(Boolean).join(' · ');
+  part(row, '.meta').textContent = [country, when, phoneTrip, found].filter(Boolean).join(' · ');
   const book = part<HTMLAnchorElement>(row, '.book');
   const url = safeBookUrl(deal.book_url);
   if (url) {
@@ -151,6 +158,10 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   const plan = part<HTMLAnchorElement>(row, '.plan');
   plan.href = planLink(deal, prefix);
   plan.textContent = text.plan;
+  // On a phone the city name is the Plan a trip link (the row has no room for both).
+  const dest = part<HTMLAnchorElement>(row, '.dest');
+  dest.href = plan.href;
+  dest.setAttribute('aria-label', `${text.plan}: ${dest.textContent}`);
   return row;
 }
 
@@ -366,6 +377,8 @@ const hint = {
   box: byId('deal-hint'),
   share: byId<HTMLButtonElement>('deal-hint-share'),
 };
+const phone = matchMedia('(pointer: coarse)').matches;
+const canShare = phone && 'share' in navigator;
 
 function closeHint(kind: string) {
   settleHint(storage());
@@ -378,21 +391,23 @@ function showHint(pro: boolean) {
   const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
   if (!bookmarkHint({ settled: hintSettled(storage()), standalone, returning, pro })) return;
   // A phone has no shortcut to teach: its share sheet holds Add Bookmark and Add to Home Screen.
-  const phone = matchMedia('(pointer: coarse)').matches;
   part(hint.box, '.hint-key').hidden = phone;
   part(hint.box, '.hint-phone').hidden = !phone;
-  hint.share.hidden = !(phone && 'share' in navigator);
+  hint.share.hidden = !canShare;
   if (/Mac|iPhone|iPad/.test(navigator.platform)) byId('deal-hint-kbd').textContent = DEALS.bookmarkKeys.mac;
   hint.box.hidden = false;
   track(EVENTS.bookmark, { placement: 'deals', kind: 'shown' });
 }
 
-hint.share.addEventListener('click', () => {
+const shareBookmark = () =>
   navigator.share({ title: document.title, url: bookmarkUrl() }).then(
     () => closeHint('share'),
     () => undefined,
   );
-});
+hint.share.addEventListener('click', shareBookmark);
+// On a phone the share sheet replaces the bookmark line (Copy is in it too), so the head fits one screen line.
+document.querySelector('.deals-head')?.classList.toggle('can-share', canShare);
+byId('deal-share').addEventListener('click', shareBookmark);
 byId('deal-hint-close').addEventListener('click', () => closeHint('closed'));
 // The browser still makes the bookmark: the key press is only watched. Chrome's autofill sends keydowns with no key.
 document.addEventListener('keydown', (event) => {

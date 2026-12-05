@@ -111,6 +111,9 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
         </span><span class="sep">,</span>
         <button type="button" class="pick" id="deal-trip" data-value="oneway">{d.filter.trip.oneway}</button><span class="sep">,</span>
         <button type="button" class="pick" id="deal-tier" data-value="good">{d.filter.tier.good}</button><span class="sep">.</span>
+        <button type="button" class="share" id="deal-share" aria-label={d.hint.share}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+        </button>
       </div>
       <div class="keep">
         <span>{d.keep.lead}</span>
@@ -236,7 +239,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
 
   <template id="deal-row-template">
     <tr class="row">
-      <td class="c1"><div class="city"><span class="dest"></span><small class="country"></small></div></td>
+      <td class="c1"><div class="city"><a class="dest"></a><small class="country"></small><small class="meta"></small></div></td>
       <td class="c2"><div class="when"><span class="dates"></span><small class="nights"></small></div></td>
       <td class="c3"><div class="fare"><span class="price"></span><small class="usual"></small></div></td>
       <td class="c4"><div class="below"><div class="pct"><span class="pct-n"></span><em class="tier"></em></div><div class="bar"><i></i></div></div></td>

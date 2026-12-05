@@ -79,6 +79,7 @@
   font-size: 0.8em;
   font-weight: 700;
 }
+.ask .share { display: none; }
 .deal-picker { display: inline-flex; align-items: baseline; }
 .deal-combo { display: inline-block; width: min(16em, 70vw); font-size: 16px; line-height: 1.55; }
 .deal-picker .listbox { min-width: min(320px, 86vw); }
@@ -195,6 +196,7 @@
 .board .city { display: flex; flex-direction: column; font: 800 20px/1.1 var(--font-display); letter-spacing: -0.02em; }
 .board small { display: block; font: 500 12px var(--font-body); letter-spacing: 0; color: var(--board-2); }
 .board .city small { font-size: 13px; padding-top: 2px; }
+.board a.dest { color: inherit; text-decoration: none; }
 .board .when { font: 400 14px var(--font-mono); white-space: nowrap; }
 .board .when small { white-space: normal; }
 .board .fare { font: 600 22px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -207,6 +209,7 @@
 .board .bar i { display: block; height: 100%; background: var(--on-board); }
 .board .bar i.top { background: var(--gold); }
 .board .found { font: 400 12px var(--font-mono); color: var(--board-2); white-space: nowrap; }
+.board .meta { display: none; }
 .board .book {
   display: inline-flex;
   align-items: center;
@@ -260,23 +263,70 @@
   .board tr.row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "city fare" "when below" "found below" "act act";
+    grid-template-areas: "city fare" "below act";
     gap: 6px 12px;
-    padding: 14px 16px;
+    padding: 12px 16px;
     border-top: 1px solid var(--board-rule);
   }
   .board tr.row td { height: auto; border: 0; padding: 0; text-align: left; }
   .board td.c1 { grid-area: city; }
-  .board td.c2 { grid-area: when; }
   .board td.c3 { grid-area: fare; text-align: right; }
   .board td.c4 { grid-area: below; min-width: 0; }
-  .board td.c4 .pct { justify-content: flex-end; }
-  .board td.c5 { grid-area: found; line-height: 1.2; }
   .board td.c6 { grid-area: act; display: flex; align-items: center; gap: 14px; }
   .board td.c6 .plan { margin: 0; }
-  .board .below { min-width: 0; width: 130px; }
+  .board .below { min-width: 0; }
   .board .bone.pill { margin-left: 0; }
   .board :is(.more, .state) td { padding-inline: 16px; }
+
+  /* Phone head: two-line title, the filter on one scrolling line, the share sheet in place of the bookmark line. */
+  .deals-head { gap: 10px; padding-block: 20px 14px; }
+  .deals-head h1 { font-size: 26px; line-height: 1.08; }
+  .ask { flex-wrap: nowrap; align-items: center; gap: 10px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: 16px; line-height: 1.4; padding-block: 2px; }
+  .ask::-webkit-scrollbar { display: none; }
+  .ask > span:first-child,
+  .ask .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ask .plus { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; border-radius: 50%; font-size: 0; }
+  .ask .plus::before { content: "+"; font-size: 18px; }
+  .can-share .ask .share {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    padding: 0;
+    border: 1.5px solid var(--rule);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .can-share .keep { display: none; }
+
+  /* Phone deal row, three flex lines: city and fare; one line of small print (.meta) and the usual fare; the meter, then
+     Plan and Book. The cells' wrappers dissolve (display: contents) so their parts line up directly; the row's two
+     pseudo-elements, ordered between them, break the lines. A line too long for the phone wraps rather than overlaps. */
+  .board tr.row:not(.ph) { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .board tr.row:not(.ph)::before,
+  .board tr.row:not(.ph)::after { content: ""; flex-basis: 100%; height: 0; }
+  .board tr.row:not(.ph)::before { order: 2; }
+  .board tr.row:not(.ph)::after { order: 4; }
+  .board tr.row:not(.ph) :is(.c1, .c3, .city, .fare) { display: contents; }
+  .board tr.row :is(.c2, .c5, .country) { display: none; }
+  .board tr.row .dest { order: 1; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; line-height: 1.2; }
+  .board tr.row .price { order: 1; font-size: 19px; }
+  .board tr.row .meta { display: block; order: 3; flex: 1 1 0; min-width: 0; padding: 0; font-size: 13px; }
+  .board tr.row .usual { order: 3; align-self: flex-start; padding: 0; font-size: 12px; white-space: nowrap; }
+  .board tr.row td.c4 { order: 5; width: auto; padding-top: 6px; }
+  .board tr.row .below { display: flex; align-items: center; gap: 8px; }
+  .board tr.row .bar { order: -1; flex: none; width: 44px; margin: 0; }
+  .board tr.row :is(.pct, .tier) { font-size: 13px; }
+  .board tr.row td.c6 { order: 6; width: auto; margin-left: auto; padding-top: 6px; gap: 10px; }
+  .board tr.row .plan { display: none; }
+  .board tr.row .dest::after { content: " \203A"; color: var(--board-2); }
+  .board tr.row .book { min-height: 32px; padding: 0 14px; }
+  .board tr.row td.c7 { order: 7; padding-top: 6px; }
+  .board tr.ph .c7 { display: none; }
 }
 
 /* The manual under the board. */

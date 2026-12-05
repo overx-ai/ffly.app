@@ -118,7 +118,5 @@
   .history { padding: 16px; }
   .history-body { grid-template-columns: minmax(0, 1fr); }
   .history .now b { font-size: 22px; }
-  .board.with-history tr.row { grid-template-areas: "city fare" "when below" "found below" "hist hist" "act act"; }
-  .board td.c7 { grid-area: hist; }
   .board .hist { flex-direction: row; align-items: center; gap: 12px; max-width: none; padding-top: 4px; }
 }
