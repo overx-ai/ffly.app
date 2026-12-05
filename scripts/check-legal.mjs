@@ -910,6 +910,11 @@ check(
   'Bundle: places.json must be fetched as /places.json?v={places_version}&l={site languages}',
 );
 check(bundle.includes('googletagmanager.com/gtag/js') === gaOn, 'Bundle: the consent module must carry gtag.js exactly while GA_MEASUREMENT_ID is set');
+// The partner script fetches its settings from its own host and runs a blob: worker; without both it loads but does nothing.
+if (adNetworkHost) {
+  check(connectHosts.includes(adNetworkHost), `vercel.json: CSP connect-src must allow the partner script's host ${adNetworkHost}`);
+  check(/worker-src [^;]*blob:/.test(csp), "vercel.json: CSP worker-src must allow blob: for the partner script's worker");
+}
 if (adNetworkSrc) check(bundle.includes(adNetworkSrc), `Bundle: the consent module must carry ${edition.host}'s AD_NETWORK loader`);
 // ffly.by (owner, 2026-12-06): the partner script loads on every page view, so its banner asks about analytics alone.
 if (adNetworkSrc && !partnerGated) {

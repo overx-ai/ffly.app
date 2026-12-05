@@ -206,7 +206,7 @@ Those repos are the source of truth for copy, colours and claims.
   and `AdSlot` renders nothing (`npm test` asserts it). Set it, and `AD_SLOTS`, to load Google's consent message
   and then AdSense; `/privacy` switches its ad copy on the same constant.
   No page's HTML may reference the `AD_NETWORK_SCRIPT` host; the bundle carries the edition's loader, its host stays in
-  the CSP `script-src`, and `/privacy` `#website` and `#legal-bases` say per domain whether it waits for Accept (consent)
+  the CSP `script-src` and `connect-src` (it fetches its settings there) with `worker-src blob:`, and `/privacy` `#website` and `#legal-bases` say per domain whether it waits for Accept (consent)
   or loads on every visit (legitimate interests); `npm test` checks all of it. Ungating it on another host is a new owner
   decision, never a silent change.
 - Deploy: `git push origin main`, then Vercel builds. `vercel.json` holds clean URLs, the
