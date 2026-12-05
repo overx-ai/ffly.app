@@ -131,7 +131,7 @@ const fi = {
       },
       cheaper: {
         question: `Toimiiko ${APP.name} hintavahtina?`,
-        answer: `Kyllä, ${APP.proName} -versiossa: tarjoushälytykset kertovat, kun kaupungeistasi löytyy uusi tarjous. Voit myös seurata hakua, jolloin ${APP.name} voi kertoa, kun haku löytää reittejä tai matka halpenee.`,
+        answer: `Kyllä. Kaikki tarjoukset näet ilmaiseksi täällä ja sovelluksessa, ja ${APP.proName} -versiossa tarjoushälytykset kertovat, kun kaupungeistasi löytyy uusi tarjous. Voit myös seurata hakua, jolloin ${APP.name} voi kertoa, kun haku löytää reittejä tai matka halpenee.`,
       },
       deals: {
         question: 'Mistä löydän lentotarjoukset?',
@@ -272,7 +272,6 @@ const fi = {
       cols: { to: 'Minne', dates: 'Päivät', fare: 'Hinta', below: 'Tavallista halvempi', found: 'Löytyi', act: 'Varaa' },
     },
     locked: {
-      body: `Ilmaisversio näyttää osan tarjouksista, kun niiden löytymisestä on kulunut muutama tunti. ${APP.proName} näyttää jokaisen tarjouksen heti, kun se löytyy.`,
       signIn: 'Onko sinulla jo Pro? Kirjaudu sisään',
     },
     fine: 'Hinta on se, jonka löysimme ilmoitettuna ajankohtana. Hinnat muuttuvat nopeasti, joten tarkista hinta sivustolla, jolla varaat. ”Varaa” avaa lentoyhtiön sivuston tai varaussivuston.',
@@ -285,7 +284,6 @@ const fi = {
       tiers: { good: 'Hyvä tarjous', super: 'Huippu', incredible: 'Uskomaton' },
       book: 'Varaa',
       plan: 'Suunnittele matka',
-      more: { one: `${APP.proName}: {n} tarjous lisää heti, kun se löytyy`, other: `${APP.proName}: {n} tarjousta lisää heti, kun ne löytyvät` },
       empty: 'Ei tarjouksia juuri nyt: {cities}. Jos kaupunkia ei ole seurattu aiemmin, tarjouksia voi joutua odottamaan tunteja. Katso myöhemmin uudelleen tai lisää lähellä oleva kaupunki.',
       unknown: 'Emme tunnista yhtä näistä kaupungeista. Valitse jokainen kaupunki listasta.',
       down: 'Tarjoukset eivät lataudu juuri nyt.',
@@ -315,7 +313,7 @@ const fi = {
         ],
       },
       app: {
-        title: `Sovelluksen ${APP.proName} -versiossa`,
+        title: 'Sovelluksessa',
         pro: 'Pro',
         items: {
           alerts: { name: 'Tarjoushälytykset', body: 'Ilmoitus, kun kaupungeistasi löytyy uusi tarjous. Napauta sitä, niin tarjous avautuu.' },
@@ -343,7 +341,7 @@ const fi = {
         },
         free: {
           question: 'Onko se ilmainen?',
-          answer: `Kyllä, osa tarjouksista on täällä ilmaisia, kun niiden löytymisestä on kulunut muutama tunti. ${APP.proName} näyttää loput heti, kun ne löytyvät, sovelluksessa ja verkossa, kun kirjaudut sisään.`,
+          answer: `Kyllä. Jokainen tarjous on ilmainen heti, kun se löytyy, täällä ja sovelluksessa. ${APP.proName} tuo jokaisen reitin hintahistorian ja tarjoushälytykset.`,
         },
         city: {
           question: 'Miksi kaupungistani ei ole tarjouksia?',
@@ -413,7 +411,7 @@ const fi = {
       },
       'mini-trips': {
         title: 'Kokeile minimatkaa',
-        body: `${APP.proName} -versiossa: kaksi tai kolme kaupunkia lyhyellä kierroksella kotoa ja takaisin, kahdesta neljään yötä kussakin, ja jokaisella lennolla oma Varaa-painike.`,
+        body: 'Kaksi tai kolme kaupunkia lyhyellä kierroksella kotoa ja takaisin, kahdesta neljään yötä kussakin, ja jokaisella lennolla oma Varaa-painike.',
         alt: 'Minimatka: lyhyt kierros muutamaan kaupunkiin kotoa',
       },
       share: {
@@ -435,11 +433,11 @@ const fi = {
       },
       iphone: {
         question: 'Voinko käyttää sitä ilman iPhonea?',
-        answer: `Matkasuunnittelija ja Tarjoukset toimivat osoitteessa ${SITE_HOST} millä tahansa selaimella. Tarjoushälytykset ja Minimatkat kuuluvat sovelluksen ${APP.proName} -versioon.`,
+        answer: `Matkasuunnittelija ja Tarjoukset toimivat osoitteessa ${SITE_HOST} millä tahansa selaimella. Minimatkat ja hintakalenteri ovat sovelluksessa ilmaisia, ja tarjoushälytykset kuuluvat ${APP.proName} -versioon.`,
       },
       free: {
         question: `Onko ${APP.name} ilmainen?`,
-        answer: `Ensimmäiset hakusi sovelluksessa ovat ilmaisia ja näyttävät kaiken, ja verkossa haku on ilmainen. ${APP.proName} näyttää jokaisen tarjouksen heti, kun se löytyy, ja tuo tarjoushälytykset, Minimatkat ja hintakalenterin.`,
+        answer: `Ensimmäiset hakusi sovelluksessa ovat ilmaisia ja näyttävät kaiken, ja verkossa haku on ilmainen. Myös Tarjoukset, Tutki, Minimatkat ja hintakalenteri ovat ilmaisia. ${APP.proName} tuo jokaisen reitin hintahistorian ja tarjoushälytykset.`,
       },
     },
     cta: `Valitse kaupungit. ${APP.name} löytää matkan.`,
@@ -490,6 +488,7 @@ const fi = {
     summary: '{route}: alin hinta {span} ajalta.',
     avgIs: '{avg}: {price}',
     since: 'Ensimmäinen tarkistus: {date}',
+    none: 'Tälle reitille ei ole vielä hintahistoriaa.',
     caption: {
       every: 'Viiva on alin hinta, jonka löysimme kullakin tarkistuskerralla, useita kertoja päivässä.',
       daily: 'Viiva on kunkin päivän alin hinta.',
@@ -503,7 +502,7 @@ const fi = {
       col: 'Historia',
       seePro: `${APP.proName}: katso hintahistoria`,
       above: 'Hintahistoria ↑',
-      proBody: `${APP.proName} näyttää myös jokaisen reitin hintahistorian.`,
+      proBody: `Tarjoukset, Tutki ja hintakalenteri ovat ilmaisia. ${APP.proName} tuo jokaisen reitin hintahistorian ja tarjoushälytykset.`,
     },
   },
 
@@ -799,7 +798,7 @@ const fi = {
           'Lisää matkaan kaupunkeja sovelluksessa.',
           'Matkasi tallentuvat sovellukseen ja sivustolle.',
           'Katso lennot kotikaupungistasi selvästi tavallista halvemmalla.',
-          `${APP.proName} -versiolla voit suunnitella minimatkan: lyhyen kierroksen muutamaan kaupunkiin kotoa.`,
+          'Suunnittele sovelluksessa minimatka: lyhyt kierros muutamaan kaupunkiin kotoa.',
         ],
       },
       phone: {
@@ -902,7 +901,7 @@ const fi = {
             `${APP.proName} löytää saman matkan usein halvemmalla.`,
             `${APP.proName} tuo lisää hakuja.`,
             'Katso lennot kotikaupungistasi selvästi tavallista halvemmalla.',
-            `${APP.proName} -versiolla voit suunnitella minimatkan: lyhyen kierroksen muutamaan kaupunkiin kotoa.`,
+            'Suunnittele sovelluksessa minimatka: lyhyt kierros muutamaan kaupunkiin kotoa.',
           ],
         },
       },
@@ -910,7 +909,7 @@ const fi = {
     howItWorks: {
       faq: {
         free: {
-          answer: `Ilmaisversio näyttää jokaisen reitin kokonaan sovelluksessa ja verkossa. ${APP.proName} näyttää jokaisen tarjouksen heti, kun se löytyy, ja tuo tarjoushälytykset, Minimatkat ja hintakalenterin.`,
+          answer: `Ilmaisversio näyttää jokaisen reitin kokonaan sovelluksessa ja verkossa, ja myös Tarjoukset, Tutki, Minimatkat ja hintakalenteri ovat ilmaisia. ${APP.proName} tuo jokaisen reitin hintahistorian ja tarjoushälytykset.`,
         },
       },
     },

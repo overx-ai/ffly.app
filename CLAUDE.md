@@ -125,10 +125,11 @@ Those repos are the source of truth for copy, colours and claims.
   `assign` on a change, never on Back nor when a deals page linked to `/deals`, `movesOnOpening`), else `replaceState`; `/deals` links every seeded hub (`deals.links.hubs`). The picker is the
   search form's combobox (`PlaceTemplates`, `place-option.ts`, `search.css`). Rows via `<template>` and `textContent`;
   `airline` never read; Book `rel="sponsored noopener nofollow"`, https only, counted as `EVENTS.book` after Accept;
-  Plan a trip opens `/search?from=&cities=`. `locked_count` is the "N more ... with ffly Pro" row with StoreCtas and,
-  while `SIGN_IN`, "Already Pro? Sign in" (hidden once signed in); a signed-in caller sends `Authorization`. No free-deal count anywhere.
-  How many deals Free sees, and which origins show all of theirs (Minsk), is the API's (`OX_DEALS_FREE_COUNT`,
-  `OX_DEALS_OPEN_ORIGINS` in infra-config): the site renders whatever `deals` and `locked_count` say.
+  Plan a trip opens `/search?from=&cities=`. **Every deal is free (spec 024, ffly API 1.29.0, owner 2026-12-05: "only
+  alerts on deals are paid")**: every caller gets every deal at once, so the board never reads `locked_count` and has no
+  locked-deals row or "newest" exception. The Pro row (`#deal-pro`: price history and deal alerts, never deals, with
+  StoreCtas and, while `SIGN_IN`, "Already Pro? Sign in", hidden once signed in) shows only to Free while the price history
+  card does; a signed-in caller sends `Authorization`, which opens every route's history. The manual tags only Deal alerts Pro.
   **Phones (max-width 760px, `deals.css`)**: the filter wraps (never scrolls sideways; owner 2026-12-05), the bookmark line
   gives way to a share button where `navigator.share` exists (`.can-share`), and a deal is three flex lines (city and
   fare; the phone-only `.meta` small print and the usual fare; meter, tier and Book), the city name being the Plan a
@@ -145,6 +146,16 @@ Those repos are the source of truth for copy, colours and claims.
   shows, the board's History column gives Free the open route's line and a fixed blurred shape linking `#deal-pro`
   elsewhere, and a Pro account each route's own line. `check-legal` holds the card hidden and every deals page free of
   a prerendered fare.
+  **A flight's price history in the search results (spec 024, mockup ios-ffly `docs/design/066-free-deals/` section 4)**:
+  `SearchForm.astro` carries the same card (`#leg-history`, prerendered hidden, an h3) and a locked one
+  (`history-locked-card-template`: a fixed blurred shape, "See price history with ffly Pro" to the App Store,
+  `data-store="history"`). `leg-history.ts` (`LegHistory`) moves the one card under the flight clicked (the route
+  button `.leg-path`, `aria-expanded`, or anywhere on the flight but Book, the ··· menu and the card); a second click
+  closes it, one open at a time, kept across a redraw of the same result (`legKey`) and closed by a new one. It charts
+  the leg's places (`legRoute`: `from_place` → `to_place`, one way, no month), Pro each route, anyone else only the
+  origin's sample route (`sampleOf`, one ask per origin per page view) and the locked card elsewhere without asking
+  that route's history. Answers come from `historyOf`'s cache; nothing re-runs the search or pushes a history entry.
+  `check-legal` allows the card on the search pages and city pages only.
   `/how-it-works` (`src/views/HowItWorks.astro`) is the app step by step, with HowTo and FAQPage; its screenshots come
   from `public/img/app/{lang}/{scene}-{width}.{avif,webp}` (`APP_SHOTS`, English standing in), and `missingShots()`
   in `src/app-shots.ts` lists the files still to make: none, in any language, while `APP_SHOTS_REQUIRED` is on (a test and

@@ -31,10 +31,11 @@ Source: ios-ffly specs 039-045, ffly-api 1.17.0 `constants.py` (DEAL_TIERS, BASE
 - **Deals**: each deal has Book and Plan a trip (opens the planner with that city), in the app and on the web. Fares from your airports (up to 5 cities) that are at least 20% below the route's usual price, one way or round trip. Labels: Good (20% or more below), Super (35%), Incredible (50%).
 - **Usual price**: the median of a route's daily lowest fares for that month's departure days we've seen, once at least 7 days have a price; extreme outliers (error fares) are dropped first. Say "what the route usually costs in the fares we've seen", never "the average price".
 - A deal is listed only while its fare was seen in the last 30 hours. Each shows when it was found.
-- Free (app and web): 3 deals that are at least 6 hours old; the rest are counted. Pro: every deal as soon as it's found. Copy says "more with ffly Pro", never "more in the app" (Free in the app sees the same 3).
+- Every deal is free, in the app and on the web, as soon as it's found (owner 2026-12-05, ffly API 1.29.0, site spec 024). Only deal alerts and price history for every route are ffly Pro.
 - Deals from big hubs are always ready (London, Berlin, Paris, Barcelona, Madrid, Rome, Amsterdam, Warsaw, Stockholm, Copenhagen, Oslo, Helsinki and Lisbon); any other city fills in after its first request, which can take hours. Never promise instant deals for every airport.
 - Pro: deal alerts, a push when a new deal leaves from your airports; tapping it opens the deal.
-- Pro: Explore (where you can go within a budget), a price calendar per route (tap a day to search it), Mini trips (2 to 3 city loops from home, 2 to 4 nights each, each leg with its own Book).
+- Free since 2026-12-05: Explore (where you can go within a budget), a price calendar per route (tap a day to search it), Mini trips (2 to 3 city loops from home, 2 to 4 nights each, each leg with its own Book).
+- Pro: price history for every route (anyone sees one open route per city each day); on the web a click on a flight in the search results opens its route's history.
 - Follow a search: a push when a followed search finds routes or gets cheaper; Settings lists the searches you follow. (ios-ffly spec 039 still in progress: no real push confirmed on a phone yet. Describe, don't headline, until it is.)
 - Date filters on Deals: this weekend, two weeks, this month, or a range.
 
@@ -42,7 +43,7 @@ Source: ios-ffly specs 039-045, ffly-api 1.17.0 `constants.py` (DEAL_TIERS, BASE
 - Booking inside the app; selling tickets; being a travel agent
 - Hotels, trains, buses, car hire, packages
 - Android app
-- Fare history charts, price predictions, or "book now or wait" advice
+- Price predictions, or "book now or wait" advice (price history charts exist: they show past fares only)
 - Alerts on a single route nobody searched or followed
 - Bag fees in the total (fares may not include baggage)
 - Accounts or sign-in in the app (web sign-in exists only for ffly Pro on ffly.app); shared trip pages or group planning

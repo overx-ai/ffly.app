@@ -141,7 +141,7 @@ const es = {
       },
       cheaper: {
         question: `¿${APP.name} tiene alertas de vuelos baratos?`,
-        answer: `Sí, con ${APP.proName}: las alertas de ofertas te avisan cuando sale una oferta nueva desde tus ciudades. También puedes seguir una búsqueda, y ${APP.name} puede avisarte cuando esa búsqueda encuentre rutas o el viaje baje de precio.`,
+        answer: `Sí. Todas las ofertas son gratis aquí y en la app, y con ${APP.proName} las alertas de ofertas te avisan cuando sale una nueva desde tus ciudades. También puedes seguir una búsqueda, y ${APP.name} puede avisarte cuando esa búsqueda encuentre rutas o el viaje baje de precio.`,
       },
       deals: {
         question: '¿Dónde encuentro chollos de vuelos?',
@@ -282,7 +282,6 @@ const es = {
       cols: { to: 'Destino', dates: 'Fechas', fare: 'Tarifa', below: 'Por debajo de lo habitual', found: 'Encontrada', act: 'Reservar' },
     },
     locked: {
-      body: `El plan Gratis muestra algunas ofertas con unas horas de retraso. ${APP.proName} muestra cada oferta en cuanto la encontramos.`,
       signIn: '¿Ya tienes Pro? Inicia sesión',
     },
     fine: 'Cada tarifa es la que encontramos a la hora indicada. Las tarifas cambian rápido, así que comprueba el precio en la web donde reserves. «Reservar» abre la web de la aerolínea o una web de reservas.',
@@ -295,7 +294,6 @@ const es = {
       tiers: { good: 'Buena oferta', super: 'Súper', incredible: 'Increíble' },
       book: 'Reservar',
       plan: 'Planifica un viaje',
-      more: { one: `{n} oferta más con ${APP.proName}, en cuanto la encontramos`, many: `{n} ofertas más con ${APP.proName}, en cuanto las encontramos`, other: `{n} ofertas más con ${APP.proName}, en cuanto las encontramos` },
       empty: 'Ahora no hay ofertas desde {cities}. Las ofertas de una ciudad que aún no seguíamos pueden tardar horas en aparecer, así que vuelve más tarde o añade una ciudad cercana.',
       unknown: 'No conocemos una de estas ciudades. Elige cada una de la lista.',
       down: 'Ahora mismo las ofertas no cargan.',
@@ -325,7 +323,7 @@ const es = {
         ],
       },
       app: {
-        title: `Con ${APP.proName} en la app`,
+        title: 'En la app',
         pro: 'Pro',
         items: {
           alerts: { name: 'Alertas de ofertas', body: 'Una notificación cuando sale una oferta nueva desde tus ciudades. Tócala para abrir la oferta.' },
@@ -353,7 +351,7 @@ const es = {
         },
         free: {
           question: '¿Es gratis?',
-          answer: `Sí, aquí algunas ofertas son gratis cuando tienen unas horas. ${APP.proName} te muestra las demás en cuanto las encontramos, en la app y en la web cuando inicias sesión.`,
+          answer: `Sí. Todas las ofertas son gratis en cuanto las encontramos, aquí y en la app. ${APP.proName} añade el historial de precios de cada ruta y las alertas de ofertas.`,
         },
         city: {
           question: '¿Por qué no hay ofertas desde mi ciudad?',
@@ -423,7 +421,7 @@ const es = {
       },
       'mini-trips': {
         title: 'Prueba un Miniviaje',
-        body: `Con ${APP.proName}: dos o tres ciudades en un circuito corto desde casa, de dos a cuatro noches cada una, y cada vuelo con su propio «Reservar».`,
+        body: 'Dos o tres ciudades en un circuito corto desde casa, de dos a cuatro noches cada una, y cada vuelo con su propio «Reservar».',
         alt: 'Un Miniviaje: un circuito corto de ciudades desde casa',
       },
       share: {
@@ -445,11 +443,11 @@ const es = {
       },
       iphone: {
         question: '¿Puedo usarlo sin iPhone?',
-        answer: `El planificador y Ofertas funcionan en ${SITE_HOST} en cualquier navegador. Las alertas de ofertas y los Miniviajes vienen con ${APP.proName}, en la app.`,
+        answer: `El planificador y Ofertas funcionan en ${SITE_HOST} en cualquier navegador. Los Miniviajes y el calendario de precios son gratis en la app, y las alertas de ofertas vienen con ${APP.proName}.`,
       },
       free: {
         question: `¿Es gratis ${APP.name}?`,
-        answer: `Tus primeras búsquedas en la app son gratis y completas, y en la web puedes buscar gratis. ${APP.proName} muestra cada oferta en cuanto la encontramos, y añade alertas de ofertas, Miniviajes y el calendario de precios.`,
+        answer: `Tus primeras búsquedas en la app son gratis y completas, y en la web puedes buscar gratis. Ofertas, Explorar, los Miniviajes y el calendario de precios también son gratis. ${APP.proName} añade el historial de precios de cada ruta y las alertas de ofertas.`,
       },
     },
     cta: `Elige las ciudades. ${APP.name} encuentra el viaje.`,
@@ -500,6 +498,7 @@ const es = {
     summary: '{route}: la tarifa más baja durante {span}.',
     avgIs: '{avg}: {price}',
     since: 'Primera comprobación: {date}',
+    none: 'Todavía no hay historial de precios para esta ruta.',
     caption: {
       every: 'La línea es la tarifa más baja que encontramos en cada comprobación, varias veces al día.',
       daily: 'La línea es la tarifa más baja de cada día.',
@@ -513,7 +512,7 @@ const es = {
       col: 'Historial',
       seePro: `Ver el historial de precios con ${APP.proName}`,
       above: 'Historial de precios ↑',
-      proBody: `${APP.proName} también muestra el historial de precios de cada ruta.`,
+      proBody: `Ofertas, Explorar y el calendario de precios son gratis. ${APP.proName} añade el historial de precios de cada ruta y las alertas de ofertas.`,
     },
   },
 
@@ -830,7 +829,7 @@ const es = {
           'Añade más ciudades a un viaje en la app.',
           'Tus viajes se guardan en la app y en la web.',
           'Tarifas desde tu ciudad muy por debajo del precio habitual.',
-          `Con ${APP.proName}, planifica un Miniviaje: un circuito corto de ciudades desde casa.`,
+          'Planifica un Miniviaje en la app: un circuito corto de ciudades desde casa.',
         ],
       },
       phone: {
@@ -940,7 +939,7 @@ const es = {
             `${APP.proName} suele encontrar el mismo viaje por menos.`,
             `Más búsquedas con ${APP.proName}.`,
             'Tarifas desde tu ciudad muy por debajo del precio habitual.',
-            `Con ${APP.proName}, planifica un Miniviaje: un circuito corto de ciudades desde casa.`,
+            'Planifica un Miniviaje en la app: un circuito corto de ciudades desde casa.',
           ],
         },
       },
@@ -948,7 +947,7 @@ const es = {
     howItWorks: {
       faq: {
         free: {
-          answer: `El plan Gratis muestra todas las rutas completas, en la app y en la web. ${APP.proName} muestra cada oferta en cuanto la encontramos, y añade alertas de ofertas, Miniviajes y el calendario de precios.`,
+          answer: `El plan Gratis muestra todas las rutas completas, en la app y en la web, y Ofertas, Explorar, los Miniviajes y el calendario de precios también son gratis. ${APP.proName} añade el historial de precios de cada ruta y las alertas de ofertas.`,
         },
       },
     },

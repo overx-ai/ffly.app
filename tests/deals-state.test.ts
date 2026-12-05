@@ -96,16 +96,15 @@ describe('board decisions', () => {
     expect(planLink(deal(), 'no')).toBe('/no/search?from=BER&cities=PMI');
   });
 
-  it('shows the locked row only while deals are held back, and empty only when there are none at all', () => {
-    expect(boardOf({ deals: [deal()], locked_count: 12 })).toMatchObject({ locked: 12, empty: false });
-    expect(boardOf({ deals: [deal()], locked_count: 0 })).toMatchObject({ locked: 0, empty: false });
-    expect(boardOf({ deals: [], locked_count: 5 })).toMatchObject({ locked: 5, empty: false });
-    expect(boardOf({ deals: [], locked_count: 0 })).toMatchObject({ locked: 0, empty: true });
+  it('is empty only without deals, and never reads locked_count: every deal is free (ffly API 1.29.0)', () => {
+    expect(boardOf({ deals: [deal()] })).toMatchObject({ empty: false, newest: deal().found_at });
+    expect(boardOf({ deals: [] })).toEqual({ deals: [], empty: true, newest: undefined });
+    expect(boardOf({ deals: [], locked_count: 5 } as never)).not.toHaveProperty('locked');
   });
 
   it('drops a malformed deal and keeps the rest', () => {
     const bad = [{ depart: 'soon' }, { found_at: NaN }, { return: '2026-12-01' }, { price: undefined }] as Partial<Deal>[];
-    const board = boardOf({ deals: [...bad.map((over) => deal(over)), deal({ id: 'ok' })], locked_count: 0 });
+    const board = boardOf({ deals: [...bad.map((over) => deal(over)), deal({ id: 'ok' })] });
     expect(board.deals.map((d) => d.id)).toEqual(['ok']);
   });
 

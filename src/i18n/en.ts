@@ -139,7 +139,7 @@ const base = {
       },
       cheaper: {
         question: `Can ${APP.name} tell me about new deals?`,
-        answer: `Yes, with ${APP.proName}: deal alerts tell you when a new deal leaves from your cities. You can also follow a search, and ${APP.name} can tell you when that search finds routes or the trip gets cheaper.`,
+        answer: `Yes. Every deal is free to see here and in the app, and with ${APP.proName} deal alerts tell you when a new one leaves from your cities. You can also follow a search, and ${APP.name} can tell you when that search finds routes or the trip gets cheaper.`,
       },
       deals: {
         question: 'Where do I see deals?',
@@ -282,7 +282,6 @@ const base = {
       cols: { to: 'To', dates: 'Dates', fare: 'Fare', below: 'Below usual', found: 'Found', act: 'Book' },
     },
     locked: {
-      body: `Free shows some deals once they're a few hours old. ${APP.proName} shows each one the moment it's found.`,
       signIn: 'Already Pro? Sign in',
     },
     fine: "Each fare is the one we found at the time shown. Fares change fast, so check the price on the site you book on. Book opens the airline's site or a booking site.",
@@ -295,7 +294,6 @@ const base = {
       tiers: { good: 'Good', super: 'Super', incredible: 'Incredible' },
       book: 'Book',
       plan: 'Plan a trip',
-      more: p({ one: `{n} more deal with ${APP.proName}, the moment it's found`, other: `{n} more deals with ${APP.proName}, the moment they're found` }),
       empty: "No deals from {cities} right now. A city we haven't watched before can take hours to fill in, so look again later, or add a city nearby.",
       unknown: "We don't know one of these cities. Pick each one from the list.",
       down: "Deals aren't loading right now.",
@@ -325,7 +323,7 @@ const base = {
         ],
       },
       app: {
-        title: `With ${APP.proName} in the app`,
+        title: 'In the app',
         pro: 'Pro',
         items: {
           alerts: { name: 'Deal alerts', body: 'A notification when a new deal leaves from your cities. Tap it to open the deal.' },
@@ -353,7 +351,7 @@ const base = {
         },
         free: {
           question: 'Is it free?',
-          answer: `Yes, some deals here are free once they're a few hours old. ${APP.proName} shows the rest the moment they're found, in the app and on the web once you sign in.`,
+          answer: `Yes. Every deal is free as soon as it's found, here and in the app. ${APP.proName} adds price history for every route and deal alerts.`,
         },
         city: {
           question: 'Why are there no deals from my city?',
@@ -423,7 +421,7 @@ const base = {
       },
       'mini-trips': {
         title: 'Try a Mini trip',
-        body: `With ${APP.proName}: two or three cities in a short loop from home, two to four nights each, each flight with its own Book.`,
+        body: 'Two or three cities in a short loop from home, two to four nights each, each flight with its own Book.',
         alt: 'A Mini trip: a short loop of cities from home',
       },
       share: {
@@ -445,11 +443,11 @@ const base = {
       },
       iphone: {
         question: 'Can I use it without an iPhone?',
-        answer: `The planner and Deals work on ${SITE_HOST} in any browser. Deal alerts and Mini trips come with ${APP.proName} in the app.`,
+        answer: `The planner and Deals work on ${SITE_HOST} in any browser. Mini trips and the price calendar are free in the app, and deal alerts come with ${APP.proName}.`,
       },
       free: {
         question: `Is ${APP.name} free?`,
-        answer: `Your first searches in the app are free and in full, and searching on the web is free. ${APP.proName} shows every deal as soon as it's found, and adds deal alerts, Mini trips and the price calendar.`,
+        answer: `Your first searches in the app are free and in full, and searching on the web is free. Deals, Explore, Mini trips and the price calendar are free too. ${APP.proName} adds price history for every route and deal alerts.`,
       },
     },
     cta: `Pick the cities. ${APP.name} finds the trip.`,
@@ -500,6 +498,7 @@ const base = {
     summary: '{route}: the lowest fare over {span}.',
     avgIs: '{avg}: {price}',
     since: 'First check: {date}',
+    none: 'No price history for this route yet.',
     caption: {
       every: 'The line is the lowest fare we found at each check, several times a day.',
       daily: "The line is each day's lowest fare.",
@@ -513,7 +512,7 @@ const base = {
       col: 'History',
       seePro: `See price history with ${APP.proName}`,
       above: 'Price history ↑',
-      proBody: `${APP.proName} also shows the price history of every route.`,
+      proBody: `Deals, Explore and the price calendar are free. ${APP.proName} adds price history for every route and deal alerts.`,
     },
   },
 
@@ -814,7 +813,7 @@ const base = {
           'Add more cities to a trip in the app.',
           'Your trips are saved in the app and on the site.',
           'See fares from your city well below the usual price.',
-          `With ${APP.proName}, plan a Mini trip: a short loop of cities from home.`,
+          'Plan a Mini trip in the app: a short loop of cities from home.',
         ],
       },
       phone: {
@@ -911,7 +910,7 @@ const v2 = {
           `${APP.proName} often finds the same trip for less.`,
           `More searches with ${APP.proName}.`,
           'See fares from your city well below the usual price.',
-          `With ${APP.proName}, plan a Mini trip: a short loop of cities from home.`,
+          'Plan a Mini trip in the app: a short loop of cities from home.',
         ],
       },
     },
@@ -919,7 +918,7 @@ const v2 = {
   howItWorks: {
     faq: {
       free: {
-        answer: `Free shows every route in full, in the app and on the web. ${APP.proName} shows every deal as soon as it's found, and adds deal alerts, Mini trips and the price calendar.`,
+        answer: `Free shows every route in full, in the app and on the web, and Deals, Explore, Mini trips and the price calendar are free too. ${APP.proName} adds price history for every route and deal alerts.`,
       },
     },
   },

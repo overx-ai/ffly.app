@@ -18,11 +18,10 @@ describe('GET /deals 1.17.0', () => {
     expect(Object.keys(DEALS.tiers)).toEqual(schemas.DealTier.enum);
   });
 
-  it('a live Free answer fits the schema and shows its deals with the locked row', () => {
+  it('a live answer fits the schema and shows every deal it carries', () => {
     expect(problems(live, schemas.DealsView)).toEqual([]);
     const board = boardOf(live as DealsView);
     expect(board.deals.length).toBe(live.deals.length);
-    expect(board.locked).toBe(live.locked_count);
     expect(board.empty).toBe(false);
   });
 });

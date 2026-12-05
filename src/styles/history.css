@@ -19,7 +19,7 @@
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.history h2 { font-size: clamp(22px, 2.6vw, 28px); }
+.history .history-route { font-size: clamp(22px, 2.6vw, 28px); }
 .history .range { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--rule); border-radius: var(--radius-pill); }
 .history .range button {
   min-height: 36px;
@@ -120,3 +120,41 @@
   .history .now b { font-size: 22px; }
   .board .hist { flex-direction: row; align-items: center; gap: 12px; max-width: none; padding-top: 4px; }
 }
+
+/* Spec 024: a search result's flight opens its route's card under it (src/scripts/leg-history.ts). The toggle is the
+   flight's route, a button that keeps search.css's look; the whole flight is clickable. */
+.leg-path-toggle { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.leg-row.has-history .leg { cursor: pointer; }
+.leg-row.history-open .leg { box-shadow: inset 0 0 0 1px var(--rule); }
+@media (hover: hover) {
+  .leg-row.has-history .leg:hover { box-shadow: inset 0 0 0 1px var(--rule); }
+  .leg-path-toggle:hover :is(.leg-from, .leg-to) { text-decoration: underline 2px var(--gold); text-underline-offset: 3px; }
+}
+/* Mid widths lay the cell out as a flex row: the card takes a line of its own. */
+.results-table .leg-row.has-history td { flex-wrap: wrap; }
+.leg-history { flex: 1 0 100%; min-width: 0; padding: 10px 0 4px; cursor: auto; }
+.leg-history .history { margin: 0; }
+.leg-history .history .history-route { font-size: 18px; }
+.history-none { color: var(--ink-2); font-size: 14px; }
+.history-lock { position: relative; display: block; height: 120px; overflow: hidden; border-radius: var(--radius-sm); background: var(--fill); text-decoration: none; }
+.history-shape { display: block; width: 100%; height: 100%; filter: blur(4px); opacity: 0.5; }
+.history-shape .line { fill: none; stroke: var(--chart-line); stroke-width: 3; }
+.history-shape .usual { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 5 4; }
+.history-lock-cta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  height: max-content;
+  margin: auto;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+  font-weight: 600;
+}
+.history-lock-cta svg { flex: none; color: var(--gold); }

@@ -12,7 +12,7 @@
 - [Deals](https://ffly.app/deals): fares from your city that are well below what each route usually
   costs, with the usual price beside each one and when it was found. Labels: Good, Super and Incredible.
   Pages for big cities, such as https://ffly.app/deals/ber; any city works as https://ffly.app/deals?from=BER.
-  Free shows a few deals once they are some hours old; ffly Pro shows every deal as soon as it's found.
+  Every deal is free, as soon as it's found. ffly Pro adds price history for every route and deal alerts.
 - [How it works](https://ffly.app/how-it-works): the app step by step, from picking the cities to
   ranked trips, Deals, Mini trips and sharing a trip.
 - [Support](https://ffly.app/support): restoring a purchase, cancelling ffly Pro, why fares

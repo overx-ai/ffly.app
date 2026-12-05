@@ -36,7 +36,7 @@ const cityLabel = city ? cityName(city, lang) : undefined;
 const { title: faqTitle, ...faqItems } = d.manual.faq;
 const faq = Object.values(faqItems);
 const tierPct = DEALS.tiers;
-const PRO_FEATURES = ['alerts', 'mini', 'calendar'] as const;
+const PRO_FEATURES = ['alerts'] as const;
 const appItems = Object.entries(d.manual.app.items).map(([key, item]) => ({
   ...item,
   pro: (PRO_FEATURES as readonly string[]).includes(key),
@@ -62,7 +62,6 @@ const payload = {
     pick: d.filter.pick,
     copied: d.keep.copied,
     allAirports: t.widget.script.allAirports,
-    seePro: h.seePro,
   },
 };
 // A fixed decorative shape, the same in every locked row: never data.
@@ -163,8 +162,8 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
               <td colspan="7">
                 <div class="msg">
                   <div class="msg-text">
-                    <b id="deal-more"></b>
-                    <span>{d.locked.body}<span id="deal-pro-history" hidden> {h.proBody}</span></span>
+                    <b>{h.seePro}</b>
+                    <span>{h.proBody}</span>
                     {SIGN_IN && <a class="pro-sign-in" href={`${pathFor('search', lang)}${AUTH.signInHash}`}>{d.locked.signIn}</a>}
                   </div>
                   <StoreCtas lang={lang} placement="deals" />

@@ -2,7 +2,7 @@ import { HISTORY } from '../app';
 import type { Dict } from '../i18n';
 import { fill } from '../i18n/text';
 import { part } from './dom';
-import { getRouteHistory, type AverageKey, type HistoryRange, type RouteHistory, type TripKind } from './ffly-api';
+import { getRouteHistory, getRouteSample, type AverageKey, type HistoryRange, type RouteHistory, type TripKind } from './ffly-api';
 import {
   averageOf,
   chartScale,
@@ -67,6 +67,18 @@ export function historyOf(route: ChartRoute, range: HistoryRange): Promise<Route
 }
 
 export const forgetHistory = () => answers.clear();
+
+// Each origin's open route is the same for every caller all UTC day: asked once per page view.
+const samples = new Map<string, Promise<string | undefined>>();
+
+export function sampleOf(origin: string): Promise<string | undefined> {
+  let dest = samples.get(origin);
+  if (!dest) {
+    dest = getRouteSample(origin);
+    samples.set(origin, dest);
+  }
+  return dest;
+}
 
 export function drawSpark(box: Element, history: RouteHistory): boolean {
   const path = sparkPath(history, Date.now());

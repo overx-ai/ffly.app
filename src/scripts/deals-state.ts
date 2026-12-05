@@ -137,17 +137,15 @@ function isShowable(deal: Deal | null): deal is Deal {
 
 export interface Board {
   deals: Deal[];
-  locked: number;
   empty: boolean;
   newest?: number;
 }
 
-// The locked row shows while the API holds deals back (a Free caller); empty only when there is nothing either way.
-export function boardOf(view: DealsView): Board {
+// Every caller gets every deal (ffly API 1.29.0), so `locked_count` is always 0 and the board never reads it.
+export function boardOf(view: Pick<DealsView, 'deals'>): Board {
   const deals = sortDeals(view.deals.filter(isShowable));
-  const locked = Math.max(0, Math.floor(view.locked_count) || 0);
   const newest = deals.length ? Math.max(...deals.map((deal) => deal.found_at)) : undefined;
-  return { deals, locked, empty: deals.length === 0 && locked === 0, newest };
+  return { deals, empty: deals.length === 0, newest };
 }
 
 type Box = Pick<Storage, 'getItem' | 'setItem'>;

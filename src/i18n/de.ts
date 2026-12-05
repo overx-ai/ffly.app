@@ -131,7 +131,7 @@ const de = {
       },
       cheaper: {
         question: `Gibt es bei ${APP.name} einen Preisalarm für neue Angebote?`,
-        answer: `Ja, mit ${APP.proName}: Angebotsalarme melden sich, wenn ab deinen Städten ein neues Angebot auftaucht. Du kannst außerdem einer Suche folgen, dann kann ${APP.name} dir Bescheid geben, wenn diese Suche Routen findet oder die Reise günstiger wird.`,
+        answer: `Ja. Alle Angebote siehst du kostenlos hier und in der App, und mit ${APP.proName} melden sich Angebotsalarme, wenn ab deinen Städten ein neues auftaucht. Du kannst außerdem einer Suche folgen, dann kann ${APP.name} dir Bescheid geben, wenn diese Suche Routen findet oder die Reise günstiger wird.`,
       },
       deals: {
         question: 'Wo finde ich Flugschnäppchen?',
@@ -272,7 +272,6 @@ const de = {
       cols: { to: 'Nach', dates: 'Daten', fare: 'Preis', below: 'Unter dem Üblichen', found: 'Gefunden', act: 'Buchen' },
     },
     locked: {
-      body: `Die kostenlose Version zeigt einige Angebote mit ein paar Stunden Verzögerung. ${APP.proName} zeigt jedes Angebot, sobald wir es finden.`,
       signIn: 'Schon Pro? Anmelden',
     },
     fine: 'Jeder Preis ist der, den wir zur angezeigten Zeit gefunden haben. Preise ändern sich schnell, prüf ihn also auf der Seite, auf der du buchst. „Buchen“ öffnet die Seite der Airline oder eine Buchungsseite.',
@@ -285,7 +284,6 @@ const de = {
       tiers: { good: 'Gutes Angebot', super: 'Super', incredible: 'Sensationell' },
       book: 'Buchen',
       plan: 'Reise planen',
-      more: { one: `{n} weiteres Angebot mit ${APP.proName}, sobald wir es finden`, other: `{n} weitere Angebote mit ${APP.proName}, sobald wir sie finden` },
       empty: 'Gerade keine Angebote ab {cities}. Bei einer Stadt, die wir noch nicht beobachtet haben, kann das Stunden dauern. Schau später noch mal vorbei oder füge eine Stadt in der Nähe hinzu.',
       unknown: 'Eine dieser Städte kennen wir nicht. Wähle jede aus der Liste.',
       down: 'Die Angebote laden gerade nicht.',
@@ -315,7 +313,7 @@ const de = {
         ],
       },
       app: {
-        title: `Mit ${APP.proName} in der App`,
+        title: 'In der App',
         pro: 'Pro',
         items: {
           alerts: { name: 'Angebotsalarme', body: 'Eine Mitteilung, wenn ab deinen Städten ein neues Angebot auftaucht. Tippst du darauf, öffnet sich das Angebot.' },
@@ -343,7 +341,7 @@ const de = {
         },
         free: {
           question: 'Ist das kostenlos?',
-          answer: `Ja, einige Angebote hier sind kostenlos, sobald sie ein paar Stunden alt sind. ${APP.proName} zeigt dir den Rest, sobald wir ihn finden, in der App und im Web, wenn du angemeldet bist.`,
+          answer: `Ja. Jedes Angebot ist kostenlos, sobald wir es finden, hier und in der App. ${APP.proName} bietet dazu den Preisverlauf jeder Strecke und Angebotsalarme.`,
         },
         city: {
           question: 'Warum gibt es keine Angebote ab meiner Stadt?',
@@ -413,7 +411,7 @@ const de = {
       },
       'mini-trips': {
         title: 'Einen Mini-Trip ausprobieren',
-        body: `Mit ${APP.proName}: zwei oder drei Städte in einer kurzen Runde ab zu Hause, jeweils zwei bis vier Nächte, jeder Flug mit eigenem „Buchen“.`,
+        body: 'Zwei oder drei Städte in einer kurzen Runde ab zu Hause, jeweils zwei bis vier Nächte, jeder Flug mit eigenem „Buchen“.',
         alt: 'Ein Mini-Trip: eine kurze Runde durch Städte ab zu Hause',
       },
       share: {
@@ -435,11 +433,11 @@ const de = {
       },
       iphone: {
         question: 'Geht das auch ohne iPhone?',
-        answer: `Der Planer und die Angebote funktionieren auf ${SITE_HOST} in jedem Browser. Angebotsalarme und Mini-Trips gibt es mit ${APP.proName} in der App.`,
+        answer: `Der Planer und die Angebote funktionieren auf ${SITE_HOST} in jedem Browser. Mini-Trips und den Preiskalender gibt es kostenlos in der App, Angebotsalarme mit ${APP.proName}.`,
       },
       free: {
         question: `Ist ${APP.name} kostenlos?`,
-        answer: `Deine ersten Suchen in der App sind kostenlos und vollständig, und die Suche im Web ist kostenlos. ${APP.proName} zeigt jedes Angebot, sobald wir es finden, und bietet dazu Angebotsalarme, Mini-Trips und den Preiskalender.`,
+        answer: `Deine ersten Suchen in der App sind kostenlos und vollständig, und die Suche im Web ist kostenlos. Angebote, Entdecken, Mini-Trips und der Preiskalender sind ebenfalls kostenlos. ${APP.proName} bietet dazu den Preisverlauf jeder Strecke und Angebotsalarme.`,
       },
     },
     cta: `Wähle die Städte. ${APP.name} findet die Reise.`,
@@ -490,6 +488,7 @@ const de = {
     summary: '{route}: der niedrigste Preis über {span}.',
     avgIs: '{avg}: {price}',
     since: 'Erste Prüfung: {date}',
+    none: 'Für diese Strecke gibt es noch keinen Preisverlauf.',
     caption: {
       every: 'Die Linie zeigt den niedrigsten Preis, den wir bei jeder Prüfung gefunden haben, mehrmals am Tag.',
       daily: 'Die Linie zeigt den niedrigsten Preis jedes Tages.',
@@ -503,7 +502,7 @@ const de = {
       col: 'Verlauf',
       seePro: `Preisverlauf mit ${APP.proName} ansehen`,
       above: 'Preisverlauf ↑',
-      proBody: `${APP.proName} zeigt außerdem den Preisverlauf jeder Strecke.`,
+      proBody: `Angebote, Entdecken und der Preiskalender sind kostenlos. ${APP.proName} bietet dazu den Preisverlauf jeder Strecke und Angebotsalarme.`,
     },
   },
 
@@ -799,7 +798,7 @@ const de = {
           'Füge einer Reise in der App mehr Städte hinzu.',
           'Deine Reisen werden in der App und auf der Website gespeichert.',
           'Flugpreise ab deiner Stadt, deutlich unter dem üblichen Preis.',
-          `Mit ${APP.proName} planst du einen Mini-Trip: eine kurze Runde durch Städte ab zu Hause.`,
+          'Plane in der App einen Mini-Trip: eine kurze Runde durch Städte ab zu Hause.',
         ],
       },
       phone: {
@@ -899,7 +898,7 @@ const de = {
             `${APP.proName} findet dieselbe Reise oft günstiger.`,
             `Mehr Suchen mit ${APP.proName}.`,
             'Flugpreise ab deiner Stadt, deutlich unter dem üblichen Preis.',
-            `Mit ${APP.proName} planst du einen Mini-Trip: eine kurze Runde durch Städte ab zu Hause.`,
+            'Plane in der App einen Mini-Trip: eine kurze Runde durch Städte ab zu Hause.',
           ],
         },
       },
@@ -907,7 +906,7 @@ const de = {
     howItWorks: {
       faq: {
         free: {
-          answer: `Die kostenlose Version zeigt jede Route vollständig, in der App und im Web. ${APP.proName} zeigt jedes Angebot, sobald wir es finden, und bietet dazu Angebotsalarme, Mini-Trips und den Preiskalender.`,
+          answer: `Die kostenlose Version zeigt jede Route vollständig, in der App und im Web, und auch Angebote, Entdecken, Mini-Trips und der Preiskalender sind kostenlos. ${APP.proName} bietet dazu den Preisverlauf jeder Strecke und Angebotsalarme.`,
         },
       },
     },

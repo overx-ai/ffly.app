@@ -131,7 +131,7 @@ const nl = {
       },
       cheaper: {
         question: `Heeft ${APP.name} een prijsalert voor nieuwe deals?`,
-        answer: `Ja, met ${APP.proName}: dealmeldingen laten je weten wanneer er een nieuwe deal vertrekt vanaf jouw steden. Je kunt ook een zoekopdracht volgen, en dan laat ${APP.name} je weten wanneer die routes vindt of de reis goedkoper wordt.`,
+        answer: `Ja. Alle deals zie je gratis hier en in de app, en met ${APP.proName} laten dealmeldingen je weten wanneer er een nieuwe deal vertrekt vanaf jouw steden. Je kunt ook een zoekopdracht volgen, en dan laat ${APP.name} je weten wanneer die routes vindt of de reis goedkoper wordt.`,
       },
       deals: {
         question: 'Waar vind ik vluchtdeals?',
@@ -272,7 +272,6 @@ const nl = {
       cols: { to: 'Naar', dates: 'Datums', fare: 'Prijs', below: 'Onder normaal', found: 'Gevonden', act: 'Boek' },
     },
     locked: {
-      body: `Met Gratis zie je een deel van de deals zodra ze een paar uur oud zijn. ${APP.proName} toont elke deal op het moment dat we hem vinden.`,
       signIn: 'Al Pro? Log in',
     },
     fine: 'Elke prijs is wat we op het getoonde tijdstip vonden. Prijzen veranderen snel, dus controleer de prijs op de site waar je boekt. Boek opent de site van de airline of een boekingssite.',
@@ -285,7 +284,6 @@ const nl = {
       tiers: { good: 'Goede deal', super: 'Super', incredible: 'Ongelooflijk' },
       book: 'Boek',
       plan: 'Plan een reis',
-      more: { one: `Nog {n} deal met ${APP.proName}, zodra we hem vinden`, other: `Nog {n} deals met ${APP.proName}, zodra we ze vinden` },
       empty: 'Nu geen deals vanaf {cities}. Bij een stad die we nog niet volgden, kan het uren duren voordat er deals verschijnen. Kijk later nog eens, of voeg een stad in de buurt toe.',
       unknown: 'Een van deze steden kennen we niet. Kies elke stad uit de lijst.',
       down: 'De deals laden nu niet.',
@@ -315,7 +313,7 @@ const nl = {
         ],
       },
       app: {
-        title: `Met ${APP.proName} in de app`,
+        title: 'In de app',
         pro: 'Pro',
         items: {
           alerts: { name: 'Dealmeldingen', body: 'Een melding als er een nieuwe deal vertrekt vanaf jouw steden. Tik erop en de deal gaat open.' },
@@ -343,7 +341,7 @@ const nl = {
         },
         free: {
           question: 'Is het gratis?',
-          answer: `Ja, een deel van de deals hier is gratis zodra ze een paar uur oud zijn. ${APP.proName} toont de rest op het moment dat we ze vinden, in de app en op het web zodra je inlogt.`,
+          answer: `Ja. Elke deal is gratis zodra we hem vinden, hier en in de app. ${APP.proName} voegt het prijsverloop van elke route en dealmeldingen toe.`,
         },
         city: {
           question: 'Waarom zijn er geen deals vanaf mijn stad?',
@@ -413,7 +411,7 @@ const nl = {
       },
       'mini-trips': {
         title: 'Probeer een minitrip',
-        body: `Met ${APP.proName}: twee of drie steden in een korte rondreis vanaf huis, twee tot vier nachten per stad, en elke vlucht met een eigen Boek-knop.`,
+        body: 'Twee of drie steden in een korte rondreis vanaf huis, twee tot vier nachten per stad, en elke vlucht met een eigen Boek-knop.',
         alt: 'Een minitrip: een korte rondreis langs steden vanaf huis',
       },
       share: {
@@ -435,11 +433,11 @@ const nl = {
       },
       iphone: {
         question: 'Kan ik het zonder iPhone gebruiken?',
-        answer: `De planner en Aanbiedingen werken op ${SITE_HOST}, in elke browser. Dealmeldingen en minitrips krijg je met ${APP.proName} in de app.`,
+        answer: `De planner en Aanbiedingen werken op ${SITE_HOST}, in elke browser. Minitrips en de prijskalender zijn gratis in de app, en dealmeldingen krijg je met ${APP.proName}.`,
       },
       free: {
         question: `Is ${APP.name} gratis?`,
-        answer: `Je eerste zoekopdrachten in de app zijn gratis en volledig, en zoeken op het web is gratis. ${APP.proName} toont elke deal zodra hij opduikt, en voegt dealmeldingen, minitrips en de prijskalender toe.`,
+        answer: `Je eerste zoekopdrachten in de app zijn gratis en volledig, en zoeken op het web is gratis. Ook deals, Ontdekken, minitrips en de prijskalender zijn gratis. ${APP.proName} voegt het prijsverloop van elke route en dealmeldingen toe.`,
       },
     },
     cta: `Kies de steden. ${APP.name} vindt de reis.`,
@@ -490,6 +488,7 @@ const nl = {
     summary: '{route}: de laagste prijs over {span}.',
     avgIs: '{avg}: {price}',
     since: 'Eerste controle: {date}',
+    none: 'Voor deze route is er nog geen prijsverloop.',
     caption: {
       every: 'De lijn is de laagste prijs die we bij elke controle vonden, meerdere keren per dag.',
       daily: 'De lijn is de laagste prijs van elke dag.',
@@ -503,7 +502,7 @@ const nl = {
       col: 'Verloop',
       seePro: `Bekijk het prijsverloop met ${APP.proName}`,
       above: 'Prijsverloop ↑',
-      proBody: `${APP.proName} toont ook het prijsverloop van elke route.`,
+      proBody: `Deals, Ontdekken en de prijskalender zijn gratis. ${APP.proName} voegt het prijsverloop van elke route en dealmeldingen toe.`,
     },
   },
 
@@ -799,7 +798,7 @@ const nl = {
           'Voeg in de app meer steden toe aan een reis.',
           'Je reizen worden bewaard in de app en op de site.',
           'Bekijk vluchten vanaf jouw stad ver onder de normale prijs.',
-          `Plan met ${APP.proName} een minitrip: een korte rondreis langs steden vanaf huis.`,
+          'Plan in de app een minitrip: een korte rondreis langs steden vanaf huis.',
         ],
       },
       phone: {
@@ -899,7 +898,7 @@ const nl = {
             `${APP.proName} vindt dezelfde reis vaak voor minder.`,
             `Meer zoekopdrachten met ${APP.proName}.`,
             'Bekijk vluchten vanaf jouw stad ver onder de normale prijs.',
-            `Plan met ${APP.proName} een minitrip: een korte rondreis langs steden vanaf huis.`,
+            'Plan in de app een minitrip: een korte rondreis langs steden vanaf huis.',
           ],
         },
       },
@@ -907,7 +906,7 @@ const nl = {
     howItWorks: {
       faq: {
         free: {
-          answer: `Gratis toont elke route volledig, in de app en op het web. ${APP.proName} toont elke deal zodra hij opduikt, en voegt dealmeldingen, minitrips en de prijskalender toe.`,
+          answer: `Gratis toont elke route volledig, in de app en op het web, en ook deals, Ontdekken, minitrips en de prijskalender zijn gratis. ${APP.proName} voegt het prijsverloop van elke route en dealmeldingen toe.`,
         },
       },
     },

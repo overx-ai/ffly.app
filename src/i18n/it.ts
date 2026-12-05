@@ -131,7 +131,7 @@ const it = {
       },
       cheaper: {
         question: `${APP.name} mi avvisa quando ci sono nuove offerte?`,
-        answer: `Sì, con ${APP.proName}: gli avvisi offerte ti dicono quando c’è una nuova offerta in partenza dalle tue città. Puoi anche seguire una ricerca, e ${APP.name} può avvisarti quando quella ricerca trova itinerari o il viaggio scende di prezzo.`,
+        answer: `Sì. Tutte le offerte sono gratis qui e nell’app, e con ${APP.proName} gli avvisi offerte ti dicono quando c’è una nuova offerta in partenza dalle tue città. Puoi anche seguire una ricerca, e ${APP.name} può avvisarti quando quella ricerca trova itinerari o il viaggio scende di prezzo.`,
       },
       deals: {
         question: 'Dove trovo le offerte voli?',
@@ -272,7 +272,6 @@ const it = {
       cols: { to: 'Destinazione', dates: 'Date', fare: 'Tariffa', below: 'Sotto il solito', found: 'Trovata', act: 'Prenota' },
     },
     locked: {
-      body: `Con il piano Gratis vedi alcune offerte quando hanno già qualche ora. ${APP.proName} te le mostra tutte nel momento in cui le troviamo.`,
       signIn: 'Hai già Pro? Accedi',
     },
     fine: 'Ogni tariffa è quella che abbiamo trovato all’ora indicata. Le tariffe cambiano in fretta: controlla il prezzo sul sito dove prenoti. Prenota apre il sito della compagnia aerea o un sito di prenotazione.',
@@ -285,7 +284,6 @@ const it = {
       tiers: { good: 'Buon affare', super: 'Super', incredible: 'Incredibile' },
       book: 'Prenota',
       plan: 'Pianifica un viaggio',
-      more: { one: `{n} offerta in più con ${APP.proName}, nel momento in cui la troviamo`, other: `{n} offerte in più con ${APP.proName}, nel momento in cui le troviamo` },
       empty: 'Nessuna offerta da {cities} al momento. Per una città che non seguivamo ancora, le prime offerte possono arrivare anche dopo ore: riprova più tardi, o aggiungi una città vicina.',
       unknown: 'Non conosciamo una di queste città. Sceglile dall’elenco, una per una.',
       down: 'In questo momento le offerte non si caricano.',
@@ -315,7 +313,7 @@ const it = {
         ],
       },
       app: {
-        title: `Con ${APP.proName}, nell’app`,
+        title: 'Nell’app',
         pro: 'Pro',
         items: {
           alerts: { name: 'Avvisi offerte', body: 'Una notifica quando c’è una nuova offerta in partenza dalle tue città. Toccala e si apre l’offerta.' },
@@ -343,7 +341,7 @@ const it = {
         },
         free: {
           question: 'È gratis?',
-          answer: `Sì, qui alcune offerte sono gratis quando hanno già qualche ora. ${APP.proName} ti mostra le altre nel momento in cui le troviamo, nell’app e sul web dopo l’accesso.`,
+          answer: `Sì. Ogni offerta è gratis nel momento in cui la troviamo, qui e nell’app. ${APP.proName} aggiunge lo storico dei prezzi di ogni tratta e gli avvisi offerte.`,
         },
         city: {
           question: 'Perché non ci sono offerte dalla mia città?',
@@ -413,7 +411,7 @@ const it = {
       },
       'mini-trips': {
         title: 'Prova un Mini viaggio',
-        body: `Con ${APP.proName}: due o tre città in un breve giro da casa, da due a quattro notti ciascuna, e ogni volo con il suo pulsante Prenota.`,
+        body: 'Due o tre città in un breve giro da casa, da due a quattro notti ciascuna, e ogni volo con il suo pulsante Prenota.',
         alt: 'Un Mini viaggio: un breve giro di città da casa',
       },
       share: {
@@ -435,11 +433,11 @@ const it = {
       },
       iphone: {
         question: 'Posso usarlo senza iPhone?',
-        answer: `La ricerca e le Offerte funzionano su ${SITE_HOST} da qualsiasi browser. Avvisi offerte e Mini viaggi arrivano con ${APP.proName}, nell’app.`,
+        answer: `La ricerca e le Offerte funzionano su ${SITE_HOST} da qualsiasi browser. I Mini viaggi e il calendario prezzi sono gratis nell’app, e gli avvisi offerte arrivano con ${APP.proName}.`,
       },
       free: {
         question: `${APP.name} è gratis?`,
-        answer: `Le prime ricerche nell’app sono gratis e complete, e sul web la ricerca è gratuita. ${APP.proName} ti mostra ogni offerta appena compare e aggiunge gli avvisi offerte, i Mini viaggi e il calendario prezzi.`,
+        answer: `Le prime ricerche nell’app sono gratis e complete, e sul web la ricerca è gratuita. Anche Offerte, Esplora, i Mini viaggi e il calendario prezzi sono gratis. ${APP.proName} aggiunge lo storico dei prezzi di ogni tratta e gli avvisi offerte.`,
       },
     },
     cta: `Scegli le città. ${APP.name} trova il viaggio.`,
@@ -490,6 +488,7 @@ const it = {
     summary: '{route}: la tariffa più bassa durante {span}.',
     avgIs: '{avg}: {price}',
     since: 'Primo controllo: {date}',
+    none: 'Per questa tratta non c’è ancora uno storico dei prezzi.',
     caption: {
       every: 'La linea è la tariffa più bassa trovata a ogni controllo, più volte al giorno.',
       daily: 'La linea è la tariffa più bassa di ogni giorno.',
@@ -503,7 +502,7 @@ const it = {
       col: 'Storico',
       seePro: `Vedi lo storico dei prezzi con ${APP.proName}`,
       above: 'Storico dei prezzi ↑',
-      proBody: `${APP.proName} mostra anche lo storico dei prezzi di ogni tratta.`,
+      proBody: `Offerte, Esplora e il calendario prezzi sono gratis. ${APP.proName} aggiunge lo storico dei prezzi di ogni tratta e gli avvisi offerte.`,
     },
   },
 
@@ -799,7 +798,7 @@ const it = {
           'Aggiungi altre città a un viaggio, nell’app.',
           'I tuoi viaggi restano salvati nell’app e sul sito.',
           'Guarda i voli dalla tua città ben sotto il prezzo abituale.',
-          `Con ${APP.proName}, pianifica un Mini viaggio: un breve giro di città da casa.`,
+          'Pianifica un Mini viaggio nell’app: un breve giro di città da casa.',
         ],
       },
       phone: {
@@ -899,7 +898,7 @@ const it = {
             `Con ${APP.proName} lo stesso viaggio spesso costa meno.`,
             `Più ricerche con ${APP.proName}.`,
             'Guarda i voli dalla tua città ben sotto il prezzo abituale.',
-            `Con ${APP.proName}, pianifica un Mini viaggio: un breve giro di città da casa.`,
+            'Pianifica un Mini viaggio nell’app: un breve giro di città da casa.',
           ],
         },
       },
@@ -907,7 +906,7 @@ const it = {
     howItWorks: {
       faq: {
         free: {
-          answer: `Il piano Gratis mostra ogni itinerario completo, nell’app e sul web. ${APP.proName} ti mostra ogni offerta appena compare e aggiunge gli avvisi offerte, i Mini viaggi e il calendario prezzi.`,
+          answer: `Il piano Gratis mostra ogni itinerario completo, nell’app e sul web, e anche Offerte, Esplora, i Mini viaggi e il calendario prezzi sono gratis. ${APP.proName} aggiunge lo storico dei prezzi di ogni tratta e gli avvisi offerte.`,
         },
       },
     },

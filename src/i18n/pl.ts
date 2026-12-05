@@ -150,7 +150,7 @@ const pl = {
       },
       cheaper: {
         question: `Czy ${APP.name} ma alerty cenowe?`,
-        answer: `Tak, z ${APP.proName}: alerty o okazjach dają znać, gdy z twoich miast pojawi się nowa okazja. Możesz też obserwować wyszukiwanie, a ${APP.name} da znać, gdy znajdzie trasy albo gdy podróż stanieje.`,
+        answer: `Tak. Wszystkie okazje widzisz za darmo tutaj i w aplikacji, a z ${APP.proName} alerty o okazjach dają znać, gdy z twoich miast pojawi się nowa. Możesz też obserwować wyszukiwanie, a ${APP.name} da znać, gdy znajdzie trasy albo gdy podróż stanieje.`,
       },
       deals: {
         question: 'Gdzie znajdę promocje lotnicze?',
@@ -293,7 +293,6 @@ const pl = {
       cols: { to: 'Dokąd', dates: 'Daty', fare: 'Cena', below: 'Poniżej zwykłej ceny', found: 'Znaleziono', act: 'Rezerwuj' },
     },
     locked: {
-      body: `W planie Darmowym widać kilka okazji, gdy mają już parę godzin. ${APP.proName} pokazuje każdą okazję od razu, gdy ją znajdziemy.`,
       signIn: 'Masz już Pro? Zaloguj się',
     },
     fine: 'Każda cena pochodzi z chwili, w której ją znaleźliśmy. Ceny szybko się zmieniają, więc sprawdź ją na stronie, na której rezerwujesz. „Rezerwuj” otwiera stronę linii lotniczej lub serwis rezerwacyjny.',
@@ -306,12 +305,6 @@ const pl = {
       tiers: { good: 'Dobra', super: 'Świetna', incredible: 'Niesamowita' },
       book: 'Rezerwuj',
       plan: 'Zaplanuj podróż',
-      more: {
-        one: `Jeszcze {n} okazja z ${APP.proName}, od razu, gdy ją znajdziemy`,
-        few: `Jeszcze {n} okazje z ${APP.proName}, od razu, gdy je znajdziemy`,
-        many: `Jeszcze {n} okazji z ${APP.proName}, od razu, gdy je znajdziemy`,
-        other: `Jeszcze {n} okazji z ${APP.proName}, od razu, gdy je znajdziemy`,
-      },
       empty: '{cities}: na razie brak okazji. Z miasta, którego wcześniej nie śledziliśmy, okazje mogą pojawić się dopiero po kilku godzinach. Zajrzyj później albo dodaj miasto w pobliżu.',
       unknown: 'Nie znamy jednego z tych miast. Wybierz każde z listy.',
       down: 'Nie udało się teraz wczytać okazji.',
@@ -341,7 +334,7 @@ const pl = {
         ],
       },
       app: {
-        title: `W aplikacji z ${APP.proName}`,
+        title: 'W aplikacji',
         pro: 'Pro',
         items: {
           alerts: { name: 'Alerty o okazjach', body: 'Powiadomienie, gdy pojawi się nowa okazja z twoich miast. Stuknij je, a otworzy się ta okazja.' },
@@ -369,7 +362,7 @@ const pl = {
         },
         free: {
           question: 'Czy okazje są za darmo?',
-          answer: `Tak, część okazji widać tu za darmo, gdy mają już kilka godzin. ${APP.proName} pokazuje resztę od razu po znalezieniu, w aplikacji i w przeglądarce po zalogowaniu.`,
+          answer: `Tak. Każda okazja jest darmowa od razu po znalezieniu, tutaj i w aplikacji. ${APP.proName} dodaje historię cen każdej trasy i alerty o okazjach.`,
         },
         city: {
           question: 'Dlaczego nie ma okazji z mojego miasta?',
@@ -439,7 +432,7 @@ const pl = {
       },
       'mini-trips': {
         title: 'Wypróbuj Mini podróż',
-        body: `W ${APP.proName}: dwa lub trzy miasta w krótkiej pętli z domu, po dwie do czterech nocy w każdym. Każdy lot ma własny przycisk „Rezerwuj”.`,
+        body: 'Dwa lub trzy miasta w krótkiej pętli z domu, po dwie do czterech nocy w każdym. Każdy lot ma własny przycisk „Rezerwuj”.',
         alt: 'Mini podróż: krótka pętla miast z domu',
       },
       share: {
@@ -461,11 +454,11 @@ const pl = {
       },
       iphone: {
         question: 'Czy da się korzystać bez iPhone’a?',
-        answer: `Planer i Okazje działają na ${SITE_HOST} w każdej przeglądarce. Alerty o okazjach i Mini podróże są w ${APP.proName} w aplikacji.`,
+        answer: `Planer i Okazje działają na ${SITE_HOST} w każdej przeglądarce. Mini podróże i kalendarz cen są w aplikacji za darmo, a alerty o okazjach daje ${APP.proName}.`,
       },
       free: {
         question: `Czy ${APP.name} jest darmowy?`,
-        answer: `Pierwsze wyszukiwania w aplikacji są darmowe i pełne, a w przeglądarce szukasz za darmo. ${APP.proName} pokazuje każdą okazję od razu po znalezieniu i dodaje alerty o okazjach, Mini podróże i kalendarz cen.`,
+        answer: `Pierwsze wyszukiwania w aplikacji są darmowe i pełne, a w przeglądarce szukasz za darmo. Okazje, Odkrywaj, Mini podróże i kalendarz cen też są darmowe. ${APP.proName} dodaje historię cen każdej trasy i alerty o okazjach.`,
       },
     },
     cta: `Wybierz miasta. ${APP.name} znajdzie podróż.`,
@@ -516,6 +509,7 @@ const pl = {
     summary: '{route}: najniższa cena za {span}.',
     avgIs: '{avg}: {price}',
     since: 'Pierwsze sprawdzenie: {date}',
+    none: 'Ta trasa nie ma jeszcze historii cen.',
     caption: {
       every: 'Linia to najniższa cena znaleziona przy każdym sprawdzeniu, kilka razy dziennie.',
       daily: 'Linia to najniższa cena z każdego dnia.',
@@ -529,7 +523,7 @@ const pl = {
       col: 'Historia',
       seePro: `Zobacz historię cen w ${APP.proName}`,
       above: 'Historia cen ↑',
-      proBody: `${APP.proName} pokazuje też historię cen każdej trasy.`,
+      proBody: `Okazje, Odkrywaj i kalendarz cen są darmowe. ${APP.proName} dodaje historię cen każdej trasy i alerty o okazjach.`,
     },
   },
 
@@ -867,7 +861,7 @@ const pl = {
           'W aplikacji dodasz do podróży więcej miast.',
           'Twoje podróże zapisują się w aplikacji i na stronie.',
           'Zobacz loty z twojego miasta, które kosztują dużo mniej niż zwykle.',
-          `Z ${APP.proName} zaplanujesz Mini podróż, krótką pętlę przez dwa lub trzy miasta z powrotem do domu.`,
+          'W aplikacji zaplanujesz Mini podróż, krótką pętlę przez dwa lub trzy miasta z powrotem do domu.',
         ],
       },
       phone: {
@@ -991,7 +985,7 @@ const pl = {
             `${APP.proName} często znajduje tę samą podróż taniej.`,
             `Więcej wyszukiwań w ${APP.proName}.`,
             'Zobacz loty z twojego miasta, które kosztują dużo mniej niż zwykle.',
-            `Z ${APP.proName} zaplanujesz Mini podróż, krótką pętlę przez dwa lub trzy miasta z powrotem do domu.`,
+            'W aplikacji zaplanujesz Mini podróż, krótką pętlę przez dwa lub trzy miasta z powrotem do domu.',
           ],
         },
       },
@@ -999,7 +993,7 @@ const pl = {
     howItWorks: {
       faq: {
         free: {
-          answer: `Plan Darmowy pokazuje każdą trasę w całości, w aplikacji i w przeglądarce. ${APP.proName} pokazuje każdą okazję od razu po znalezieniu i dodaje alerty o okazjach, Mini podróże i kalendarz cen.`,
+          answer: `Plan Darmowy pokazuje każdą trasę w całości, w aplikacji i w przeglądarce, a Okazje, Odkrywaj, Mini podróże i kalendarz cen też są darmowe. ${APP.proName} dodaje historię cen każdej trasy i alerty o okazjach.`,
         },
       },
     },

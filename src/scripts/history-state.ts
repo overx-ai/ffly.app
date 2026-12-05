@@ -1,5 +1,5 @@
 import { HISTORY } from '../app';
-import type { AverageKey, HistoryRange, RouteHistory } from './ffly-api';
+import type { AverageKey, HistoryRange, Leg, RouteHistory } from './ffly-api';
 
 // The price-history chart's numbers, DOM-free (src/scripts/history-chart.ts draws them).
 
@@ -167,3 +167,9 @@ export const sameRoute = (a: HistoryRoute | undefined, b: HistoryRoute) => a?.or
 export type HistoryCell = 'open' | 'own' | 'locked';
 export const historyCell = (row: HistoryRoute, open: HistoryRoute | undefined, pro: boolean): HistoryCell =>
   pro ? 'own' : sameRoute(open, row) ? 'open' : 'locked';
+
+// A search result's flight charts its places' route (the deals board's and the sample's codes), never its airports.
+export const legRoute = (leg: Pick<Leg, 'from_place' | 'to_place'>): HistoryRoute => ({ origin: leg.from_place, dest: leg.to_place });
+
+// The origin's open route of the day, when it has one.
+export const sampleRoute = (origin: string, dest: string | undefined): HistoryRoute | undefined => (dest ? { origin, dest } : undefined);

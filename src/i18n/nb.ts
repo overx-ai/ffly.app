@@ -131,7 +131,7 @@ const nb = {
       },
       cheaper: {
         question: `Har ${APP.name} prisvarsel?`,
-        answer: `Ja, med ${APP.proName}: tilbudsvarsler sier fra når det kommer et nytt tilbud fra byene dine. Du kan også følge et søk, så kan ${APP.name} si fra når søket finner ruter eller reisen blir billigere.`,
+        answer: `Ja. Alle tilbud kan du se gratis her og i appen, og med ${APP.proName} sier tilbudsvarsler fra når det kommer et nytt tilbud fra byene dine. Du kan også følge et søk, så kan ${APP.name} si fra når søket finner ruter eller reisen blir billigere.`,
       },
       deals: {
         question: 'Hvor finner jeg flytilbud?',
@@ -272,7 +272,6 @@ const nb = {
       cols: { to: 'Til', dates: 'Datoer', fare: 'Pris', below: 'Under vanlig pris', found: 'Funnet', act: 'Bestill' },
     },
     locked: {
-      body: `Gratisversjonen viser noen tilbud når de er noen timer gamle. ${APP.proName} viser hvert tilbud med en gang det er funnet.`,
       signIn: 'Har du Pro allerede? Logg inn',
     },
     fine: 'Hver pris er den vi fant på tidspunktet som vises. Prisene endrer seg raskt, så sjekk prisen på nettstedet der du bestiller. «Bestill» åpner flyselskapets nettsted eller et bestillingsnettsted.',
@@ -285,7 +284,6 @@ const nb = {
       tiers: { good: 'Godt tilbud', super: 'Super', incredible: 'Utrolig' },
       book: 'Bestill',
       plan: 'Planlegg en reise',
-      more: { one: `{n} tilbud til med ${APP.proName}, så snart det blir funnet`, other: `{n} tilbud til med ${APP.proName}, så snart de blir funnet` },
       empty: 'Ingen tilbud fra {cities} akkurat nå. Har vi ikke fulgt med på en by før, kan det ta flere timer før tilbudene dukker opp. Se igjen senere, eller legg til en by i nærheten.',
       unknown: 'Vi kjenner ikke igjen en av disse byene. Velg hver by fra listen.',
       down: 'Tilbudene lastes ikke inn akkurat nå.',
@@ -315,7 +313,7 @@ const nb = {
         ],
       },
       app: {
-        title: `Med ${APP.proName} i appen`,
+        title: 'I appen',
         pro: 'Pro',
         items: {
           alerts: { name: 'Tilbudsvarsler', body: 'Et varsel når det kommer et nytt tilbud fra byene dine. Trykk på det for å åpne tilbudet.' },
@@ -343,7 +341,7 @@ const nb = {
         },
         free: {
           question: 'Er det gratis?',
-          answer: `Ja, noen tilbud her er gratis når de er noen timer gamle. ${APP.proName} viser resten med en gang de er funnet, i appen og på nettet når du logger inn.`,
+          answer: `Ja. Alle tilbud er gratis så snart de blir funnet, her og i appen. ${APP.proName} gir deg prishistorikken for hver rute og tilbudsvarsler.`,
         },
         city: {
           question: 'Hvorfor er det ingen tilbud fra byen min?',
@@ -413,7 +411,7 @@ const nb = {
       },
       'mini-trips': {
         title: 'Prøv en minireise',
-        body: `Med ${APP.proName}: to eller tre byer på en kort rundtur hjemmefra, to til fire netter i hver og en «Bestill»-knapp for hvert fly.`,
+        body: 'To eller tre byer på en kort rundtur hjemmefra, to til fire netter i hver og en «Bestill»-knapp for hvert fly.',
         alt: 'En minireise: en kort rundtur til flere byer hjemmefra',
       },
       share: {
@@ -435,11 +433,11 @@ const nb = {
       },
       iphone: {
         question: 'Kan jeg bruke det uten iPhone?',
-        answer: `Reiseplanleggeren og Tilbud fungerer på ${SITE_HOST} i alle nettlesere. Tilbudsvarsler og Minireiser følger med ${APP.proName} i appen.`,
+        answer: `Reiseplanleggeren og Tilbud fungerer på ${SITE_HOST} i alle nettlesere. Minireiser og priskalenderen er gratis i appen, og tilbudsvarsler følger med ${APP.proName}.`,
       },
       free: {
         question: `Er ${APP.name} gratis?`,
-        answer: `De første søkene dine i appen er gratis og fullstendige, og det er gratis å søke på nettet. ${APP.proName} viser alle tilbud så snart de blir funnet, og gir deg tilbudsvarsler, Minireiser og priskalenderen.`,
+        answer: `De første søkene dine i appen er gratis og fullstendige, og det er gratis å søke på nettet. Tilbud, Utforsk, Minireiser og priskalenderen er også gratis. ${APP.proName} gir deg prishistorikken for hver rute og tilbudsvarsler.`,
       },
     },
     cta: `Velg byene. ${APP.name} finner reisen.`,
@@ -490,6 +488,7 @@ const nb = {
     summary: '{route}: laveste pris i løpet av {span}.',
     avgIs: '{avg}: {price}',
     since: 'Første sjekk: {date}',
+    none: 'Denne ruten har ingen prishistorikk ennå.',
     caption: {
       every: 'Linjen er den laveste prisen vi fant ved hver sjekk, flere ganger om dagen.',
       daily: 'Linjen er den laveste prisen hver dag.',
@@ -503,7 +502,7 @@ const nb = {
       col: 'Historikk',
       seePro: `Se prishistorikk med ${APP.proName}`,
       above: 'Prishistorikk ↑',
-      proBody: `${APP.proName} viser også prishistorikken for hver rute.`,
+      proBody: `Tilbud, Utforsk og priskalenderen er gratis. ${APP.proName} gir deg prishistorikken for hver rute og tilbudsvarsler.`,
     },
   },
 
@@ -799,7 +798,7 @@ const nb = {
           'Legg til flere byer i en reise i appen.',
           'Reisene dine lagres i appen og på nettstedet.',
           'Se priser fra byen din godt under vanlig pris.',
-          `Med ${APP.proName} kan du planlegge en minireise: en kort rundtur til flere byer hjemmefra.`,
+          'I appen kan du planlegge en minireise: en kort rundtur til flere byer hjemmefra.',
         ],
       },
       phone: {
@@ -899,7 +898,7 @@ const nb = {
             `${APP.proName} finner ofte den samme reisen billigere.`,
             `Flere søk med ${APP.proName}.`,
             'Se priser fra byen din godt under vanlig pris.',
-            `Med ${APP.proName} kan du planlegge en minireise: en kort rundtur til flere byer hjemmefra.`,
+            'I appen kan du planlegge en minireise: en kort rundtur til flere byer hjemmefra.',
           ],
         },
       },
@@ -907,7 +906,7 @@ const nb = {
     howItWorks: {
       faq: {
         free: {
-          answer: `Gratisversjonen viser hver rute i sin helhet, i appen og på nettet. ${APP.proName} viser alle tilbud så snart de blir funnet, og gir deg tilbudsvarsler, Minireiser og priskalenderen.`,
+          answer: `Gratisversjonen viser hver rute i sin helhet, i appen og på nettet, og Tilbud, Utforsk, Minireiser og priskalenderen er også gratis. ${APP.proName} gir deg prishistorikken for hver rute og tilbudsvarsler.`,
         },
       },
     },

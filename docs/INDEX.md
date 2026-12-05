@@ -20,6 +20,7 @@
 - [Spec 012 - Header language switcher, language hint](specs/012-language-hint-and-header-switcher.md): the footer's switcher as a globe menu in the header, a dismissable card offering the visitor's own language, never a redirect
 - [Spec 019 - Privacy covers search alerts](specs/019-privacy-search-alerts.md): the push token, how long a followed search stays, how to stop it.
 - [Spec 020 - Very good search on phones](specs/020-mobile-search.md): home hero, sheets, compact results, sort and filter on phones.
+- [Spec 024 - Free deals, a flight's price history](specs/024-free-deals-and-flight-history.md): every deal for everyone, the Pro row for history and alerts, a flight's history card in the results
 - [PINS](PINS.md): the ffly API contract version the site codes against
 - [Plan - Spec 003](plans/spec-003.md): how spec 003 was built, and its binding deviations
 

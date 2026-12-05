@@ -4,13 +4,15 @@ import { useLang, type Lang } from '../i18n';
 import '../styles/history.css';
 
 // The price-history card (spec 021). Prerendered hidden and without a figure: src/scripts/history-chart.ts fills it
-// from the API and shows it, or leaves it hidden on any failure.
+// from the API and shows it, or leaves it hidden on any failure. Under a search result's flight (spec 024) its title is
+// an h3, below the results' h2.
 interface Props {
   lang: Lang;
   id: string;
+  heading?: 'h2' | 'h3';
 }
 
-const { lang, id } = Astro.props;
+const { lang, id, heading: Heading = 'h2' } = Astro.props;
 const { t } = useLang(lang);
 const h = t.history;
 ---
@@ -18,7 +20,7 @@ const h = t.history;
   <div class="history-top">
     <div>
       <p class="kicker">{h.kicker}<span class="kicker-open" hidden> · {h.openToday}</span></p>
-      <h2 class="history-route"></h2>
+      <Heading class="history-route"></Heading>
     </div>
     <div class="range" role="group" aria-label={h.rangeLabel}>
       {HISTORY.ranges.map((range) => (

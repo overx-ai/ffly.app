@@ -131,7 +131,7 @@ const sv = {
       },
       cheaper: {
         question: `Har ${APP.name} prisbevakning?`,
-        answer: `Ja, med ${APP.proName}: aviseringar om erbjudanden säger till när ett nytt erbjudande dyker upp från dina städer. Du kan också följa en sökning, så meddelar ${APP.name} dig när den hittar rutter eller när resan blir billigare.`,
+        answer: `Ja. Alla erbjudanden ser du gratis här och i appen, och med ${APP.proName} säger aviseringar om erbjudanden till när ett nytt dyker upp från dina städer. Du kan också följa en sökning, så meddelar ${APP.name} dig när den hittar rutter eller när resan blir billigare.`,
       },
       deals: {
         question: 'Var hittar jag flygerbjudanden?',
@@ -274,7 +274,6 @@ const sv = {
       cols: { to: 'Till', dates: 'Datum', fare: 'Pris', below: 'Under det vanliga', found: 'Hittat', act: 'Boka' },
     },
     locked: {
-      body: `Gratisversionen visar ett urval erbjudanden när de är några timmar gamla. ${APP.proName} visar varje erbjudande så fort vi hittar det.`,
       signIn: 'Har du redan Pro? Logga in',
     },
     fine: 'Priserna gäller när vi hittade dem. Priser ändras snabbt, så kontrollera priset på sajten där du bokar. ”Boka” öppnar flygbolagets sajt eller en bokningssajt.',
@@ -287,10 +286,6 @@ const sv = {
       tiers: { good: 'Bra pris', super: 'Toppen', incredible: 'Otroligt' },
       book: 'Boka',
       plan: 'Planera en resa',
-      more: {
-        one: `{n} erbjudande till med ${APP.proName}, så fort vi hittar det`,
-        other: `{n} erbjudanden till med ${APP.proName}, så fort vi hittar dem`,
-      },
       empty: 'Inga erbjudanden från {cities} just nu. Erbjudanden från en stad som vi inte har bevakat förut kan dröja flera timmar. Titta igen senare eller lägg till en stad i närheten.',
       unknown: 'Vi känner inte igen en av de här städerna. Välj var och en i listan.',
       down: 'Erbjudandena går inte att läsa in just nu.',
@@ -320,7 +315,7 @@ const sv = {
         ],
       },
       app: {
-        title: `Med ${APP.proName} i appen`,
+        title: 'I appen',
         pro: 'Pro',
         items: {
           alerts: { name: 'Aviseringar om erbjudanden', body: 'En notis när ett nytt erbjudande dyker upp från dina städer. Tryck på den så öppnas erbjudandet.' },
@@ -348,7 +343,7 @@ const sv = {
         },
         free: {
           question: 'Är det gratis?',
-          answer: `Ja, en del erbjudanden här är gratis när de är några timmar gamla. ${APP.proName} visar resten så fort vi hittar dem, i appen och på webben när du har loggat in.`,
+          answer: `Ja. Varje erbjudande är gratis så fort vi hittar det, här och i appen. ${APP.proName} ger dig prishistoriken för varje rutt och aviseringar om erbjudanden.`,
         },
         city: {
           question: 'Varför finns det inga erbjudanden från min stad?',
@@ -418,7 +413,7 @@ const sv = {
       },
       'mini-trips': {
         title: 'Testa en miniresa',
-        body: `Med ${APP.proName}: två eller tre städer i en kort runda hemifrån, två till fyra nätter i varje. Varje flyg har en egen Boka-knapp.`,
+        body: 'Två eller tre städer i en kort runda hemifrån, två till fyra nätter i varje. Varje flyg har en egen Boka-knapp.',
         alt: 'En miniresa: två eller tre städer i en kort runda hemifrån',
       },
       share: {
@@ -440,11 +435,11 @@ const sv = {
       },
       iphone: {
         question: 'Kan jag använda det utan iPhone?',
-        answer: `Planeraren och Erbjudanden fungerar på ${SITE_HOST} i alla webbläsare. Aviseringar om erbjudanden och Miniresor ingår i ${APP.proName} i appen.`,
+        answer: `Planeraren och Erbjudanden fungerar på ${SITE_HOST} i alla webbläsare. Miniresor och priskalendern är gratis i appen, och aviseringar om erbjudanden ingår i ${APP.proName}.`,
       },
       free: {
         question: `Är ${APP.name} gratis?`,
-        answer: `Dina första sökningar i appen är gratis och fullständiga, och på webben söker du gratis. ${APP.proName} visar varje erbjudande så fort vi hittar det och ger dig aviseringar om erbjudanden, Miniresor och priskalendern.`,
+        answer: `Dina första sökningar i appen är gratis och fullständiga, och på webben söker du gratis. Erbjudanden, Utforska, Miniresor och priskalendern är också gratis. ${APP.proName} ger dig prishistoriken för varje rutt och aviseringar om erbjudanden.`,
       },
     },
     cta: `Välj städerna. ${APP.name} hittar resan.`,
@@ -495,6 +490,7 @@ const sv = {
     summary: '{route}: lägsta pris under {span}.',
     avgIs: '{avg}: {price}',
     since: 'Första kontrollen: {date}',
+    none: 'Den här rutten har ingen prishistorik än.',
     caption: {
       every: 'Linjen är det lägsta pris vi hittade vid varje kontroll, flera gånger om dagen.',
       daily: 'Linjen är varje dags lägsta pris.',
@@ -508,7 +504,7 @@ const sv = {
       col: 'Historik',
       seePro: `Se prishistorik med ${APP.proName}`,
       above: 'Prishistorik ↑',
-      proBody: `${APP.proName} visar också prishistoriken för varje rutt.`,
+      proBody: `Erbjudanden, Utforska och priskalendern är gratis. ${APP.proName} ger dig prishistoriken för varje rutt och aviseringar om erbjudanden.`,
     },
   },
 
@@ -804,7 +800,7 @@ const sv = {
           'Lägg till fler städer i en resa i appen.',
           'Dina resor sparas i appen och på webbplatsen.',
           'Flyg från din stad som kostar klart mindre än vanligt finns under Erbjudanden.',
-          `Med ${APP.proName} planerar du en miniresa, en kort runda till två eller tre städer hemifrån.`,
+          'I appen planerar du en miniresa, en kort runda till två eller tre städer hemifrån.',
         ],
       },
       phone: {
@@ -904,7 +900,7 @@ const sv = {
             `${APP.proName} hittar ofta samma resa billigare.`,
             `Fler sökningar med ${APP.proName}.`,
             'Flyg från din stad som kostar klart mindre än vanligt finns under Erbjudanden.',
-            `Med ${APP.proName} planerar du en miniresa, en kort runda till två eller tre städer hemifrån.`,
+            'I appen planerar du en miniresa, en kort runda till två eller tre städer hemifrån.',
           ],
         },
       },
@@ -912,7 +908,7 @@ const sv = {
     howItWorks: {
       faq: {
         free: {
-          answer: `Gratisversionen visar varje rutt i sin helhet, i appen och på webben. ${APP.proName} visar varje erbjudande så fort vi hittar det och ger dig aviseringar om erbjudanden, Miniresor och priskalendern.`,
+          answer: `Gratisversionen visar varje rutt i sin helhet, i appen och på webben, och Erbjudanden, Utforska, Miniresor och priskalendern är också gratis. ${APP.proName} ger dig prishistoriken för varje rutt och aviseringar om erbjudanden.`,
         },
       },
     },

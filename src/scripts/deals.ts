@@ -26,8 +26,8 @@ import {
   type Trip,
 } from './deals-state';
 import { byId, clone, part } from './dom';
-import { DEAL_TIERS, getDeals, getMeta, getRouteSample, proCaller, setCaller, type Deal, type DealTier, type Place, type RouteHistory } from './ffly-api';
-import { HistoryCard, drawSpark, forgetHistory, historyOf, type ChartRoute } from './history-chart';
+import { DEAL_TIERS, getDeals, getMeta, proCaller, setCaller, type Deal, type DealTier, type Place, type RouteHistory } from './ffly-api';
+import { HistoryCard, drawSpark, forgetHistory, historyOf, sampleOf, type ChartRoute } from './history-chart';
 import { historyCell, isOpen, type HistoryRoute } from './history-state';
 import { renderNav } from './nav-account';
 import { placeNotice, placeOption } from './place-option';
@@ -46,7 +46,6 @@ type Text = Dict['deals']['script'] & {
   pick: string;
   copied: string;
   allAirports: string;
-  seePro: string;
 };
 
 const board = byId('deals-board');
@@ -73,8 +72,6 @@ const el = {
   message: byId('deal-message'),
   retry: byId<HTMLButtonElement>('deal-retry'),
   proRow: byId('deal-pro'),
-  more: byId('deal-more'),
-  proHistory: byId('deal-pro-history'),
 };
 
 const storage = (): Storage | undefined => {
@@ -188,7 +185,7 @@ function showMessage(message: string | undefined, retry = false) {
 function loading() {
   el.rows.replaceChildren(...placeholders);
   el.rows.setAttribute('aria-busy', 'true');
-  showPro(undefined);
+  showPro(false);
   el.count.textContent = '';
   showMessage(undefined);
 }
@@ -200,7 +197,7 @@ async function load() {
   if (!origins.length) {
     el.rows.replaceChildren();
     el.rows.setAttribute('aria-busy', 'false');
-    showPro(undefined);
+    showPro(false);
     el.count.textContent = '';
     return showMessage(text.pick);
   }
@@ -215,11 +212,10 @@ async function load() {
   const view = boardOf(outcome.view);
   const now = Date.now();
   el.rows.replaceChildren(...view.deals.map((deal) => dealRow(deal, now)));
-  showPro(view.locked);
+  showPro(true);
   decorateRows();
-  const total = view.deals.length + view.locked;
-  // Free sees only older deals, so its newest would say nothing about how fresh the list is.
-  const newest = view.newest === undefined || view.locked > 0 ? '' : ` · ${fill(text.newest, { time: foundAgo(view.newest, now, LOCALE) })}`;
+  const total = view.deals.length;
+  const newest = view.newest === undefined ? '' : ` · ${fill(text.newest, { time: foundAgo(view.newest, now, LOCALE) })}`;
   el.count.textContent = total ? `${plural(LOCALE, text.count, total)}${newest}` : '';
   showMessage(view.empty ? fill(text.empty, { cities: origins.map(nameOf).join(', ') }) : undefined);
 }
@@ -421,7 +417,7 @@ document.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key?.toLowerCase() === 'd') closeHint('shortcut');
 });
 
-// A signed-in Pro account sees every deal as it is found; a signed-out visitor sends no header at all.
+// A signed-in Pro account sees every route's price history; a signed-out visitor sends no header at all.
 let resumed = false;
 const auth =
   CONTRACT_1_12 && SIGN_IN
@@ -463,9 +459,9 @@ const refreshAccount = () =>
 // a row's link opens that route in the card. Without the card (no open route, any failure) the board is as before.
 const historyBox = document.querySelector<HTMLElement>('figure.history');
 const card = historyBox && pathCity ? new HistoryCard(historyBox, LOCALE) : undefined;
-const sample = card && pathCity ? getRouteSample(pathCity) : Promise.resolve(undefined);
+const sample = card && pathCity ? sampleOf(pathCity) : Promise.resolve(undefined);
 let pro = false;
-let lockedCount: number | undefined;
+let boardShown = false;
 let shown: { route: HistoryRoute; answer: RouteHistory } | undefined;
 let historyAsked = 0;
 
@@ -473,13 +469,10 @@ const chartRoute = (route: HistoryRoute): ChartRoute => ({ origin: route.origin,
 const routeNames = (route: HistoryRoute) => ({ from: nameOf(route.origin), to: nameOf(route.dest) });
 const routeOf = (row: HTMLElement): HistoryRoute => ({ origin: row.dataset.origin!, dest: row.dataset.dest! });
 
-// The Pro row shows while deals are held back, and for Free beside the chart, which ffly Pro opens for every route.
-function showPro(locked: number | undefined) {
-  lockedCount = locked;
-  const upsell = shown !== undefined && !pro;
-  el.proRow.hidden = locked === undefined || (locked === 0 && !upsell);
-  el.more.textContent = locked ? plural(LOCALE, text.more, locked) : text.seePro;
-  el.proHistory.hidden = !upsell;
+// Every deal is free (ffly API 1.29.0): the Pro row is only for Free beside the chart, which ffly Pro opens for every route.
+function showPro(board: boolean) {
+  boardShown = board;
+  el.proRow.hidden = !(board && shown !== undefined && !pro);
 }
 
 async function showHistory() {
@@ -493,7 +486,7 @@ async function showHistory() {
   shown = route && isOpen(answer) ? { route, answer } : undefined;
   if (shown) void card.show(chartRoute(shown.route), routeNames(shown.route), !pro);
   else card.hide();
-  showPro(lockedCount);
+  showPro(boardShown);
   decorateRows();
 }
 

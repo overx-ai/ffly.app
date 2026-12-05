@@ -63,6 +63,8 @@ import {
   type TravellerKind,
   type TripType,
 } from './filters';
+import { forgetHistory } from './history-chart';
+import { LegHistory } from './leg-history';
 import { Library, canCompare, routeKey, searchKey, toggleCompare, type Finished, type HistoryEntry, type SavedRoute } from './library';
 import { ask, canAsk, routesReady } from './notify';
 import { appHintLine, rotation, type webNudges } from './nudges';
@@ -274,6 +276,7 @@ const nameOf = (code: string) => {
 };
 const tier = (): Tier => meta?.tier ?? 'free';
 const isPro = () => proCaller(meta, CONTRACT_1_12);
+const legHistory = new LegHistory(byId('leg-history'), LOCALE, isPro);
 const maxCities = () => Math.min(meta.tier_limits.max_cities, meta.limits.max_cities);
 const maxEnds = () => endLimit(meta);
 const severalEnds = () => maxEnds() > 1;
@@ -723,6 +726,7 @@ function clearOutcome(searching = false) {
   shown = undefined;
   routeView = DEFAULT_VIEW;
   openRoutes.clear();
+  legHistory.reset();
   el.summary.hidden = true;
   kitRequestId = undefined;
   el.problem.hidden = true;
@@ -819,7 +823,10 @@ function legRows(row: RouteRow, ctx: RouteContext): HTMLElement[] {
     const tr = clone('leg-row-template');
     tr.id = `route-${row.rank}-leg-${i}`;
     const raw = ctx.route.legs?.[i];
-    if (raw) legExtras(tr, raw, leg, ctx.request);
+    if (raw) {
+      legExtras(tr, raw, leg, ctx.request);
+      legHistory.attach(tr, raw, leg);
+    }
     setTexts(tr, {
       '.leg-day': leg.day,
       '.leg-time': leg.time,
@@ -2143,6 +2150,9 @@ async function accountChanged(change: Change) {
     // The caps shown stay until the next /meta.
   }
   renderAccount();
+  // A flight's price history follows the plan: Pro opens every route.
+  forgetHistory();
+  legHistory.refresh();
 }
 
 glideLinks('search');
