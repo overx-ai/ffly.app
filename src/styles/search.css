@@ -419,7 +419,8 @@
 .results-table .leg-row td { border-top: 0; padding-top: 0; background: var(--fill); }
 .results-table .leg {
   display: grid;
-  grid-template-columns: 7em 7.5em minmax(12em, 1fr) 6.5em minmax(6em, auto) 5.5em 5em auto auto;
+  /* Each leg is its own grid: no track may size to its content, or the rows of one route drift apart. */
+  grid-template-columns: 7em 7.5em minmax(12em, 1fr) 6.5em minmax(6em, 9em) minmax(5em, 7.5em) 5.5em auto var(--leg-menu, 36px);
   align-items: center;
   gap: 4px 14px;
   padding: 10px 14px;
@@ -431,6 +432,7 @@
 .results-table .leg code { font: 600 12px var(--font-mono); color: var(--ink-2); }
 .results-table .leg-price { font-weight: 700; }
 .results-table .leg-nights { color: var(--ink-2); white-space: nowrap; }
+.results-table .leg-stops { white-space: nowrap; }
 .results-table .book { padding: 6px 16px; min-height: 36px; font-size: 14px; }
 .results-table .locked-cell { position: relative; }
 .results-table .blurred { filter: blur(5px); user-select: none; color: var(--ink-2); white-space: nowrap; }
@@ -727,7 +729,7 @@
 .search-ui .skipped-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font: 500 13px var(--font-mono); }
 .search-ui .skipped .btn { padding: 6px 16px; min-height: 36px; font-size: 14px; margin-left: auto; }
 
-.results-table .leg-warn { grid-column: 1 / -1; color: var(--danger); font-weight: 600; font-size: 13px; }
+.results-table .leg-warn { order: 1; grid-column: 1 / -1; color: var(--danger); font-weight: 600; font-size: 13px; }
 .results-table .leg-more {
   min-width: 36px;
   min-height: 36px;
@@ -812,6 +814,7 @@
   .search-form .cal-month button { width: 44px; height: 44px; }
   .search-form .chip.maybe { --dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='23' fill='none' stroke='%23000' stroke-width='3' stroke-dasharray='5 8'/%3E%3C/svg%3E"); }
   .results-table .leg-more { min-width: 44px; }
+  .results-table .leg { --leg-menu: 44px; }
   .search-ui .rating :is(a, .link-button) { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
