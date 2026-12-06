@@ -167,6 +167,7 @@
   --navy-dusk:    #1A3888;
   --gold:         #F2C14E;
   --gold-tint:    #FCEFCB;
+  --gold-soft:    #F9E3AF;
   --red:          #D93A2B;
   --red-bright:   #FF6B5E;
   --white:        #FFFFFF;
@@ -185,6 +186,9 @@
   --must-bg:   var(--gold);
   --must-line: var(--gold);
   --must-ink:  var(--on-gold);
+  --lure-bg:   var(--gold-soft);
+  --lure-line: var(--lure-bg);
+  --lure-ink:  var(--on-gold);
   --maybe-ink:  var(--ink-2);
   --maybe-line: var(--gold);
   --night:    var(--navy);
@@ -242,6 +246,9 @@
     --must-bg:   color-mix(in srgb, var(--gold) 14%, transparent);
     --must-line: var(--gold);
     --must-ink:  var(--gold);
+    --lure-bg:   var(--must-bg);
+    --lure-line: var(--gold);
+    --lure-ink:  var(--gold);
     --danger:   var(--red-bright);
     --shadow:   0 30px 60px -30px rgba(0, 0, 0, 0.8);
     --chart-line: var(--gold);

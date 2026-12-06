@@ -27,10 +27,16 @@ const signIn = signInHref(lang);
       {/* Only a box on phones: wider, display: contents leaves its children in the bar. */}
       <div id="site-menu" class="nav-menu" popover>
         {/* Absolute, not bare fragments: the ids live on the home page only. */}
+        <a class="nav-deals" href={pathFor(DEALS_INDEX, lang)} aria-current={dealsCurrent}>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" />
+            <circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+          {nav.deals}
+        </a>
         <a class="wide" href={`${home}#why`}>{nav.why}</a>
         <a class="wide" href={`${home}#plans`}>{nav.plans}</a>
         <a href={`${home}#search`}>{nav.search}</a>
-        <a href={pathFor(DEALS_INDEX, lang)} aria-current={dealsCurrent}>{nav.deals}</a>
         <a href={pathFor('how-it-works', lang)} aria-current={slug === 'how-it-works' ? 'page' : undefined}>{nav.howItWorks}</a>
         <a href={pathFor('support', lang)} hreflang={hreflangOf('support', lang)}>{nav.support}</a>
         {/* Without sign-in here (ffly.by), a plain link to ffly.app's. */}
@@ -134,6 +140,20 @@ const signIn = signInHref(lang);
     nav .nav-sign-in[data-signed-in]:hover { color: var(--ink); filter: none; }
   }
   .nav-sign-in svg { display: none; }
+  nav .nav-deals {
+    gap: 6px;
+    padding-inline: 14px;
+    border: 1px solid var(--lure-line);
+    border-radius: var(--radius-pill);
+    background: var(--lure-bg);
+    color: var(--lure-ink);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  nav .nav-deals[aria-current] { border-color: var(--must-line); background: var(--must-bg); color: var(--must-ink); }
+  @media (hover: hover) {
+    nav .nav-deals:hover { color: var(--lure-ink); filter: brightness(1.05); }
+  }
   .nav-plan {
     padding: 4px 7px;
     border-radius: var(--radius-pill);
@@ -144,8 +164,12 @@ const signIn = signInHref(lang);
     text-transform: uppercase;
   }
   .nav-plan.pro { background: var(--gold); color: var(--on-gold); }
+  @media (max-width: 1120px) {
+    nav .wide { display: none; }
+  }
   /* Below this the sign-in link is an icon the size of the language button, its label kept for screen readers. */
   @media (max-width: 900px) {
+    nav { gap: var(--space-md); }
     nav .nav-sign-in { min-width: 44px; padding-inline: 0; }
     nav .nav-sign-in[data-signed-in] { border: 1px solid var(--rule); border-radius: var(--radius-pill); }
     nav .nav-sign-in[data-signed-in]:hover { border-color: var(--ink-2); }
@@ -154,13 +178,11 @@ const signIn = signInHref(lang);
     nav .nav-sign-in[data-signed-in]:has(.nav-plan:not([hidden])) { gap: 6px; padding-inline: 12px 6px; }
   }
   @media (max-width: 760px) {
-    nav { gap: var(--space-md); }
-    nav .wide { display: none; }
     @supports selector(:popover-open) {
-      /* Closed, display: contents keeps the sign-in link in the bar. */
-      .nav-menu:not(:popover-open) > a:not(.nav-sign-in),
+      /* Closed, display: contents keeps the deals and sign-in links in the bar. */
+      .nav-menu:not(:popover-open) > a:not(.nav-sign-in, .nav-deals),
       .nav-menu:not(:popover-open) :global(.lang-menu) { display: none; }
-      .nav-menu:popover-open .nav-sign-in { justify-content: flex-start; gap: 8px; padding-inline: 12px; }
+      .nav-menu:popover-open :is(.nav-sign-in, .nav-deals) { justify-content: flex-start; gap: 8px; padding-inline: 12px; }
       .nav-menu:popover-open .nav-sign-in .nav-label { position: static; width: auto; height: auto; clip-path: none; }
       .nav-menu:popover-open {
         display: flex;
@@ -180,7 +202,7 @@ const signIn = signInHref(lang);
         box-shadow: var(--shadow);
       }
       .nav-menu::backdrop { background: none; }
-      .nav-menu:popover-open a:not(.wide, .nav-sign-in) { display: flex; padding-inline: 12px; font-size: 16px; color: var(--ink); }
+      .nav-menu:popover-open a:not(.wide, .nav-sign-in, .nav-deals) { display: flex; padding-inline: 12px; font-size: 16px; color: var(--ink); }
       #site-menu :global(.lang-menu summary) { display: flex; justify-content: flex-start; border: 0; padding-inline: 12px; }
       #site-menu :global(.lang-menu summary span) { display: inline; }
       .nav-menu :global(.lang-panel) { position: static; width: auto; max-width: none; border: 0; box-shadow: none; }
@@ -200,9 +222,11 @@ const signIn = signInHref(lang);
   }
   @media (max-width: 420px) {
     .bar, nav { gap: 8px; }
+    .nav-deals svg { display: none; }
   }
   @media (max-width: 359px) {
     .bar, nav { gap: 6px; }
     nav a { font-size: 13px; }
+    nav .nav-deals { padding-inline: 10px; }
   }
 </style>
