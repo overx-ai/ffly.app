@@ -22,6 +22,7 @@
 - [Spec 020 - Very good search on phones](specs/020-mobile-search.md): home hero, sheets, compact results, sort and filter on phones.
 - [Spec 024 - Free deals, a flight's price history](specs/024-free-deals-and-flight-history.md): every deal for everyone, the Pro row for history and alerts, a flight's history card in the results
 - [Spec 026 - Check every flight before you pay](specs/026-check-every-flight.md): the first Book on a route of two or more flights lists every flight to open and check first
+- [Spec 027 - ffly.by: no partner offers, no partner script](specs/027-ffly-by-no-partner-offers.md): ffly.by never fetches or draws the Trip kit and loads no partner script; ffly.app unchanged
 - [PINS](PINS.md): the ffly API contract version the site codes against
 - [Plan - Spec 003](plans/spec-003.md): how spec 003 was built, and its binding deviations
 
@@ -48,4 +49,4 @@ README.md (overview + verification)
 - none
 
 ---
-*Last updated: 2026-12-07 (spec 026, check every flight)*
+*Last updated: 2026-12-07 (spec 027, ffly.by without partner offers)*
