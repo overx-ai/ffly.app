@@ -513,7 +513,6 @@ const es = {
     board: {
       col: 'Historial',
       seePro: `Ver el historial de precios con ${APP.proName}`,
-      above: 'Historial de precios ↑',
       proBody: `Ofertas, Explorar y el calendario de precios son gratis. ${APP.proName} añade el historial de precios de cada ruta y las alertas de ofertas.`,
     },
   },

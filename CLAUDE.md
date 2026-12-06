@@ -158,8 +158,8 @@ Those repos are the source of truth for copy, colours and claims.
   Plan a trip opens `/search?from=&cities=`. **Every deal is free (spec 024, ffly API 1.29.0, owner 2026-12-05: "only
   alerts on deals are paid")**: every caller gets every deal at once, so the board never reads `locked_count` and has no
   locked-deals row or "newest" exception. The Pro row (`#deal-pro`: price history and deal alerts, never deals, with
-  StoreCtas and, while `SIGN_IN`, "Already Pro? Sign in", hidden once signed in) shows only to Free while the price history
-  card does; a signed-in caller sends `Authorization`, which opens every route's history. The manual tags only Deal alerts Pro.
+  StoreCtas and, while `SIGN_IN`, "Already Pro? Sign in", hidden once signed in) shows only to Free while the city has an open
+  route (the board's History column); a signed-in caller sends `Authorization`, which opens every route's history. The manual tags only Deal alerts Pro.
   **Phones (max-width 760px, `deals.css`)**: the filter wraps (never scrolls sideways; owner 2026-12-05) and keeps its lead
   and the labelled "+ city" pill, gold-filled while no city is chosen (on every width); on a touch screen
   (`pointer: coarse`, known at first paint) the bookmark line gives way to a share button (the share sheet, else Copy) that ends
@@ -168,24 +168,26 @@ Those repos are the source of truth for copy, colours and claims.
   trip link. Desktop is the table, unchanged. An empty city field closes with its sheet (bug 009).
   **Nothing moves while it loads (bug 010)**: loading rows are `DealRow.astro` with `placeholder`, the template's own
   shape holding blank text (`src/placeholder.ts`, figure spaces drawn as `.sk` bones with a sweep), so they match a real
-  row on every layout; a city page prerenders the price history card `loading` (bones in its own slots, `aria-busy`) and
-  the board `.with-history`, kept until the card's first answer; `DEALS.placeholderRows` keeps the copy under the board
-  below the fold. Only a failed or absent card still collapses.
+  row on every layout; a city page prerenders the board `.with-history`, kept until the first history answer;
+  `DEALS.placeholderRows` keeps the copy under the board below the fold. Only an absent open route still collapses the column.
   A bookmark tip (`#deal-hint`, floating at the foot of the screen, after the consent banner: ⌘D/Ctrl D, or the share sheet on a touch screen) shows to every visitor but Pro, unless
   `bookmarkHint` rules it out: settled under `DEALS.hintKey` (×, the shortcut, Copy or share), a home-screen window, or a
   direct return with saved cities (`/privacy` `#website` says so). GA4 `EVENTS.bookmark` after Accept.
-  **Price history (spec 021, ffly API 1.24.0)** on `/deals/{city}`: `PriceHistory.astro` (prerendered loading, no figure)
-  above the board shows the city's sample route (`getRouteSample`), drawn by `history-chart.ts` over the DOM-free,
+  **Price history (spec 021, ffly API 1.24.0)** on `/deals/{city}`: never above the board (owner, 2026-12-07: the deals come
+  first). `PriceHistory.astro` (prerendered hidden and empty, an h3) opens under the deal whose History line is tapped (a
+  button, `aria-expanded`; a second tap closes it, one at a time), moved there by `leg-history.ts` `attachSlot` into a
+  `tr.history-row` after the deal (`dealKey`: kept across a redraw of the same route and trip, closed by an origin or trip
+  change, or once the drawn deals leave it out, `closeIfGone`). The city's sample route (`getRouteSample`) is drawn by `history-chart.ts` over the DOM-free,
   tested `history-state.ts` (`HISTORY` in `src/app.ts`); it opens at 3M when it has an average, else the longest range
   with one (`HISTORY.opening`, `openingRange`, the app's spec 063), disables a range without one and keeps the range on
   a trip switch (bug 007); ffly API 1.25.0's `usual_eur` adds a dashed "Usual price" line,
-  broken where a point has none and absent from an older answer. Any failure hides it and the board is as before. While it
-  shows, the board's History column gives Free the open route's line and a fixed blurred shape linking `#deal-pro`
-  elsewhere, and a Pro account each route's own line. `check-legal` holds the card loading (`aria-busy`) and every deals page free of
-  a prerendered fare.
+  broken where a point has none and absent from an older answer. Any failure hides it and the board is as before. While the
+  city has an open route, the board's History column gives Free that route's line (the toggle) and a fixed blurred shape
+  linking `#deal-pro` elsewhere, and a Pro account each route's own line. `check-legal` holds the card prerendered hidden
+  and every deals page free of a prerendered fare.
   **A flight's price history in the search results (spec 024, mockup ios-ffly `docs/design/066-free-deals/` section 4)**:
   `SearchForm.astro` carries the same card (`#leg-history`, prerendered hidden, an h3) and a locked one
-  (`history-locked-card-template`: a fixed blurred shape, "See price history with ffly Pro" to the App Store,
+  (`HistoryLockedTemplate.astro`, also on city deals pages: `history-locked-card-template`, a fixed blurred shape, "See price history with ffly Pro" to the App Store,
   `data-store="history"`). `leg-history.ts` (`LegHistory`) moves the one card under the flight clicked (the route
   button `.leg-path`, `aria-expanded`, or anywhere on the flight but Book, the ··· menu and the card); a second click
   closes it, one open at a time, kept across a redraw of the same result (`legKey`) and closed by a new one. It charts

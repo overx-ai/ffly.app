@@ -505,7 +505,6 @@ const sv = {
     board: {
       col: 'Historik',
       seePro: `Se prishistorik med ${APP.proName}`,
-      above: 'Prishistorik ↑',
       proBody: `Erbjudanden, Utforska och priskalendern är gratis. ${APP.proName} ger dig prishistoriken för varje rutt och aviseringar om erbjudanden.`,
     },
   },

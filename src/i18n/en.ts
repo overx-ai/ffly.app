@@ -514,7 +514,6 @@ const base = {
     board: {
       col: 'History',
       seePro: `See price history with ${APP.proName}`,
-      above: 'Price history ↑',
       proBody: `Deals, Explore and the price calendar are free. ${APP.proName} adds price history for every route and deal alerts.`,
     },
   },

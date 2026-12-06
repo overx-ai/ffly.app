@@ -524,7 +524,6 @@ const pl = {
     board: {
       col: 'Historia',
       seePro: `Zobacz historię cen w ${APP.proName}`,
-      above: 'Historia cen ↑',
       proBody: `Okazje, Odkrywaj i kalendarz cen są darmowe. ${APP.proName} dodaje historię cen każdej trasy i alerty o okazjach.`,
     },
   },

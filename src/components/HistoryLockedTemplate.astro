@@ -1,0 +1,28 @@
+---
+import { APP_STORE_URL } from '../app';
+import { useLang, type Lang } from '../i18n';
+import { LOCK } from '../icons';
+
+// A locked route's card (spec 024), cloned by leg-history.ts under a search result's flight or a deal. A fixed decorative
+// shape stands in for the chart, the same for every route, so it can't be read as data.
+interface Props {
+  lang: Lang;
+}
+
+const { t } = useLang(Astro.props.lang);
+const h = t.history;
+const LOCKED_CHART = {
+  line: 'M0 36L18 47L36 29L54 57L72 68L89 52L107 62L125 81L143 73L161 88L179 78L197 94L215 101L233 86L251 96L268 109L286 99L304 114L322 104L340 120',
+  usual: 'M0 57H340',
+};
+---
+<template id="history-locked-card-template">
+  <div class="history history-locked">
+    <div class="history-top"><div><p class="kicker">{h.kicker}</p><h3 class="history-route"></h3></div></div>
+    <a class="history-lock" href={APP_STORE_URL} rel="noopener" data-store="history">
+      <svg class="history-shape" viewBox="0 0 340 150" preserveAspectRatio="none" aria-hidden="true"><path class="usual" d={LOCKED_CHART.usual} /><path class="line" d={LOCKED_CHART.line} /></svg>
+      <span class="history-lock-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={LOCK} />{h.board.seePro}</span>
+    </a>
+    <p class="cap">{h.board.proBody}</p>
+  </div>
+</template>

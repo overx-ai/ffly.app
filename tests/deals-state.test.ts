@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEAL_CITIES, DEALS } from '../src/app';
 import type { Deal } from '../src/scripts/ffly-api';
-import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, sortDeals, writeOrigins } from '../src/scripts/deals-state';
+import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, dealKey, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, sortDeals, writeOrigins } from '../src/scripts/deals-state';
 
 const q = (query: string) => new URLSearchParams(query);
 const deal = (over: Partial<Deal> = {}): Deal => ({
@@ -169,5 +169,12 @@ describe('bookmarkHint', () => {
     settleHint(storage);
     expect(hintSettled(storage)).toBe(true);
     expect(hintSettled(undefined)).toBe(false);
+  });
+});
+
+describe('a deal’s price history card', () => {
+  it('keeps the same key for the same route and trip, never another trip’s', () => {
+    expect(dealKey({ origin: 'MSQ', dest: 'IST', trip: 'one_way' })).toBe(dealKey({ origin: 'MSQ', dest: 'IST', trip: 'one_way' }));
+    expect(dealKey({ origin: 'MSQ', dest: 'IST', trip: 'one_way' })).not.toBe(dealKey({ origin: 'MSQ', dest: 'IST', trip: 'round_trip' }));
   });
 });

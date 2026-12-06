@@ -1,30 +1,25 @@
 ---
-import Bone from './Bone.astro';
 import { HISTORY } from '../app';
 import { useLang, type Lang } from '../i18n';
 import '../styles/history.css';
 
-// The price-history card (spec 021). Prerendered hidden and without a figure: src/scripts/history-chart.ts fills it
-// from the API and shows it, or leaves it hidden on any failure. Under a search result's flight (spec 024) its title is
-// an h3, below the results' h2. `loading` (a deals city page, whose card shows for nearly every visitor) prerenders it
-// visible with blank placeholders in its own slots instead, so the board under it never moves when it fills.
+// The price-history card (spec 021). Prerendered hidden and empty: src/scripts/history-chart.ts fills it from the API
+// and shows it, or leaves it hidden on any failure. leg-history.ts moves it under the flight (spec 024) or the deal
+// that opens it, below a heading, so its title is an h3.
 interface Props {
   lang: Lang;
   id: string;
-  heading?: 'h2' | 'h3';
-  loading?: boolean;
 }
 
-const { lang, id, heading: Heading = 'h2', loading = false } = Astro.props;
-const chartSize = `--chart-wide: ${HISTORY.height.wide}px; --chart-compact: ${HISTORY.height.compact}px`;
+const { lang, id } = Astro.props;
 const { t } = useLang(lang);
 const h = t.history;
 ---
-<figure class:list={['history', { loading }]} id={id} hidden={!loading} aria-busy={loading ? 'true' : undefined} data-history={JSON.stringify(h)} style={loading ? chartSize : undefined}>
+<figure class="history" id={id} hidden data-history={JSON.stringify(h)}>
   <div class="history-top">
     <div>
       <p class="kicker">{h.kicker}<span class="kicker-open" hidden> · {h.openToday}</span></p>
-      <Heading class="history-route">{loading && <Bone width={16} />}</Heading>
+      <h3 class="history-route"></h3>
     </div>
     <div class="range" role="group" aria-label={h.rangeLabel}>
       {HISTORY.ranges.map((range) => (
@@ -34,10 +29,10 @@ const h = t.history;
   </div>
   <div class="history-body">
     <figcaption>
-      <p class="now">{loading && <Bone width={18} />}</p>
-      <ul class="vs">{loading && [24, 20].map((width) => <li><Bone width={width} /></li>)}</ul>
+      <p class="now"></p>
+      <ul class="vs"></ul>
     </figcaption>
-    <div class="chart">{loading && <div class="chart-sk sk"></div>}</div>
+    <div class="chart"></div>
   </div>
-  <p class="cap">{loading && <Bone width={60} />}</p>
+  <p class="cap"></p>
 </figure>

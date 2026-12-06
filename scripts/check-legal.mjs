@@ -595,9 +595,9 @@ for (const [file, html] of htmlPages) {
   check(html.includes(preconnect) === want, `${file}: ${want ? 'must' : 'must not'} preconnect to the API`);
 }
 // Spec 021: a fare exists only in what the deals script draws from the API, and no deals page carries a figure in a
-// currency. The price history card is prerendered on each city page (the city's open route), loading with blank bones
-// so the board never moves, and on each page with the search widget empty and hidden (spec 024: a flight in the results
-// opens its route's card); no other page has one.
+// currency. The price history card is prerendered empty and hidden on each city page (a deal opens its route's card
+// under it) and on each page with the search widget (spec 024: a flight in the results opens its route's card); no
+// other page has one.
 const FARE_FIGURE = /(?:[€$£]|\bEUR)\s?\d|\d\s?(?:[€$£]|EUR\b)/;
 for (const [file, html] of htmlPages.filter(([page]) => isDealsPage(page))) {
   const main = copyText(withoutCss(html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? ''));
@@ -609,8 +609,7 @@ for (const [file, html] of htmlPages) {
   const wanted = cityPage || searchPages.has(file);
   check(wanted === Boolean(card), `${file}: ${wanted ? 'needs' : 'must not have'} the price history card`);
   if (!card) continue;
-  if (cityPage) check(/\saria-busy="true"/.test(card), `${file}: the city page's price history card must be prerendered loading`);
-  else check(/\shidden[\s>=]/.test(card), `${file}: the price history card must be prerendered hidden`);
+  check(/\shidden[\s>=]/.test(card), `${file}: the price history card must be prerendered hidden`);
 }
 
 // Astro's compiler re-opens a formatting element (<a>, <b>, <em>...) holding an {expression} child inside a <template>:

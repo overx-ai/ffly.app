@@ -503,7 +503,6 @@ const nb = {
     board: {
       col: 'Historikk',
       seePro: `Se prishistorikk med ${APP.proName}`,
-      above: 'Prishistorikk ↑',
       proBody: `Tilbud, Utforsk og priskalenderen er gratis. ${APP.proName} gir deg prishistorikken for hver rute og tilbudsvarsler.`,
     },
   },

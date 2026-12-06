@@ -503,7 +503,6 @@ const fi = {
     board: {
       col: 'Historia',
       seePro: `${APP.proName}: katso hintahistoria`,
-      above: 'Hintahistoria ↑',
       proBody: `Tarjoukset, Tutki ja hintakalenteri ovat ilmaisia. ${APP.proName} tuo jokaisen reitin hintahistorian ja tarjoushälytykset.`,
     },
   },

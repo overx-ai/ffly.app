@@ -161,7 +161,7 @@ export class HistoryCard {
     this.title = fill(this.text.route, names);
     part(this.root, '.history-route').textContent = this.title;
     part(this.root, '.kicker-open').hidden = !open;
-    this.settle(false);
+    this.root.hidden = false;
     this.render(range, history);
     return history;
   }
@@ -169,16 +169,9 @@ export class HistoryCard {
   hide() {
     this.asked++;
     this.pending = false;
-    this.settle(true);
+    this.root.hidden = true;
     this.route = undefined;
     this.shown = undefined;
-  }
-
-  // A card prerendered loading (PriceHistory `loading`) holds its place until the first answer shows or hides it.
-  private settle(hidden: boolean) {
-    this.root.hidden = hidden;
-    this.root.classList.remove('loading');
-    this.root.removeAttribute('aria-busy');
   }
 
   private async pick(range: HistoryRange) {

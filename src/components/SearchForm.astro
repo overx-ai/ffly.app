@@ -4,6 +4,7 @@ import AdSlot from './AdSlot.astro';
 import AppStoreBadge from './AppStoreBadge.astro';
 import PlaceCombo from './PlaceCombo.astro';
 import PlaceTemplates from './PlaceTemplates.astro';
+import HistoryLockedTemplate from './HistoryLockedTemplate.astro';
 import PriceHistory from './PriceHistory.astro';
 import { APP_STORE_URL, CONTRACT_1_12, LIBRARY, SHOWS_PARTNER_OFFERS, SIGN_IN, SIGN_IN_PROVIDERS } from '../app';
 import { APPLE_LOGO, LOCK } from '../icons';
@@ -38,13 +39,8 @@ const nudges = webNudges(w.script.nudges, tag);
 const PRIORITIES = Object.keys(w.options.priorities) as (keyof typeof w.options.priorities)[];
 const comboText = { clear: w.clear, back: w.sheetBack, done: w.done };
 const h = t.history;
-// Spec 024: a flight's price history card, moved under the flight it opens; a fixed decorative shape stands in for a
-// locked route's chart, the same for every route, so it can't be read as data.
+// Spec 024: a flight's price history card, moved under the flight it opens.
 const LEG_HISTORY_ID = 'leg-history';
-const LOCKED_CHART = {
-  line: 'M0 36L18 47L36 29L54 57L72 68L89 52L107 62L125 81L143 73L161 88L179 78L197 94L215 101L233 86L251 96L268 109L286 99L304 114L322 104L340 120',
-  usual: 'M0 57H340',
-};
 ---
 <div class="search-ui" data-i18n={JSON.stringify({ ...w.script, nudges, columns: w.columns, nights: t.common.nights, loading: w.loading, ...v12 })}>
   <noscript>
@@ -315,7 +311,7 @@ const LOCKED_CHART = {
         <tbody id="route-rows"></tbody>
       </table>
     </div>
-    <PriceHistory lang={lang} id={LEG_HISTORY_ID} heading="h3" />
+    <PriceHistory lang={lang} id={LEG_HISTORY_ID} />
     <p id="insights" class="insights" hidden></p>
     <p id="more-routes" hidden><a href="#app-side"></a></p>
     <p id="visa-note" class="quiet" hidden></p>
@@ -481,16 +477,7 @@ const LOCKED_CHART = {
   <li class="book-check-leg"><div class="book-check-text"><span class="book-check-route"></span><span class="book-check-meta note"></span></div><a class="btn book" target="_blank" rel="sponsored noopener" set:text={w.book} /><span class="book-check-opened" hidden><span aria-hidden="true">&check; </span>{w.bookCheck.opened}</span></li>
 </template>
 
-<template id="history-locked-card-template">
-  <div class="history history-locked">
-    <div class="history-top"><div><p class="kicker">{h.kicker}</p><h3 class="history-route"></h3></div></div>
-    <a class="history-lock" href={APP_STORE_URL} rel="noopener" data-store="history">
-      <svg class="history-shape" viewBox="0 0 340 150" preserveAspectRatio="none" aria-hidden="true"><path class="usual" d={LOCKED_CHART.usual} /><path class="line" d={LOCKED_CHART.line} /></svg>
-      <span class="history-lock-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" set:html={LOCK} />{h.board.seePro}</span>
-    </a>
-    <p class="cap">{h.board.proBody}</p>
-  </div>
-</template>
+<HistoryLockedTemplate lang={lang} />
 
 <template id="detail-row-template">
   <tr class="detail-row"><td colspan={COLUMNS.length}></td></tr>

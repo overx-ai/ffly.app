@@ -503,7 +503,6 @@ const fr = {
     board: {
       col: 'Historique',
       seePro: `Voir l’historique des prix avec ${APP.proName}`,
-      above: 'Historique des prix ↑',
       proBody: `Les Offres, Explorer et le calendrier des prix sont gratuits. ${APP.proName} ajoute l’historique des prix de chaque trajet et les alertes offres.`,
     },
   },

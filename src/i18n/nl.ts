@@ -503,7 +503,6 @@ const nl = {
     board: {
       col: 'Verloop',
       seePro: `Bekijk het prijsverloop met ${APP.proName}`,
-      above: 'Prijsverloop ↑',
       proBody: `Deals, Ontdekken en de prijskalender zijn gratis. ${APP.proName} voegt het prijsverloop van elke route en dealmeldingen toe.`,
     },
   },

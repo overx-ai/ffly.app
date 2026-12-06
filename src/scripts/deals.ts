@@ -10,6 +10,7 @@ import {
   barWidth,
   boardOf,
   bookmarkHint,
+  dealKey,
   foundAgo,
   hintSettled,
   movesOnOpening,
@@ -27,8 +28,9 @@ import {
 } from './deals-state';
 import { byId, clone, part } from './dom';
 import { DEAL_TIERS, getDeals, getMeta, proCaller, setCaller, type Deal, type DealTier, type Place, type RouteHistory } from './ffly-api';
-import { HistoryCard, drawSpark, forgetHistory, historyOf, sampleOf, type ChartRoute } from './history-chart';
+import { drawSpark, forgetHistory, historyOf, sampleOf, type ChartRoute } from './history-chart';
 import { historyCell, isOpen, type HistoryRoute } from './history-state';
+import { LegHistory } from './leg-history';
 import { renderNav } from './nav-account';
 import { placeNotice, placeOption } from './place-option';
 import { addPlace, cityOf, countryNamer, placeName, removePlace } from './places';
@@ -272,6 +274,7 @@ function change(next: Partial<DealsState>) {
   state = updated;
   renderOrigins();
   renderControls();
+  if (tripChanged || next.origins) legHistory?.reset();
   void load();
   if (tripChanged) void showHistory();
 }
@@ -457,12 +460,13 @@ const refreshAccount = () =>
     return isPro;
   });
 
-// Price history (spec 021), on a city page only. Free sees the city's open route of the day in the card and in its row,
-// and a fixed locked shape in every other row that points at the Pro row; a Pro account sees each route's own line, and
-// a row's link opens that route in the card. Without the card (no open route, any failure) the board is as before.
+// Price history (spec 021), on a city page only. Free sees the city's open route of the day in its row, and a fixed
+// locked shape in every other row that points at the Pro row; a Pro account sees each route's own line. A row's line
+// opens that route's card under the deal (leg-history.ts), never above the board. Without an open route the board is
+// as before.
 const historyBox = document.querySelector<HTMLElement>('figure.history');
-const card = historyBox && pathCity ? new HistoryCard(historyBox, LOCALE) : undefined;
-const sample = card && pathCity ? sampleOf(pathCity) : Promise.resolve(undefined);
+const legHistory = historyBox && pathCity ? new LegHistory(historyBox, LOCALE, () => pro) : undefined;
+const sample = legHistory && pathCity ? sampleOf(pathCity) : Promise.resolve(undefined);
 let pro = false;
 let boardShown = false;
 let shown: { route: HistoryRoute; answer: RouteHistory } | undefined;
@@ -480,17 +484,14 @@ function showPro(board: boolean) {
 }
 
 async function showHistory() {
-  if (!card) return;
+  if (!legHistory) return;
   const asked = ++historyAsked;
   const [dest] = await Promise.all([sample, placesReady]);
   const route = dest && pathCity ? { origin: pathCity, dest } : undefined;
-  // Decided on the answer itself: card.show() also yields nothing when a range pick or a row link supersedes it.
   const answer = route ? await historyOf(chartRoute(route), HISTORY.defaultRange) : undefined;
   if (asked !== historyAsked) return;
   historyKnown = true;
   shown = route && isOpen(answer) ? { route, answer } : undefined;
-  if (shown) void card.show(chartRoute(shown.route), routeNames(shown.route), !pro);
-  else card.hide();
   showPro(boardShown);
   decorateRows();
 }
@@ -519,10 +520,14 @@ async function ownSpark(row: HTMLElement) {
 
 function decorateRows() {
   sparks?.disconnect();
-  // The column is prerendered on a city page and kept until the card's first answer, so it never comes and goes.
-  board.classList.toggle('with-history', shown !== undefined || (card !== undefined && !historyKnown));
-  if (!shown || !card) return;
-  for (const row of el.rows.querySelectorAll<HTMLElement>('tr.row[data-dest]')) {
+  el.rows.querySelectorAll('tr.history-row').forEach((row) => row.remove());
+  // The column is prerendered on a city page and kept until the first answer, so it never comes and goes.
+  board.classList.toggle('with-history', shown !== undefined || (legHistory !== undefined && !historyKnown));
+  if (!shown || !legHistory) {
+    legHistory?.reset();
+    return;
+  }
+  for (const [index, row] of [...el.rows.querySelectorAll<HTMLElement>('tr.row[data-dest]')].entries()) {
     const cell = part(row, 'td.c7');
     if (!cell) continue;
     const route = routeOf(row);
@@ -531,20 +536,23 @@ function decorateRows() {
       cell.replaceChildren(clone('history-locked-template'));
       continue;
     }
-    const link = clone('history-open-template');
-    cell.replaceChildren(link);
+    const toggle = clone('history-open-template') as HTMLButtonElement;
+    cell.replaceChildren(toggle);
+    const holder = clone('history-row-template');
+    const box = part(holder, '.leg-history');
+    box.id = `deal-history-${index}`;
+    row.after(holder);
+    const chart = chartRoute(route);
+    legHistory.attachSlot({ key: dealKey(chart), route: chart, names: routeNames(route), row, toggle, box });
     if (kind === 'open') {
-      drawSpark(part(link, '.spark'), shown.answer);
+      drawSpark(part(toggle, '.spark'), shown.answer);
       continue;
     }
-    link.addEventListener('click', () => {
-      void historyOf(chartRoute(route), HISTORY.defaultRange).then((answer) => {
-        if (isOpen(answer)) void card.show(chartRoute(route), routeNames(route), false);
-      });
-    });
     if (sparks) sparks.observe(row);
     else void ownSpark(row);
   }
+  // Only over drawn deals: while the board loads (a sign-in's redraw) the open card waits for its deal to come back.
+  if (boardShown) legHistory.closeIfGone();
 }
 
 const moved = movesOnOpening(navigation?.type, document.referrer, location.origin) && moveTo(state, 'replace');

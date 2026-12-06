@@ -6,14 +6,15 @@ import type { Leg } from './ffly-api';
 import { HistoryCard, historyOf, sampleOf, type ChartRoute } from './history-chart';
 import { historyCell, isOpen, legRoute, sampleRoute, type HistoryRoute } from './history-state';
 
-// Spec 024: a flight in the search results opens its route's price history under it, and a second click closes it. One
-// card at a time, moved between flights. Pro sees each route's chart; anyone else the origin's open route of the day and
-// a fixed locked shape elsewhere, without asking for that route's history. Nothing here re-runs the search or touches the
-// browser history, and every answer comes from history-chart's per-page cache once asked.
+// Spec 024: a flight in the search results, or a deal on a city's deals board, opens its route's price history under it,
+// and a second click closes it. One card at a time, moved between them. Pro sees each route's chart; anyone else the
+// origin's open route of the day and a fixed locked shape elsewhere, without asking for that route's history. Nothing
+// here re-runs the search or touches the browser history, and every answer comes from history-chart's per-page cache
+// once asked.
 
 type Names = { from: string; to: string };
 
-interface Slot {
+export interface Slot {
   key: string;
   route: ChartRoute;
   names: Names;
@@ -42,21 +43,33 @@ export class LegHistory {
 
   attach(row: HTMLElement, leg: Leg, names: Names) {
     const route = legRoute(leg);
-    const toggle = part<HTMLButtonElement>(row, '.leg-path');
     const box = document.createElement('div');
     box.className = 'leg-history';
     box.id = `${row.id}-history`;
     box.hidden = true;
     part(row, 'td').append(box);
-    toggle.setAttribute('aria-controls', box.id);
-    row.classList.add('has-history');
-    const slot: Slot = { key: legKey(row.id, route, leg.day), route: { ...route, trip: 'one_way' }, names, row, toggle, box };
-    toggle.addEventListener('click', () => this.flip(slot));
+    const slot = this.attachSlot({
+      key: legKey(row.id, route, leg.day),
+      route: { ...route, trip: 'one_way' },
+      names,
+      row,
+      toggle: part<HTMLButtonElement>(row, '.leg-path'),
+      box,
+    });
     // The rest of the flight opens it too, but never Book, the ··· menu or the card itself.
     row.addEventListener('click', (event) => {
       if (!(event.target as Element).closest('a, button, .leg-history')) this.flip(slot);
     });
+  }
+
+  // A row whose toggle opens the card in `box`, its id already set; the same key reopens across a redraw.
+  attachSlot(slot: Slot): Slot {
+    slot.toggle.setAttribute('aria-controls', slot.box.id);
+    slot.toggle.setAttribute('aria-expanded', 'false');
+    slot.row.classList.add('has-history');
+    slot.toggle.addEventListener('click', () => this.flip(slot));
     if (this.open?.key === slot.key) this.show(slot);
+    return slot;
   }
 
   // The plan changed (signed in or out): the open card draws again for it.
@@ -67,6 +80,11 @@ export class LegHistory {
   // A new result: nothing stays open.
   reset() {
     this.close();
+  }
+
+  // A redraw that left the open slot out: its card closes rather than reopen when that key comes back later.
+  closeIfGone() {
+    if (this.open && !this.open.box.isConnected) this.close();
   }
 
   private flip(slot: Slot) {

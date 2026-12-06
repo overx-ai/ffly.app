@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import PlaceCombo from '../components/PlaceCombo.astro';
 import PlaceTemplates from '../components/PlaceTemplates.astro';
 import DealRow from '../components/DealRow.astro';
+import HistoryLockedTemplate from '../components/HistoryLockedTemplate.astro';
 import PriceHistory from '../components/PriceHistory.astro';
 import StoreCtas from '../components/StoreCtas.astro';
 import { APP, DEALS, HISTORY, SIGN_IN_LINKED, SITE_HOST, type DealCityCode } from '../app';
@@ -135,7 +136,6 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
     </section>
 
     <section class="container">
-      {city && <PriceHistory lang={lang} id={HISTORY_ID} loading />}
       <div class:list={['board', { 'with-history': city }]} id="deals-board" role="region" aria-label={d.board.label} data-deals={JSON.stringify(payload)}>
         <div class="board-top">
           <span>{d.board.departures} · <span id="board-where">{city ?? ''}</span></span>
@@ -167,6 +167,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
           </tbody>
         </table>
       </div>
+      {city && <PriceHistory lang={lang} id={HISTORY_ID} />}
       <p class="fine">{d.fine}</p>
       {hubs.length > 0 && (
         <p class="fine deal-links deal-hubs">{d.links.hubs} {hubs.map(({ name, href }, i) => <>{i > 0 && ' · '}<a href={href}>{name}</a></>)}</p>
@@ -241,8 +242,12 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
     <a class="hist" href="#deal-pro"><span class="spark locked" aria-hidden="true"><svg width={HISTORY.spark.width} height={HISTORY.spark.height} viewBox={`0 0 ${HISTORY.spark.width} ${HISTORY.spark.height}`}><path class="sl" d={LOCKED_SPARK} /></svg><span class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" set:html={LOCK} /></span></span><span set:text={h.seePro} /></a>
   </template>
   <template id="history-open-template">
-    <a class="hist" href={`#${HISTORY_ID}`}><span class="spark" aria-hidden="true"></span><span set:text={h.above} /></a>
+    <button type="button" class="hist"><span class="spark" aria-hidden="true"></span><span set:text={t.history.kicker} /></button>
   </template>
+  <template id="history-row-template">
+    <tr class="history-row"><td colspan="7"><div class="leg-history" hidden></div></td></tr>
+  </template>
+  {city && <HistoryLockedTemplate lang={lang} />}
 
   <Footer lang={lang} slug={slug} />
 </BaseLayout>

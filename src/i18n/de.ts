@@ -503,7 +503,6 @@ const de = {
     board: {
       col: 'Verlauf',
       seePro: `Preisverlauf mit ${APP.proName} ansehen`,
-      above: 'Preisverlauf ↑',
       proBody: `Angebote, Entdecken und der Preiskalender sind kostenlos. ${APP.proName} bietet dazu den Preisverlauf jeder Strecke und Angebotsalarme.`,
     },
   },
