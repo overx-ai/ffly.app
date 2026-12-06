@@ -160,8 +160,10 @@ Those repos are the source of truth for copy, colours and claims.
   locked-deals row or "newest" exception. The Pro row (`#deal-pro`: price history and deal alerts, never deals, with
   StoreCtas and, while `SIGN_IN`, "Already Pro? Sign in", hidden once signed in) shows only to Free while the price history
   card does; a signed-in caller sends `Authorization`, which opens every route's history. The manual tags only Deal alerts Pro.
-  **Phones (max-width 760px, `deals.css`)**: the filter wraps (never scrolls sideways; owner 2026-12-05), on a touch screen
-  (`pointer: coarse`, known at first paint) the bookmark line gives way to a share button (the share sheet, else Copy), and a deal is three flex lines (city and
+  **Phones (max-width 760px, `deals.css`)**: the filter wraps (never scrolls sideways; owner 2026-12-05) and keeps its lead
+  and the labelled "+ city" pill, gold-filled while no city is chosen (on every width); on a touch screen
+  (`pointer: coarse`, known at first paint) the bookmark line gives way to a share button (the share sheet, else Copy) that ends
+  the city line, the trip and tier picks wrapping below it (flex `order`, DOM order the same), and a deal is three flex lines (city and
   fare; the phone-only `.meta` small print and the usual fare; meter, tier and Book), the city name being the Plan a
   trip link. Desktop is the table, unchanged. An empty city field closes with its sheet (bug 009).
   **Nothing moves while it loads (bug 010)**: loading rows are `DealRow.astro` with `placeholder`, the template's own

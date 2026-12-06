@@ -79,6 +79,8 @@
   font-size: 0.8em;
   font-weight: 700;
 }
+/* No city yet: the add button is the one thing to press. */
+.ask:not(:has(.origin)) .plus { border: 1.5px solid var(--gold); background: var(--gold); color: var(--on-gold); }
 .ask .share { display: none; }
 .deal-picker { display: inline-flex; align-items: baseline; }
 .deal-combo { display: inline-block; width: min(16em, 70vw); font-size: 16px; line-height: 1.55; }
@@ -301,10 +303,8 @@ body:has(.consent:not([hidden])) .deal-hint { display: none; }
   .deals-head { gap: 10px; padding-block: 20px 14px; }
   .deals-head h1 { font-size: 26px; line-height: 1.08; }
   .ask { align-items: center; gap: 10px; font-size: 16px; line-height: 1.4; padding-block: 2px; }
-  .ask > span:first-child,
   .ask .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .ask .plus { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; border-radius: 50%; font-size: 0; }
-  .ask .plus::before { content: "+"; font-size: 18px; }
+  .ask .plus { font-size: 14px; }
 
   /* Phone deal row, three flex lines: city and fare; one line of small print (.meta) and the usual fare; the meter, then
      Plan and Book. The cells' wrappers dissolve (display: contents) so their parts line up directly; the row's two
@@ -347,7 +347,12 @@ body:has(.consent:not([hidden])) .deal-hint { display: none; }
     background: none;
     color: var(--ink);
     cursor: pointer;
+    order: 1;
   }
+  /* Share ends the city line; the trip and tier picks wrap below it. */
+  .ask::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .ask .pick { order: 3; }
+  .ask:has(.deal-combo:not([hidden])) .share { display: none; }
   .keep { display: none; }
 }
 

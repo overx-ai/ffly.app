@@ -110,12 +110,13 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
             <label class="sr-only" id="deal-city-label" for="deal-city">{d.filter.addLabel}</label>
             <PlaceCombo id="deal-city" placeholder={d.filter.placeholder} clear={d.filter.clear} back={d.filter.back} done={d.filter.done} />
           </span>
-        </span><span class="sep">,</span>
-        <button type="button" class="pick" id="deal-trip" data-value="oneway">{d.filter.trip.oneway}</button><span class="sep">,</span>
-        <button type="button" class="pick" id="deal-tier" data-value="good">{d.filter.tier.good}</button><span class="sep">.</span>
+        </span>
         <button type="button" class="share" id="deal-share" aria-label={d.hint.share}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
         </button>
+        <span class="sep">,</span>
+        <button type="button" class="pick" id="deal-trip" data-value="oneway">{d.filter.trip.oneway}</button><span class="sep">,</span>
+        <button type="button" class="pick" id="deal-tier" data-value="good">{d.filter.tier.good}</button><span class="sep">.</span>
       </div>
       <div class="keep">
         <span>{d.keep.lead}</span>
