@@ -5,7 +5,7 @@ import AppStoreBadge from './AppStoreBadge.astro';
 import PlaceCombo from './PlaceCombo.astro';
 import PlaceTemplates from './PlaceTemplates.astro';
 import PriceHistory from './PriceHistory.astro';
-import { APP_STORE_URL, CONTRACT_1_12, LIBRARY, SIGN_IN, SIGN_IN_PROVIDERS } from '../app';
+import { APP_STORE_URL, CONTRACT_1_12, LIBRARY, SHOWS_PARTNER_OFFERS, SIGN_IN, SIGN_IN_PROVIDERS } from '../app';
 import { APPLE_LOGO, LOCK } from '../icons';
 import { DEFAULT_LANG, useLang, type Lang } from '../i18n';
 import { hreflangOf, pathFor } from '../site-pages';
@@ -268,7 +268,7 @@ const LOCKED_CHART = {
         <button id="notify-no" type="button" class="btn btn-soon">{w.notifyNo}</button>
       </div>
     </div>
-    {CONTRACT_1_12 && <div id="progress-kit" hidden></div>}
+    {SHOWS_PARTNER_OFFERS && <div id="progress-kit" hidden></div>}
   </section>
 
   <section id="results" class="results" aria-labelledby="results-title" aria-live="polite">
@@ -500,7 +500,7 @@ const LOCKED_CHART = {
   <div class="route-actions"><button type="button" class="btn btn-soon route-save" aria-pressed="false"></button><button type="button" class="btn btn-soon route-share"></button><span class="route-status note" role="status"></span></div>
 </template>
 
-{CONTRACT_1_12 && (
+{SHOWS_PARTNER_OFFERS && (
   <Fragment>
     <template id="kit-template">
       <div class="kit">

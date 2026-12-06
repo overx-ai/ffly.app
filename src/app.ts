@@ -314,6 +314,10 @@ export const AD_NETWORK: Record<Host, { script: string; consent: boolean } | und
 };
 export const AD_NETWORK_SCRIPT = AD_NETWORK[SITE_HOST]?.script;
 export const PARTNER_NEEDS_CONSENT = AD_NETWORK[SITE_HOST]?.consent === true;
+// Partner offers (the Trip kit) per edition: none on ffly.by until the owner names programs its partner project has
+// approved (spec 027).
+export const PARTNER_OFFERS: Record<Host, boolean> = { 'ffly.app': true, 'ffly.by': false };
+export const SHOWS_PARTNER_OFFERS = CONTRACT_1_12 && PARTNER_OFFERS[SITE_HOST];
 
 // Google Analytics 4, loaded only after Accept in the consent banner (src/scripts/consent.ts). Undefined turns
 // off analytics; /privacy switches its copy on it too.

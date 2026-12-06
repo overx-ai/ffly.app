@@ -78,6 +78,10 @@ Those repos are the source of truth for copy, colours and claims.
     compares Free and Pro with no number and leads with "Already have Pro? Sign in with the same account".
   - **Trip kit**: `GET /trip-kit` in the progress card, `route.trip_kit[]` in each route's details, each block headed
     **"Partner offers"**, text only, labelled from the site's i18n by kind, never with the API's `seller`.
+    Per host (`PARTNER_OFFERS`, `SHOWS_PARTNER_OFFERS`, spec 027): **off on ffly.by**, which never calls `/trip-kit`, draws
+    no `route.trip_kit` and carries no kit box or templates (`check-legal`), until the owner names programs its own partner
+    project approved; the API also sends ffly.by (its `Origin`) no kit and its own booking links (1B-bots spec 674).
+    The partner script is a separate row (`AD_NETWORK`) and stays on ffly.by; /privacy is unchanged (owner, 2026-12-07).
   - **Tracking** (`track.ts`): App Store links carry `data-store="<placement>"`, counted by one listener in `consent.ts` as `EVENTS.store`. Book and kit clicks send GA4 `EVENTS` (`placement`, `kind`, `tier`; never a city, date,
     price or account) only once Accept has started analytics (`consent-state.ts` `analytics()`), by beacon, never
     delaying or cancelling the click.
@@ -197,7 +201,8 @@ Those repos are the source of truth for copy, colours and claims.
   may reference it, and the footer "Cookie settings" reopens the banner. The flight booking partner's loader is
   `AD_NETWORK` (`src/app.ts`), one row per host with its own script and a `consent` flag; `AD_NETWORK_SCRIPT` and
   `PARTNER_NEEDS_CONSENT` are this edition's. ffly.app's waits for Accept (founder, 2026-10-15, spec 013); **ffly.by's
-  loads on every page view, whatever the choice or GPC (owner, 2026-12-06, spec 025)**. `consent-state.ts` `loadsFor`
+  loads on every page view, whatever the choice or GPC (owner, 2026-12-06, spec 025)**; its 612167 script is ffly.by's
+  own partner project's and stays (owner, 2026-12-07, spec 027). `consent-state.ts` `loadsFor`
   decides what a choice loads; `consent.ts` loads it on start and after a choice. The banner, its Cookie settings
   control and the consent cookie exist while anything waits for consent (`CONSENT_NEEDED`), and the banner says one
   sentence per purpose that waits (`consent.analytics`, `consent.partner`, then `consent.ask` only while nothing loads

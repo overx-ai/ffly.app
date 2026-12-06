@@ -1,4 +1,4 @@
-import { CONTRACT_1_12, EVENTS, LIBRARY, PREFS, REQUEST_LIMITS, SIGN_IN, VISA, WEB_SEARCH } from '../app';
+import { CONTRACT_1_12, EVENTS, LIBRARY, PREFS, REQUEST_LIMITS, SHOWS_PARTNER_OFFERS, SIGN_IN, VISA, WEB_SEARCH } from '../app';
 import type { Dict } from '../i18n';
 import { fill, plural, type Plural, type Vars } from '../i18n/text';
 import { setupAccount } from './auth';
@@ -1006,7 +1006,7 @@ function renderRow(row: RouteRow, ctx: RouteContext, teaser = false): HTMLElemen
     toggle.remove();
     return [tr, ...after];
   }
-  if (row.kit.length) {
+  if (SHOWS_PARTNER_OFFERS && row.kit.length) {
     const kit = detailRow(`route-${row.rank}-kit`, 'kit-row', kitBlock(row.kit, 'route'));
     kit.hidden = true;
     legs.push(kit);
@@ -1348,7 +1348,7 @@ function resume(saved: Saved, resubmitted = false): Promise<void> {
   el.submit.disabled = true;
   renderSummary(saved.request);
   renderReconnecting();
-  if (CONTRACT_1_12) void showProgressKit(saved.request);
+  if (SHOWS_PARTNER_OFFERS) void showProgressKit(saved.request);
   return poll(saved, resubmitted);
 }
 
@@ -1415,7 +1415,7 @@ async function submit(asked: SearchRequest, resubmitted = false): Promise<void> 
     case 'created': {
       if (meta.free_searches_left) meta.free_searches_left -= 1;
       renderQuota();
-      if (CONTRACT_1_12) void showProgressKit(request);
+      if (SHOWS_PARTNER_OFFERS) void showProgressKit(request);
       const saved = { id: outcome.id, request };
       save(saved);
       return poll(saved, resubmitted);

@@ -98,6 +98,9 @@ const adNetworkSrc = AD_NETWORKS.get(edition.host)?.src;
 const adNetworkHost = adNetworkSrc ? new URL(adNetworkSrc).host : undefined;
 const partnerGated = AD_NETWORKS.get(edition.host)?.consent === true;
 const partnerHosts = (consent) => HOSTS.filter((host) => AD_NETWORKS.get(host)?.consent === consent);
+// Spec 027: partner offers (the Trip kit) per host, src/app.ts PARTNER_OFFERS.
+const partnerOffersBlock = appConstant('PARTNER_OFFERS');
+const offersOff = HOSTS.filter((host) => partnerOffersBlock?.includes(`'${host}': false`));
 // Spec 013: the banner, Cookie settings and the consent cookie exist while anything waits for consent.
 const consentOn = gaOn || partnerGated;
 const adsenseClient = appConstant('ADSENSE_CLIENT');
@@ -637,11 +640,15 @@ function cspAgrees(hosts, on, constant) {
 // Ads (spec 003): no consent or ad script while ADSENSE_CLIENT is unset, and AdSense never before the consent message.
 check(adsenseClient !== undefined, 'src/app.ts: the ADSENSE_CLIENT declaration was not found, so the ads checks cannot run');
 check(adNetworkBlock !== undefined, 'src/app.ts: the AD_NETWORK declaration was not found, so the ads checks cannot run');
+check(partnerOffersBlock !== undefined, 'src/app.ts: the PARTNER_OFFERS declaration was not found, so the partner offers checks cannot run');
 const AD_SCRIPT = 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 const CONSENT_SCRIPT = 'fundingchoicesmessages.google.com/i/';
 for (const [file, html] of htmlPages) {
   // The partner script loads only from the consent module (after Accept on ffly.app, founder 2026-10-15), never from the page.
   if (adNetworkSrc) check(!html.includes(adNetworkHost), `${file}: the AD_NETWORK_SCRIPT host must not appear in the page`);
+  if (offersOff.includes(edition.host)) {
+    check(!/id="(?:progress-kit|kit-[\w-]*template)"/.test(html), `${file}: ${edition.host} shows no partner offers (PARTNER_OFFERS), so no page may carry the Trip kit`);
+  }
   if (adsenseOff) {
     check(!/googlesyndication|fundingchoicesmessages|adsbygoogle/.test(html), `${file}: an ad or consent script loads while ADSENSE_CLIENT is unset`);
   } else {
@@ -1052,7 +1059,7 @@ for (const [where, text] of [['llms.txt', llms], ...htmlPages]) {
   check(promised === undefined, `${where}: never promise the cheapest or lowest fare as guaranteed: "${promised?.slice(0, 80)}"`);
 }
 // The Trip kit reads as ads (founder, 2026-10-15): every block is headed "Partner offers", never a commission line.
-if (contract112) {
+if (contract112 && !offersOff.includes(edition.host)) {
   for (const [file, html] of htmlPages.filter(([, page]) => page.includes('id="search-form"'))) {
     const heading = html.match(/<template id="kit-template">[\s\S]*?<p class="kit-title">([^<]*)<\/p>/)?.[1].trim();
     check(Boolean(heading), `${file}: the Trip kit block needs its "Partner offers" heading`);
