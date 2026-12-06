@@ -681,6 +681,11 @@ const it = {
       free: 'Gratis: tariffe dei partner.',
       pro: `${APP.proName}: le tariffe più basse che troviamo, più città e ricerche al giorno, e le tue ricerche passano per prime.`,
     },
+    bookCheck: {
+      title: 'Controlla ogni volo prima di pagare',
+      body: 'Prezzi e posti cambiano in fretta, e i nostri non sono in tempo reale. Apri ogni volo e controlla che sia ancora disponibile a quel prezzo prima di acquistarne uno.',
+      opened: 'Aperto',
+    },
     script: {
       messages: {
         start: 'Scegli dall’elenco da dove parti.',

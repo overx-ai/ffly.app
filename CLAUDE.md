@@ -38,7 +38,7 @@ Those repos are the source of truth for copy, colours and claims.
   or a click outside.
   `SearchForm.astro` (specs 001 and 003) sits on `/` under `#search` and on `/search`, and ships one bundled
   script: `src/scripts/search.ts` over small DOM-free modules (`ffly-api`, `combobox`, `calendar`, `route-view`, `sheet`, `prefs`,
-  `nudges`, `results`, `notify`, `scroll`, `ticker`, `places`, `places-store`, `filters`, `library`, `share-text`, `visa`)
+  `nudges`, `results`, `notify`, `scroll`, `ticker`, `places`, `places-store`, `filters`, `library`, `share-text`, `visa`, `booking-check`)
   that `tests/` covers. Plain TypeScript, no framework, custom controls
   only (no `<select>`, `<datalist>`, date, time or number input), rendering via `textContent`/`<template>` only (never
   `innerHTML` with API data). **Inside a `<template>`, a formatting element (`a`, `b`, `em`, `small`, …) takes its text by
@@ -112,6 +112,11 @@ Those repos are the source of truth for copy, colours and claims.
     `public/visa-LICENSE.txt`, fetched only once a passport is set; passports never leave the browser). A rating
     (`#rating`, settled once given; one to three stars link to /support) goes out only as GA4 `EVENTS.rate` through
     `track()` after Accept.
+  - **Check every flight (spec 026)**: the first Book click (per page load) on a full route with two or more linked
+    flights opens `#book-check` instead (every flight with its own Book, "✓ Opened" once clicked, Done); Done, or closing
+    after opening one, marks the route checked (`booking-check.ts` `CheckedRoutes`, keyed by its flights' links). The
+    intercepted click is `preventDefault`ed and `tracked` skips a prevented click, so it counts no `book_click`; the dialog
+    sends `EVENTS.bookCheck`. Deals pages never ask.
   - **Your trips** (`#library-sheet`, a `<dialog>`): saved routes (`LIBRARY.maxSaved`, compare two or three) and
     recent searches (`LIBRARY.maxHistory`), each kept whole (`library.ts`) because a web result expires at its first
     day; with storage off or full the search still runs and Save says so. Keys and caps in `LIBRARY`; /privacy

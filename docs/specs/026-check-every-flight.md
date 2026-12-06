@@ -1,7 +1,7 @@
 ---
 id: 026
 title: "Check every flight before you pay"
-status: approved
+status: done
 priority: p1
 created: 2026-12-07
 updated: 2026-12-07
@@ -54,6 +54,6 @@ a centred dialog on desktop, a bottom sheet on phones.
 ## Tasks
 | ID | Description | Agent | Depends On | Status | Files |
 |---|---|---|---|---|---|
-| T1 | Rules and tests | dev | | todo | `src/scripts/booking-check.ts`, `tests/booking-check.test.ts` |
-| T2 | Dialog, wiring, styles, event | dev | T1 | todo | `src/components/SearchForm.astro`, `src/scripts/search.ts`, `src/styles/search.css`, `src/app.ts` |
-| T3 | Copy in 13 languages | dev | | todo | `src/i18n/*.ts` |
+| T1 | Rules and tests | dev | | done | `src/scripts/booking-check.ts`, `tests/booking-check.test.ts` |
+| T2 | Dialog, wiring, styles, event | dev | T1 | done | `src/components/SearchForm.astro`, `src/scripts/search.ts`, `src/styles/search.css`, `src/app.ts` |
+| T3 | Copy in 13 languages | dev | | done | `src/i18n/*.ts` |

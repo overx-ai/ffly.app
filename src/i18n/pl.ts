@@ -702,6 +702,11 @@ const pl = {
       free: 'Darmowy: ceny partnerów.',
       pro: `${APP.proName}: najniższe ceny, jakie znajdujemy, więcej miast i wyszukiwań dziennie, a twoje wyszukiwania idą pierwsze.`,
     },
+    bookCheck: {
+      title: 'Sprawdź każdy lot, zanim zapłacisz',
+      body: 'Ceny i miejsca szybko się zmieniają, a nasze nie są aktualizowane na bieżąco. Otwórz każdy lot i sprawdź, czy nadal jest dostępny w tej cenie, zanim kupisz którykolwiek z nich.',
+      opened: 'Otwarto',
+    },
     script: {
       messages: {
         start: 'Wybierz z listy, skąd startujesz.',

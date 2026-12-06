@@ -691,6 +691,11 @@ const es = {
       free: 'Gratis: tarifas de socios.',
       pro: `${APP.proName}: las tarifas más bajas que encontramos, más ciudades y búsquedas al día, y tus búsquedas van primero.`,
     },
+    bookCheck: {
+      title: 'Comprueba cada vuelo antes de pagar',
+      body: 'Los precios y las plazas cambian rápido, y los nuestros no son en tiempo real. Abre cada vuelo y comprueba que sigue disponible a ese precio antes de comprar ninguno.',
+      opened: 'Abierto',
+    },
     script: {
       messages: {
         start: 'Elige de la lista dónde empiezas.',

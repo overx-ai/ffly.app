@@ -695,6 +695,11 @@ const base = {
       free: 'Free: partner fares.',
       pro: `${APP.proName}: the lowest fares we find, more cities and searches each day, and your searches go first.`,
     },
+    bookCheck: {
+      title: 'Check every flight before you pay',
+      body: "Prices and seats change fast, and ours aren't live. Open each flight and check it's still there at that price before you buy any of them.",
+      opened: 'Opened',
+    },
     // Read by src/scripts/search.ts from the form's data-i18n attribute, so the one bundle serves every language.
     script: {
       messages: {

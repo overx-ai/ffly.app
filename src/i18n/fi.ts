@@ -681,6 +681,11 @@ const fi = {
       free: 'Ilmaisversio: kumppanien hinnat.',
       pro: `${APP.proName}: halvimmat löytämämme hinnat, enemmän kaupunkeja ja hakuja päivässä, ja hakusi menevät ensin.`,
     },
+    bookCheck: {
+      title: 'Tarkista jokainen lento ennen kuin maksat',
+      body: 'Hinnat ja paikat muuttuvat nopeasti, eivätkä meidän hintamme päivity reaaliajassa. Avaa jokainen lento ja tarkista, että se on yhä saatavilla samaan hintaan, ennen kuin ostat yhdenkään niistä.',
+      opened: 'Avattu',
+    },
     script: {
       messages: {
         start: 'Valitse listasta, mistä matka alkaa.',

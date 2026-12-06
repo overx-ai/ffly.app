@@ -592,6 +592,32 @@
   cursor: pointer;
 }
 .search-ui .sheet .sheet-close { display: block; min-height: 44px; margin-inline: auto; }
+
+/* Spec 026: the first Book on a route of two or more flights lists them all. */
+.search-ui .book-check { width: min(460px, calc(100vw - 2 * var(--space-md))); max-height: 88vh; overflow-y: auto; }
+.search-ui .book-check h2 { padding-right: 36px; }
+.search-ui .sheet-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-2);
+  font: 400 26px/1 var(--font-body);
+  cursor: pointer;
+}
+.search-ui .book-check-legs { list-style: none; margin: var(--space-md) 0; padding: 0; }
+.search-ui .book-check-leg { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px var(--space-md); padding: 10px 0; border-top: 1px solid var(--rule); }
+.search-ui .book-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.search-ui .book-check-route { font-weight: 700; }
+.search-ui .book-check-meta { font-variant-numeric: tabular-nums; }
+.search-ui .book-check .book { padding: 6px 16px; min-height: 36px; font-size: 14px; background: var(--accent); color: var(--surface); }
+.search-ui .book-check-opened { font-size: 14px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.search-ui .book-check-foot { display: flex; justify-content: flex-end; }
 .search-ui .plan-compare { margin: 0; padding-left: 1.2em; color: var(--ink-2); }
 
 .search-ui .kit { display: flex; flex-direction: column; gap: 6px; }
@@ -808,6 +834,7 @@
   .search-form .account .btn,
   .search-ui .results-head .btn,
   .results-table .book,
+  .search-ui .book-check .book,
   .results-table .details-toggle,
   .search-ui .apple-button,
   .search-ui .link-button { min-height: 44px; }
@@ -1031,7 +1058,8 @@
   .search-form .cal-month button { width: 100%; height: 44px; font-size: 16px; }
   .search-form .cal-foot { display: block; flex: none; padding: 10px 16px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--fill); }
   .search-form .cal-done,
-  .search-ui #sort-show { width: 100%; min-height: 50px; justify-content: center; }
+  .search-ui #sort-show,
+  .search-ui #book-check-done { width: 100%; min-height: 50px; justify-content: center; }
 
   /* Searching: nothing but the trip, the progress and one quiet way to be told. */
   .search-ui:has(.results.searching) .app-strip,
@@ -1139,8 +1167,8 @@
   .results-table .locked-row .details { grid-column: 1 / -1; font-size: 14px; }
   .results-table .locked-text { position: static; padding: 0; }
 
-  /* Sort and filter: the shared sheet, from the bottom. */
-  .search-ui .sort-sheet {
+  /* Sort and filter, and the booking check: the shared sheet, from the bottom. */
+  .search-ui :is(.sort-sheet, .book-check) {
     position: fixed;
     inset: auto 0 0;
     width: 100%;
@@ -1154,6 +1182,19 @@
     border-radius: 22px 22px 0 0;
   }
   .search-ui .sort-sheet[open] { display: flex; flex-direction: column; }
+  /* The whole sheet scrolls at large text sizes, with Done pinned at its foot. */
+  .search-ui .book-check { overflow-y: auto; }
+  .search-ui .book-check h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+  .search-ui .book-check .sheet-x { top: 2px; right: 4px; }
+  .search-ui .book-check-legs { margin-bottom: 0; }
+  .search-ui .book-check-foot {
+    position: sticky;
+    bottom: 0;
+    margin-inline: -16px;
+    padding: 10px 16px calc(12px + var(--safe-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--fill);
+  }
   .search-ui .sort-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .search-ui .sort-head h2 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
   .search-ui .sort-options { min-height: 0; overflow-y: auto; }

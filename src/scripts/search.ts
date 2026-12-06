@@ -63,6 +63,7 @@ import {
   type TravellerKind,
   type TripType,
 } from './filters';
+import { CheckedRoutes, linkedLegs } from './booking-check';
 import { forgetHistory } from './history-chart';
 import { LegHistory } from './leg-history';
 import { Library, canCompare, routeKey, searchKey, toggleCompare, type Finished, type HistoryEntry, type SavedRoute } from './library';
@@ -231,6 +232,10 @@ const el = {
   sortOpen: byId<HTMLButtonElement>('sort-open'),
   sortSheet: byId<HTMLDialogElement>('sort-sheet'),
   sortShow: byId<HTMLButtonElement>('sort-show'),
+  bookCheck: byId<HTMLDialogElement>('book-check'),
+  bookCheckLegs: byId<HTMLUListElement>('book-check-legs'),
+  bookCheckClose: byId<HTMLButtonElement>('book-check-close'),
+  bookCheckDone: byId<HTMLButtonElement>('book-check-done'),
   filteredEmpty: byId('filtered-empty'),
   filteredClear: byId<HTMLButtonElement>('filtered-clear'),
 };
@@ -840,24 +845,66 @@ function legRows(row: RouteRow, ctx: RouteContext): HTMLElement[] {
       '.leg-price': leg.price,
     });
     const book = part<HTMLAnchorElement>(tr, '.book');
-    book.replaceWith(...leg.book.map((link) => bookButton(book, link, leg)));
+    book.replaceWith(...leg.book.map((link) => bookButton(book, link, leg, row.legs)));
     return tr;
   });
 }
 
 type KitPlacement = 'progress' | 'route';
 
-// Links never wait for tracking: the event goes out (or not, without consent) and the browser opens the link.
+// Links never wait for tracking: the event goes out (or not, without consent) and the browser opens the link. A click
+// the booking check took over opened nothing, so it is not counted.
 const tracked = <T extends HTMLElement>(node: T, event: TrackEvent, params: Omit<TrackParams, 'tier'>) => {
-  node.addEventListener('click', () => track(event, { ...params, tier: tier() }));
+  node.addEventListener('click', (click) => {
+    if (!click.defaultPrevented) track(event, { ...params, tier: tier() });
+  });
   return node;
 };
 
-function bookButton(template: HTMLAnchorElement, link: BookLink, leg: LegRow): HTMLAnchorElement {
+// `route` is the whole route's flights: its first Book asks to check them all (spec 026).
+function bookButton(template: HTMLAnchorElement, link: BookLink, leg: LegRow, route?: LegRow[]): HTMLAnchorElement {
   const book = template.cloneNode(true) as HTMLAnchorElement;
   book.href = link.url;
   book.setAttribute('aria-label', fill(MESSAGES.book, { from: leg.from, to: leg.to }));
+  if (route) {
+    book.addEventListener('click', (click) => {
+      if (!checkedRoutes.asks(route)) return;
+      click.preventDefault();
+      openBookCheck(route);
+    });
+  }
   return CONTRACT_1_12 ? tracked(book, EVENTS.book, { placement: 'results', kind: link.kind }) : book;
+}
+
+const checkedRoutes = new CheckedRoutes();
+let checking: LegRow[] = [];
+let checkOpened = 0;
+
+function bookCheckRow(leg: LegRow): HTMLElement {
+  const row = clone('book-check-row-template');
+  setTexts(row, { '.book-check-route': `${leg.from} → ${leg.to}`, '.book-check-meta': [leg.day, leg.price].filter(Boolean).join(' · ') });
+  const template = part<HTMLAnchorElement>(row, '.book');
+  const book = bookButton(template, leg.book[0], leg);
+  book.addEventListener('click', () => {
+    checkOpened += 1;
+    // After the click, so the link opens before it is hidden.
+    setTimeout(() => {
+      book.hidden = true;
+      part(row, '.book-check-opened').hidden = false;
+      (el.bookCheckLegs.querySelector<HTMLElement>('.book:not([hidden])') ?? el.bookCheckDone).focus();
+    });
+  });
+  template.replaceWith(book);
+  return row;
+}
+
+function openBookCheck(route: LegRow[]) {
+  checking = route;
+  checkOpened = 0;
+  el.bookCheckLegs.replaceChildren(...linkedLegs(route).map(bookCheckRow));
+  lockScroll();
+  el.bookCheck.showModal();
+  track(EVENTS.bookCheck, { placement: 'results', tier: tier() });
 }
 
 function kitGroupItem(group: KitGroup, placement: KitPlacement): HTMLElement {
@@ -2070,6 +2117,23 @@ el.filteredClear.addEventListener('click', () => {
 
 onSheetExit(() => {
   if (el.sortSheet.open) el.sortSheet.close();
+  if (el.bookCheck.open) el.bookCheck.close();
+});
+
+// Done marks the route checked; any other way out only once a flight was opened.
+el.bookCheckDone.addEventListener('click', () => {
+  checkedRoutes.mark(checking);
+  el.bookCheck.close();
+});
+el.bookCheckClose.addEventListener('click', () => el.bookCheck.close());
+el.bookCheck.addEventListener('close', () => {
+  if (checkOpened > 0) checkedRoutes.mark(checking);
+  unlockScroll();
+});
+el.bookCheck.addEventListener('click', (click) => {
+  const box = el.bookCheck.getBoundingClientRect();
+  const inside = click.clientX >= box.left && click.clientX <= box.right && click.clientY >= box.top && click.clientY <= box.bottom;
+  if (click.target === el.bookCheck && !inside) el.bookCheck.close();
 });
 
 onPhoneChange(redrawResults);

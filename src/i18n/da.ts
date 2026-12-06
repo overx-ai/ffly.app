@@ -681,6 +681,11 @@ const da = {
       free: 'Gratisversion: partnerpriser.',
       pro: `${APP.proName}: de laveste priser, vi finder, flere byer og søgninger om dagen, og dine søgninger kommer først.`,
     },
+    bookCheck: {
+      title: 'Tjek hver flyrejse, før du betaler',
+      body: 'Priser og pladser ændrer sig hurtigt, og vores er ikke i realtid. Åbn hver flyrejse, og tjek, at den stadig findes til den pris, før du køber nogen af dem.',
+      opened: 'Åbnet',
+    },
     script: {
       messages: {
         start: 'Vælg på listen, hvor du starter.',

@@ -381,6 +381,14 @@ const LOCKED_CHART = {
     <div class="sort-foot"><button id="sort-show" type="button" class="btn"></button></div>
   </dialog>
 
+  <dialog id="book-check" class="sheet book-check" aria-labelledby="book-check-title" aria-describedby="book-check-body">
+    <button id="book-check-close" type="button" class="sheet-x" aria-label={w.account.close}>&times;</button>
+    <h2 id="book-check-title">{w.bookCheck.title}</h2>
+    <p id="book-check-body" class="note">{w.bookCheck.body}</p>
+    <ul id="book-check-legs" class="book-check-legs"></ul>
+    <div class="book-check-foot"><button id="book-check-done" type="button" class="btn">{w.done}</button></div>
+  </dialog>
+
   <dialog id="library-sheet" class="sheet library-sheet" aria-labelledby="library-title">
     <h2 id="library-title">{w.library.open}</h2>
     <section class="library-block" aria-labelledby="saved-title">
@@ -467,6 +475,10 @@ const LOCKED_CHART = {
       </div>
     </td>
   </tr>
+</template>
+
+<template id="book-check-row-template">
+  <li class="book-check-leg"><div class="book-check-text"><span class="book-check-route"></span><span class="book-check-meta note"></span></div><a class="btn book" target="_blank" rel="sponsored noopener" set:text={w.book} /><span class="book-check-opened" hidden><span aria-hidden="true">&check; </span>{w.bookCheck.opened}</span></li>
 </template>
 
 <template id="history-locked-card-template">

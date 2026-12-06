@@ -683,6 +683,11 @@ const sv = {
       free: 'Gratisversion: partnerpriser.',
       pro: `${APP.proName}: de lägsta priserna vi hittar, fler städer och sökningar per dag, och dina sökningar går först.`,
     },
+    bookCheck: {
+      title: 'Kolla varje flyg innan du betalar',
+      body: 'Priser och platser ändras snabbt, och våra är inte i realtid. Öppna varje flyg och kolla att det fortfarande finns till det priset innan du köper något av dem.',
+      opened: 'Öppnad',
+    },
     script: {
       messages: {
         start: 'Välj i listan var du börjar.',

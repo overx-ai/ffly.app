@@ -681,6 +681,11 @@ const nb = {
       free: 'Gratisversjon: partnerpriser.',
       pro: `${APP.proName}: de laveste prisene vi finner, flere byer og søk per dag, og søkene dine går først.`,
     },
+    bookCheck: {
+      title: 'Sjekk hver flyvning før du betaler',
+      body: 'Priser og seter endrer seg raskt, og våre er ikke i sanntid. Åpne hver flyvning og sjekk at den fortsatt finnes til den prisen før du kjøper noen av dem.',
+      opened: 'Åpnet',
+    },
     script: {
       messages: {
         start: 'Velg fra listen hvor du starter.',

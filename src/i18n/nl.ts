@@ -681,6 +681,11 @@ const nl = {
       free: 'Gratis: partnerprijzen.',
       pro: `${APP.proName}: de laagste prijzen die we vinden, meer steden en zoekopdrachten per dag, en jouw zoekopdrachten gaan voor.`,
     },
+    bookCheck: {
+      title: 'Check elke vlucht voordat je betaalt',
+      body: 'Prijzen en plaatsen veranderen snel, en de onze zijn niet live. Open elke vlucht en check of hij nog beschikbaar is voor die prijs voordat je er een koopt.',
+      opened: 'Geopend',
+    },
     script: {
       messages: {
         start: 'Kies uit de lijst waar je begint.',

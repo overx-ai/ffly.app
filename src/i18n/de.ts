@@ -681,6 +681,11 @@ const de = {
       free: 'Kostenlos: Partnerpreise.',
       pro: `${APP.proName}: die niedrigsten Preise, die wir finden, mehr Städte und Suchen pro Tag, und deine Suchen kommen zuerst dran.`,
     },
+    bookCheck: {
+      title: 'Prüfe jeden Flug, bevor du bezahlst',
+      body: 'Preise und freie Plätze ändern sich schnell, und unsere sind nicht live. Öffne jeden Flug und prüfe, ob es ihn zu diesem Preis noch gibt, bevor du einen davon kaufst.',
+      opened: 'Geöffnet',
+    },
     script: {
       messages: {
         start: 'Wähle aus der Liste, wo deine Reise beginnt.',
