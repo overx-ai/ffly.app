@@ -173,7 +173,7 @@ if (edition.main) {
   const REPRESENTED = Boolean(placeholderValue('EU_REPRESENTATIVE') || placeholderValue('UK_REPRESENTATIVE'));
   const PRIVACY_IDS = [
     'who-we-are', ...(REPRESENTED ? ['representatives'] : []), 'app-store-labels', 'not-collected', 'searches', 'app-user-id', 'ip-address',
-    'purchases', 'analytics', 'crash-performance', 'attribution', 'live-activity', 'search-alerts', 'feedback', 'on-device',
+    'purchases', 'analytics', 'crash-performance', 'attribution', 'live-activity', 'search-alerts', 'deal-alerts', 'feedback', 'on-device',
     'booking-links', 'partner-offers', 'account', 'web-search', 'website', 'legal-bases', 'sharing', 'transfers',
     'security', 'retention', 'rights', 'ccpa', 'children', 'changes', 'contact',
   ];
@@ -349,6 +349,13 @@ if (edition.main) {
     'Privacy: #search-alerts must cover the push token, Apple, how to stop and how to ask for the token to go',
   );
   check(/until you stop following it/.test(retention), 'Privacy: #retention must say how long a followed search stays');
+  // Spec 030: deal alerts and alert emails (ffly-api specs 658, 662, 675) say what is kept, the confirmed address only, and how to stop.
+  const dealAlerts = copyText(privacy('deal-alerts'));
+  check(
+    /confirmation link/.test(dealAlerts) && /turns emails off/.test(dealAlerts) && /Settings &rarr; Notifications|Settings → Notifications/.test(dealAlerts) && /quiet hours/.test(dealAlerts),
+    'Privacy: #deal-alerts must cover the saved filters and quiet hours, the confirmation link, the unsubscribe link and Settings → Notifications',
+  );
+  check(/Deal alerts[^.]*kept until you delete/.test(retention), 'Privacy: #retention must say how long deal alerts stay');
   check(/search alerts/.test(copyText(privacy('legal-bases'))) && /search alerts/.test(copyText(privacy('sharing'))), 'Privacy: #legal-bases and #sharing must cover search alerts');
   check(
     /in the app are deleted within \d+ hours/.test(retention) && /until the trip's first day/.test(retention),

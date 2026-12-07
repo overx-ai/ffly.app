@@ -54,7 +54,7 @@ const REPRESENTATIVE_ROWS = REPRESENTATIVES.map(([role, who]) => `
 
 const ALL_IDS = [
   'who-we-are', 'representatives', 'app-store-labels', 'not-collected', 'searches', 'app-user-id', 'ip-address',
-  'purchases', 'analytics', 'crash-performance', 'attribution', 'live-activity', 'search-alerts', 'feedback', 'on-device',
+  'purchases', 'analytics', 'crash-performance', 'attribution', 'live-activity', 'search-alerts', 'deal-alerts', 'feedback', 'on-device',
   'booking-links', 'partner-offers', 'account', 'web-search', 'website', 'legal-bases', 'sharing', 'transfers',
   'security', 'retention', 'rights', 'ccpa', 'children', 'changes', 'contact',
 ] as const;
@@ -289,6 +289,22 @@ export const PRIVACY: LegalDocument = {
         to remove it at ${mailto(CONTACT_EMAIL)}. To stop the alerts alone, turn off notifications for ffly in iOS
         Settings.</p>`,
     },
+    'deal-alerts': {
+      title: 'Deal Alerts and Alert Emails',
+      content: `
+        <p>With ${APP.proName} you can save deal alerts in the app: the airports you fly from, the places you watch and
+        the filters you pick, plus your quiet hours, time zone and how many alerts a day you want. We keep them under
+        your installation identifier (${ref('app-user-id')}), or your account if you sign in, and check new deals
+        against them. We also note which deals we have already sent you, so you never get one twice.</p>
+        <p>If you sign in, a deal alert or a search you follow (${ref('search-alerts')}) can also email you. We send
+        only to your account's email address (${ref('account')}), and only after you tap the confirmation link we send
+        there first; the link expires after 7 days. To write to you in the right language and link to the right website,
+        we keep the app's language and the website you signed in on. Emails come from our own mail service, at most one
+        deal email a day, and every email has a link that turns emails off at once.</p>
+        <p>You can delete a deal alert, turn email off for any alert, or stop following a search in ffly's Settings
+        &rarr; Notifications. Deal alerts and the email settings are deleted when you delete them or your account; the
+        record of deals already sent is deleted with them.</p>`,
+    },
     feedback: {
       title: 'Feedback You Send',
       content: `
@@ -448,7 +464,7 @@ export const PRIVACY: LegalDocument = {
         <ul>
           <li><strong>Performance of a contract</strong>, to provide ffly: running your searches, the installation
           identifier, checking and restoring your purchases, the free-search count, the push token that updates a
-          Live Activity, the search alerts you ask for, and your account, if you sign in.</li>
+          Live Activity, the search alerts, deal alerts and alert emails you ask for, and your account, if you sign in.</li>
           <li><strong>Your consent</strong>: ${CONSENT_BASES.join('; ')}. You can withdraw consent at any time, as
           ${ref('attribution')} and ${ref('website')} describe, without affecting what happened before.</li>
           <li><strong>Our legitimate interests</strong>: usage analytics, crash and performance data, to improve ffly
@@ -525,6 +541,8 @@ export const PRIVACY: LegalDocument = {
           count. We keep your in-app free-search count only as long as the Free limit needs it.</li>
           <li>If you sign in, your email address and account identifier are kept while your account exists and
           deleted when you delete it, except what the law requires us to keep.</li>
+          <li>Deal alerts, their email settings and the record of deals already sent are kept until you delete the
+          alert or your account (${ref('deal-alerts')}).</li>
           <li>Feedback is kept to answer it and prevent abuse. You can ask us to delete it at any time.</li>
           <li>Usage analytics, crash and performance data and the device identifiers are kept only as long as we need
           them to understand how ffly is used and to fix faults, then combined into totals or deleted.</li>
