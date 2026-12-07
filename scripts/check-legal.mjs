@@ -84,9 +84,13 @@ function inventoryLabels(yaml) {
 const LABELS = existsSync(INVENTORY) ? inventoryLabels(readFileSync(INVENTORY, 'utf8')) : PINNED_LABELS;
 
 const CONTACT = appConstant('CONTACT_EMAIL')?.replace(/'/g, '') ?? '';
-const isSet = (initialiser) => initialiser !== undefined && initialiser !== 'undefined';
-const gaId = appConstant('GA_MEASUREMENT_ID');
-const gaOn = isSet(gaId);
+// One GA4 stream per edition (src/app.ts GA_MEASUREMENT_IDS, owner 2026-12-07).
+const gaBlock = appConstant('GA_MEASUREMENT_IDS');
+const GA_IDS = new Map([...(gaBlock ?? '').matchAll(/'([\w.-]+)': '(G-[A-Z0-9]+)'/g)].map(([, host, id]) => [host, id]));
+const gaId = GA_IDS.get(edition.host);
+const gaOn = Boolean(gaId);
+// /privacy (ffly.app only) covers both domains and vercel.json's CSP is shared, so both follow any host's stream.
+const gaAnyOn = GA_IDS.size > 0;
 // The booking partner's loader per host (src/app.ts AD_NETWORK): ffly.app waits for Accept, ffly.by loads it on every
 // page view (owner, 2026-12-06).
 const adNetworkBlock = appConstant('AD_NETWORK');
@@ -318,7 +322,7 @@ if (edition.main) {
     /Routes you save, your recent searches and the passports you set stay in your browser's storage and are never\s+sent to us/.test(website),
     'Privacy: #website must say saved routes, history and passports stay in the browser and are never sent',
   );
-  check(/counted in our visit measurement, without the trip it rates/.test(website) === gaOn, 'Privacy: #website must say a rating reaches analytics only after Accept, exactly while GA_MEASUREMENT_ID is set');
+  check(/counted in our visit measurement, without the trip it rates/.test(website) === gaAnyOn, 'Privacy: #website must say a rating reaches analytics only after Accept, exactly while a host has a GA_MEASUREMENT_IDS stream');
   check(/pick a language/.test(website), 'Privacy: #website must say the language choice is remembered (spec 012)');
   check(/deals page also keeps the cities you last looked at in your browser's storage/.test(copyText(website)), 'Privacy: #website must say the deals page remembers its cities in the browser');
   // The consent cookie exists only while the banner does.
@@ -328,6 +332,9 @@ if (edition.main) {
   check(website.includes(sessionCookieName) === signInOn, `Privacy: #website must name ${sessionCookieName} exactly while sign-in is on`);
   for (const cookie of siteCookies) {
     check(website.includes(cookie), `Privacy: #website must name the cookie ${cookie}`);
+  }
+  for (const [host, id] of GA_IDS) {
+    check(website.includes(`_ga_${id.replace(/^G-/, '')}`), `Privacy: #website must name ${host}'s analytics cookie _ga_${id.replace(/^G-/, '')}`);
   }
   const webSearch = privacy('web-search');
   check(/Notify me/.test(webSearch) && /notification/.test(webSearch), 'Privacy: #web-search must cover notifications');
@@ -427,14 +434,14 @@ if (edition.main) {
     'Home: the consent banner must name analytics exactly while GA_MEASUREMENT_ID is set, and the partner script exactly while it waits for consent',
   );
   check(
-    (/Google Analytics/.test(website) && /measure visits to this website only with your consent/.test(legalBases)) === gaOn,
-    'Privacy: #website must cover analytics, and #legal-bases its consent, exactly while GA_MEASUREMENT_ID is set',
+    (/Google Analytics/.test(website) && /measure visits to this website only with your consent/.test(legalBases)) === gaAnyOn,
+    'Privacy: #website must cover analytics, and #legal-bases its consent, exactly while a host has a GA_MEASUREMENT_IDS stream',
   );
   check(
     (/Cookie settings/.test(website) && /withdraw your consent/.test(website) && /Global Privacy Control/.test(website)) === consentOn,
     'Privacy: #website must cover the banner, Global Privacy Control and Cookie settings exactly while anything waits for consent',
   );
-  check(/runs no analytics/.test(website) !== gaOn, 'Privacy: #website must say "runs no analytics" exactly while GA_MEASUREMENT_ID is unset');
+  check(/runs no analytics/.test(website) !== gaAnyOn, 'Privacy: #website must say "runs no analytics" exactly while no host has a GA_MEASUREMENT_IDS stream');
 
   // Each named processor comes with its role and a link to its own privacy policy.
   const PROCESSOR_POLICIES = {
@@ -667,13 +674,13 @@ cspAgrees(AD_CSP, !adsenseOff, 'ADSENSE_CLIENT');
 if (adNetworkSrc) cspAgrees({ 'script-src': [adNetworkHost] }, true, 'AD_NETWORK');
 
 // Analytics (spec 004): gtag.js only ever loads from the bundled consent module after Accept, never from page HTML.
-check(gaId !== undefined, 'src/app.ts: the GA_MEASUREMENT_ID declaration was not found, so the analytics checks cannot run');
+check(gaBlock !== undefined, 'src/app.ts: the GA_MEASUREMENT_IDS declaration was not found, so the analytics checks cannot run');
 const GA_CSP = {
   'script-src': ['www.googletagmanager.com'],
   'connect-src': ['*.google-analytics.com', '*.analytics.google.com', '*.googletagmanager.com'],
   'img-src': ['*.google-analytics.com', '*.googletagmanager.com'],
 };
-cspAgrees(GA_CSP, gaOn, 'GA_MEASUREMENT_ID');
+cspAgrees(GA_CSP, gaAnyOn, 'a GA_MEASUREMENT_IDS stream');
 // Sign in with Apple and Google Identity Services (specs 014, 016): each provider's hosts open in the change that makes it
 // ready, and only its own.
 for (const [provider, hosts] of Object.entries(PROVIDER_CSP)) {
@@ -915,7 +922,8 @@ check(
   /(placesUrl\}|\/places\.json)\?v=[^;]{0,120}&l=/.test(bundle),
   'Bundle: places.json must be fetched as /places.json?v={places_version}&l={site languages}',
 );
-check(bundle.includes('googletagmanager.com/gtag/js') === gaOn, 'Bundle: the consent module must carry gtag.js exactly while GA_MEASUREMENT_ID is set');
+// A per-host lookup is never constant-folded, so an edition without a stream still bundles the (unreachable) loader.
+if (gaOn) check(bundle.includes('googletagmanager.com/gtag/js') && bundle.includes(gaId), `Bundle: the consent module must carry gtag.js and ${edition.host}'s GA_MEASUREMENT_IDS stream`);
 // The partner script fetches its settings from its own host and runs a blob: worker; without both it loads but does nothing.
 if (adNetworkHost) {
   check(connectHosts.includes(adNetworkHost), `vercel.json: CSP connect-src must allow the partner script's host ${adNetworkHost}`);

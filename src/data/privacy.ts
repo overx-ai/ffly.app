@@ -9,7 +9,7 @@ import {
   EU_REPRESENTATIVE,
   EXTERNAL,
   FEEDBACK,
-  GA_MEASUREMENT_ID,
+  GA_MEASUREMENT_IDS,
   OPERATOR,
   OPERATOR_COUNTRY,
   PREFS,
@@ -30,17 +30,18 @@ import type { LegalDocument } from './types';
 // names: scripts/check-legal.mjs reads the inventory and fails on any difference. Change one, change all three, and
 // the App Store Connect privacy answers. Only this page and /terms name processors (Apple, RevenueCat, AppsFlyer,
 // Google); every other recipient is a category, and no partner is ever named. The website's ad copy follows
-// ADSENSE_CLIENT, its booking-partner script copy AD_NETWORK (per domain), its analytics copy GA_MEASUREMENT_ID. Spec 013:
+// ADSENSE_CLIENT, its booking-partner script copy AD_NETWORK (per domain), its analytics copy GA_MEASUREMENT_IDS (per domain). Spec 013:
 // every line holds for app 1.0 (no accounts) and v2, so sign-in and partner offers are always conditional.
 const ADS = Boolean(ADSENSE_CLIENT);
 const partnerHosts = (consent: boolean) => HOSTS.filter((host) => AD_NETWORK[host]?.consent === consent).join(' and ');
 const PARTNER_ON_CONSENT = partnerHosts(true);
 const PARTNER_ALWAYS = partnerHosts(false);
 const PARTNER = Boolean(PARTNER_ON_CONSENT || PARTNER_ALWAYS);
-const ANALYTICS = Boolean(GA_MEASUREMENT_ID);
+const GA_HOSTS = HOSTS.filter((host) => GA_MEASUREMENT_IDS[host]);
+const ANALYTICS = GA_HOSTS.length > 0;
+const GA_WHERE = GA_HOSTS.length < HOSTS.length ? `On ${GA_HOSTS.join(' and ')}, if` : 'If';
 const GOOGLE = ADS || ANALYTICS;
 const CONSENT_MONTHS = Math.round(CONSENT.days / 30);
-const GA_COOKIES = GA_MEASUREMENT_ID ? ['_ga', `_ga_${GA_MEASUREMENT_ID.replace(/^G-/, '')}`] : [];
 const ATT_SETTINGS = 'iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking';
 const AD_MEASUREMENT = "<strong>Ad measurement</strong> in ffly's Settings &rarr; Privacy";
 
@@ -63,6 +64,7 @@ export const privacySection = number;
 
 const label = (type: string) => `<span class="label">${type}</span>`;
 const cookie = (name: string) => `<code>${name}</code>`;
+const GA_COOKIES = `${cookie('_ga')} and ${GA_HOSTS.map((host) => `${cookie(`_ga_${GA_MEASUREMENT_IDS[host]!.replace(/^G-/, '')}`)} (on ${host})`).join(' or ')}`;
 const list = (items: readonly string[]) =>
   items.map((item, i) => `<li>${item}${i < items.length - 1 ? ';' : '.'}</li>`).join('\n          ');
 
@@ -421,10 +423,10 @@ export const PRIVACY: LegalDocument = {
         your browser's storage. It sets no cookies.</p>`
           : ''}
         ${ANALYTICS
-          ? `<p>If you agree, this website uses Google Analytics, from Google, to measure visits, so we can see what
+          ? `<p>${GA_WHERE} you agree, this website uses Google Analytics, from Google, to measure visits, so we can see what
         helps and improve the site. It measures the pages you visit, how you use the site, your device and browser
         type, and your approximate location, worked out from your IP address. Google receives your IP address and
-        details of your browser and device, and sets the cookies ${GA_COOKIES.map(cookie).join(' and ')} to tell
+        details of your browser and device, and sets the cookies ${GA_COOKIES} to tell
         visits apart, for about 2 years. We have turned off Google's advertising features and signals, so this is not
         used for advertising and builds no profile of you across other websites. Nothing is measured until you choose
         <strong>Accept</strong> in the banner.

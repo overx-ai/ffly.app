@@ -319,9 +319,10 @@ export const PARTNER_NEEDS_CONSENT = AD_NETWORK[SITE_HOST]?.consent === true;
 export const PARTNER_OFFERS: Record<Host, boolean> = { 'ffly.app': true, 'ffly.by': false };
 export const SHOWS_PARTNER_OFFERS = CONTRACT_1_12 && PARTNER_OFFERS[SITE_HOST];
 
-// Google Analytics 4, loaded only after Accept in the consent banner (src/scripts/consent.ts). Undefined turns
-// off analytics; /privacy switches its copy on it too.
-export const GA_MEASUREMENT_ID: string | undefined = 'G-JYLD2DWSJG';
+// Google Analytics 4, one stream per edition (owner, 2026-12-07), loaded only after Accept in the consent banner
+// (src/scripts/consent.ts). Undefined turns off analytics on that host; /privacy switches its copy on it too.
+export const GA_MEASUREMENT_IDS: Record<Host, string | undefined> = { 'ffly.app': 'G-JYLD2DWSJG', 'ffly.by': 'G-R8JFS4MWKK' };
+export const GA_MEASUREMENT_ID = GA_MEASUREMENT_IDS[SITE_HOST];
 // The visitor's choice, `granted` or `denied`, for every page of the site, stored with `revision`. Raise the revision
 // whenever the banner gains a purpose: consent must be specific, so a choice stored before it is asked again.
 export const CONSENT = { cookie: 'ffly_consent', days: 182, revision: 2 } as const satisfies Pref & { revision: number };

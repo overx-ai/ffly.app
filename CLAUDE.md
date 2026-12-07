@@ -200,7 +200,9 @@ Those repos are the source of truth for copy, colours and claims.
   in `src/app-shots.ts` lists the files still to make: none, in any language, while `APP_SHOTS_REQUIRED` is on (a test and
   `check-legal`). They are cached immutable, so a replaced screenshot needs a new name.
 - **Analytics only after consent; the partner script per edition.** GA4 loads only after Accept in the first-party banner (spec
-  004): `GA_MEASUREMENT_ID` and `CONSENT` in `src/app.ts`, `GA_CSP` in `scripts/check-legal.mjs`. gtag is defined in
+  004): one GA4 stream per edition (`GA_MEASUREMENT_IDS`: ffly.app `G-JYLD2DWSJG`, ffly.by `G-R8JFS4MWKK`, owner 2026-12-07;
+  /privacy names each domain's `_ga_` cookie) and `CONSENT` in
+  `src/app.ts`, `GA_CSP` in `scripts/check-legal.mjs`. gtag is defined in
   `consent.ts` and `gtag/js` injected only after Accept (Consent Mode v2 basic, ad storage and signals off); no page HTML
   may reference it, and the footer "Cookie settings" reopens the banner. The flight booking partner's loader is
   `AD_NETWORK` (`src/app.ts`), one row per host with its own script and a `consent` flag; `AD_NETWORK_SCRIPT` and
