@@ -102,7 +102,7 @@ Pamiętaj, że to były ceny z tamtego dnia, a w tym wyszukiwaniu zabrakło tary
 
 Da się, ale to sporo klikania. Sprawdź każdy odcinek w obie strony w widoku całego miesiąca i zapisz tanie dni. Potem ułóż dwie, trzy kolejności, które pasują do twoich przedziałów nocy, i zsumuj każdą od początku do końca, razem z dodatkowymi nocami w hotelu po późnych przylotach.
 
-Formularze lotów wieloodcinkowych niewiele tu pomogą, bo każą wpisać odcinki już po kolei. Momondo zresztą samo pisze, że tanie linie z reguły nie oferują lotów do wielu miejsc. WIZZ Link łączy kilka lotów Wizz Air w jednej rezerwacji, ale przesiadka dalej jest samodzielna: za zdążenie na kolejny lot odpowiadasz ty, a ConnectSure to opcjonalna ochrona. I zostajesz przy jednej linii. Bilet wieloodcinkowy i loty w jedną stronę porównuję w [przewodniku po angielsku o multicity i lotach w jedną stronę](/guides/multi-city-vs-one-way-tickets).
+Formularze lotów wieloodcinkowych niewiele tu pomogą, bo każą wpisać odcinki już po kolei. Momondo zresztą samo pisze, że tanie linie z reguły nie oferują lotów do wielu miejsc. WIZZ Link łączy kilka lotów Wizz Air w jednej rezerwacji, ale przesiadka dalej jest samodzielna: za zdążenie na kolejny lot odpowiadasz ty, a ConnectSure to opcjonalna ochrona. I zostajesz przy jednej linii. Bilet wieloodcinkowy i loty w jedną stronę porównuję w [przewodniku po angielsku o multicity i lotach w jedną stronę](/guides/multi-city-vs-one-way-tickets), a po polsku krok po kroku w poradniku [tanie loty multicity po Europie](/pl/guides/tanie-loty-multicity-europa).
 
 ## FAQ
 
