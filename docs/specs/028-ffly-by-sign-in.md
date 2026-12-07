@@ -1,7 +1,7 @@
 ---
 id: 028
 title: "ffly.by: sign in with Apple and Google on its own host"
-status: in-progress
+status: done
 priority: p1
 created: 2026-12-07
 updated: 2026-12-07
@@ -55,4 +55,4 @@ Supersedes spec 025's "Sign-in is off on ffly.by" (R-list line and its test).
 ## Tasks
 | ID | Description | Agent | Depends On | Status | Files |
 |---|---|---|---|---|---|
-| T1 | Providers on every host, links on the host, checks and tests | dev | | open | `src/app.ts`, `src/site-pages.ts`, `src/components/Header.astro`, `src/views/Deals.astro`, `scripts/check-legal.mjs`, `tests/sign-in.test.ts`, `CLAUDE.md` |
+| T1 | Providers on every host, links on the host, checks and tests | dev | | done | `src/app.ts`, `src/site-pages.ts`, `src/components/Header.astro`, `src/views/Deals.astro`, `scripts/check-legal.mjs`, `tests/sign-in.test.ts`, `CLAUDE.md` |

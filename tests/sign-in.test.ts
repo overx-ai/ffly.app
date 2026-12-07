@@ -1,10 +1,12 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { APPLE_JS, AUTH, CONTRACT_1_12, GOOGLE_JS, SIGN_IN_PROVIDERS, signInProviders } from '../src/app';
 import APP_SOURCE from '../src/app.ts?raw';
 import { PROVIDER_CSP, readyProviders } from '../scripts/sign-in.mjs';
 
 const NONE = { appleServiceId: AUTH.appleServiceId, appleRegistered: false, googleClientId: undefined };
 const GOOGLE_ID = 'ffly-web.apps.googleusercontent.com';
+
+afterEach(() => vi.unstubAllEnvs());
 
 describe('sign-in providers', () => {
   it('go live one by one, so Apple needs no Google client and the other way round', () => {
@@ -38,6 +40,5 @@ describe('sign-in providers', () => {
     expect(edition.SIGN_IN_PROVIDERS).toEqual(['apple', 'google']);
     expect(edition.AUTH.appleReturnUrl).toBe(`${site}/auth/apple`);
     expect(signInHref()).toBe('/search#sign-in');
-    vi.unstubAllEnvs();
   });
 });
