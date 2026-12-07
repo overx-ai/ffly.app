@@ -1,7 +1,7 @@
 ---
 status: current
 created: 2026-10-05
-updated: 2026-10-05
+updated: 2026-12-08
 ---
 
 # 002 - Design, palette and guides
@@ -52,5 +52,6 @@ English is at the root. German, French, Spanish, Italian, Dutch, Polish, Portugu
 ## SEO pipeline (`seo/`)
 - `product.md` is the fence for what the product does and doesn't do. `experience.md` holds the owner's first-person facts and the measured example searches. `banned.md` lists anti-slop phrases. `keywords.md` and `clusters.md` hold the backlog. `published.md` lists live URLs.
 - Raw results of each example search are kept in `seo/searches/`.
+- Search engine setup and the data `/seo review` and `/seo refresh` read: [003 - Search engines](003-search-engines.md).
 - Guides quote only dated example searches, each with its caveat (CLAUDE.md, copy rules).
 - The first two guides scored 94 and 92 from an independent judge. The next topics are "Ryanair multi city" and "Wizz Air multi city".

@@ -5,6 +5,7 @@
 - [CLAUDE.md](../CLAUDE.md): rules for every session (fixed URLs, facts, legal coupling, copy rules)
 - [001 - Deployment](001-deployment.md): Vercel project, Namecheap DNS, go-live checks
 - [002 - Design, palette and guides](002-design-and-guides.md): Night palette, route map, boarding pass, `/guides` and the `seo/` pipeline
+- [003 - Search engines](003-search-engines.md): Google Search Console, Bing Webmaster and IndexNow for ffly.app and ffly.by, the `/seo` scripts that read them
 - [Spec 001 - Web search](specs/001-search-web-app.md): `/search`, the free web search on ffly API v1.2
 - [000 - Tasks](000-tasks.md): low-severity backlog from the 2026-10-04 audit
 - [Bugs](bugs/): one doc per broken thing, 001 to 011 (latest: 011, the deals footer wrapped in a stray link)
@@ -36,7 +37,8 @@ README.md (overview + verification)
 │   ├── vercel.json
 │   └── src/site-pages.ts (the URLs the deploy must serve)
 └── docs/002-design-and-guides.md (palette, map, pass, languages, guides)
-    └── seo/ (product fence, experience, keywords, published)
+    ├── seo/ (product fence, experience, keywords, published)
+    └── docs/003-search-engines.md (GSC, Bing, IndexNow per site)
 ```
 
 ## Cross-project
@@ -51,4 +53,4 @@ README.md (overview + verification)
 - none
 
 ---
-*Last updated: 2026-12-07 (spec 027, ffly.by without partner offers)*
+*Last updated: 2026-12-08 (003, search engines and Bing)*
