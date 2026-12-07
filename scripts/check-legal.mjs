@@ -545,10 +545,17 @@ for (const font of fonts) check(servedHeader(`/fonts/${font}`, 'Cache-Control') 
 for (const image of readdirSync(DIST).filter((f) => /\.(png|jpg|webp|ico)$/.test(f))) {
   check(servedHeader(`/${image}`, 'Cache-Control') === WEEK, `vercel.json: /${image} must be cached for a week`);
 }
-// The alert emails link /email/*.png for good (spec 029): PNGs only, cached immutable, so a new image needs a new name.
+// Sent alert emails link these for good (spec 029): never removed or renamed, and cached immutable, so a new image
+// needs a new name.
+const EMAIL_IMAGES = ['fly-letter.png', 'fly-tag.png', 'fly-dive.png', 'fly-cruise.png', 'icon.png'];
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const emailImages = readdirSync(`${DIST}email`);
-check(emailImages.length > 0 && emailImages.every((f) => f.endsWith('.png')), 'Build: dist/email must hold only the alert emails\' PNGs');
-for (const image of emailImages) check(servedHeader(`/email/${image}`, 'Cache-Control') === IMMUTABLE, `vercel.json: /email/${image} must be cached immutable`);
+for (const name of EMAIL_IMAGES) check(emailImages.includes(name), `Build: dist/email/${name} is linked by sent alert emails and must stay`);
+for (const image of emailImages) {
+  const file = `${DIST}email/${image}`;
+  check(image.endsWith('.png') && isFile(file) && readFileSync(file).subarray(0, 8).equals(PNG_SIGNATURE), `dist/email/${image}: must be a PNG`);
+  check(servedHeader(`/email/${image}`, 'Cache-Control') === IMMUTABLE, `vercel.json: /email/${image} must be cached immutable`);
+}
 check(!sitemap.includes('/email/'), 'sitemap.xml: the alert email images are not pages');
 check(servedHeader('/places.json', 'Cache-Control') === IMMUTABLE, 'vercel.json: /places.json must be cached immutable');
 // The page asks for /places.json?v={web-meta places_version}: a file under another version would be cached for good.

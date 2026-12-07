@@ -233,6 +233,9 @@ Those repos are the source of truth for copy, colours and claims.
   `GA_MEASUREMENT_ID` is set) and the `AD_NETWORK` host: add any new one there. One `vercel.json` serves both editions.
   The ad and consent hosts (`AD_CSP` in `scripts/check-legal.mjs`) go in only with `ADSENSE_CLIENT`; `npm test`
   fails if the CSP and the constant disagree.
+  `public/email/*.png` (spec 029) are the alert emails' images, linked by sent mail for good: never removed or renamed,
+  cached immutable (a new image needs a new name), not pages and in no sitemap; `check-legal` holds all of it. The site
+  makes no alert or follow call; when it does, those calls send the page's language as `X-Language` (ffly API 1.32.0).
   Hosting and DNS: [docs/001-deployment.md](docs/001-deployment.md).
 
 ## Critical conventions

@@ -1,7 +1,7 @@
 ---
 id: 029
 title: "Alert email images on ffly.app"
-status: in-progress
+status: done
 priority: p1
 created: 2026-12-07
 updated: 2026-12-07
@@ -27,7 +27,7 @@ tasks: [T1]
   `*-sm.png` exports, copied as they are) and `icon.png` (`public/icon-192.png` at 48×48).
 - R2 **Served as images, for good.** `vercel.json` caches `/email/(.*)` `public, max-age=31536000, immutable` (a
   replaced image needs a new name, as `/img/`); Vercel types them `image/png`; no redirect touches `/email/` on either
-  host. `check-legal` asserts the cache header for every file in `dist/email` and that each is a PNG.
+  host. `check-legal` asserts the five files stay, each is a PNG (by signature) and cached immutable.
 - R3 **Not pages.** Nothing links them and the sitemaps (built from `SITE_PAGES`) list no `/email/` URL.
 - R4 **`X-Language` on alert writes: not applicable.** The site calls no `/deal-filters`, `/deal-alert-settings` or
   `/saved-searches` route (deal alerts and follows live in the app; the site's Pro row only names them), so there is
@@ -37,7 +37,7 @@ tasks: [T1]
 ## Tasks
 | ID | Description | Agent | Depends On | Status | Files |
 |---|---|---|---|---|---|
-| T1 | Images, cache header, check | dev | | todo | `public/email/*`, `vercel.json`, `scripts/check-legal.mjs` |
+| T1 | Images, cache header, check | dev | | done | `public/email/*`, `vercel.json`, `scripts/check-legal.mjs` |
 
 ## Verification
 `npm test`; after deploy `curl -sI https://ffly.app/email/fly-tag.png` and the same on ffly.by: 200, `image/png`.
