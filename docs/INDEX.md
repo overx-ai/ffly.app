@@ -23,6 +23,7 @@
 - [Spec 024 - Free deals, a flight's price history](specs/024-free-deals-and-flight-history.md): every deal for everyone, the Pro row for history and alerts, a flight's history card in the results
 - [Spec 026 - Check every flight before you pay](specs/026-check-every-flight.md): the first Book on a route of two or more flights lists every flight to open and check first
 - [Spec 027 - ffly.by: no partner offers](specs/027-ffly-by-no-partner-offers.md): ffly.by never fetches or draws the Trip kit; its partner script stays; ffly.app unchanged
+- [Spec 029 - Alert email images](specs/029-alert-email-images.md): `/email/*.png` for the ffly alert emails, cached a year, never redirected or in a sitemap
 - [PINS](PINS.md): the ffly API contract version the site codes against
 - [Plan - Spec 003](plans/spec-003.md): how spec 003 was built, and its binding deviations
 
