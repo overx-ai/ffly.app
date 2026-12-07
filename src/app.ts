@@ -2,7 +2,7 @@
 // Source of truth: ../../0E-extensions/ios-ffly (fastlane/metadata/en-US, PrivacyInfo.xcprivacy,
 // docs/compliance/data-inventory.yaml) and the ffly API in 1B-bots apps/ffly-api.
 import type { Provider } from './server/auth-session';
-import { DEFAULT_LANG, localeOf, type Host, type Locale } from './i18n/locales';
+import type { Host, Locale } from './i18n/locales';
 import { HOSTS, SITE_HOST } from './site';
 
 export const APP = {
@@ -104,11 +104,9 @@ export function signInProviders(contract: boolean, auth: Pick<typeof AUTH, 'appl
   const ready: Record<Provider, boolean> = { apple: Boolean(auth.appleServiceId) && auth.appleRegistered, google: Boolean(auth.googleClientId) };
   return (['apple', 'google'] as const).filter((provider) => ready[provider]);
 }
-// Accounts live on ffly.app alone (spec 025): ffly.by loads no sign-in, and its Sign in links go to ffly.app's.
-const READY_PROVIDERS = signInProviders(CONTRACT_1_12, AUTH);
-export const SIGN_IN_PROVIDERS = SITE_HOST === localeOf(DEFAULT_LANG).host ? READY_PROVIDERS : [];
+// Both editions sign in on their own host (spec 028), with the same provider ids, routes and cookie name.
+export const SIGN_IN_PROVIDERS = signInProviders(CONTRACT_1_12, AUTH);
 export const SIGN_IN = SIGN_IN_PROVIDERS.length > 0;
-export const SIGN_IN_LINKED = READY_PROVIDERS.length > 0;
 export const APPLE_JS = 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';
 export const GOOGLE_JS = 'https://accounts.google.com/gsi/client';
 

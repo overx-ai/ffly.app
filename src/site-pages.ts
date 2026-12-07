@@ -1,5 +1,5 @@
 import { DEFAULT_LANG, LANGS, X_DEFAULT, localeOf, type Host, type Lang } from './i18n/locales';
-import { AUTH, DEAL_CITIES, SIGN_IN } from './app';
+import { AUTH, DEAL_CITIES } from './app';
 import { HOSTS, ROOT_LANG, SITE_HOST, isBuilt, originOf, prefixOn } from './site';
 
 // Single source of truth for every indexable route.
@@ -188,8 +188,7 @@ export function pageLink(slug: Slug, label: string, lang: Lang = ROOT_LANG) {
   return `<a href="${href}"${hreflang ? ` hreflang="${hreflang}"` : ''}>${label}</a>`;
 }
 
-// Sign in opens the search's sheet on this host, or on ffly.app from an edition without sign-in (spec 025).
-export const signInHref = (lang: Lang = ROOT_LANG) => `${pathFor('search', SIGN_IN ? lang : DEFAULT_LANG)}${AUTH.signInHash}`;
+export const signInHref = (lang: Lang = ROOT_LANG) => `${pathFor('search', lang)}${AUTH.signInHash}`;
 
 export const formatDate = (date: Date, lang: Lang = DEFAULT_LANG) =>
   new Intl.DateTimeFormat(localeOf(lang).tag, { dateStyle: 'long', timeZone: 'UTC' }).format(date);

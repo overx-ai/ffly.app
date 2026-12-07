@@ -30,14 +30,14 @@ describe('sign-in providers', () => {
     expect(Object.values(PROVIDER_CSP.apple).flat()).not.toContain(new URL(GOOGLE_JS).host);
   });
 
-  it('stay on ffly.app: ffly.by loads none and links ffly.app\'s', async () => {
+  it.each(['https://ffly.app', 'https://ffly.by'])('sign in on %s itself, with every ready provider (spec 028)', async (site) => {
     vi.resetModules();
-    vi.stubEnv('SITE', 'https://ffly.by');
-    const by = await import('../src/app');
+    vi.stubEnv('SITE', site);
+    const edition = await import('../src/app');
     const { signInHref } = await import('../src/site-pages');
-    expect(by.SIGN_IN).toBe(false);
-    expect(by.SIGN_IN_PROVIDERS).toEqual([]);
-    expect(signInHref()).toBe('https://ffly.app/search#sign-in');
+    expect(edition.SIGN_IN_PROVIDERS).toEqual(['apple', 'google']);
+    expect(edition.AUTH.appleReturnUrl).toBe(`${site}/auth/apple`);
+    expect(signInHref()).toBe('/search#sign-in');
     vi.unstubAllEnvs();
   });
 });

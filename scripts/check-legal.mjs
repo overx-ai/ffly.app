@@ -114,8 +114,6 @@ const contract112 = appConstant('CONTRACT_1_12') === 'true';
 const authConstant = appConstant('AUTH') ?? '';
 const providers = readyProviders(contract112, authConstant);
 const signInOn = providers.length > 0;
-// Accounts live on ffly.app alone (spec 025): ffly.by's pages offer no provider, though the shared vercel.json keeps their CSP hosts.
-const pageProviders = edition.main ? providers : [];
 const sessionCookieName = authConstant.match(/cookie: '([^']+)'/)?.[1];
 const appleServiceId = authConstant.match(/appleServiceId: '([^']+)'/)?.[1];
 
@@ -685,7 +683,7 @@ cspAgrees(GA_CSP, gaAnyOn, 'a GA_MEASUREMENT_IDS stream');
 // ready, and only its own.
 for (const [provider, hosts] of Object.entries(PROVIDER_CSP)) {
   cspAgrees(hosts, providers.includes(provider), `the ${provider} sign-in (AUTH with CONTRACT_1_12)`);
-  if (pageProviders.includes(provider)) continue;
+  if (providers.includes(provider)) continue;
   for (const [file, html] of htmlPages) {
     check(!hosts['script-src'].some((host) => html.includes(host)), `${file}: names the ${provider} sign-in script, which ${edition.host} does not offer`);
   }

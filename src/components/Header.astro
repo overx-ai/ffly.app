@@ -1,6 +1,6 @@
 ---
 import LanguageMenu from './LanguageMenu.astro';
-import { APP, SIGN_IN, SIGN_IN_LINKED } from '../app';
+import { APP, SIGN_IN } from '../app';
 import { DEFAULT_LANG, useLang, type Lang } from '../i18n';
 import { DEALS_INDEX, hreflangOf, pathFor, signInHref, type Slug } from '../site-pages';
 
@@ -39,20 +39,17 @@ const signIn = signInHref(lang);
         <a href={`${home}#search`}>{nav.search}</a>
         <a href={pathFor('how-it-works', lang)} aria-current={slug === 'how-it-works' ? 'page' : undefined}>{nav.howItWorks}</a>
         <a href={pathFor('support', lang)} hreflang={hreflangOf('support', lang)}>{nav.support}</a>
-        {/* Without sign-in here (ffly.by), a plain link to ffly.app's. */}
-        {SIGN_IN_LINKED && (
+        {SIGN_IN && (
           <a
             class="nav-sign-in"
             href={signIn}
-            {...(SIGN_IN && {
-              'data-sign-in': true,
-              'data-sign-in-href': signIn,
-              'data-sign-in-label': nav.signIn,
-              'data-account-href': `${searchHref}#account-status`,
-              'data-account-label': nav.account,
-              'data-plan-free': nav.plan.free,
-              'data-plan-pro': nav.plan.pro,
-            })}
+            data-sign-in
+            data-sign-in-href={signIn}
+            data-sign-in-label={nav.signIn}
+            data-account-href={`${searchHref}#account-status`}
+            data-account-label={nav.account}
+            data-plan-free={nav.plan.free}
+            data-plan-pro={nav.plan.pro}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <circle cx="12" cy="8" r="4" />

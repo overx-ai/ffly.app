@@ -8,7 +8,7 @@ import DealRow from '../components/DealRow.astro';
 import HistoryLockedTemplate from '../components/HistoryLockedTemplate.astro';
 import PriceHistory from '../components/PriceHistory.astro';
 import StoreCtas from '../components/StoreCtas.astro';
-import { APP, DEALS, HISTORY, SIGN_IN_LINKED, SITE_HOST, type DealCityCode } from '../app';
+import { APP, DEALS, HISTORY, SIGN_IN, SITE_HOST, type DealCityCode } from '../app';
 import { SEEDED_CITIES } from '../deal-cities';
 import { cityName } from '../example-city';
 import { useLang, type Lang } from '../i18n';
@@ -158,7 +158,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
                   <div class="msg-text">
                     <b>{h.seePro}</b>
                     <span>{h.proBody}</span>
-                    {SIGN_IN_LINKED && <a class="pro-sign-in" href={signInHref(lang)}>{d.locked.signIn}</a>}
+                    {SIGN_IN && <a class="pro-sign-in" href={signInHref(lang)}>{d.locked.signIn}</a>}
                   </div>
                   <StoreCtas lang={lang} placement="deals" />
                 </div>

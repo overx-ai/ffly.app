@@ -24,8 +24,8 @@ Those repos are the source of truth for copy, colours and claims.
   ffly.by), `hasPage` (a page exists for a language when its host has it). English-only pages (support, privacy, terms)
   are `src/pages/[page].astro`, built on ffly.app only; ffly.by links them there, and `vercel.json` 308s its
   `/privacy`, `/terms`, `/support` to ffly.app (`has` host `ffly.by`). Guide markdown links pages by their ffly.app path,
-  rewritten per build by `markdownHref` (GuideLayout). Sign-in is ffly.app's alone: `SIGN_IN` is off on ffly.by, while
-  `SIGN_IN_LINKED` (a provider is ready) shows its Sign in links, which go to ffly.app (`signInHref`). ffly.by's guides
+  rewritten per build by `markdownHref` (GuideLayout). Each edition signs in on its own host (spec 028, owner 2026-12-07):
+  the same providers, `/api/auth/*` routes and `AUTH.cookie`, and `signInHref` stays on the host. ffly.by's guides
   hub lists the English guides at ffly.app under `guides.inEnglish`; the 404 is in the root language (`common.notFound`).
   `robots.txt` and `llms.txt` are endpoints (`src/pages/*.txt.ts`) per edition; `llms.txt` is English on both, so
   `check-legal`'s copy rules read it. `npm test` = vitest once, then build and `check-legal` for `check:by` and `check:app`
