@@ -38,7 +38,7 @@ export const APP_STORE_ID = '6818642936';
 export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 
 // App Store Connect provider token (Analytics → Campaigns). Empty: /go/<code> still opens the store, uncounted.
-export const APP_STORE_PROVIDER_TOKEN = '';
+export const APP_STORE_PROVIDER_TOKEN = '128544487';
 const CAMPAIGN = /^[A-Za-z0-9-]{1,40}$/;
 
 // /go/<code> (src/pages/go/[ct].ts): one code per video, e.g. ex-ru-E31, counted in App Store Connect → Campaigns.
