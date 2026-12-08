@@ -1,6 +1,7 @@
 // Every fact about the app lives here. Pages must not hardcode any of it.
 // Source of truth: ../../0E-extensions/ios-ffly (fastlane/metadata/en-US, PrivacyInfo.xcprivacy,
 // docs/compliance/data-inventory.yaml) and the ffly API in 1B-bots apps/ffly-api.
+import type { APIRoute } from 'astro';
 import type { Provider } from './server/auth-session';
 import type { Host, Locale } from './i18n/locales';
 import { HOSTS, SITE_HOST } from './site';
@@ -45,6 +46,9 @@ const CAMPAIGN = /^[A-Za-z0-9-]{1,40}$/;
 export function campaignUrl(ct: string, pt: string = APP_STORE_PROVIDER_TOKEN): string {
   return pt && CAMPAIGN.test(ct) ? `${APP_STORE_URL}?pt=${pt}&ct=${ct}&mt=8` : APP_STORE_URL;
 }
+
+// A root short link (ffly.app/t, /p): the path is the campaign code; HEAD too, for link checkers and previews.
+export const campaignRedirect = (ct: string): APIRoute => ({ redirect }) => redirect(campaignUrl(ct), 307);
 
 // The domain as named in copy is the edition's (spec 025): ffly.by when PUBLIC_SITE_URL is on it, else ffly.app.
 export { SITE_HOST };
