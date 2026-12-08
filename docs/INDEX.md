@@ -24,6 +24,7 @@
 - [Spec 026 - Check every flight before you pay](specs/026-check-every-flight.md): the first Book on a route of two or more flights lists every flight to open and check first
 - [Spec 027 - ffly.by: no partner offers](specs/027-ffly-by-no-partner-offers.md): ffly.by never fetches or draws the Trip kit; its partner script stays; ffly.app unchanged
 - [Spec 029 - Alert email images](specs/029-alert-email-images.md): `/email/*.png` for the ffly alert emails, cached a year, never redirected or in a sitemap
+- [Spec 031 - Email link pages](specs/031-email-link-pages.md): `/e/confirm`, `/e/unsubscribe`, `/e/go.js` pass to ffly-api with `X-Ffly-Site`; no-store, noindex, no referrer
 - [PINS](PINS.md): the ffly API contract version the site codes against
 - [Plan - Spec 003](plans/spec-003.md): how spec 003 was built, and its binding deviations
 
