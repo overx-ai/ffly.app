@@ -1,10 +1,10 @@
 ---
 id: 014
 title: "Accounts, Pro and Trip kit offers on the web"
-status: in-progress
+status: done
 priority: p1
 created: 2026-10-15
-updated: 2026-10-15
+updated: 2026-12-09
 repo: ffly-site
 release:
 story:
