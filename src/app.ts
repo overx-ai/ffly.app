@@ -347,6 +347,8 @@ export const EXTERNAL = {
   appsflyerPrivacy: 'https://www.appsflyer.com/legal/privacy-policy/',
   appsflyerOptout: 'https://www.appsflyer.com/optout',
   googlePrivacy: 'https://policies.google.com/privacy',
+  googlePlayTerms: 'https://play.google.com/about/play-terms/',
+  googlePlayRefund: 'https://support.google.com/googleplay/answer/2479637',
   googlePartnerSites: 'https://policies.google.com/technologies/partner-sites',
 } as const;
 

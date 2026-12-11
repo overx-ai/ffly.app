@@ -179,7 +179,7 @@ if (edition.main) {
   ];
   const TERMS_IDS = [
     'agreement', 'service', 'not-a-travel-agent', 'prices', 'free-and-pro', 'subscriptions', 'lifetime', 'withdrawal',
-    'acceptable-use', 'ip', 'availability', 'disclaimer', 'liability', 'apple', 'termination', 'privacy', 'changes',
+    'acceptable-use', 'ip', 'availability', 'disclaimer', 'liability', 'apple', 'google-play', 'termination', 'privacy', 'changes',
     'governing-law', 'general', 'contact',
   ];
   // "Section 6" and "Section 7" are cited by the app's paywall review notes and by these pages: their numbers are fixed.
@@ -213,6 +213,11 @@ if (edition.main) {
     check(apple.toLowerCase().includes(clause), `Terms: #apple must carry the Apple EULA clause on ${clause}`);
   }
   check(/mandatory/.test(terms('liability')), 'Terms: liability needs the mandatory-law carve-out');
+  // Spec 034: the Android paywall and the Play listing link this page, so Google Play's purchase terms sit beside Apple's.
+  check(/Google Play account/.test(terms('subscriptions')) && /Payments &amp; subscriptions/.test(terms('subscriptions')), 'Terms: Section 6 must cover Google Play billing and where to cancel');
+  check(/Google Play account/.test(terms('lifetime')), 'Terms: Section 7 must cover Google Play billing');
+  check(termsHtml.includes('href="https://support.google.com/googleplay/answer/2479637"') && /Google Play/.test(withdrawal), "Terms: #withdrawal must link Google Play's refund policy");
+  check(termsHtml.includes('href="https://play.google.com/about/play-terms/"') && /not Google/.test(terms('google-play')), "Terms: #google-play must link Google Play's Terms of Service");
   check(/30 days/.test(terms('changes')), 'Terms: material changes need 30 days\' notice');
   check(/consumer/.test(terms('governing-law')) && /courts/.test(terms('governing-law')), 'Terms: governing law needs the courts and the consumer carve-out');
   // Spec 013: every line holds for app 1.0 (free searches counted on the device, no accounts) and for v2 (accounts, new

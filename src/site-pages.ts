@@ -22,7 +22,7 @@ export const SITE_PAGES = [
   { slug: '',        lastmod: '2026-11-23' },
   { slug: 'support', lastmod: '2026-11-05' },
   { slug: 'privacy', lastmod: '2026-12-11' },
-  { slug: 'terms',   lastmod: '2026-12-06' },
+  { slug: 'terms',   lastmod: '2026-12-11' },
   { slug: 'search',  lastmod: '2026-10-16' },
   { slug: 'guides',  lastmod: '2026-10-05' },
   { slug: 'deals',   lastmod: '2026-11-23' },

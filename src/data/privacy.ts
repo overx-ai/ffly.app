@@ -23,7 +23,7 @@ import {
 } from '../app';
 import { pathFor } from '../site-pages';
 import { HOSTS } from '../site';
-import { ADDRESS_ON_REQUEST, legalSections } from './sections';
+import { ADDRESS_ON_REQUEST, PLAY_SUBSCRIPTIONS, legalSections } from './sections';
 import type { LegalDocument } from './types';
 
 // #app-store-labels is ios-ffly/Template/PrivacyInfo.xcprivacy and docs/compliance/data-inventory.yaml, in Apple's
@@ -47,7 +47,6 @@ const ATT_SETTINGS = 'iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking
 const AD_MEASUREMENT = "<strong>Ad measurement</strong> in ffly's Settings &rarr; Privacy";
 const ANALYTICS_OPT_OUT = "<strong>Share usage analytics</strong> in ffly's Settings &rarr; Privacy";
 const ANDROID_AD_ID_SETTINGS = 'Android Settings &rarr; Privacy &rarr; Ads (on some phones, Settings &rarr; Google &rarr; Ads)';
-const PLAY_SUBSCRIPTIONS = 'Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions';
 
 const REPRESENTATIVES = [
   ['EU representative', EU_REPRESENTATIVE],
