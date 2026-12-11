@@ -1,7 +1,7 @@
 ---
 id: 012
 title: "Deals on the same route show one price chart whatever their dates"
-status: open
+status: fixed
 priority: p1
 created: 2026-12-11
 updated: 2026-12-11
