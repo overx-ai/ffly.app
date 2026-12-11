@@ -1,7 +1,7 @@
 ---
 id: 032
 title: "Privacy: the search-alert push token has a deletion date"
-status: approved
+status: done
 priority: p2
 created: 2026-12-11
 updated: 2026-12-11
@@ -15,10 +15,10 @@ tasks: []
 
 # 032 - Privacy: the search-alert push token has a deletion date
 
-> **TL;DR** — `#search-alerts` says we keep the push token "until you delete your account, or until you ask us". Since
-> 1B-bots bug 437 (notifications-api, live 2026-12-11) a token stops being used when Apple rejects it or the app has
-> not registered it for 90 days, and it is deleted 30 days after that. Say so in `#search-alerts` and `#retention`,
-> keep the account-deletion and ask-us routes, and let `check-legal.mjs` assert the new sentence.
+> **TL;DR** — Live 2026-12-11 (`2974c61`): `#search-alerts` and `#retention` now say a push token ffly stops using
+> (Apple rejects it, or 90 days unsent) is deleted 30 days later, with account deletion and asking us still sooner; the
+> page date is 2026-12-11 and `check-legal.mjs` asserts the sentence. The same change seeded SVX, OVB, KRR, KGD, UFA, GOJ,
+> KUF on ffly.by (1B-bots spec 671); ROV stays off, its airport is closed. Nothing to do.
 
 ## Requirements
 - R1 `src/data/privacy.ts` `#search-alerts` (line ~288): replace the keep-until sentence with: we keep the push token
