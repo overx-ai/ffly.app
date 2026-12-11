@@ -1,7 +1,7 @@
 ---
 id: 033
 title: "Privacy: the policy covers the Android app"
-status: in-progress
+status: done
 priority: p1
 created: 2026-12-11
 updated: 2026-12-11
@@ -15,9 +15,11 @@ tasks: []
 
 # 033 - Privacy: the policy covers the Android app
 
-> **TL;DR** — ffly ships on Google Play (`ai.overx.ffly`). Play reviews https://ffly.app/privacy against the app's Data
-> safety form, and the page describes only the iPhone app. Add Android wherever the page names something Apple-only,
-> plus a Google Play Data safety section beside the App Store one. Every iPhone sentence stays true.
+> **TL;DR** — Live 2026-12-11 (`ce44efe`): https://ffly.app/privacy covers the Android app on Google Play: Play billing
+> and where to cancel, Google's advertising ID with AppsFlyer and the EEA/UK/CH Ad measurement rule, how to reset the ID,
+> a Google Play Data safety section (Section 3), local notifications with no push token, no sign-in on Android. Every
+> iPhone sentence stays true; `check-legal.mjs` asserts the Android lines. Page date unchanged (already 2026-12-11).
+> Open: /terms still describes App Store purchases only (out of scope here).
 
 ## Source of the facts
 `android-ffly` `docs/compliance/data-inventory.yaml` (last verified 2026-12-11), checked against the code:
