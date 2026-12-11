@@ -27,7 +27,7 @@ import {
   type Trip,
 } from './deals-state';
 import { byId, clone, part } from './dom';
-import { DEAL_TIERS, getDeals, getMeta, proCaller, setCaller, type Deal, type DealTier, type Place, type RouteHistory } from './ffly-api';
+import { DEAL_TIERS, getDeals, getMeta, proCaller, setCaller, type Deal, type DealTier, type Place } from './ffly-api';
 import { drawSpark, forgetHistory, historyOf, sampleOf, type ChartRoute } from './history-chart';
 import { historyCell, isOpen, monthOf, type HistoryRoute } from './history-state';
 import { LegHistory } from './leg-history';
@@ -470,7 +470,7 @@ const legHistory = historyBox && pathCity ? new LegHistory(historyBox, LOCALE, (
 const sample = legHistory && pathCity ? sampleOf(pathCity) : Promise.resolve(undefined);
 let pro = false;
 let boardShown = false;
-let shown: { route: HistoryRoute; answer: RouteHistory } | undefined;
+let openRoute: HistoryRoute | undefined;
 let historyKnown = false;
 let historyAsked = 0;
 
@@ -478,7 +478,7 @@ const chartRoute = (route: HistoryRoute, depart?: string): ChartRoute => ({
   origin: route.origin,
   dest: route.dest,
   trip: apiTrip(state.trip),
-  ...(depart ? { month: monthOf(depart) } : {}),
+  month: monthOf(depart),
 });
 const routeNames = (route: HistoryRoute) => ({ from: nameOf(route.origin), to: nameOf(route.dest) });
 const routeOf = (row: HTMLElement): HistoryRoute => ({ origin: row.dataset.origin!, dest: row.dataset.dest! });
@@ -486,7 +486,7 @@ const routeOf = (row: HTMLElement): HistoryRoute => ({ origin: row.dataset.origi
 // Every deal is free (ffly API 1.29.0): the Pro row is only for Free beside the chart, which ffly Pro opens for every route.
 function showPro(board: boolean) {
   boardShown = board;
-  el.proRow.hidden = !(board && shown !== undefined && !pro);
+  el.proRow.hidden = !(board && openRoute !== undefined && !pro);
 }
 
 async function showHistory() {
@@ -497,7 +497,7 @@ async function showHistory() {
   const answer = route ? await historyOf(chartRoute(route), HISTORY.defaultRange) : undefined;
   if (asked !== historyAsked) return;
   historyKnown = true;
-  shown = route && isOpen(answer) ? { route, answer } : undefined;
+  openRoute = route && isOpen(answer) ? route : undefined;
   showPro(boardShown);
   decorateRows();
 }
@@ -528,8 +528,8 @@ function decorateRows() {
   sparks?.disconnect();
   el.rows.querySelectorAll('tr.history-row').forEach((row) => row.remove());
   // The column is prerendered on a city page and kept until the first answer, so it never comes and goes.
-  board.classList.toggle('with-history', shown !== undefined || (legHistory !== undefined && !historyKnown));
-  if (!shown || !legHistory) {
+  board.classList.toggle('with-history', openRoute !== undefined || (legHistory !== undefined && !historyKnown));
+  if (!openRoute || !legHistory) {
     legHistory?.reset();
     return;
   }
@@ -537,7 +537,7 @@ function decorateRows() {
     const cell = part(row, 'td.c7');
     if (!cell) continue;
     const route = routeOf(row);
-    const kind = historyCell(route, shown.route, pro);
+    const kind = historyCell(route, openRoute, pro);
     if (kind === 'locked') {
       cell.replaceChildren(clone('history-locked-template'));
       continue;

@@ -528,11 +528,12 @@ export async function getRouteSample(origin: string): Promise<string | undefined
 
 // undefined for anything but a well-formed answer (404 no history, 422, 503, network): the caller then shows nothing.
 export async function getRouteHistory(query: HistoryQuery): Promise<RouteHistory | undefined> {
-  const params = commaQuery([
+  const pairs: [string, string][] = [
     ['trip', query.trip],
     ['range', query.range],
-    ...(query.month ? ([['month', query.month]] as [string, string][]) : []),
-  ]);
+  ];
+  if (query.month) pairs.push(['month', query.month]);
+  const params = commaQuery(pairs);
   try {
     const res = await send(`${routePath(query.origin, query.dest)}/history?${params}`);
     if (!res.ok) return undefined;

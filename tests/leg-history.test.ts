@@ -59,4 +59,12 @@ describe('reopening a flight', () => {
     await historyOf(route, '3m');
     expect(fetch).toHaveBeenCalledTimes(2);
   });
+
+  it('asks each departure month of one route on its own (bug 012)', async () => {
+    const fetch = stub();
+    const route = { ...legRoute(leg), trip: 'one_way' } as const;
+    await historyOf({ ...route, month: '2026-12' }, '3m');
+    await historyOf({ ...route, month: '2027-06' }, '3m');
+    expect(fetch.mock.calls.map(([url]) => new URL(url).searchParams.get('month'))).toEqual(['2026-12', '2027-06']);
+  });
 });

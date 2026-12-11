@@ -50,7 +50,7 @@ export class LegHistory {
     part(row, 'td').append(box);
     const slot = this.attachSlot({
       key: legKey(row.id, route, leg.day),
-      route: { ...route, trip: 'one_way', ...(leg.day ? { month: monthOf(leg.day) } : {}) },
+      route: { ...route, trip: 'one_way', month: monthOf(leg.day) },
       names,
       row,
       toggle: part<HTMLButtonElement>(row, '.leg-path'),
@@ -88,7 +88,7 @@ export class LegHistory {
   }
 
   private flip(slot: Slot) {
-    if (this.open?.key === slot.key) return this.close();
+    if (this.open === slot) return this.close();
     this.close();
     this.show(slot);
   }

@@ -142,5 +142,6 @@ describe('the opening range (bug 007, the app\'s spec 063 rule)', () => {
 describe('the departure month (bug 012)', () => {
   it('is the day\'s YYYY-MM', () => {
     expect(monthOf('2027-06-05')).toBe('2027-06');
+    expect(monthOf(null)).toBeUndefined();
   });
 });

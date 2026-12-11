@@ -161,7 +161,7 @@ export interface HistoryRoute {
   dest: string;
 }
 
-export const monthOf = (day: string) => day.slice(0, 7);
+export const monthOf = (day: string | null | undefined) => day?.slice(0, 7);
 
 export const sameRoute = (a: HistoryRoute | undefined, b: HistoryRoute) => a?.origin === b.origin && a.dest === b.dest;
 
