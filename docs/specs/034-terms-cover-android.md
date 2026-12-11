@@ -1,7 +1,7 @@
 ---
 id: 034
 title: "Terms: Google Play purchases on Android"
-status: in-progress
+status: done
 priority: p1
 created: 2026-12-11
 updated: 2026-12-11
@@ -15,9 +15,11 @@ tasks: []
 
 # 034 - Terms: Google Play purchases on Android
 
-> **TL;DR** — The Play listing's disclosure block and the Android paywall link https://ffly.app/terms, which describes
-> App Store purchases only. Add the Google Play counterpart next to every Apple-specific sentence. Every iPhone
-> sentence stays true; Sections 6 and 7 keep their numbers and titles.
+> **TL;DR** — Live 2026-12-11 (`faea60d`): https://ffly.app/terms carries the Google Play counterpart of every App Store
+> purchase line: Play billing in Sections 6 and 7 (numbers kept), cancelling in Google Play › Payments & subscriptions
+> or Manage, price changes, refunds under Google Play's refund policy, restore, the EU/UK withdrawal through Google
+> Play, and a new `#google-play` section (Section 15) applying Google Play's Terms of Service. Page date 2026-12-11;
+> `check-legal.mjs` asserts the Play lines.
 
 ## Facts (android-ffly, owner)
 - ffly Pro on Android is sold through Google Play with the same plans: Weekly, Annual, Lifetime.
