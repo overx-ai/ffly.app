@@ -161,6 +161,8 @@ export interface HistoryRoute {
   dest: string;
 }
 
+export const monthOf = (day: string) => day.slice(0, 7);
+
 export const sameRoute = (a: HistoryRoute | undefined, b: HistoryRoute) => a?.origin === b.origin && a.dest === b.dest;
 
 // A board row's History cell: Pro sees each route's own line; Free sees the open route's, and a locked shape elsewhere.

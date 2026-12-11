@@ -30,8 +30,10 @@ import {
 
 type Text = Dict['history'];
 
+// `month`: the departure month (YYYY-MM) whose fares the line follows; absent, the route's cheapest departure.
 export interface ChartRoute extends HistoryRoute {
   trip: TripKind;
+  month?: string;
 }
 
 // `tick`: a month label's clearance from either edge; `tip`: how near an edge the hover tip's centre may go.
@@ -53,11 +55,11 @@ function html<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string,
   return node;
 }
 
-// One answer per route, trip and range for the page view; forgetHistory() drops them when the caller's plan changes.
+// One answer per route, trip, month and range for the page view; forgetHistory() drops them when the caller's plan changes.
 const answers = new Map<string, Promise<RouteHistory | undefined>>();
 
 export function historyOf(route: ChartRoute, range: HistoryRange): Promise<RouteHistory | undefined> {
-  const key = [route.origin, route.dest, route.trip, range].join(' ');
+  const key = [route.origin, route.dest, route.trip, route.month ?? '', range].join(' ');
   let answer = answers.get(key);
   if (!answer) {
     answer = getRouteHistory({ ...route, range });

@@ -191,5 +191,6 @@ export function writeOrigins(box: Box | undefined, origins: readonly string[]) {
   }
 }
 
-// A deal's price history card stays open across a redraw of the same route and trip (sign-in, a tier change).
-export const dealKey = (route: { origin: string; dest: string; trip: string }) => [route.origin, route.dest, route.trip].join(' ');
+// A deal's price history card stays open across a redraw of the same route, trip and month (sign-in, a tier change).
+export const dealKey = (route: { origin: string; dest: string; trip: string; month?: string }) =>
+  [route.origin, route.dest, route.trip, route.month ?? ''].join(' ');

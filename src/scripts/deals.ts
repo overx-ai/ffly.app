@@ -29,7 +29,7 @@ import {
 import { byId, clone, part } from './dom';
 import { DEAL_TIERS, getDeals, getMeta, proCaller, setCaller, type Deal, type DealTier, type Place, type RouteHistory } from './ffly-api';
 import { drawSpark, forgetHistory, historyOf, sampleOf, type ChartRoute } from './history-chart';
-import { historyCell, isOpen, type HistoryRoute } from './history-state';
+import { historyCell, isOpen, monthOf, type HistoryRoute } from './history-state';
 import { LegHistory } from './leg-history';
 import { renderNav } from './nav-account';
 import { placeNotice, placeOption } from './place-option';
@@ -120,6 +120,7 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   const row = clone('deal-row-template');
   row.dataset.origin = deal.origin;
   row.dataset.dest = deal.dest;
+  row.dataset.depart = deal.depart;
   const place = placeOf(deal.dest);
   part(row, '.dest').textContent = nameOf(deal.dest);
   const country = place ? countryName(place.country) : '';
@@ -473,7 +474,12 @@ let shown: { route: HistoryRoute; answer: RouteHistory } | undefined;
 let historyKnown = false;
 let historyAsked = 0;
 
-const chartRoute = (route: HistoryRoute): ChartRoute => ({ origin: route.origin, dest: route.dest, trip: apiTrip(state.trip) });
+const chartRoute = (route: HistoryRoute, depart?: string): ChartRoute => ({
+  origin: route.origin,
+  dest: route.dest,
+  trip: apiTrip(state.trip),
+  ...(depart ? { month: monthOf(depart) } : {}),
+});
 const routeNames = (route: HistoryRoute) => ({ from: nameOf(route.origin), to: nameOf(route.dest) });
 const routeOf = (row: HTMLElement): HistoryRoute => ({ origin: row.dataset.origin!, dest: row.dataset.dest! });
 
@@ -511,7 +517,7 @@ const sparks =
     : undefined;
 
 async function ownSpark(row: HTMLElement) {
-  const answer = await historyOf(chartRoute(routeOf(row)), HISTORY.spark.range);
+  const answer = await historyOf(chartRoute(routeOf(row), row.dataset.depart), HISTORY.spark.range);
   // The row may have been redecorated meanwhile (signed out): never draw into a locked shape.
   const spark = row.isConnected ? row.querySelector('td.c7 .spark:not(.locked)') : null;
   if (!spark) return;
@@ -542,12 +548,8 @@ function decorateRows() {
     const box = part(holder, '.leg-history');
     box.id = `deal-history-${index}`;
     row.after(holder);
-    const chart = chartRoute(route);
+    const chart = chartRoute(route, row.dataset.depart);
     legHistory.attachSlot({ key: dealKey(chart), route: chart, names: routeNames(route), row, toggle, box });
-    if (kind === 'open') {
-      drawSpark(part(toggle, '.spark'), shown.answer);
-      continue;
-    }
     if (sparks) sparks.observe(row);
     else void ownSpark(row);
   }

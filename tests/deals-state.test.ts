@@ -177,4 +177,10 @@ describe('a deal’s price history card', () => {
     expect(dealKey({ origin: 'MSQ', dest: 'IST', trip: 'one_way' })).toBe(dealKey({ origin: 'MSQ', dest: 'IST', trip: 'one_way' }));
     expect(dealKey({ origin: 'MSQ', dest: 'IST', trip: 'one_way' })).not.toBe(dealKey({ origin: 'MSQ', dest: 'IST', trip: 'round_trip' }));
   });
+
+  it('gives each departure month of one route its own card (bug 012)', () => {
+    const dec = { origin: 'MSQ', dest: 'DXB', trip: 'round_trip', month: '2026-12' };
+    expect(dealKey(dec)).not.toBe(dealKey({ ...dec, month: '2027-06' }));
+    expect(dealKey(dec)).toBe(dealKey({ ...dec }));
+  });
 });

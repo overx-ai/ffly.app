@@ -498,6 +498,7 @@ export interface HistoryQuery {
   dest: string;
   trip: TripKind;
   range: HistoryRange;
+  month?: string;
 }
 
 const orNull = (value: unknown) => value === null || typeof value === 'number';
@@ -530,6 +531,7 @@ export async function getRouteHistory(query: HistoryQuery): Promise<RouteHistory
   const params = commaQuery([
     ['trip', query.trip],
     ['range', query.range],
+    ...(query.month ? ([['month', query.month]] as [string, string][]) : []),
   ]);
   try {
     const res = await send(`${routePath(query.origin, query.dest)}/history?${params}`);

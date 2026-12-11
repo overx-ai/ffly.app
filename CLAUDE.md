@@ -176,11 +176,11 @@ Those repos are the source of truth for copy, colours and claims.
   **Price history (spec 021, ffly API 1.24.0)** on `/deals/{city}`: never above the board (owner, 2026-12-07: the deals come
   first). `PriceHistory.astro` (prerendered hidden and empty, an h3) opens under the deal whose History line is tapped (a
   button, `aria-expanded`; a second tap closes it, one at a time), moved there by `leg-history.ts` `attachSlot` into a
-  `tr.history-row` after the deal (`dealKey`: kept across a redraw of the same route and trip, closed by an origin or trip
+  `tr.history-row` after the deal (`dealKey`: kept across a redraw of the same route, trip and departure month, closed by an origin or trip
   change, or once the drawn deals leave it out, `closeIfGone`). The city's sample route (`getRouteSample`) is drawn by `history-chart.ts` over the DOM-free,
   tested `history-state.ts` (`HISTORY` in `src/app.ts`); it opens at 3M when it has an average, else the longest range
   with one (`HISTORY.opening`, `openingRange`, the app's spec 063), disables a range without one and keeps the range on
-  a trip switch (bug 007); ffly API 1.25.0's `usual_eur` adds a dashed "Usual price" line,
+  a trip switch (bug 007). Each deal and flight charts its own departure month (`month=YYYY-MM`, `monthOf`, bug 012), so two deals on one route in different months draw different lines; no fallback to the month-less line. ffly API 1.25.0's `usual_eur` adds a dashed "Usual price" line,
   broken where a point has none and absent from an older answer. Any failure hides it and the board is as before. While the
   city has an open route, the board's History column gives Free that route's line (the toggle) and a fixed blurred shape
   linking `#deal-pro` elsewhere, and a Pro account each route's own line. `check-legal` holds the card prerendered hidden
@@ -191,7 +191,7 @@ Those repos are the source of truth for copy, colours and claims.
   `data-store="history"`). `leg-history.ts` (`LegHistory`) moves the one card under the flight clicked (the route
   button `.leg-path`, `aria-expanded`, or anywhere on the flight but Book, the ··· menu and the card); a second click
   closes it, one open at a time, kept across a redraw of the same result (`legKey`) and closed by a new one. It charts
-  the leg's places (`legRoute`: `from_place` → `to_place`, one way, no month), Pro each route, anyone else only the
+  the leg's places (`legRoute`: `from_place` → `to_place`, one way, the leg's departure month), Pro each route, anyone else only the
   origin's sample route (`sampleOf`, one ask per origin per page view) and the locked card elsewhere without asking
   that route's history. Answers come from `historyOf`'s cache; nothing re-runs the search or pushes a history entry.
   `check-legal` allows the card on the search pages and city pages only.

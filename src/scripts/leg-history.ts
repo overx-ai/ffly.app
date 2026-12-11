@@ -4,7 +4,7 @@ import { fill } from '../i18n/text';
 import { clone, part } from './dom';
 import type { Leg } from './ffly-api';
 import { HistoryCard, historyOf, sampleOf, type ChartRoute } from './history-chart';
-import { historyCell, isOpen, legRoute, sampleRoute, type HistoryRoute } from './history-state';
+import { historyCell, isOpen, legRoute, monthOf, sampleRoute, type HistoryRoute } from './history-state';
 
 // Spec 024: a flight in the search results, or a deal on a city's deals board, opens its route's price history under it,
 // and a second click closes it. One card at a time, moved between them. Pro sees each route's chart; anyone else the
@@ -50,7 +50,7 @@ export class LegHistory {
     part(row, 'td').append(box);
     const slot = this.attachSlot({
       key: legKey(row.id, route, leg.day),
-      route: { ...route, trip: 'one_way' },
+      route: { ...route, trip: 'one_way', ...(leg.day ? { month: monthOf(leg.day) } : {}) },
       names,
       row,
       toggle: part<HTMLButtonElement>(row, '.leg-path'),

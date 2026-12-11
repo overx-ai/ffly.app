@@ -424,6 +424,12 @@ describe('price history (1.24.0)', () => {
     for (const [, init] of fetch.mock.calls) expect([...new Headers(init?.headers).keys()]).toEqual([]);
   });
 
+  it('asks for a departure month when given one (bug 012)', async () => {
+    const fetch = reply(200, { origin: 'WAR', dest: 'ROM', current_eur: 44, points: [], averages: null, locked: false });
+    await getRouteHistory({ ...query, month: '2026-06' });
+    expect(fetch.mock.calls[0][0]).toBe(`${FFLY_API_BASE}/routes/WAR/ROM/history?trip=one_way&range=1y&month=2026-06`);
+  });
+
   it('treats no history, an outage or another shape as nothing to show', async () => {
     reply(404, { detail: 'No history for this route yet' });
     expect(await getRouteSample('WAR')).toBeUndefined();

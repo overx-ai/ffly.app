@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RouteHistory } from '../src/scripts/ffly-api';
-import { chartLine, chartScale, compare, dailyLows, fareScale, headlineKey, historyCell, latestUsual, openingRange, rangeLine, rangesWithAverage, sparkPath, timeTicks, usualRuns } from '../src/scripts/history-state';
+import { chartLine, chartScale, compare, dailyLows, fareScale, headlineKey, historyCell, latestUsual, monthOf, openingRange, rangeLine, rangesWithAverage, sparkPath, timeTicks, usualRuns } from '../src/scripts/history-state';
 
 const at = (iso: string) => Date.parse(iso);
 const history = (points: [string, number, (number | null)?][], over: Partial<RouteHistory> = {}): RouteHistory => ({
@@ -136,5 +136,11 @@ describe('the opening range (bug 007, the app\'s spec 063 rule)', () => {
     expect(rangesWithAverage(averages(50, null, null))).toEqual(['1m']);
     expect(rangesWithAverage(averages(50, 60, 70))).toEqual(['1m', '3m', '1y']);
     expect(rangesWithAverage({ averages: null })).toEqual([]);
+  });
+});
+
+describe('the departure month (bug 012)', () => {
+  it('is the day\'s YYYY-MM', () => {
+    expect(monthOf('2027-06-05')).toBe('2027-06');
   });
 });
