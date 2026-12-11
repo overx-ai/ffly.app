@@ -335,7 +335,11 @@ Those repos are the source of truth for copy, colours and claims.
   fails on any difference, and on any "no tracking" claim. `#attribution` describes AppsFlyer, SKAdNetwork and the Apple
   Search Ads token, the EEA/UK/CH rule (nothing until Settings › Privacy › Ad measurement) and how to withdraw;
   `#live-activity` the push token, gone with the search. Change one, change all, plus the App Store Connect privacy
-  answers. Retention (24 h jobs) is from the API config. A finished web search is kept, with nothing
+  answers. **Android (spec 033):** `#play-data-safety` lists the Play Data safety types in android-ffly
+  `docs/compliance/data-inventory.yaml` (Google's names); `#purchases` Google Play billing and where to cancel,
+  `#attribution` Google's advertising ID (outside the EEA/UK/CH at launch, inside after Ad measurement) and how to reset
+  it. The Android app has no sign-in, no push token, no Live Activities and no alerts; change the page with that inventory
+  and the Play Console form. Retention (24 h jobs) is from the API config. A finished web search is kept, with nothing
   that identifies the searcher, until its `date_from` (1B-bots spec 535), so shared links work: `/privacy`
   `#web-search` and `#retention` say so and `check-legal` asserts it.
   Feedback goes to 1B-bots `shared/form-aggregator` (database, logs, Telegram chat), which has no

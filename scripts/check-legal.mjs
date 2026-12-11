@@ -172,7 +172,7 @@ if (edition.main) {
   // An empty representative means none appointed yet: /privacy then leaves #representatives out (owner, 2026-10-07).
   const REPRESENTED = Boolean(placeholderValue('EU_REPRESENTATIVE') || placeholderValue('UK_REPRESENTATIVE'));
   const PRIVACY_IDS = [
-    'who-we-are', ...(REPRESENTED ? ['representatives'] : []), 'app-store-labels', 'not-collected', 'searches', 'app-user-id', 'ip-address',
+    'who-we-are', ...(REPRESENTED ? ['representatives'] : []), 'app-store-labels', 'play-data-safety', 'not-collected', 'searches', 'app-user-id', 'ip-address',
     'purchases', 'analytics', 'crash-performance', 'attribution', 'live-activity', 'search-alerts', 'deal-alerts', 'feedback', 'on-device',
     'booking-links', 'partner-offers', 'account', 'web-search', 'website', 'legal-bases', 'sharing', 'transfers',
     'security', 'retention', 'rights', 'ccpa', 'children', 'changes', 'contact',
@@ -275,6 +275,10 @@ if (edition.main) {
     ['Switzerland', 'the EEA, UK and Switzerland rule'], ['Tracking', 'withdrawal in iOS Settings'],
   ]) check(attribution.includes(term), `Privacy: #attribution must cover ${what}`);
   check(privacyHtml.includes('href="https://www.appsflyer.com/optout"'), 'Privacy: #attribution must link AppsFlyer\'s opt-out page');
+  // Spec 033: the Android app on Google Play (android-ffly docs/compliance/data-inventory.yaml).
+  check(/Google's advertising ID/.test(attribution) && /reset or delete your advertising ID/.test(attribution), "Privacy: #attribution must cover Google's advertising ID on Android and how to reset it");
+  check(/Google Play/.test(privacy('purchases')) && /Payments &amp; subscriptions/.test(privacy('purchases')), 'Privacy: #purchases must say Google Play sells Pro on Android and where to cancel it');
+  check(/Device or other IDs/.test(privacy('play-data-safety')), 'Privacy: #play-data-safety must list the Play Data safety types');
   check(/push token/.test(privacy('live-activity')) && /deleted with the search/.test(privacy('live-activity')), 'Privacy: #live-activity must say the push token goes with the search');
   check(/Standard Contractual Clauses/.test(privacy('transfers')) && /UK/.test(privacy('transfers')) && /Belarus/.test(privacy('transfers')), 'Privacy: transfers must name the controller\'s country and the SCCs with the UK Addendum');
   if (REPRESENTED) check(/Article 27/.test(privacy('representatives')), 'Privacy: #representatives must name the Art. 27 representatives');

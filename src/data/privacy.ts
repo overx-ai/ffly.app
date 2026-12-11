@@ -28,7 +28,8 @@ import type { LegalDocument } from './types';
 
 // #app-store-labels is ios-ffly/Template/PrivacyInfo.xcprivacy and docs/compliance/data-inventory.yaml, in Apple's
 // names: scripts/check-legal.mjs reads the inventory and fails on any difference. Change one, change all three, and
-// the App Store Connect privacy answers. Only this page and /terms name processors (Apple, RevenueCat, AppsFlyer,
+// the App Store Connect privacy answers. #play-data-safety is android-ffly docs/compliance/data-inventory.yaml, in
+// Play's names, and the Play Console Data safety form (spec 033). Only this page and /terms name processors (Apple, RevenueCat, AppsFlyer,
 // Google); every other recipient is a category, and no partner is ever named. The website's ad copy follows
 // ADSENSE_CLIENT, its booking-partner script copy AD_NETWORK (per domain), its analytics copy GA_MEASUREMENT_IDS (per domain). Spec 013:
 // every line holds for app 1.0 (no accounts) and v2, so sign-in and partner offers are always conditional.
@@ -44,6 +45,9 @@ const GOOGLE = ADS || ANALYTICS;
 const CONSENT_MONTHS = Math.round(CONSENT.days / 30);
 const ATT_SETTINGS = 'iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking';
 const AD_MEASUREMENT = "<strong>Ad measurement</strong> in ffly's Settings &rarr; Privacy";
+const ANALYTICS_OPT_OUT = "<strong>Share usage analytics</strong> in ffly's Settings &rarr; Privacy";
+const ANDROID_AD_ID_SETTINGS = 'Android Settings &rarr; Privacy &rarr; Ads (on some phones, Settings &rarr; Google &rarr; Ads)';
+const PLAY_SUBSCRIPTIONS = 'Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions';
 
 const REPRESENTATIVES = [
   ['EU representative', EU_REPRESENTATIVE],
@@ -53,7 +57,7 @@ const REPRESENTATIVE_ROWS = REPRESENTATIVES.map(([role, who]) => `
           <li><strong>${role}:</strong> ${who}</li>`).join('');
 
 const ALL_IDS = [
-  'who-we-are', 'representatives', 'app-store-labels', 'not-collected', 'searches', 'app-user-id', 'ip-address',
+  'who-we-are', 'representatives', 'app-store-labels', 'play-data-safety', 'not-collected', 'searches', 'app-user-id', 'ip-address',
   'purchases', 'analytics', 'crash-performance', 'attribution', 'live-activity', 'search-alerts', 'deal-alerts', 'feedback', 'on-device',
   'booking-links', 'partner-offers', 'account', 'web-search', 'website', 'legal-bases', 'sharing', 'transfers',
   'security', 'retention', 'rights', 'ccpa', 'children', 'changes', 'contact',
@@ -70,7 +74,7 @@ const list = (items: readonly string[]) =>
 
 const CONSENT_BASES = [
   "Apple's advertising identifier, only after you choose <strong>Allow</strong> when ffly asks (App Tracking Transparency)",
-  `attribution with AppsFlyer in the EEA, the UK and Switzerland, only after you turn on ${AD_MEASUREMENT}`,
+  `attribution with AppsFlyer in the EEA, the UK and Switzerland, on iPhone and Android, only after you turn on ${AD_MEASUREMENT}`,
   ...(ANALYTICS ? ['we measure visits to this website only with your consent'] : []),
   ...(PARTNER_ON_CONSENT ? [`we load our flight booking partner's script on ${PARTNER_ON_CONSENT} only with your consent`] : []),
   ...(ADS ? ['we show personalised ads on this website only with your consent'] : []),
@@ -106,23 +110,24 @@ const CONTACT_ROWS = `
 
 export const PRIVACY: LegalDocument = {
   pageTitle: 'Privacy Policy',
-  description: `How the ffly iPhone app and the websites ${siteHosts()} handle your data: no account needed, sign-in only if you choose it, no location, the advertising identifier only if you allow tracking, and searches in the app deleted within ${SERVICE.searchRetentionHours} hours.`,
+  description: `How the ffly app for iPhone and Android and the websites ${siteHosts()} handle your data: no account needed, sign-in only if you choose it, no location, the advertising identifier only to measure ads (on iPhone, only if you allow tracking), and searches in the app deleted within ${SERVICE.searchRetentionHours} hours.`,
   summaryTitle: 'The short version',
   summaryText: `ffly works without an account. If you choose to sign in with Apple or Google, we keep your email
     address and an account identifier, so your plan applies wherever you sign in. We don't collect your name, phone
     number or location, and we get your email address only if you add it to feedback or sign in. To find routes, we receive the trip you search for. We
     delete a search from the app within ${SERVICE.searchRetentionHours} hours, unless you ask ffly to follow it, and keep a web search's result, with
     nothing that identifies you, until the trip starts, so its link keeps working. We collect usage analytics, crash
-    and performance data to improve the app. If you allow tracking, ffly uses Apple's advertising identifier, with
-    AppsFlyer, to measure which ads bring people to ffly; in the EEA, the UK and Switzerland, AppsFlyer uses your data
-    only after you also turn on Ad measurement. The app shows no ads, apart from the partner offers ffly may show for
+    and performance data to improve the app. On iPhone, if you allow tracking, ffly uses Apple's advertising identifier,
+    with AppsFlyer, to measure which ads bring people to ffly; on Android, AppsFlyer uses Google's advertising ID for the
+    same purpose. In the EEA, the UK and Switzerland, AppsFlyer uses your data only after you turn on Ad measurement. The
+    app shows no ads, apart from the partner offers ffly may show for
     your trip${ADS ? ', and this website shows ads only after you choose' : ''}. If you buy through a partner, ffly may
-    earn a commission. Apple handles payments. We never sell your data for money.`,
+    earn a commission. Apple handles payments on iPhone, and Google Play on Android. We never sell your data for money.`,
   sections: build({
     'who-we-are': {
       title: 'Who We Are',
       content: `
-        <p>ffly is an iPhone app that finds cheap multi-city trips. The controller of your personal data, who decides
+        <p>ffly is an app for iPhone and Android that finds cheap multi-city trips. The controller of your personal data, who decides
         how it is used and is responsible for it, is <strong>${OPERATOR}</strong> ("we", "us"), an individual based in
         ${OPERATOR_COUNTRY}. This policy covers the ffly app and the websites ${siteHosts()}, with their web search; "this
         website" below means either of them.</p>
@@ -141,8 +146,8 @@ export const PRIVACY: LegalDocument = {
     'app-store-labels': {
       title: 'App Store Privacy Details',
       content: `
-        <p>The App Store shows these details on ffly's page. They are the data types the app declares to Apple, in
-        Apple's own names, and the sections below explain each one.</p>
+        <p>The App Store shows these details on ffly's page for the iPhone app. They are the data types the app declares
+        to Apple, in Apple's own names, and the sections below explain each one.</p>
         <ul>
           <li><strong>Data used to track you:</strong> ${label('Device ID')} (Apple's advertising identifier, only if you
           allow tracking; ${ref('attribution')}).</li>
@@ -155,6 +160,24 @@ export const PRIVACY: LegalDocument = {
           ${label('Crash Data')} and ${label('Performance Data')} (${ref('crash-performance')}).</li>
         </ul>`,
     },
+    'play-data-safety': {
+      title: 'Google Play Data Safety',
+      content: `
+        <p>Google Play shows a Data safety section on ffly's page for the Android app. In Google's own names, the
+        Android app collects:</p>
+        <ul>
+          ${list([
+            `${label('Device or other IDs')}: the random identifier for your installation (${ref('app-user-id')}) and, for attribution, Google's advertising ID (${ref('attribution')})`,
+            `${label('Purchase history')}: your ${APP.proName} purchases (${ref('purchases')})`,
+            `${label('In-app search history')} and ${label('Other user-generated content')}: the trips you search for (${ref('searches')})`,
+            `${label('App interactions')}: how the app is used (${ref('analytics')})`,
+            `${label('Crash logs')} and ${label('Diagnostics')} (${ref('crash-performance')})`,
+            `${label('Email address')} and ${label('Other in-app messages')}: only if you send feedback (${ref('feedback')})`,
+          ])}
+        </ul>
+        <p>All of it is encrypted in transit. Usage analytics, crash logs and diagnostics are optional: turn off
+        ${ANALYTICS_OPT_OUT}. The Android app collects no location.</p>`,
+    },
     'not-collected': {
       title: 'What We Do Not Collect',
       content: `
@@ -162,9 +185,9 @@ export const PRIVACY: LegalDocument = {
           <li><strong>No account needed.</strong> ffly works without signing up, and we hold no name, phone number,
           password or profile. If you choose to sign in, we keep only what ${ref('account')} lists.</li>
           <li><strong>No location.</strong> You pick places by name.</li>
-          <li><strong>No contacts, photos or files</strong> from your iPhone.</li>
-          <li><strong>No payment details.</strong> Apple handles every payment. We never see your card or your
-          Apple ID password.</li>
+          <li><strong>No contacts, photos or files</strong> from your phone.</li>
+          <li><strong>No payment details.</strong> Apple handles every payment on iPhone, and Google Play on Android.
+          We never see your card, your Apple ID password or your Google account password.</li>
           <li><strong>No ads in the app</strong>, apart from the partner offers ffly may show for your trip
           (${ref('partner-offers')}), and no sale of your data for money (${ref('ccpa')}).</li>
         </ul>`,
@@ -181,8 +204,8 @@ export const PRIVACY: LegalDocument = {
     'app-user-id': {
       title: 'Your Installation Identifier',
       content: `
-        <p>ffly gives your installation a random identifier, through our subscription provider, RevenueCat. It is
-        not your Apple ID and says nothing about who you are. We use it to:</p>
+        <p>ffly gives your installation a random identifier, through our subscription provider, RevenueCat, on iPhone
+        and Android alike. It is not your Apple ID or your Google account and says nothing about who you are. We use it to:</p>
         <ul>
           ${list([
             `check whether you have ${APP.proName}`,
@@ -207,9 +230,13 @@ export const PRIVACY: LegalDocument = {
         <p>${APP.proName} is sold through the App Store as weekly and yearly subscriptions and as a one-time
         ${APP.lifetimeName} purchase. Apple handles the payment, under
         ${externalLink(EXTERNAL.applePrivacy, "Apple's Privacy Policy")}.</p>
+        <p>In the Android app, ${APP.proName} is sold through Google Play, with the same plans. Google Play charges
+        your Google Play account and handles the payment, under ${externalLink(EXTERNAL.googlePrivacy, "Google's Privacy Policy")}.
+        To manage or cancel a subscription you bought on Android, go to ${PLAY_SUBSCRIPTIONS}.</p>
         <p>Our subscription provider, RevenueCat, confirms and restores your purchases for us. It receives your
         installation identifier, or your account identifier if you sign in, the details of your ${APP.proName} purchases (product, price, dates and status, as
-        Apple reports them), your IP address and the device identifiers in ${ref('analytics')}, never your name,
+        Apple or Google Play reports them), your IP address, the device identifiers in ${ref('analytics')} and, on
+        Android once attribution starts, Google's advertising ID (${ref('attribution')}), never your name,
         email address or card. It keeps your purchases under your identifier, so we treat your purchase history as
         linked to you. RevenueCat also passes subscription events, such as a purchase, a renewal or a cancellation, to
         AppsFlyer (${ref('attribution')}).</p>`,
@@ -218,7 +245,7 @@ export const PRIVACY: LegalDocument = {
       title: 'Usage Analytics and Device Identifiers',
       content: `
         <p>ffly sends us usage events, such as opening the app, searching, viewing the ${APP.proName} offer, buying
-        and the steps of the welcome screens. Each event comes with the app and iOS version, the device model, your
+        and the steps of the welcome screens. Each event comes with the app version, the iOS or Android version, the device model, your
         language, region and time zone settings, whether you're on Free or ${APP.proName}, and a random session
         identifier.</p>
         <p>Events also carry device identifiers: a random identifier for this installation, which stays on your iPhone
@@ -226,14 +253,17 @@ export const PRIVACY: LegalDocument = {
         <strong>Allow</strong> when ffly asks to track you, Apple's advertising identifier (IDFA). We treat these
         identifiers as linked to you. The advertising identifier is used for tracking, as Apple defines it, to measure
         which ads bring people to ffly (${ref('attribution')}).</p>
+        <p>In the Android app, events carry only the random identifier for your installation, never the advertising
+        ID. If Android's backup is on, the identifier can come back when you reinstall ffly on the same phone.</p>
         <p>Analytics never include the places you search, your travel dates, the text of your feedback or any contact
         detail. We use the usage events only to understand, in total, how ffly is used, never to profile you or to
-        choose ads for you.</p>`,
+        choose ads for you. To stop usage analytics and the reports in ${ref('crash-performance')}, turn off
+        ${ANALYTICS_OPT_OUT}, on iPhone or Android.</p>`,
     },
     'crash-performance': {
       title: 'Crash and Performance Data',
       content: `
-        <p>If ffly crashes, iOS hands the app a crash report the next time it opens, and ffly sends us a summary of
+        <p>If ffly crashes, iOS or Android tells the app the next time it opens, and ffly sends us a summary of
         it: the kind of crash and the app version. It never includes what you searched or typed.</p>
         <p>ffly also sends us how long a search took, why a search failed, and an error code when something unexpected
         happens, such as an answer the app could not read, a lost connection or a purchase check that failed.</p>
@@ -258,14 +288,21 @@ export const PRIVACY: LegalDocument = {
           opened; the Apple Search Ads token; and subscription events, such as a
           purchase, a renewal or a cancellation, which RevenueCat passes to it. Using the advertising identifier this
           way is tracking under Apple's definition, and the App Store lists it as such.</li>
+          <li><strong>On Android</strong>, which has no App Tracking Transparency prompt, AppsFlyer receives Google's advertising ID;
+          your IP address; the device model and Android version; the app version; when ffly is installed and opened;
+          and subscription events, which RevenueCat passes to it. Outside the EEA, the UK and Switzerland this starts
+          when you open ffly. ffly uses the advertising ID only to measure which ads bring people to ffly, never to
+          choose ads for you.</li>
         </ul>
         <p><strong>In the EEA, the UK and Switzerland</strong>, ffly tells AppsFlyer that you have not agreed, and
         AppsFlyer does not use your personal data for attribution, until you turn on ${AD_MEASUREMENT}. The advertising
-        identifier still needs your <strong>Allow</strong> as well. If your iPhone's region is not set, ffly treats you
-        as being in this group.</p>
+        identifier on iPhone still needs your <strong>Allow</strong> as well. On iPhone, ffly goes by your iPhone's
+        region; on Android, by the country of your SIM card or mobile network, else your phone's region, checked on
+        your phone. If ffly can't tell, it treats you as being in this group.</p>
         <p><strong>To stop it</strong>, turn off tracking for ffly in ${ATT_SETTINGS}, turn off Ad measurement in
         ffly's Settings &rarr; Privacy, or use ${externalLink(EXTERNAL.appsflyerOptout, "AppsFlyer's opt-out page")}.
-        Saying no changes nothing else in ffly.</p>`,
+        On Android, you can also reset or delete your advertising ID in ${ANDROID_AD_ID_SETTINGS}. Saying no
+        changes nothing else in ffly.</p>`,
     },
     'live-activity': {
       title: 'Live Activities',
@@ -288,12 +325,13 @@ export const PRIVACY: LegalDocument = {
         the last date of the search passes. We keep the push token while ffly uses it. When Apple tells us it no longer
         works, or ffly hasn't sent it to us for 90 days, we stop using it and delete it 30 days later. You can have it
         deleted sooner by deleting your account, or by asking us at ${mailto(CONTACT_EMAIL)}. To stop the alerts alone, turn off notifications for ffly in iOS
-        Settings.</p>`,
+        Settings.</p>
+        <p>Search alerts are in the iPhone app. The Android app sends us no push token.</p>`,
     },
     'deal-alerts': {
       title: 'Deal Alerts and Alert Emails',
       content: `
-        <p>With ${APP.proName} you can save deal alerts in the app: the airports you fly from, the places you watch and
+        <p>With ${APP.proName} you can save deal alerts in the iPhone app: the airports you fly from, the places you watch and
         the filters you pick, plus your quiet hours, time zone and how many alerts a day you want. We keep them under
         your installation identifier (${ref('app-user-id')}), or your account if you sign in, and check new deals
         against them. We also note which deals we have already sent you, so you never get one twice.</p>
@@ -314,36 +352,39 @@ export const PRIVACY: LegalDocument = {
         <ul>
           ${list([
             'what you write, the category you pick, and your star rating if you rated a search',
-            "the app and iOS version, the device model, the app's language and your plan",
+            "the app version, the iOS or Android version, the device model, the app's language and your plan",
             'if you send it from a search: the places, dates and priority of that search and how it went',
             'your email address, only if you type one in',
-            'a random identifier used only for feedback, so we can tell which messages come from the same iPhone, never your installation identifier or an analytics identifier',
+            'a random identifier used only for feedback, so we can tell which messages come from the same phone, never your installation identifier or an analytics identifier',
           ])}
         </ul>
         <p>We use it only to read and answer your message and to fix what you report. We store it with the IP
         address it came from, and a copy goes to a messaging service our team uses to read feedback. If you're
-        offline, the message waits on your iPhone for up to ${FEEDBACK.queuedDays} days and is sent once ffly can
+        offline, the message waits on your phone for up to ${FEEDBACK.queuedDays} days and is sent once ffly can
         connect.</p>
         <p>Feedback is linked to you. If you'd rather not be contacted, leave the email field empty. To delete
         feedback and the email address you gave, write to ${mailto(CONTACT_EMAIL)}. Write from that address, or
         tell us roughly when you sent it, so we can find it.</p>`,
     },
     'on-device': {
-      title: 'Data Kept on Your iPhone',
+      title: 'Data Kept on Your Phone',
       content: `
         <ul>
           <li><strong>Trips:</strong> your saved searches and their results. Swipe a trip in the Trips list to
-          delete it.</li>
-          <li><strong>Free-search count:</strong> how many free searches you've used on this iPhone. It stays on your
-          iPhone even after you delete the app, so reinstalling doesn't reset it.</li>
+          delete it, or on Android use the trip's menu.</li>
+          <li><strong>Free-search count:</strong> how many free searches you've used on this phone. On iPhone it
+          stays even after you delete the app, so reinstalling doesn't reset it; on Android, Android's backup, if it
+          is on, restores it when you reinstall ffly.</li>
           <li><strong>App settings:</strong> things like whether you've finished onboarding, your trip defaults and
           your Ad measurement choice.</li>
           <li><strong>Notifications:</strong> ffly can tell you when a search is ready. It asks first, the
-          notifications come from your iPhone itself, and you can turn them off in iOS Settings. Search alerts work
-          differently (${ref('search-alerts')}).</li>
+          notifications come from your phone itself, and you can turn them off in your phone's settings. On iPhone,
+          search alerts work differently (${ref('search-alerts')}); on Android, every notification comes from your
+          phone and ffly sends us no push token.</li>
         </ul>
-        <p>None of this is sent to us. Deleting the app removes it, except the free-search count and the installation
-        identifier in ${ref('analytics')}.</p>
+        <p>None of this is sent to us. On iPhone, deleting the app removes it, except the free-search count and the
+        installation identifier in ${ref('analytics')}. On Android, deleting the app removes all of it from your phone,
+        but if Android's backup is on, your Google account keeps a copy that can come back when you reinstall ffly.</p>
         <p>${QUOTAS}</p>`,
     },
     'booking-links': {
@@ -370,7 +411,8 @@ export const PRIVACY: LegalDocument = {
     account: {
       title: 'Signing In',
       content: `
-        <p>You can use ffly without an account. If you choose to sign in, you do so through our sign-in service, with
+        <p>You can use ffly without an account. The Android app has no sign-in: there, ffly always uses the random
+        identifier for your installation (${ref('app-user-id')}). If you choose to sign in, you do so through our sign-in service, with
         Apple or Google, which confirms who you are under its own privacy policy (${ref('sharing')}). We then
         keep:</p>
         <ul>
@@ -470,7 +512,8 @@ export const PRIVACY: LegalDocument = {
           ${ref('attribution')} and ${ref('website')} describe, without affecting what happened before.</li>
           <li><strong>Our legitimate interests</strong>: usage analytics, crash and performance data, to improve ffly
           and fix faults; your IP address and search limits, to keep ffly fair and protect it from abuse; the Apple
-          Search Ads campaign report, to learn which ads work; feedback and any email address you add, to answer you
+          Search Ads campaign report, and attribution with Google's advertising ID on Android outside the EEA, the UK
+          and Switzerland, to learn which ads work; feedback and any email address you add, to answer you
           and fix what you report; ${PARTNER_ALWAYS ? '' : 'and '}remembering your search choices on this website${PARTNER_ALWAYS ? `; and loading our
           flight booking partner's script on ${PARTNER_ALWAYS}, which helps fund ffly` : ''}. We have weighed these against your interests, and you can object at any time (${ref('rights')}).</li>
           <li><strong>Legal obligations</strong>: keeping the records the law requires and answering lawful requests
@@ -493,7 +536,8 @@ export const PRIVACY: LegalDocument = {
           ${externalLink(EXTERNAL.revenuecatPrivacy, "RevenueCat's Privacy Policy")}.</li>
           <li><strong>AppsFlyer Ltd.</strong> measures which ads and links bring people to ffly (${ref('attribution')}).
           ${externalLink(EXTERNAL.appsflyerPrivacy, "AppsFlyer's Privacy Policy")}.</li>
-          <li><strong>Google LLC</strong>${GOOGLE ? ` ${GOOGLE_ROLES.join(' and ')}, only if you agree (${ref('website')}), and,` : ','} if
+          <li><strong>Google LLC</strong> sells ${APP.proName} on Google Play and handles payments and refunds for the
+          Android app, as an independent company (${ref('purchases')});${GOOGLE ? ` ${GOOGLE_ROLES.join(' and ')}, only if you agree (${ref('website')});` : ''} and, if
           you choose to sign in with Google, confirms who you are as an independent company (${ref('account')}).
           ${externalLink(EXTERNAL.googlePrivacy, "Google's Privacy Policy")}.</li>
           <li><strong>Our hosting providers</strong> run ffly and this website for us.</li>
@@ -550,7 +594,7 @@ export const PRIVACY: LegalDocument = {
           them to understand how ffly is used and to fix faults, then combined into totals or deleted.</li>
           <li>AppsFlyer keeps attribution data only as long as our contract with it allows, to measure our campaigns,
           then deletes it.</li>
-          <li>Apple and RevenueCat keep purchase records as needed for refunds, accounting and fraud prevention, and
+          <li>Apple, Google and RevenueCat keep purchase records as needed for refunds, accounting and fraud prevention, and
           as tax law requires.</li>
           <li>Our hosting provider keeps visit logs for this website briefly.</li>${ANALYTICS ? `
           <li>Website analytics, if you agreed to them, are kept only as long as we need them to understand how
@@ -578,11 +622,13 @@ export const PRIVACY: LegalDocument = {
         someone else. We answer within one month; if a request is complex, we may take up to two more months and will
         tell you why.</p>
         <ul>
-          <li>Delete trips in the Trips list, or delete the app to remove the data on your iPhone.</li>
+          <li>Delete trips in the Trips list, or delete the app to remove the data on your phone.</li>
           <li>${DELETE_ACCOUNT}</li>
-          <li>Manage or cancel a ${APP.proName} subscription in your Apple ID account settings.</li>
+          <li>Manage or cancel a ${APP.proName} subscription in your Apple ID account settings, or, if you bought it on
+          Android, in ${PLAY_SUBSCRIPTIONS}.</li>
           <li>Ask us to delete feedback you sent (${ref('feedback')}).</li>
-          <li>Turn off tracking and Ad measurement (${ref('attribution')}).</li>
+          <li>Turn off tracking and Ad measurement, or reset your advertising ID on Android (${ref('attribution')}).</li>
+          <li>Turn off ${ANALYTICS_OPT_OUT} (${ref('analytics')}).</li>
         </ul>
         <p>To make a request, email ${mailto(CONTACT_EMAIL)}. You can also complain to the data protection authority
         where you live or work, or where you think the law was broken; we would rather you came to us first. We make no
@@ -597,7 +643,7 @@ export const PRIVACY: LegalDocument = {
         states with similar laws the same rights.</p>
         <ul>
           <li><strong>Categories we collect:</strong> identifiers (the installation identifier, device identifiers,
-          the advertising identifier if you allow tracking, your IP address, an email address you add to feedback, and the
+          the advertising identifier on iPhone if you allow tracking, Google's advertising ID on Android, your IP address, an email address you add to feedback, and the
           email address and account identifier if you sign in);
           commercial information (your ${APP.proName} purchases); internet or other electronic network activity (usage
           events, crash and performance data, your searches, and website analytics if you agree); and the content of
@@ -610,6 +656,7 @@ export const PRIVACY: LegalDocument = {
           measure which ads bring people to ffly counts as "sharing" for cross-context behavioural advertising under
           California law. To opt out, choose <strong>Ask App Not to Track</strong> when ffly asks, turn off tracking
           for ffly in ${ATT_SETTINGS}, or use ${externalLink(EXTERNAL.appsflyerOptout, "AppsFlyer's opt-out page")}.
+          On Android, delete your advertising ID in ${ANDROID_AD_ID_SETTINGS}, or use the same opt-out page.
           This website honours the Global Privacy Control signal (${ref('website')}).</li>
           <li><strong>No sale.</strong> We do not sell personal information for money, and have not done so in the
           past 12 months.</li>
@@ -634,7 +681,8 @@ export const PRIVACY: LegalDocument = {
         <p>We may update this policy as ffly changes, and we'll post the new version here with a new effective date.
         If a change is material, such as a new kind of data or a new purpose, we'll announce it here at least 30 days
         before it takes effect, and the app asks you to accept the new version before you carry on. If we start
-        collecting a new kind of data, the app version that collects it ships with updated App Store details.</p>`,
+        collecting a new kind of data, the app version that collects it ships with updated App Store and Google Play
+        details.</p>`,
     },
     contact: {
       title: 'Contact Us',
