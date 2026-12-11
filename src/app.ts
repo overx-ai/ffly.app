@@ -201,14 +201,14 @@ export const DEAL_CITIES = [
   { code: 'LED', seeded: true, hosts: ['ffly.by'] },
   { code: 'KZN', seeded: true, hosts: ['ffly.by'] },
   { code: 'AER', seeded: true, hosts: ['ffly.by'] },
-  { code: 'SVX', seeded: false, hosts: ['ffly.by'] },
-  { code: 'OVB', seeded: false, hosts: ['ffly.by'] },
-  { code: 'KRR', seeded: false, hosts: ['ffly.by'] },
-  { code: 'KGD', seeded: false, hosts: ['ffly.by'] },
-  { code: 'UFA', seeded: false, hosts: ['ffly.by'] },
-  { code: 'GOJ', seeded: false, hosts: ['ffly.by'] },
+  { code: 'SVX', seeded: true, hosts: ['ffly.by'] },
+  { code: 'OVB', seeded: true, hosts: ['ffly.by'] },
+  { code: 'KRR', seeded: true, hosts: ['ffly.by'] },
+  { code: 'KGD', seeded: true, hosts: ['ffly.by'] },
+  { code: 'UFA', seeded: true, hosts: ['ffly.by'] },
+  { code: 'GOJ', seeded: true, hosts: ['ffly.by'] },
   { code: 'ROV', seeded: false, hosts: ['ffly.by'] },
-  { code: 'KUF', seeded: false, hosts: ['ffly.by'] },
+  { code: 'KUF', seeded: true, hosts: ['ffly.by'] },
 ] as const satisfies readonly { code: string; seeded: boolean; hosts: readonly Host[] }[];
 export type DealCityCode = (typeof DEAL_CITIES)[number]['code'];
 type HostOf<L> = Extract<Locale, { code: L }>['host'];

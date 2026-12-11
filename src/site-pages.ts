@@ -21,7 +21,7 @@ import { HOSTS, ROOT_LANG, SITE_HOST, isBuilt, originOf, prefixOn } from './site
 export const SITE_PAGES = [
   { slug: '',        lastmod: '2026-11-23' },
   { slug: 'support', lastmod: '2026-11-05' },
-  { slug: 'privacy', lastmod: '2026-12-08' },
+  { slug: 'privacy', lastmod: '2026-12-11' },
   { slug: 'terms',   lastmod: '2026-12-06' },
   { slug: 'search',  lastmod: '2026-10-16' },
   { slug: 'guides',  lastmod: '2026-10-05' },
@@ -44,6 +44,13 @@ export const SITE_PAGES = [
   { slug: 'deals/led', lastmod: '2026-12-06' },
   { slug: 'deals/kzn', lastmod: '2026-12-06' },
   { slug: 'deals/aer', lastmod: '2026-12-06' },
+  { slug: 'deals/svx', lastmod: '2026-12-11' },
+  { slug: 'deals/ovb', lastmod: '2026-12-11' },
+  { slug: 'deals/krr', lastmod: '2026-12-11' },
+  { slug: 'deals/kgd', lastmod: '2026-12-11' },
+  { slug: 'deals/ufa', lastmod: '2026-12-11' },
+  { slug: 'deals/goj', lastmod: '2026-12-11' },
+  { slug: 'deals/kuf', lastmod: '2026-12-11' },
   { slug: 'how-it-works', lastmod: '2026-11-23' },
   { slug: 'guides/cheapest-order-to-visit-cities', lastmod: '2026-11-23' },
   { slug: 'guides/multi-city-vs-one-way-tickets',  lastmod: '2026-11-26' },
@@ -79,7 +86,7 @@ export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 // Only these have a page per language (/de, /de/search, /de/guides). Every other page is in one language (placeOf).
 // A literal list: scripts/check-legal.mjs reads it as JSON. Each seeded DEAL_CITIES hub is `deals/{code}`, whichever
 // hosts it is on (hasPage).
-export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'deals/sto', 'deals/cph', 'deals/osl', 'deals/hel', 'deals/lis', 'deals/msq', 'deals/mow', 'deals/led', 'deals/kzn', 'deals/aer', 'how-it-works'] as const satisfies readonly Slug[];
+export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'deals/sto', 'deals/cph', 'deals/osl', 'deals/hel', 'deals/lis', 'deals/msq', 'deals/mow', 'deals/led', 'deals/kzn', 'deals/aer', 'deals/svx', 'deals/ovb', 'deals/krr', 'deals/kgd', 'deals/ufa', 'deals/goj', 'deals/kuf', 'how-it-works'] as const satisfies readonly Slug[];
 
 export const DEALS_INDEX = 'deals' satisfies Slug;
 export const dealSlug = (code: string) => `${DEALS_INDEX}/${code.toLowerCase()}`;

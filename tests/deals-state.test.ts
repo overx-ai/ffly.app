@@ -146,8 +146,8 @@ describe('city pages', () => {
 
   it('gives ffly.by its seeded hubs at the root, in Russian alone, with no x-default', async () => {
     const site = await edition('https://ffly.by');
-    expect(site.SEEDED_CITIES).toEqual(expect.arrayContaining(['WAR', 'MSQ', 'MOW', 'LED', 'KZN', 'AER']));
-    expect(site.SEEDED_CITIES).not.toContain('SVX');
+    expect(site.SEEDED_CITIES).toEqual(expect.arrayContaining(['WAR', 'MSQ', 'MOW', 'LED', 'KZN', 'AER', 'SVX', 'KUF']));
+    expect(site.SEEDED_CITIES).not.toContain('ROV');
     expect(site.dealCityPaths(['ru'])).toContainEqual({ params: { city: 'msq' }, props: { lang: 'ru', city: 'MSQ' } });
     expect(site.alternates('deals/msq')).toEqual([{ hreflang: 'ru', href: 'https://ffly.by/deals/msq' }]);
     expect(site.sitemapLangs('deals/msq')).toEqual(['ru']);

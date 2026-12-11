@@ -345,8 +345,8 @@ if (edition.main) {
   // Spec 019: a followed search and the device's push token outlive the 24 hours every other app search keeps to.
   const alerts = copyText(privacy('search-alerts'));
   check(
-    /push token/.test(alerts) && /Apple's push notification service/.test(alerts) && /stop following it in ffly's Settings/.test(alerts) && alerts.includes(CONTACT),
-    'Privacy: #search-alerts must cover the push token, Apple, how to stop and how to ask for the token to go',
+    /push token/.test(alerts) && /delete it 30 days later/.test(alerts) && /Apple's push notification service/.test(alerts) && /stop following it in ffly's Settings/.test(alerts) && alerts.includes(CONTACT),
+    'Privacy: #search-alerts must cover the push token, its 30-day deletion (1B-bots bug 437), Apple, how to stop and how to ask for the token to go',
   );
   check(/until you stop following it/.test(retention), 'Privacy: #retention must say how long a followed search stays');
   // Spec 030: deal alerts and alert emails (ffly-api specs 658, 662, 675) say what is kept, the confirmed address only, and how to stop.

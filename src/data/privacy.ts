@@ -285,8 +285,9 @@ export const PRIVACY: LegalDocument = {
         <p>If you tap <strong>Tell me when this gets better</strong> on a search, we keep that search and re-run it from
         time to time, and we send you an alert when it finds a route or a lower price.</p>
         <p>A search you follow stays with us until you stop following it in ffly's Settings, you delete your account, or
-        the last date of the search passes. We keep the push token until you delete your account, or until you ask us
-        to remove it at ${mailto(CONTACT_EMAIL)}. To stop the alerts alone, turn off notifications for ffly in iOS
+        the last date of the search passes. We keep the push token while ffly uses it. When Apple tells us it no longer
+        works, or ffly hasn't sent it to us for 90 days, we stop using it and delete it 30 days later. You can have it
+        deleted sooner by deleting your account, or by asking us at ${mailto(CONTACT_EMAIL)}. To stop the alerts alone, turn off notifications for ffly in iOS
         Settings.</p>`,
     },
     'deal-alerts': {
@@ -535,7 +536,8 @@ export const PRIVACY: LegalDocument = {
         <ul>
           <li>Searches in the app are deleted within ${SERVICE.searchRetentionHours} hours, with the push token of
           their Live Activity. A search you follow stays until you stop following it, you delete your account, or its last
-          date passes (${ref('search-alerts')}). A web search's result is kept, without anything that identifies you, until the trip's
+          date passes; its push token is deleted 30 days after ffly stops using it, at most 120 days after ffly last sent it
+          to us (${ref('search-alerts')}). A web search's result is kept, without anything that identifies you, until the trip's
           first day, then deleted.</li>
           <li>${QUOTAS} The web search's free-search count resets daily, and so does the ${APP.proName} fair-use
           count. We keep your in-app free-search count only as long as the Free limit needs it.</li>
