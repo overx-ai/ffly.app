@@ -182,6 +182,7 @@ describe('a deal’s price history card', () => {
     const early = { origin: 'MSQ', dest: 'DXB', trip: 'round_trip', depart: '2026-12-03', back: '2026-12-10' };
     expect(dealKey(early)).not.toBe(dealKey({ ...early, depart: '2026-12-15', back: '2026-12-24' }));
     expect(dealKey(early)).not.toBe(dealKey({ ...early, back: '2026-12-12' }));
-    expect(dealKey(early)).toBe(dealKey({ ...early }));
+    const oneWay = { origin: 'MSQ', dest: 'DXB', trip: 'one_way', depart: '2026-12-03' };
+    expect(dealKey({ ...oneWay, back: '' })).toBe(dealKey(oneWay));
   });
 });

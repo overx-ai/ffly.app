@@ -549,8 +549,9 @@ function decorateRows() {
     const box = part(holder, '.leg-history');
     box.id = `deal-history-${index}`;
     row.after(holder);
-    const chart = chartRoute(route, row.dataset.depart);
-    legHistory.attachSlot({ key: dealKey({ ...chart, depart: row.dataset.depart, back: row.dataset.back }), route: chart, names: routeNames(route), row, toggle, box });
+    const { depart, back } = row.dataset;
+    const chart = chartRoute(route, depart);
+    legHistory.attachSlot({ key: dealKey({ ...chart, depart, back }), route: chart, names: routeNames(route), row, toggle, box });
     if (sparks) sparks.observe(row);
     else void ownSpark(row);
   }
