@@ -191,6 +191,7 @@ export function writeOrigins(box: Box | undefined, origins: readonly string[]) {
   }
 }
 
-// A deal's price history card stays open across a redraw of the same route, trip and month (sign-in, a tier change).
-export const dealKey = (route: { origin: string; dest: string; trip: string; month?: string }) =>
-  [route.origin, route.dest, route.trip, route.month ?? ''].join(' ');
+// A deal's price history card stays open across a redraw of the same deal (sign-in, a tier change): its route, trip and
+// dates. The month alone would let two deals in one month claim one card (bug 013).
+export const dealKey = (deal: { origin: string; dest: string; trip: string; depart?: string; back?: string }) =>
+  [deal.origin, deal.dest, deal.trip, deal.depart ?? '', deal.back ?? ''].join(' ');

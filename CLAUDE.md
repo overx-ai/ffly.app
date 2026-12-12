@@ -176,7 +176,7 @@ Those repos are the source of truth for copy, colours and claims.
   **Price history (spec 021, ffly API 1.24.0)** on `/deals/{city}`: never above the board (owner, 2026-12-07: the deals come
   first). `PriceHistory.astro` (prerendered hidden and empty, an h3) opens under the deal whose History line is tapped (a
   button, `aria-expanded`; a second tap closes it, one at a time), moved there by `leg-history.ts` `attachSlot` into a
-  `tr.history-row` after the deal (`dealKey`: kept across a redraw of the same route, trip and departure month, closed by an origin or trip
+  `tr.history-row` after the deal (`dealKey`: kept across a redraw of the same route, trip and dates (bug 013), closed by an origin or trip
   change, or once the drawn deals leave it out, `closeIfGone`). The city's sample route (`getRouteSample`) is drawn by `history-chart.ts` over the DOM-free,
   tested `history-state.ts` (`HISTORY` in `src/app.ts`); it opens at 3M when it has an average, else the longest range
   with one (`HISTORY.opening`, `openingRange`, the app's spec 063), disables a range without one and keeps the range on

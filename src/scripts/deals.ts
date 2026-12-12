@@ -121,6 +121,7 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   row.dataset.origin = deal.origin;
   row.dataset.dest = deal.dest;
   row.dataset.depart = deal.depart;
+  row.dataset.back = deal.return ?? '';
   const place = placeOf(deal.dest);
   part(row, '.dest').textContent = nameOf(deal.dest);
   const country = place ? countryName(place.country) : '';
@@ -549,7 +550,7 @@ function decorateRows() {
     box.id = `deal-history-${index}`;
     row.after(holder);
     const chart = chartRoute(route, row.dataset.depart);
-    legHistory.attachSlot({ key: dealKey(chart), route: chart, names: routeNames(route), row, toggle, box });
+    legHistory.attachSlot({ key: dealKey({ ...chart, depart: row.dataset.depart, back: row.dataset.back }), route: chart, names: routeNames(route), row, toggle, box });
     if (sparks) sparks.observe(row);
     else void ownSpark(row);
   }
