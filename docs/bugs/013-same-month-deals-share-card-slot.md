@@ -1,7 +1,7 @@
 ---
 id: 013
 title: "Two deals on one route in the same month share one history card slot"
-status: in-progress
+status: fixed
 priority: p2
 created: 2026-12-12
 updated: 2026-12-12
