@@ -277,6 +277,7 @@ body:has(.consent:not([hidden])) .deal-hint { display: none; }
 .board .state td > * + * { margin-top: 12px; }
 .board .state p { color: var(--on-board); max-width: 60ch; }
 .board .more td { height: auto; padding-block: 16px; text-align: left; background: var(--board-raised); }
+.board #deal-all[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
 .board .msg { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
 .board .msg-text { display: flex; flex-direction: column; gap: 4px; max-width: 56ch; }
 .board .msg-text > b { font: 800 18px var(--font-display); }

@@ -195,9 +195,14 @@ function showMessage(message: string | undefined, retry = false) {
   el.retry.hidden = !retry;
 }
 
+// Busy is aria-disabled, never `disabled`: disabling the focused button drops the focus to the page, so a failed Show all
+// would leave a keyboard user nowhere.
+const showingAll = () => el.all.getAttribute('aria-disabled') === 'true';
+const busyAll = (busy: boolean) => (busy ? el.all.setAttribute('aria-disabled', 'true') : el.all.removeAttribute('aria-disabled'));
+
 function showMore(total?: number) {
   el.more.hidden = total === undefined;
-  el.all.disabled = false;
+  busyAll(false);
   el.all.textContent = total === undefined ? '' : counted(text.showAll, total);
 }
 
@@ -233,14 +238,14 @@ async function load(all = false) {
     return showMessage(text.pick);
   }
   const drawn = dealRows().length;
-  if (all) el.all.disabled = true;
+  if (all) busyAll(true);
   else loading();
   const destinations = destPage ? [destPage.code] : undefined;
   const limit = all ? undefined : DEALS.pageSize;
   const [outcome] = await Promise.all([getDeals({ origins, destinations, trip: apiTrip(state.trip), tierMin: state.min, limit }), placesReady]);
   if (asked !== request) return;
   if (all && outcome.kind !== 'ok') {
-    el.all.disabled = false;
+    busyAll(false);
     return showMessage(outcome.kind === 'unknown' ? text.unknown : text.down);
   }
   el.rows.setAttribute('aria-busy', 'false');
@@ -255,7 +260,7 @@ async function load(all = false) {
   showPro(true);
   decorateRows();
   // The count is every deal the query matched, though only the best DEALS.pageSize are drawn until Show all.
-  const total = dealCount({ ...outcome.view, deals: view.deals });
+  const total = dealCount({ total: outcome.view.total, deals: view.deals });
   const newest = view.newest === undefined ? '' : ` · ${fill(text.newest, { time: foundAgo(view.newest, now, LOCALE) })}`;
   el.count.textContent = total ? `${counted(text.count, total)}${newest}` : '';
   showMore(showAllOffered(outcome.view) ? total : undefined);
@@ -327,7 +332,9 @@ el.retry.addEventListener('click', () => {
   focusBox(board);
   void load();
 });
-el.all.addEventListener('click', () => void load(true));
+el.all.addEventListener('click', () => {
+  if (!showingAll()) void load(true);
+});
 
 el.copy.addEventListener('click', async () => {
   closeHint('copy');
