@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEAL_CITIES, DEAL_DESTINATION_ORIGINS, DEAL_DESTINATIONS, DEALS } from '../src/app';
 import type { Deal } from '../src/scripts/ffly-api';
-import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, dealKey, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, sortDeals, writeOrigins } from '../src/scripts/deals-state';
+import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, dealCount, dealKey, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, showAllOffered, sortDeals, writeOrigins } from '../src/scripts/deals-state';
 
 const q = (query: string) => new URLSearchParams(query);
 const bali = { code: 'DPS' as const, slug: 'bali', origins: ['MSQ', 'MOW', 'LED', 'SVX', 'OVB'] };
@@ -116,6 +116,15 @@ describe('board decisions', () => {
     expect(boardOf({ deals: [deal()] })).toMatchObject({ empty: false, newest: deal().found_at });
     expect(boardOf({ deals: [] })).toEqual({ deals: [], empty: true, newest: undefined });
     expect(boardOf({ deals: [], locked_count: 5 } as never)).not.toHaveProperty('locked');
+  });
+
+  it('counts every matched deal and offers the rest only when the API held some back (bug 482)', () => {
+    const top = { deals: [deal(), deal({ id: 'b' })] };
+    expect(dealCount({ ...top, total: 1633 })).toBe(1633);
+    expect(showAllOffered({ ...top, total: 1633 })).toBe(true);
+    expect(showAllOffered({ ...top, total: 2 })).toBe(false);
+    expect(dealCount(top)).toBe(2);
+    expect(showAllOffered(top)).toBe(false);
   });
 
   it('drops a malformed deal and keeps the rest', () => {

@@ -169,6 +169,9 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
           <tbody id="deal-rows" aria-busy="true">
             {placeholders.map((_, index) => <DealRow histText={h.seePro} placeholder index={index} />)}
           </tbody>
+          <tbody id="deal-more" hidden>
+            <tr class="state"><td colspan="7"><button type="button" class="btn" id="deal-all"></button></td></tr>
+          </tbody>
           <tbody id="deal-state" hidden>
             <tr class="state"><td colspan="7"><p id="deal-message" role="status">{d.board.loading}</p><button type="button" class="btn" id="deal-retry" hidden>{d.script.retry}</button></td></tr>
           </tbody>

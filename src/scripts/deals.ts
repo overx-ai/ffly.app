@@ -10,6 +10,7 @@ import {
   barWidth,
   boardOf,
   bookmarkHint,
+  dealCount,
   dealKey,
   foundAgo,
   hintSettled,
@@ -22,6 +23,7 @@ import {
   safeBookUrl,
   serialise,
   settleHint,
+  showAllOffered,
   writeOrigins,
   type DealsState,
   type DestinationPage,
@@ -76,6 +78,8 @@ const el = {
   state: byId('deal-state'),
   message: byId('deal-message'),
   retry: byId<HTMLButtonElement>('deal-retry'),
+  more: byId('deal-more'),
+  all: byId<HTMLButtonElement>('deal-all'),
   proRow: byId('deal-pro'),
 };
 
@@ -103,6 +107,8 @@ const money = (amount: number, currency: string) => {
   }
 };
 const percent = new Intl.NumberFormat(LOCALE, { style: 'percent' });
+const integer = new Intl.NumberFormat(LOCALE);
+const counted = (forms: Plural, n: number) => plural(LOCALE, forms, n, { n: integer.format(n) });
 const dates = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 const placeOf = (code: string) => cityOf(places, code);
@@ -189,15 +195,32 @@ function showMessage(message: string | undefined, retry = false) {
   el.retry.hidden = !retry;
 }
 
+function showMore(total?: number) {
+  el.more.hidden = total === undefined;
+  el.all.disabled = false;
+  el.all.textContent = total === undefined ? '' : counted(text.showAll, total);
+}
+
 function loading() {
   el.rows.replaceChildren(...placeholders);
   el.rows.setAttribute('aria-busy', 'true');
   showPro(false);
+  showMore(undefined);
   el.count.textContent = '';
   showMessage(undefined);
 }
 
-async function load() {
+const dealRows = () => el.rows.querySelectorAll<HTMLElement>('tr.row[data-dest]');
+
+// Show all keeps the drawn rows until the whole list is here; the focus then goes on to the first row it added.
+function focusRow(index: number) {
+  const link = dealRows()[index]?.querySelector<HTMLElement>('a[href]');
+  if (link) link.focus();
+  else focusBox(board);
+}
+
+// A load asks for the best DEALS.pageSize (bug 482); Show all asks the same query again with no limit.
+async function load(all = false) {
   const asked = ++request;
   const origins = [...state.origins];
   el.where.textContent = origins.join(', ');
@@ -205,13 +228,21 @@ async function load() {
     el.rows.replaceChildren();
     el.rows.setAttribute('aria-busy', 'false');
     showPro(false);
+    showMore(undefined);
     el.count.textContent = '';
     return showMessage(text.pick);
   }
-  loading();
+  const drawn = dealRows().length;
+  if (all) el.all.disabled = true;
+  else loading();
   const destinations = destPage ? [destPage.code] : undefined;
-  const [outcome] = await Promise.all([getDeals({ origins, destinations, trip: apiTrip(state.trip), tierMin: state.min }), placesReady]);
+  const limit = all ? undefined : DEALS.pageSize;
+  const [outcome] = await Promise.all([getDeals({ origins, destinations, trip: apiTrip(state.trip), tierMin: state.min, limit }), placesReady]);
   if (asked !== request) return;
+  if (all && outcome.kind !== 'ok') {
+    el.all.disabled = false;
+    return showMessage(outcome.kind === 'unknown' ? text.unknown : text.down);
+  }
   el.rows.setAttribute('aria-busy', 'false');
   el.rows.replaceChildren();
   if (outcome.kind === 'unknown') return showMessage(text.unknown);
@@ -223,10 +254,13 @@ async function load() {
   el.rows.replaceChildren(...view.deals.map((deal) => dealRow(deal, now)));
   showPro(true);
   decorateRows();
-  const total = view.deals.length;
+  // The count is every deal the query matched, though only the best DEALS.pageSize are drawn until Show all.
+  const total = dealCount({ ...outcome.view, deals: view.deals });
   const newest = view.newest === undefined ? '' : ` · ${fill(text.newest, { time: foundAgo(view.newest, now, LOCALE) })}`;
-  el.count.textContent = total ? `${plural(LOCALE, text.count, total)}${newest}` : '';
+  el.count.textContent = total ? `${counted(text.count, total)}${newest}` : '';
+  showMore(showAllOffered(outcome.view) ? total : undefined);
   showMessage(view.empty ? fill(text.empty, { cities: origins.map(nameOf).join(', ') }) : undefined);
+  if (all) focusRow(drawn);
 }
 
 function renderOrigins() {
@@ -293,6 +327,7 @@ el.retry.addEventListener('click', () => {
   focusBox(board);
   void load();
 });
+el.all.addEventListener('click', () => void load(true));
 
 el.copy.addEventListener('click', async () => {
   closeHint('copy');

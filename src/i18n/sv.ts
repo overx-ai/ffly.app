@@ -313,6 +313,7 @@ const sv = {
     fine: 'Priserna gäller när vi hittade dem. Priser ändras snabbt, så kontrollera priset på sajten där du bokar. ”Boka” öppnar flygbolagets sajt eller en bokningssajt.',
     script: {
       count: { one: '{n} erbjudande', other: '{n} erbjudanden' },
+      showAll: { one: 'Visa {n} erbjudande', other: 'Visa alla {n} erbjudanden' },
       newest: 'senaste {time}',
       oneWay: 'enkel resa',
       fromCity: 'från {city}',

@@ -311,6 +311,7 @@ const de = {
     fine: 'Jeder Preis ist der, den wir zur angezeigten Zeit gefunden haben. Preise ändern sich schnell, prüf ihn also auf der Seite, auf der du buchst. „Buchen“ öffnet die Seite der Airline oder eine Buchungsseite.',
     script: {
       count: { one: '{n} Angebot', other: '{n} Angebote' },
+      showAll: { one: '{n} Angebot anzeigen', other: 'Alle {n} Angebote anzeigen' },
       newest: 'zuletzt {time}',
       oneWay: 'nur hin',
       fromCity: 'ab {city}',

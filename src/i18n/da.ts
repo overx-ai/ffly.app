@@ -311,6 +311,7 @@ const da = {
     fine: 'Hver pris er den, vi fandt på det viste tidspunkt. Priserne ændrer sig hurtigt, så tjek prisen på den side, du booker på. »Book« åbner flyselskabets side eller en bookingside.',
     script: {
       count: { one: '{n} tilbud', other: '{n} tilbud' },
+      showAll: { one: 'Vis {n} tilbud', other: 'Vis alle {n} tilbud' },
       newest: 'nyeste {time}',
       oneWay: 'én vej',
       fromCity: 'fra {city}',

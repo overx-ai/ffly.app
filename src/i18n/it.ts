@@ -311,6 +311,7 @@ const it = {
     fine: 'Ogni tariffa è quella che abbiamo trovato all’ora indicata. Le tariffe cambiano in fretta: controlla il prezzo sul sito dove prenoti. Prenota apre il sito della compagnia aerea o un sito di prenotazione.',
     script: {
       count: { one: '{n} offerta', other: '{n} offerte' },
+      showAll: { one: 'Mostra {n} offerta', other: 'Mostra tutte le {n} offerte' },
       newest: 'la più recente {time}',
       oneWay: 'solo andata',
       fromCity: 'da {city}',

@@ -311,6 +311,7 @@ const nb = {
     fine: 'Hver pris er den vi fant på tidspunktet som vises. Prisene endrer seg raskt, så sjekk prisen på nettstedet der du bestiller. «Bestill» åpner flyselskapets nettsted eller et bestillingsnettsted.',
     script: {
       count: { one: '{n} tilbud', other: '{n} tilbud' },
+      showAll: { one: 'Vis {n} tilbud', other: 'Vis alle {n} tilbud' },
       newest: 'nyeste {time}',
       oneWay: 'én vei',
       fromCity: 'fra {city}',

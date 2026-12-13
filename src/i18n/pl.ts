@@ -332,6 +332,7 @@ const pl = {
     fine: 'Każda cena pochodzi z chwili, w której ją znaleźliśmy. Ceny szybko się zmieniają, więc sprawdź ją na stronie, na której rezerwujesz. „Rezerwuj” otwiera stronę linii lotniczej lub serwis rezerwacyjny.',
     script: {
       count: { one: '{n} okazja', few: '{n} okazje', many: '{n} okazji', other: '{n} okazji' },
+      showAll: { one: 'Pokaż {n} okazję', few: 'Pokaż wszystkie {n} okazje', many: 'Pokaż wszystkie {n} okazji', other: 'Pokaż wszystkie {n} okazji' },
       newest: 'najnowsza {time}',
       oneWay: 'w jedną stronę',
       fromCity: 'wylot: {city}',

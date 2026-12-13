@@ -311,6 +311,7 @@ const pt = {
     fine: 'Cada tarifa é a que encontrámos à hora indicada. As tarifas mudam depressa, por isso confirme o preço no site onde reservar. Reservar abre o site da companhia aérea ou um site de reservas.',
     script: {
       count: { one: '{n} oferta', other: '{n} ofertas' },
+      showAll: { one: 'Ver {n} oferta', other: 'Ver as {n} ofertas' },
       newest: 'a mais recente {time}',
       oneWay: 'só ida',
       fromCity: 'a partir de {city}',

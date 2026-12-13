@@ -431,9 +431,11 @@ export interface Deal {
   found_at: number;
 }
 
+// `total` (1.35.0) counts every deal the query matched, beside the `limit` best listed; an older API omits it.
 export interface DealsView {
   deals: Deal[];
   locked_count: number;
+  total?: number;
 }
 
 export interface DealsQuery {
@@ -441,6 +443,7 @@ export interface DealsQuery {
   destinations?: readonly string[];
   trip: TripKind;
   tierMin: DealTier;
+  limit?: number;
 }
 
 export type DealsOutcome = { kind: 'ok'; view: DealsView } | { kind: 'unknown' } | { kind: 'error' };
@@ -456,6 +459,7 @@ export async function getDeals(query: DealsQuery): Promise<DealsOutcome> {
   if (query.destinations?.length) pairs.push(['destinations', query.destinations.join(',')]);
   pairs.push(['trip', query.trip]);
   if (query.tierMin !== 'good') pairs.push(['tier_min', query.tierMin]);
+  if (query.limit) pairs.push(['limit', String(query.limit)]);
   try {
     const res = await send(`${FFLY_API_BASE}/deals?${commaQuery(pairs)}`);
     if (res.status === 422) return { kind: 'unknown' };

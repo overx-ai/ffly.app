@@ -187,6 +187,16 @@ describe('getDeals', () => {
     ]);
   });
 
+  it('asks for the best few only when given a limit (bug 482)', async () => {
+    const fetch = reply(200, { deals: [], locked_count: 0, total: 0 });
+    await getDeals({ ...query, limit: 100 });
+    await getDeals(query);
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      `${FFLY_API_BASE}/deals?origins=BER,LON&trip=round_trip&tier_min=super&limit=100`,
+      `${FFLY_API_BASE}/deals?origins=BER,LON&trip=round_trip&tier_min=super`,
+    ]);
+  });
+
   it('tells an unknown city from an outage or an answer of another shape', async () => {
     reply(422, {});
     expect(await getDeals(query)).toEqual({ kind: 'unknown' });

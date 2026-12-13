@@ -323,6 +323,7 @@ const base = {
     fine: "Each fare is the one we found at the time shown. Fares change fast, so check the price on the site you book on. Book opens the airline's site or a booking site.",
     script: {
       count: p({ one: '{n} deal', other: '{n} deals' }),
+      showAll: p({ one: 'Show {n} deal', other: 'Show all {n} deals' }),
       newest: 'newest {time}',
       oneWay: 'one way',
       fromCity: 'from {city}',

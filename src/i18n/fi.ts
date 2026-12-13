@@ -311,6 +311,7 @@ const fi = {
     fine: 'Hinta on se, jonka löysimme ilmoitettuna ajankohtana. Hinnat muuttuvat nopeasti, joten tarkista hinta sivustolla, jolla varaat. ”Varaa” avaa lentoyhtiön sivuston tai varaussivuston.',
     script: {
       count: { one: '{n} tarjous', other: '{n} tarjousta' },
+      showAll: { one: 'Näytä {n} tarjous', other: 'Näytä kaikki {n} tarjousta' },
       newest: 'uusin {time}',
       oneWay: 'menolento',
       fromCity: 'lähtö: {city}',

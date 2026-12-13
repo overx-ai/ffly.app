@@ -244,6 +244,8 @@ export const DEALS = {
   tiers: { good: 20, super: 35, incredible: 50 },
   barFullPct: 80,
   placeholderRows: 8,
+  // Must equal ffly-api DEALS_SITE_LIMIT (1B-bots bug 482): the API pre-builds the site's queries with exactly this limit.
+  pageSize: 100,
 } as const;
 
 // Price history (ffly API 1.24.0, spec 021). `everyCheck` ranges draw each check, the others each day's lowest; the

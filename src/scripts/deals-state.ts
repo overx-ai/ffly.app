@@ -163,6 +163,12 @@ export function boardOf(view: Pick<DealsView, 'deals'>): Board {
   return { deals, empty: deals.length === 0, newest };
 }
 
+// ffly API 1.35.0 lists the `limit` best and counts the rest in `total`; an older API sends every deal and no total.
+type Counted = Pick<DealsView, 'deals' | 'total'>;
+const totalOf = ({ total }: Counted) => (typeof total === 'number' && Number.isFinite(total) ? total : undefined);
+export const dealCount = (view: Counted) => totalOf(view) ?? view.deals.length;
+export const showAllOffered = (view: Counted) => (totalOf(view) ?? 0) > view.deals.length;
+
 type Box = Pick<Storage, 'getItem' | 'setItem'>;
 
 export function readOrigins(box: Box | undefined): string[] {

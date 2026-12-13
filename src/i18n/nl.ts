@@ -311,6 +311,7 @@ const nl = {
     fine: 'Elke prijs is wat we op het getoonde tijdstip vonden. Prijzen veranderen snel, dus controleer de prijs op de site waar je boekt. Boek opent de site van de airline of een boekingssite.',
     script: {
       count: { one: '{n} deal', other: '{n} deals' },
+      showAll: { one: 'Toon {n} deal', other: 'Toon alle {n} deals' },
       newest: 'nieuwste {time}',
       oneWay: 'enkele reis',
       fromCity: 'vanaf {city}',

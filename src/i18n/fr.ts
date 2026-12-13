@@ -311,6 +311,7 @@ const fr = {
     fine: 'Chaque tarif est celui que nous avons trouvé à l’heure indiquée. Les tarifs changent vite : vérifiez le prix sur le site où vous réservez. « Réserver » ouvre le site de la compagnie ou un site de réservation.',
     script: {
       count: { one: '{n} offre', other: '{n} offres' },
+      showAll: { one: 'Voir {n} offre', other: 'Voir les {n} offres' },
       newest: 'la plus récente {time}',
       oneWay: 'aller simple',
       fromCity: 'départ {city}',
