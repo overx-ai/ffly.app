@@ -261,6 +261,38 @@ const pl = {
         description: 'Loty z Lizbony taniej niż zwykle: przy każdej cenie to, ile trasa normalnie kosztuje, w jedną stronę albo w obie.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Tanie loty na Bali: promocje poniżej zwykłej ceny',
+        h1: 'Tanie loty na Bali, poniżej zwykłej ceny',
+        description: 'Loty na Bali dużo poniżej tego, ile zwykle kosztuje trasa, a obok zwykła cena dla porównania. Miasta wylotu możesz zmienić, w jedną stronę albo w obie.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Tanie loty do Nha Trang: promocje poniżej zwykłej ceny',
+        h1: 'Tanie loty do Nha Trang, poniżej zwykłej ceny',
+        description: 'Bilety do Nha Trang wyraźnie poniżej zwykłej ceny trasy, każdy z informacją, kiedy go znaleźliśmy.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Tanie loty na Phuket: promocje poniżej zwykłej ceny',
+        h1: 'Tanie loty na Phuket, poniżej zwykłej ceny',
+        description: 'Okazje na Phuket z wybranych miast: ceny dużo poniżej tego, ile zwykle kosztuje trasa, w jedną stronę albo w obie.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Tanie loty do Bangkoku: promocje poniżej zwykłej ceny',
+        h1: 'Tanie loty do Bangkoku, poniżej zwykłej ceny',
+        description: 'Loty do Bangkoku poniżej zwykłej ceny trasy, z tą ceną obok dla porównania. Zarezerwuj od razu albo zaplanuj z nim dłuższą podróż.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Tanie loty do Da Nang: promocje poniżej zwykłej ceny',
+        h1: 'Tanie loty do Da Nang, poniżej zwykłej ceny',
+        description: 'Tanie loty do Da Nang, każdy sporo poniżej zwykłej ceny trasy i z informacją, kiedy go znaleźliśmy.',
+      },
+    },
     filter: {
       lead: 'Wylot:',
       add: '+ miasto',
@@ -376,6 +408,7 @@ const pl = {
       all: 'Okazje z innych miast',
       guide: 'Jeśli planujesz kilka miast, przeczytaj, {link}.',
       hubs: 'Okazje według miasta wylotu:',
+      destinations: 'Okazje według celu podróży:',
     },
   },
 

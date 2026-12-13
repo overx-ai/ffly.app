@@ -24,6 +24,7 @@ import {
   settleHint,
   writeOrigins,
   type DealsState,
+  type DestinationPage,
   type Trip,
 } from './deals-state';
 import { byId, clone, part } from './dom';
@@ -51,10 +52,12 @@ type Text = Dict['deals']['script'] & {
 };
 
 const board = byId('deals-board');
-const { prefix, city, text } = JSON.parse(board.dataset.deals!) as { prefix: string; city?: string; text: Text };
+const { prefix, city, dest, text } = JSON.parse(board.dataset.deals!) as { prefix: string; city?: string; dest?: DestinationPage; text: Text };
 const pathCity = city?.toUpperCase();
-// The build already named the path's city: it keeps that name until the place list is here.
-const pathCityName = document.querySelector('#deal-origins b')?.textContent;
+// The build already named the cities the page opens on: each keeps that name until the place list is here.
+const builtNames = new Map(
+  [...document.querySelectorAll<HTMLElement>('#deal-origins .origin')].map((chip) => [chip.dataset.code, part(chip, '.origin-name').textContent]),
+);
 const LOCALE = document.documentElement.lang;
 const el = {
   origins: byId('deal-origins'),
@@ -87,7 +90,7 @@ const storage = (): Storage | undefined => {
 // Read before this visit's first load stores its own cities.
 const savedOrigins = readOrigins(storage());
 const returning = !document.referrer && savedOrigins.length > 0;
-let state: DealsState = parseState(new URLSearchParams(location.search), pathCity, savedOrigins);
+let state: DealsState = parseState(new URLSearchParams(location.search), pathCity, savedOrigins, dest);
 let places: Place[] = [];
 let request = 0;
 const placeholders = [...el.rows.children];
@@ -106,7 +109,7 @@ const placeOf = (code: string) => cityOf(places, code);
 const nameOf = (code: string) => {
   const place = placeOf(code);
   if (place) return placeName(place, LOCALE);
-  return (code === pathCity && pathCityName) || code;
+  return builtNames.get(code) || code;
 };
 
 function dateText(deal: Deal) {
@@ -166,7 +169,7 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   return row;
 }
 
-const bookmark = (of: DealsState = state) => serialise(of, prefix);
+const bookmark = (of: DealsState = state) => serialise(of, prefix, dest);
 const bookmarkUrl = () => `${location.origin}${bookmark()}`;
 const pagePath = location.pathname;
 const navigation = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
@@ -206,13 +209,15 @@ async function load() {
     return showMessage(text.pick);
   }
   loading();
-  const [outcome] = await Promise.all([getDeals({ origins, trip: apiTrip(state.trip), tierMin: state.min }), placesReady]);
+  const destinations = dest ? [dest.code] : undefined;
+  const [outcome] = await Promise.all([getDeals({ origins, destinations, trip: apiTrip(state.trip), tierMin: state.min }), placesReady]);
   if (asked !== request) return;
   el.rows.setAttribute('aria-busy', 'false');
   el.rows.replaceChildren();
   if (outcome.kind === 'unknown') return showMessage(text.unknown);
   if (outcome.kind === 'error') return showMessage(text.down, true);
-  writeOrigins(storage(), origins);
+  // A destination page's cities are the page's, not the visitor's: /deals keeps opening on the visitor's own.
+  if (!dest) writeOrigins(storage(), origins);
   const view = boardOf(outcome.view);
   const now = Date.now();
   el.rows.replaceChildren(...view.deals.map((deal) => dealRow(deal, now)));
@@ -559,7 +564,7 @@ function decorateRows() {
   if (boardShown) legHistory.closeIfGone();
 }
 
-const moved = movesOnOpening(navigation?.type, document.referrer, location.origin) && moveTo(state, 'replace');
+const moved = !dest && movesOnOpening(navigation?.type, document.referrer, location.origin) && moveTo(state, 'replace');
 if (!moved) {
   renderOrigins();
   renderControls();

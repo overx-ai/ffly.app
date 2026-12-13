@@ -622,7 +622,7 @@ const apiHost = source('src/app.ts').match(/apiHost: '([^']+)'/)?.[1];
 check(apiHost !== undefined, 'src/app.ts: no SERVICE.apiHost');
 const preconnect = `<link rel="preconnect" href="https://${apiHost}" crossorigin>`;
 const searchPages = new Set(edition.langs.flatMap((lang) => ['', 'search'].map((page) => fileOf(pagePath(page, lang)))));
-const isDealsPage = (file) => /^(?:[a-z]{2}\/)?deals\/(?:[a-z]{3}\/)?index\.html$/.test(file);
+const isDealsPage = (file) => /^(?:[a-z]{2}\/)?deals\/(?:[a-z]{3}\/|to\/[a-z-]+\/)?index\.html$/.test(file);
 for (const [file, html] of htmlPages) {
   const want = searchPages.has(file) || isDealsPage(file);
   check(html.includes(preconnect) === want, `${file}: ${want ? 'must' : 'must not'} preconnect to the API`);

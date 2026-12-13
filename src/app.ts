@@ -217,6 +217,22 @@ export type SeededHubOf<L> = (typeof DEAL_CITIES)[number] extends infer C
   ? C extends { code: infer K; seeded: true; hosts: readonly (infer H)[] } ? (HostOf<L> extends H ? K : never) : never
   : never;
 
+// Deals TO a place (spec 035): /deals/to/{slug}, on every host, asking GET /deals?destinations= from the edition's own
+// cities. CXR, never the catalog's NHA, which the API answers with 422. The origins are the API's DEALS_PINNED_ORIGINS
+// (1B-bots spec 684), the routes it keeps dense.
+export const DEAL_DESTINATIONS = [
+  { code: 'DPS', slug: 'bali' },
+  { code: 'CXR', slug: 'nha-trang' },
+  { code: 'HKT', slug: 'phuket' },
+  { code: 'BKK', slug: 'bangkok' },
+  { code: 'DAD', slug: 'da-nang' },
+] as const satisfies readonly { code: string; slug: string }[];
+export type DealDestinationCode = (typeof DEAL_DESTINATIONS)[number]['code'];
+export const DEAL_DESTINATION_ORIGINS = {
+  'ffly.app': ['LON', 'PAR', 'BER', 'AMS', 'WAR'],
+  'ffly.by': ['MSQ', 'MOW', 'LED', 'SVX', 'OVB'],
+} as const satisfies Record<Host, readonly DealCityCode[]>;
+
 // maxOrigins is the contract's cap (tests/contract/ffly-api-1.17.test.ts), never a plan limit. `tiers` is how far below
 // the usual price each label starts (ffly-api DEAL_TIERS). The bar is full at barFullPct.
 export const DEALS = {

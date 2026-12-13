@@ -240,6 +240,38 @@ const nb = {
         description: 'Fra Lisboa til hvor som helst for mindre enn vanlig: hver pris står ved siden av det ruten pleier å koste, én vei eller tur-retur.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Billige flybilletter til Bali: flytilbud under vanlig pris',
+        h1: 'Billige flybilletter til Bali under vanlig pris',
+        description: 'Fly til Bali som koster langt mindre enn ruten pleier å koste, med vanlig pris ved siden av. Du velger selv hvilke byer du flyr fra, én vei eller tur-retur.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Billige flybilletter til Nha Trang: flytilbud under vanlig pris',
+        h1: 'Billige flybilletter til Nha Trang under vanlig pris',
+        description: 'Priser til Nha Trang klart under rutens vanlige pris. Hvert tilbud viser hvor lenge siden vi fant det.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Billige flybilletter til Phuket: flytilbud under vanlig pris',
+        h1: 'Billige flybilletter til Phuket under vanlig pris',
+        description: 'Tilbud til Phuket fra byene du velger: priser langt under det ruten pleier å koste, én vei eller tur-retur.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Billige flybilletter til Bangkok: flytilbud under vanlig pris',
+        h1: 'Billige flybilletter til Bangkok under vanlig pris',
+        description: 'Fly til Bangkok under rutens vanlige pris, med den prisen ved siden av til sammenligning. Bestill, eller planlegg en lengre reise rundt den.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Billige flybilletter til Da Nang: flytilbud under vanlig pris',
+        h1: 'Billige flybilletter til Da Nang under vanlig pris',
+        description: 'Billige fly til Da Nang, hvert langt under rutens vanlige pris og med hvor lenge siden vi fant det.',
+      },
+    },
     filter: {
       lead: 'Priser fra',
       add: '+ by',
@@ -355,6 +387,7 @@ const nb = {
       all: 'Tilbud fra andre byer',
       guide: 'Skal reisen gå til flere byer, så les {link}.',
       hubs: 'Tilbud fra:',
+      destinations: 'Tilbud til:',
     },
   },
 

@@ -240,6 +240,38 @@ const fr = {
         description: 'Des vols au départ de Lisbonne, pour aller n’importe où, moins chers que d’habitude. Chaque offre indique ce que coûte normalement le trajet.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Vols pas chers et bons plans pour Bali',
+        h1: 'Vols pas chers pour Bali, sous le prix habituel',
+        description: 'Des vols pour Bali bien en dessous du prix habituel du trajet, avec ce prix affiché pour comparer. Choisissez vos villes de départ, en aller simple ou aller-retour.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Vols pas chers et bons plans pour Nha Trang',
+        h1: 'Vols pas chers pour Nha Trang, sous le prix habituel',
+        description: 'Des tarifs pour Nha Trang nettement sous le prix habituel du trajet, chacun avec le moment où nous l’avons trouvé. Vos villes de départ, c’est vous qui les choisissez.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Vols pas chers et bons plans pour Phuket',
+        h1: 'Vols pas chers pour Phuket, sous le prix habituel',
+        description: 'Les bons plans pour Phuket depuis les villes de votre choix : des tarifs bien en dessous de ce que coûte d’habitude le trajet, en aller simple ou aller-retour.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Vols pas chers et bons plans pour Bangkok',
+        h1: 'Vols pas chers pour Bangkok, sous le prix habituel',
+        description: 'Des vols pour Bangkok sous le prix habituel du trajet, avec ce prix à côté pour comparer : réservez, ou bâtissez un voyage plus long autour.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Vols pas chers et bons plans pour Da Nang',
+        h1: 'Vols pas chers pour Da Nang, sous le prix habituel',
+        description: 'Des vols pas chers pour Da Nang, chacun bien sous le prix habituel du trajet et daté du moment où nous l’avons trouvé.',
+      },
+    },
     filter: {
       lead: 'Au départ de',
       add: '+ ville',
@@ -355,6 +387,7 @@ const fr = {
       all: 'Offres au départ d’autres villes',
       guide: 'Pour un voyage dans plusieurs villes, découvrez {link}.',
       hubs: 'Offres au départ de :',
+      destinations: 'Offres pour :',
     },
   },
 

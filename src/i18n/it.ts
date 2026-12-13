@@ -240,6 +240,38 @@ const it = {
         description: 'Da Lisbona verso ovunque, a meno del solito: ogni tariffa accanto a quanto costa di solito la tratta, solo andata o andata e ritorno.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Offerte voli low cost per Bali',
+        h1: 'Offerte voli per Bali, sotto il prezzo abituale',
+        description: 'Voli per Bali ben sotto il prezzo abituale della tratta, con quel prezzo accanto a ognuno. Le città di partenza le scegli tu, solo andata o andata e ritorno.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Offerte voli low cost per Nha Trang',
+        h1: 'Offerte voli per Nha Trang, sotto il prezzo abituale',
+        description: 'Tariffe per Nha Trang ben sotto quanto costa di solito la tratta. Per ognuna vedi quando l’abbiamo trovata.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Offerte voli low cost per Phuket',
+        h1: 'Offerte voli per Phuket, sotto il prezzo abituale',
+        description: 'Offerte per Phuket dalle città che scegli: tariffe ben sotto quanto costa di solito la tratta, solo andata o andata e ritorno.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Offerte voli low cost per Bangkok',
+        h1: 'Offerte voli per Bangkok, sotto il prezzo abituale',
+        description: 'Voli per Bangkok sotto il prezzo abituale della tratta, con quel prezzo accanto per confrontare. Prenotane uno, o parti da lì per un viaggio più lungo.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Offerte voli low cost per Da Nang',
+        h1: 'Offerte voli per Da Nang, sotto il prezzo abituale',
+        description: 'Voli low cost per Da Nang, ognuno ben sotto il prezzo abituale della tratta e con il momento in cui l’abbiamo trovato.',
+      },
+    },
     filter: {
       lead: 'Voli da',
       add: '+ città',
@@ -355,6 +387,7 @@ const it = {
       all: 'Offerte da altre città',
       guide: 'Per un viaggio in più città, leggi {link}.',
       hubs: 'Offerte da:',
+      destinations: 'Offerte per:',
     },
   },
 

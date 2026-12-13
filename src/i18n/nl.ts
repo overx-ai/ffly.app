@@ -240,6 +240,38 @@ const nl = {
         description: 'Vanaf Lissabon voor minder dan normaal: elke prijs naast wat de route normaal kost, enkele reis of retour.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Goedkope vluchten naar Bali',
+        h1: 'Goedkope vluchten naar Bali, onder de normale prijs',
+        description: 'Vluchten naar Bali ver onder wat de route normaal kost, met de normale prijs ernaast. Je kiest zelf je vertreksteden, enkele reis of retour.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Goedkope vluchten naar Nha Trang',
+        h1: 'Goedkope vluchten naar Nha Trang, onder de normale prijs',
+        description: 'Prijzen naar Nha Trang ver onder de normale prijs van de route. Bij elke deal staat wanneer we hem vonden.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Goedkope vluchten naar Phuket',
+        h1: 'Goedkope vluchten naar Phuket, onder de normale prijs',
+        description: 'Deals naar Phuket vanaf de steden die jij kiest: prijzen ver onder wat de route normaal kost, enkele reis of retour.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Goedkope vluchten naar Bangkok',
+        h1: 'Goedkope vluchten naar Bangkok, onder de normale prijs',
+        description: 'Vluchten naar Bangkok onder de normale prijs van de route, met die prijs ernaast om te vergelijken. Boek er een, of plan er een langere reis omheen.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Goedkope vluchten naar Da Nang',
+        h1: 'Goedkope vluchten naar Da Nang, onder de normale prijs',
+        description: 'Goedkope vluchten naar Da Nang, elk ver onder wat de route normaal kost, met erbij wanneer we hem vonden.',
+      },
+    },
     filter: {
       lead: 'Vluchten vanaf',
       add: '+ stad',
@@ -355,6 +387,7 @@ const nl = {
       all: 'Deals vanaf andere steden',
       guide: 'Voor een reis langs meerdere steden: lees {link}.',
       hubs: 'Deals vanaf:',
+      destinations: 'Deals naar:',
     },
   },
 

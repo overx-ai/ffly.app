@@ -242,6 +242,38 @@ const sv = {
         description: 'Flyg från Lissabon för mindre än vanligt: varje pris bredvid vad rutten normalt kostar, enkel resa eller tur och retur.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Billiga flyg till Bali, under det vanliga priset',
+        h1: 'Billiga flyg till Bali, under det vanliga priset',
+        description: 'Flyg till Bali långt under vad rutten brukar kosta, med det vanliga priset bredvid som jämförelse. Du väljer själv vilka städer du flyger från, enkel resa eller tur och retur.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Billiga flyg till Nha Trang, under det vanliga priset',
+        h1: 'Billiga flyg till Nha Trang, under det vanliga priset',
+        description: 'Priser till Nha Trang klart under ruttens vanliga pris, vart och ett märkt med när vi hittade det.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Billiga flyg till Phuket, under det vanliga priset',
+        h1: 'Billiga flyg till Phuket, under det vanliga priset',
+        description: 'Erbjudanden till Phuket från de städer du väljer: priser långt under vad rutten brukar kosta, enkel resa eller tur och retur.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Billiga flyg till Bangkok, under det vanliga priset',
+        h1: 'Billiga flyg till Bangkok, under det vanliga priset',
+        description: 'Flyg till Bangkok under ruttens vanliga pris, med det priset bredvid som jämförelse. Boka direkt eller planera en längre resa kring det.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Billiga flyg till Da Nang, under det vanliga priset',
+        h1: 'Billiga flyg till Da Nang, under det vanliga priset',
+        description: 'Billiga flyg till Da Nang, vart och ett långt under ruttens vanliga pris och märkt med när vi hittade det.',
+      },
+    },
     filter: {
       lead: 'Flyg från',
       add: '+ stad',
@@ -357,6 +389,7 @@ const sv = {
       all: 'Erbjudanden från andra städer',
       guide: 'Om du planerar flera städer, läs om {link}.',
       hubs: 'Erbjudanden från:',
+      destinations: 'Erbjudanden till:',
     },
   },
 

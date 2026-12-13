@@ -240,6 +240,38 @@ const pt = {
         description: 'Promoções de voos a partir de Lisboa para qualquer destino: cada tarifa ao lado do que a rota costuma custar, só ida ou ida e volta.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Voos baratos para Bali',
+        h1: 'Voos baratos para Bali, abaixo do preço habitual',
+        description: 'Voos para Bali bem abaixo do que a rota costuma custar, com o preço habitual ao lado. Escolha as cidades de partida, só ida ou ida e volta.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Voos baratos para Nha Trang',
+        h1: 'Voos baratos para Nha Trang, abaixo do preço habitual',
+        description: 'Tarifas para Nha Trang bem abaixo do preço habitual da rota, com a indicação de quando as encontrámos.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Voos baratos para Phuket',
+        h1: 'Voos baratos para Phuket, abaixo do preço habitual',
+        description: 'Ofertas para Phuket a partir das cidades que escolher: tarifas bem abaixo do que a rota costuma custar, só ida ou ida e volta.',
+      },
+      BKK: {
+        name: 'Banguecoque',
+        title: 'Voos baratos para Banguecoque',
+        h1: 'Voos baratos para Banguecoque, abaixo do preço habitual',
+        description: 'Voos para Banguecoque abaixo do preço habitual da rota, com esse preço ao lado para comparar. Reserve um, ou planeie uma viagem mais longa à volta dele.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Voos baratos para Da Nang',
+        h1: 'Voos baratos para Da Nang, abaixo do preço habitual',
+        description: 'Voos baratos para Da Nang, cada um bem abaixo do que a rota costuma custar e com a indicação de quando o encontrámos.',
+      },
+    },
     filter: {
       lead: 'Voos a partir de',
       add: '+ cidade',
@@ -355,6 +387,7 @@ const pt = {
       all: 'Ofertas a partir de outras cidades',
       guide: 'Para uma viagem a várias cidades, leia {link}.',
       hubs: 'Ofertas a partir de:',
+      destinations: 'Ofertas para:',
     },
   },
 

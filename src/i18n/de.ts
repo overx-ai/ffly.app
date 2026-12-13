@@ -240,6 +240,38 @@ const de = {
         description: 'Flüge ab Lissabon, egal wohin, günstiger als sonst auf der Strecke. Bei jedem Angebot steht, was sie normalerweise kostet.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Günstige Flüge und Flugschnäppchen nach Bali',
+        h1: 'Günstige Flüge nach Bali, unter dem üblichen Preis',
+        description: 'Flüge nach Bali, die viel weniger kosten als sonst auf der Strecke, mit dem üblichen Preis daneben. Die Abflugstädte wählst du selbst, nur hin oder hin und zurück.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Günstige Flüge und Flugschnäppchen nach Nha Trang',
+        h1: 'Günstige Flüge nach Nha Trang, unter dem üblichen Preis',
+        description: 'Flugpreise nach Nha Trang klar unter dem üblichen Preis der Strecke. Bei jedem Angebot steht, wann wir es gefunden haben.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Günstige Flüge und Flugschnäppchen nach Phuket',
+        h1: 'Günstige Flüge nach Phuket, unter dem üblichen Preis',
+        description: 'Angebote nach Phuket ab den Städten deiner Wahl: deutlich unter dem, was die Strecke sonst kostet, nur hin oder hin und zurück.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Günstige Flüge und Flugschnäppchen nach Bangkok',
+        h1: 'Günstige Flüge nach Bangkok, unter dem üblichen Preis',
+        description: 'Flüge nach Bangkok unter dem üblichen Preis der Strecke, mit diesem Preis zum Vergleich. Du kannst buchen oder eine längere Reise drumherum planen.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Günstige Flüge und Flugschnäppchen nach Da Nang',
+        h1: 'Günstige Flüge nach Da Nang, unter dem üblichen Preis',
+        description: 'Günstige Flüge nach Da Nang, jeder klar unter dem, was die Strecke sonst kostet, und mit dem Zeitpunkt, zu dem wir ihn gefunden haben.',
+      },
+    },
     filter: {
       lead: 'Preise ab',
       add: '+ Stadt',
@@ -355,6 +387,7 @@ const de = {
       all: 'Angebote ab anderen Städten',
       guide: 'Für eine Reise durch mehrere Städte lies {link}.',
       hubs: 'Angebote ab:',
+      destinations: 'Angebote nach:',
     },
   },
 

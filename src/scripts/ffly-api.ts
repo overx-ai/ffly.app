@@ -438,6 +438,7 @@ export interface DealsView {
 
 export interface DealsQuery {
   origins: readonly string[];
+  destinations?: readonly string[];
   trip: TripKind;
   tierMin: DealTier;
 }
@@ -451,10 +452,9 @@ const isDealsView = (body: unknown): body is DealsView => {
 
 // 422 is an origin the API doesn't know; anything else that fails (network, CORS, 5xx) is the API being down.
 export async function getDeals(query: DealsQuery): Promise<DealsOutcome> {
-  const pairs: [string, string][] = [
-    ['origins', query.origins.join(',')],
-    ['trip', query.trip],
-  ];
+  const pairs: [string, string][] = [['origins', query.origins.join(',')]];
+  if (query.destinations?.length) pairs.push(['destinations', query.destinations.join(',')]);
+  pairs.push(['trip', query.trip]);
   if (query.tierMin !== 'good') pairs.push(['tier_min', query.tierMin]);
   try {
     const res = await send(`${FFLY_API_BASE}/deals?${commaQuery(pairs)}`);

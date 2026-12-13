@@ -8,14 +8,14 @@ import DealRow from '../components/DealRow.astro';
 import HistoryLockedTemplate from '../components/HistoryLockedTemplate.astro';
 import PriceHistory from '../components/PriceHistory.astro';
 import StoreCtas from '../components/StoreCtas.astro';
-import { APP, DEALS, HISTORY, SIGN_IN, SITE_HOST, type DealCityCode } from '../app';
-import { SEEDED_CITIES } from '../deal-cities';
+import { APP, DEAL_DESTINATIONS, DEALS, HISTORY, SIGN_IN, SITE_HOST, type DealCityCode, type DealDestinationCode } from '../app';
+import { DESTINATION_ORIGINS, SEEDED_CITIES } from '../deal-cities';
 import { cityName } from '../example-city';
 import { useLang, type Lang } from '../i18n';
 import { LOCK } from '../icons';
 import { faqSchema } from '../schema';
 import { DEAL_TIERS } from '../scripts/ffly-api';
-import { DEALS_INDEX, dealSlug, isSlug, pageLink, pathFor, signInHref } from '../site-pages';
+import { DEALS_INDEX, dealSlug, destinationSlug, isSlug, pageLink, pathFor, signInHref, type Slug } from '../site-pages';
 import { prefixOn } from '../site';
 import '../styles/search.css';
 import '../styles/deals.css';
@@ -24,18 +24,26 @@ import '../styles/history.css';
 interface Props {
   lang: Lang;
   city?: DealCityCode;
+  dest?: DealDestinationCode;
 }
 
-const { lang, city } = Astro.props;
+const { lang, city, dest } = Astro.props;
 const { t, fmt } = useLang(lang);
 const d = t.deals;
 const h = t.history.board;
-const slug = city ? dealSlug(city) : DEALS_INDEX;
-if (!isSlug(slug)) throw new Error(`Register ${slug} in SITE_PAGES (src/site-pages.ts) before building its page`);
-const page = city ? d.cities[city] : d.hub;
+const registered = (slug: string): Slug => {
+  if (!isSlug(slug)) throw new Error(`Register ${slug} in SITE_PAGES (src/site-pages.ts) before building or linking its page`);
+  return slug;
+};
+const slug = registered(city ? dealSlug(city) : dest ? destinationSlug(dest) : DEALS_INDEX);
+const page = city ? d.cities[city] : dest ? d.destinations[dest] : d.hub;
 if (!page) throw new Error(`Write deals.cities.${city} in src/i18n/${lang}.ts before building its page`);
 const prefix = prefixOn(lang);
-const cityLabel = city ? cityName(city, lang) : undefined;
+const crumbLabel = city ? cityName(city, lang) : dest ? d.destinations[dest].name : undefined;
+// The chips the board opens on, prerendered so nothing moves when the script draws them: the path's city, or a
+// destination page's own cities (a `from=` link redraws them).
+const startOrigins: readonly string[] = city ? [city] : dest ? DESTINATION_ORIGINS : [];
+const chips = startOrigins.map((code) => ({ code, name: cityName(code, lang) }));
 
 const { title: faqTitle, ...faqItems } = d.manual.faq;
 const faq = Object.values(faqItems);
@@ -55,6 +63,7 @@ const placeholders = Array.from({ length: DEALS.placeholderRows });
 const payload = {
   prefix,
   city,
+  dest: dest && { code: dest, slug: DEAL_DESTINATIONS.find((row) => row.code === dest)!.slug, origins: DESTINATION_ORIGINS },
   text: {
     ...d.script,
     nights: t.common.nights,
@@ -71,14 +80,12 @@ const payload = {
 // A fixed decorative shape, the same in every locked row: never data.
 const LOCKED_SPARK = 'M2 18 C 10 9, 17 21, 27 14 S 42 3, 52 11 S 70 23, 86 7';
 const HISTORY_ID = 'price-history';
-// /deals links each city that has its own page: the one address for that city's deals (bug 008).
-const hubs = city
-  ? []
-  : SEEDED_CITIES.map((code) => {
-      const hubSlug = dealSlug(code);
-      if (!isSlug(hubSlug)) throw new Error(`Register ${hubSlug} in SITE_PAGES (src/site-pages.ts) before linking it`);
-      return { name: cityName(code, lang), href: pathFor(hubSlug, lang) };
-    });
+// /deals links each city that has its own page (the one address for that city's deals, bug 008) and each destination.
+const isHub = !city && !dest;
+const hubs = isHub ? SEEDED_CITIES.map((code) => ({ name: cityName(code, lang), href: pathFor(registered(dealSlug(code)), lang) })) : [];
+const destinations = isHub
+  ? DEAL_DESTINATIONS.map(({ code }) => ({ name: d.destinations[code].name, href: pathFor(registered(destinationSlug(code)), lang) }))
+  : [];
 const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.guideLinks.cheapestOrder, lang);
 ---
 <BaseLayout
@@ -87,26 +94,26 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
   slug={slug}
   lang={lang}
   preconnectApi
-  parent={city ? { name: d.crumb, slug: DEALS_INDEX } : undefined}
+  parent={isHub ? undefined : { name: d.crumb, slug: DEALS_INDEX }}
   structuredData={[faqSchema(faq, lang)]}
 >
   <Header lang={lang} slug={slug} />
 
   <main id="main" class="deals-page">
     <section class="container deals-head">
-      {city && (
+      {!isHub && (
         <nav class="crumb" aria-label={d.breadcrumb}>
-          <a href={pathFor('', lang)}>{APP.name}</a> / <a href={pathFor(DEALS_INDEX, lang)}>{d.crumb}</a> / <span aria-current="page">{cityLabel}</span>
+          <a href={pathFor('', lang)}>{APP.name}</a> / <a href={pathFor(DEALS_INDEX, lang)}>{d.crumb}</a> / <span aria-current="page">{crumbLabel}</span>
         </nav>
       )}
       <h1>{page.h1}</h1>
       <div class="ask">
         <span>{d.filter.lead}</span>
         <span class="origins" id="deal-origins">
-          {city && <span class="origin" data-code={city}><b class="origin-name">{cityLabel}</b> <span class="code">{city}</span><button type="button" class="origin-x" aria-label={fmt.text(d.filter.remove, { city: cityLabel })}>&times;</button></span>}
+          {chips.map(({ code, name }) => <span class="origin" data-code={code}><b class="origin-name">{name}</b> <span class="code">{code}</span><button type="button" class="origin-x" aria-label={fmt.text(d.filter.remove, { city: name })}>&times;</button></span>)}
         </span>
         <span class="search-form deal-picker">
-          <button type="button" class="plus" id="deal-add" aria-label={d.filter.addLabel}>{d.filter.add}</button>
+          <button type="button" class="plus" id="deal-add" aria-label={d.filter.addLabel} hidden={chips.length >= DEALS.maxOrigins}>{d.filter.add}</button>
           <span class="deal-combo" id="deal-combo" hidden>
             <label class="sr-only" id="deal-city-label" for="deal-city">{d.filter.addLabel}</label>
             <PlaceCombo id="deal-city" placeholder={d.filter.placeholder} clear={d.filter.clear} back={d.filter.back} done={d.filter.done} />
@@ -138,7 +145,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
     <section class="container">
       <div class:list={['board', { 'with-history': city }]} id="deals-board" role="region" aria-label={d.board.label} data-deals={JSON.stringify(payload)}>
         <div class="board-top">
-          <span>{d.board.departures} · <span id="board-where">{city ?? ''}</span></span>
+          <span>{d.board.departures} · <span id="board-where">{startOrigins.join(', ')}</span></span>
           <span id="board-count" aria-live="polite"></span>
         </div>
         <table>
@@ -172,7 +179,10 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
       {hubs.length > 0 && (
         <p class="fine deal-links deal-hubs">{d.links.hubs} {hubs.map(({ name, href }, i) => <>{i > 0 && ' · '}<a href={href}>{name}</a></>)}</p>
       )}
-      {city && (
+      {destinations.length > 0 && (
+        <p class="fine deal-links deal-hubs">{d.links.destinations} {destinations.map(({ name, href }, i) => <>{i > 0 && ' · '}<a href={href}>{name}</a></>)}</p>
+      )}
+      {!isHub && (
         <p class="fine deal-links"><a href={pathFor(DEALS_INDEX, lang)}>{d.links.all}</a> · <span set:html={fmt.text(d.links.guide, { link: guideLink })} /></p>
       )}
     </section>

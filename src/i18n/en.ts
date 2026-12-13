@@ -1,5 +1,5 @@
 import { APP, SITE_HOST } from '../app';
-import type { DealCities } from '../deal-cities';
+import type { DealCities, DealDestinations } from '../deal-cities';
 import type { Override } from './edition';
 import type { Plural } from './text';
 
@@ -251,6 +251,39 @@ const base = {
         description: "Lisbon to anywhere for less than usual: each fare beside what the route normally costs, one way or return.",
       },
     } satisfies DealCities as DealCities,
+    // One row per DEAL_DESTINATIONS place (spec 035), each phrase with the place in the case its grammar needs.
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Cheap flight deals to Bali',
+        h1: 'Cheap flight deals to Bali, below the usual price',
+        description: 'Flights to Bali well below what the route usually costs, with the usual price beside each. Change the cities you fly from, one way or return.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Cheap flight deals to Nha Trang',
+        h1: 'Cheap flight deals to Nha Trang, below the usual price',
+        description: "Fares to Nha Trang well under the route's usual price, each marked with when we found it. The cities you fly from are yours to pick.",
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Cheap flight deals to Phuket',
+        h1: 'Cheap flight deals to Phuket, below the usual price',
+        description: 'Deals to Phuket from the cities you choose: fares well below what each route normally costs, one way or return.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Cheap flight deals to Bangkok',
+        h1: 'Cheap flight deals to Bangkok, below the usual price',
+        description: "Flights to Bangkok below the route's usual price, with that price shown for comparison. Book one, or plan a longer trip around it.",
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Cheap flight deals to Da Nang',
+        h1: 'Cheap flight deals to Da Nang, below the usual price',
+        description: 'Cheap flights to Da Nang, each well under what the route usually costs and marked with how long ago we found it.',
+      },
+    } satisfies DealDestinations,
     filter: {
       lead: 'Fares from',
       add: '+ city',
@@ -366,6 +399,7 @@ const base = {
       all: 'Deals from other cities',
       guide: 'For a trip with several cities, read {link}.',
       hubs: 'Deals from:',
+      destinations: 'Deals to:',
     },
   },
 

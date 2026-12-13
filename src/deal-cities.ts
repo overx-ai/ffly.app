@@ -1,4 +1,4 @@
-import { DEAL_CITIES, type DealCityCode, type SeededHubOf } from './app';
+import { DEAL_CITIES, DEAL_DESTINATIONS, DEAL_DESTINATION_ORIGINS, type DealCityCode, type DealDestinationCode, type SeededHubOf } from './app';
 import { type Host, type Lang } from './i18n/locales';
 import { SITE_HOST, prefixOn } from './site';
 
@@ -16,6 +16,13 @@ export interface DealCityCopy {
   description: string;
 }
 
+// `name` is the place in the nominative, for the crumb and the /deals links: the API's names are the airport's city
+// (Denpasar) or its province, never the name a traveller searches for.
+export type DealDestinations = Record<DealDestinationCode, DealCityCopy & { name: string }>;
+
+// The cities a destination page opens on in this edition, unless its link names others.
+export const DESTINATION_ORIGINS: readonly string[] = DEAL_DESTINATION_ORIGINS[SITE_HOST];
+
 // The type of `deals.cities` in Dict: English's hubs, required in every language, plus any other hub's row, written by
 // the language whose host has it (ru, `satisfies DealCitiesOf<'ru'>`).
 export type DealCitiesOf<L extends Lang> = Record<SeededHubOf<L>, DealCityCopy>;
@@ -27,5 +34,14 @@ export const dealCityPaths = (langs: readonly Lang[]) =>
     SEEDED_CITIES.map((city) => ({
       params: { ...(prefixOn(lang) ? { lang: prefixOn(lang) } : {}), city: city.toLowerCase() },
       props: { lang, city },
+    })),
+  );
+
+// getStaticPaths of /deals/to/{slug} and /{prefix}/deals/to/{slug}: every destination on every host.
+export const dealDestinationPaths = (langs: readonly Lang[]) =>
+  langs.flatMap((lang) =>
+    DEAL_DESTINATIONS.map(({ code, slug }) => ({
+      params: { ...(prefixOn(lang) ? { lang: prefixOn(lang) } : {}), slug },
+      props: { lang, dest: code },
     })),
   );

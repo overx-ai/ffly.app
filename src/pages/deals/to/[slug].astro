@@ -1,0 +1,8 @@
+---
+import Deals from '../../../views/Deals.astro';
+import { dealDestinationPaths } from '../../../deal-cities';
+import { ROOT_LANG } from '../../../site';
+
+export const getStaticPaths = () => dealDestinationPaths([ROOT_LANG]);
+---
+<Deals lang={ROOT_LANG} dest={Astro.props.dest} />

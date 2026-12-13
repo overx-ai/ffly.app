@@ -240,6 +240,38 @@ const fi = {
         description: 'Lissabonista minne tahansa tavallista halvemmalla: jokaisen hinnan vieressä näkyy, mitä reitti yleensä maksaa, menolento tai meno-paluu.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Lentotarjoukset Balille: halvat lennot alle tavallisen hinnan',
+        h1: 'Halvat lennot Balille alle tavallisen hinnan',
+        description: 'Lennot Balille reilusti alle reitin tavallisen hinnan, joka näkyy vertailun vuoksi vieressä. Lähtökaupungit valitset itse, menolento tai meno-paluu.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Lentotarjoukset Nha Trangiin: halvat lennot alle tavallisen hinnan',
+        h1: 'Halvat lennot Nha Trangiin alle tavallisen hinnan',
+        description: 'Hinnat Nha Trangiin reilusti alle reitin tavallisen hinnan. Jokaisessa tarjouksessa näkyy, kauanko sitten löysimme sen.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Lentotarjoukset Phuketiin: halvat lennot alle tavallisen hinnan',
+        h1: 'Halvat lennot Phuketiin alle tavallisen hinnan',
+        description: 'Tarjoukset Phuketiin valitsemistasi kaupungeista: hinnat reilusti alle sen, mitä reitti yleensä maksaa, menolento tai meno-paluu.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Lentotarjoukset Bangkokiin: halvat lennot alle tavallisen hinnan',
+        h1: 'Halvat lennot Bangkokiin alle tavallisen hinnan',
+        description: 'Lennot Bangkokiin alle reitin tavallisen hinnan, joka näkyy vertailun vuoksi vieressä. Varaa lento tai suunnittele pidempi matka sen ympärille.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Lentotarjoukset Da Nangiin: halvat lennot alle tavallisen hinnan',
+        h1: 'Halvat lennot Da Nangiin alle tavallisen hinnan',
+        description: 'Halvat lennot Da Nangiin, jokainen reilusti alle reitin tavallisen hinnan, ja kunkin kohdalla näkyy, kauanko sitten löysimme sen.',
+      },
+    },
     filter: {
       lead: 'Lähtö:',
       add: '+ kaupunki',
@@ -355,6 +387,7 @@ const fi = {
       all: 'Tarjoukset muista kaupungeista',
       guide: 'Jos matkalla on useampi kaupunki, lue {link}.',
       hubs: 'Tarjoukset lähtökaupungeittain:',
+      destinations: 'Tarjoukset kohteittain:',
     },
   },
 

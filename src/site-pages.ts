@@ -1,5 +1,5 @@
 import { DEFAULT_LANG, LANGS, X_DEFAULT, localeOf, type Host, type Lang } from './i18n/locales';
-import { AUTH, DEAL_CITIES } from './app';
+import { AUTH, DEAL_CITIES, DEAL_DESTINATIONS, type DealDestinationCode } from './app';
 import { HOSTS, ROOT_LANG, SITE_HOST, isBuilt, originOf, prefixOn } from './site';
 
 // Single source of truth for every indexable route.
@@ -51,6 +51,11 @@ export const SITE_PAGES = [
   { slug: 'deals/ufa', lastmod: '2026-12-11' },
   { slug: 'deals/goj', lastmod: '2026-12-11' },
   { slug: 'deals/kuf', lastmod: '2026-12-11' },
+  { slug: 'deals/to/bali', lastmod: '2026-12-13' },
+  { slug: 'deals/to/nha-trang', lastmod: '2026-12-13' },
+  { slug: 'deals/to/phuket', lastmod: '2026-12-13' },
+  { slug: 'deals/to/bangkok', lastmod: '2026-12-13' },
+  { slug: 'deals/to/da-nang', lastmod: '2026-12-13' },
   { slug: 'how-it-works', lastmod: '2026-11-23' },
   { slug: 'guides/cheapest-order-to-visit-cities', lastmod: '2026-11-23' },
   { slug: 'guides/multi-city-vs-one-way-tickets',  lastmod: '2026-11-26' },
@@ -85,11 +90,13 @@ export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 
 // Only these have a page per language (/de, /de/search, /de/guides). Every other page is in one language (placeOf).
 // A literal list: scripts/check-legal.mjs reads it as JSON. Each seeded DEAL_CITIES hub is `deals/{code}`, whichever
-// hosts it is on (hasPage).
-export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'deals/sto', 'deals/cph', 'deals/osl', 'deals/hel', 'deals/lis', 'deals/msq', 'deals/mow', 'deals/led', 'deals/kzn', 'deals/aer', 'deals/svx', 'deals/ovb', 'deals/krr', 'deals/kgd', 'deals/ufa', 'deals/goj', 'deals/kuf', 'how-it-works'] as const satisfies readonly Slug[];
+// hosts it is on (hasPage), and each DEAL_DESTINATIONS page is `deals/to/{slug}`.
+export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'deals/sto', 'deals/cph', 'deals/osl', 'deals/hel', 'deals/lis', 'deals/msq', 'deals/mow', 'deals/led', 'deals/kzn', 'deals/aer', 'deals/svx', 'deals/ovb', 'deals/krr', 'deals/kgd', 'deals/ufa', 'deals/goj', 'deals/kuf', 'deals/to/bali', 'deals/to/nha-trang', 'deals/to/phuket', 'deals/to/bangkok', 'deals/to/da-nang', 'how-it-works'] as const satisfies readonly Slug[];
 
 export const DEALS_INDEX = 'deals' satisfies Slug;
 export const dealSlug = (code: string) => `${DEALS_INDEX}/${code.toLowerCase()}`;
+export const destinationSlug = (code: DealDestinationCode) =>
+  `${DEALS_INDEX}/to/${DEAL_DESTINATIONS.find((d) => d.code === code)!.slug}`;
 
 export const isLocalized = (slug: Slug) => (LOCALIZED_SLUGS as readonly Slug[]).includes(slug);
 

@@ -5,7 +5,8 @@ import { QUERY } from './prefs';
 
 // The deals page's state and decisions, DOM-free (src/scripts/deals.ts draws them). The URL is the bookmark: the
 // city in the path (/deals/war), more cities in `from=` (comma city codes), `trip=round` and `min=super|incredible`
-// only when not the default.
+// only when not the default. A destination page (/deals/to/bali, spec 035) keeps its path whatever the cities, and
+// names them in `from=` only when they are not its edition's own.
 
 export type Trip = 'oneway' | 'round';
 
@@ -13,6 +14,12 @@ export interface DealsState {
   origins: string[];
   trip: Trip;
   min: DealTier;
+}
+
+export interface DestinationPage {
+  code: string;
+  slug: string;
+  origins: readonly string[];
 }
 
 const PARAM = { from: 'from', trip: 'trip', min: 'min' } as const;
@@ -23,16 +30,18 @@ export function codesOf(raw: string | null | undefined): string[] {
   return [...new Set(codes)].slice(0, DEALS.maxOrigins);
 }
 
-// The path's city first; /deals without `from=` opens on the cities this browser looked at last.
-function originsOf(from: string[], pathCity: string | undefined, stored: readonly string[]): string[] {
+// The path's city first; /deals without `from=` opens on the cities this browser looked at last, a destination page on
+// its edition's.
+function originsOf(from: string[], pathCity: string | undefined, stored: readonly string[], dest?: DestinationPage): string[] {
   if (pathCity) return codesOf([pathCity, ...from].join(','));
-  return from.length ? from : codesOf(stored.join(','));
+  if (from.length) return from;
+  return codesOf((dest?.origins ?? stored).join(','));
 }
 
-export function parseState(search: URLSearchParams, pathCity: string | undefined, stored: readonly string[]): DealsState {
+export function parseState(search: URLSearchParams, pathCity: string | undefined, stored: readonly string[], dest?: DestinationPage): DealsState {
   const min = search.get(PARAM.min);
   return {
-    origins: originsOf(codesOf(search.get(PARAM.from)), pathCity, stored),
+    origins: originsOf(codesOf(search.get(PARAM.from)), pathCity, stored, dest),
     trip: search.get(PARAM.trip) === 'round' ? 'round' : 'oneway',
     min: DEAL_TIERS.find((tier) => tier === min) ?? 'good',
   };
@@ -44,11 +53,19 @@ const localeBase = (prefix: string) => (prefix ? `/${prefix}` : '');
 export const cityPage = (origins: readonly string[]): string | undefined =>
   (SEEDED_CITIES as readonly string[]).includes(origins[0]) ? origins[0] : undefined;
 
-// One address per view: the first city's page with the other cities in `from=`, else /deals?from= (bug 008).
-export function serialise(state: DealsState, prefix: string): string {
+const sameList = (a: readonly string[], b: readonly string[]) => a.join() === b.join();
+
+// One address per view: the first city's page with the other cities in `from=`, else /deals?from= (bug 008). A
+// destination page is its own address.
+function addressParts(state: DealsState, dest: DestinationPage | undefined): { page: string; from: readonly string[] } {
+  if (dest) return { page: `/to/${dest.slug}`, from: sameList(state.origins, dest.origins) ? [] : state.origins };
   const city = cityPage(state.origins);
-  const path = `${localeBase(prefix)}/deals${city ? `/${city.toLowerCase()}` : ''}`;
-  const from = city ? state.origins.slice(1) : state.origins;
+  return city ? { page: `/${city.toLowerCase()}`, from: state.origins.slice(1) } : { page: '', from: state.origins };
+}
+
+export function serialise(state: DealsState, prefix: string, dest?: DestinationPage): string {
+  const { page, from } = addressParts(state, dest);
+  const path = `${localeBase(prefix)}/deals${page}`;
   const pairs: [string, string][] = [];
   if (from.length) pairs.push([PARAM.from, from.join(',')]);
   if (state.trip === 'round') pairs.push([PARAM.trip, state.trip]);

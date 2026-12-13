@@ -250,6 +250,38 @@ const es = {
         description: 'Vuelos desde Lisboa a cualquier destino, más baratos de lo habitual. Cada oferta indica lo que suele costar esa ruta.',
       },
     },
+    destinations: {
+      DPS: {
+        name: 'Bali',
+        title: 'Vuelos baratos y chollos a Bali',
+        h1: 'Vuelos baratos a Bali, por debajo del precio habitual',
+        description: 'Vuelos a Bali que cuestan mucho menos de lo normal en esa ruta, con el precio habitual al lado. Tú eliges las ciudades de salida, solo ida o ida y vuelta.',
+      },
+      CXR: {
+        name: 'Nha Trang',
+        title: 'Vuelos baratos y chollos a Nha Trang',
+        h1: 'Vuelos baratos a Nha Trang, por debajo del precio habitual',
+        description: 'Tarifas a Nha Trang muy por debajo del precio habitual de la ruta. Cada oferta muestra cuándo la encontramos.',
+      },
+      HKT: {
+        name: 'Phuket',
+        title: 'Vuelos baratos y chollos a Phuket',
+        h1: 'Vuelos baratos a Phuket, por debajo del precio habitual',
+        description: 'Ofertas a Phuket desde las ciudades que elijas: tarifas muy por debajo de lo que suele costar la ruta, solo ida o ida y vuelta.',
+      },
+      BKK: {
+        name: 'Bangkok',
+        title: 'Vuelos baratos y chollos a Bangkok',
+        h1: 'Vuelos baratos a Bangkok, por debajo del precio habitual',
+        description: 'Vuelos a Bangkok por debajo del precio habitual de la ruta, con ese precio al lado para comparar. Puedes reservar o planificar un viaje más largo a partir de él.',
+      },
+      DAD: {
+        name: 'Da Nang',
+        title: 'Vuelos baratos y chollos a Da Nang',
+        h1: 'Vuelos baratos a Da Nang, por debajo del precio habitual',
+        description: 'Vuelos baratos a Da Nang, cada uno muy por debajo de lo que suele costar la ruta y con el momento en que lo encontramos.',
+      },
+    },
     filter: {
       lead: 'Tarifas desde',
       add: '+ ciudad',
@@ -365,6 +397,7 @@ const es = {
       all: 'Ofertas desde otras ciudades',
       guide: 'Para un viaje por varias ciudades, consulta {link}.',
       hubs: 'Ofertas desde:',
+      destinations: 'Ofertas a:',
     },
   },
 

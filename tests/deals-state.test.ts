@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DEAL_CITIES, DEALS } from '../src/app';
+import { DEAL_CITIES, DEAL_DESTINATIONS, DEALS } from '../src/app';
 import type { Deal } from '../src/scripts/ffly-api';
 import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, dealKey, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, sortDeals, writeOrigins } from '../src/scripts/deals-state';
 
 const q = (query: string) => new URLSearchParams(query);
+const bali = { code: 'DPS', slug: 'bali', origins: ['MSQ', 'MOW', 'LED', 'SVX', 'OVB'] };
 const deal = (over: Partial<Deal> = {}): Deal => ({
   id: 'BER-PMI-20261231',
   origin: 'BER',
@@ -60,6 +61,19 @@ describe('URL state', () => {
     expect(movesOnOpening('back_forward', '', site)).toBe(false);
     expect(movesOnOpening('navigate', `${site}/no/deals/war`, site)).toBe(false);
     expect(movesOnOpening('navigate', `${site}/deals`, site)).toBe(false);
+  });
+
+  it('opens a destination page on its edition\'s cities, not the stored ones, unless from= names others (spec 035)', () => {
+    expect(parseState(q(''), undefined, ['WAR'], bali).origins).toEqual(bali.origins);
+    expect(parseState(q('from=war,lon'), undefined, ['BER'], bali).origins).toEqual(['WAR', 'LON']);
+  });
+
+  it('keeps a destination page on its own path, never a city page, naming its cities only when not the defaults', () => {
+    expect(serialise({ origins: [...bali.origins], trip: 'oneway', min: 'good' }, '', bali)).toBe('/deals/to/bali');
+    const state = { origins: ['WAR', 'LON'], trip: 'round' as const, min: 'super' as const };
+    const path = serialise(state, 'pl', bali);
+    expect(path).toBe('/pl/deals/to/bali?from=WAR,LON&trip=round&min=super');
+    expect(parseState(q(path.split('?')[1]), undefined, [], bali)).toEqual(state);
   });
 
   it('keeps parameters that are not its own in the address bar', () => {
@@ -125,7 +139,7 @@ describe('city pages', () => {
     vi.stubEnv('SITE', origin);
     return { ...(await import('../src/site-pages')), ...(await import('../src/deal-cities')) };
   };
-  const hubs = (slugs: readonly string[]) => slugs.filter((slug) => slug.startsWith('deals/')).sort();
+  const hubs = (slugs: readonly string[]) => slugs.filter((slug) => /^deals\/[a-z]{3}$/.test(slug)).sort();
   const paths = (built: { params: { city: string } }[]) => built.map((p) => p.params.city);
 
   it('registers exactly the seeded hubs, whichever host has them', async () => {
@@ -133,6 +147,21 @@ describe('city pages', () => {
     const seeded = DEAL_CITIES.filter((c) => c.seeded).map((c) => dealSlug(c.code)).sort();
     expect(hubs(SITE_PAGES.map((p) => p.slug))).toEqual(seeded);
     expect(hubs(LOCALIZED_SLUGS)).toEqual(seeded);
+  });
+
+  it('builds the five destination pages in each edition\'s languages, from its own default cities (spec 035)', async () => {
+    const app = await edition('https://ffly.app');
+    const destinations = DEAL_DESTINATIONS.map((d) => `deals/to/${d.slug}`).sort();
+    expect(app.SITE_PAGES.map((p) => p.slug).filter((slug) => slug.startsWith('deals/to/')).sort()).toEqual(destinations);
+    expect(app.LOCALIZED_SLUGS.filter((slug) => slug.startsWith('deals/to/')).sort()).toEqual(destinations);
+    expect(app.dealDestinationPaths(['en', 'de'])).toHaveLength(10);
+    expect(app.dealDestinationPaths(['en', 'de'])).toContainEqual({ params: { lang: 'de', slug: 'nha-trang' }, props: { lang: 'de', dest: 'CXR' } });
+    expect(app.DESTINATION_ORIGINS).toEqual(['LON', 'PAR', 'BER', 'AMS', 'WAR']);
+    expect(app.sitemapLangs('deals/to/bali')).toHaveLength(12);
+    const by = await edition('https://ffly.by');
+    expect(by.dealDestinationPaths(['ru'])).toContainEqual({ params: { slug: 'bali' }, props: { lang: 'ru', dest: 'DPS' } });
+    expect(by.DESTINATION_ORIGINS).toEqual(['MSQ', 'MOW', 'LED', 'SVX', 'OVB']);
+    expect(by.pathFor('deals/to/da-nang', 'ru')).toBe('/deals/to/da-nang');
   });
 
   it('builds no page for ffly.by\'s own hubs on ffly.app, the /ru copies included', async () => {

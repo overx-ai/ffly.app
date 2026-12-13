@@ -177,6 +177,16 @@ describe('getDeals', () => {
     expect([...new Headers(fetch.mock.calls[0][1]?.headers).keys()]).toEqual([]);
   });
 
+  it('names destinations only when the page has one (spec 035)', async () => {
+    const fetch = reply(200, { deals: [], locked_count: 0 });
+    await getDeals({ ...query, destinations: ['DPS'] });
+    await getDeals({ ...query, destinations: [] });
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+      `${FFLY_API_BASE}/deals?origins=BER,LON&destinations=DPS&trip=round_trip&tier_min=super`,
+      `${FFLY_API_BASE}/deals?origins=BER,LON&trip=round_trip&tier_min=super`,
+    ]);
+  });
+
   it('tells an unknown city from an outage or an answer of another shape', async () => {
     reply(422, {});
     expect(await getDeals(query)).toEqual({ kind: 'unknown' });

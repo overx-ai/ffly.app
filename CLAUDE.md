@@ -1,7 +1,7 @@
 # ffly-site (ffly.app and ffly.by)
 
 Marketing, support and legal site for **ffly** (`ai.overx.ffly`), the iPhone app for cheap
-multi-city trips. Astro 4, hybrid output on Vercel: every page prerendered, only the sign-in routes run on a server (spec 014). Client JavaScript only in the search widget (`/` and `/search`), the deals board (`/deals`, `/deals/{city}`), the consent banner and the language module (every page).
+multi-city trips. Astro 4, hybrid output on Vercel: every page prerendered, only the sign-in routes run on a server (spec 014). Client JavaScript only in the search widget (`/` and `/search`), the deals board (`/deals`, `/deals/{city}`, `/deals/to/{place}`), the consent banner and the language module (every page).
 
 The app source lives at `../../0E-extensions/ios-ffly`, the API at `1B-bots` `apps/ffly-api`.
 Those repos are the source of truth for copy, colours and claims.
@@ -151,6 +151,12 @@ Those repos are the source of truth for copy, colours and claims.
   over the DOM-free, tested `deals-state.ts`: the URL is the bookmark (the first city in the path when it has a page,
   `cityPage`, else `/deals`; then `from=` comma city codes, `trip=round`, `min=super|incredible`), and `/deals` without
   `from=` opens on the cities kept under `DEALS.originsKey` (`/privacy` `#website` says so; `check-legal` asserts it).
+  **Deals to a place (spec 035)**: `/deals/to/{slug}` for each `DEAL_DESTINATIONS` row (Bali, Nha Trang, Phuket,
+  Bangkok, Da Nang; CXR, never NHA, which the API 422s), on both hosts in every built language, the same view with `dest`:
+  copy in `deals.destinations` (a `name` for the crumb and the `/deals` links, the API's being Denpasar or a province),
+  no price history, `GET /deals?destinations=`. The board opens on the edition's `DEAL_DESTINATION_ORIGINS` (the API's
+  `DEALS_PINNED_ORIGINS`) unless `from=` names others, never on the stored cities, never stores its own, and keeps its
+  path (`from=` only when the cities are not the defaults); it never moves to a city page.
   One address per city (bug 008): a bookmark on another path moves the page there (`location.replace` on opening,
   `assign` on a change, never on Back nor when a deals page linked to `/deals`, `movesOnOpening`), else `replaceState`; `/deals` links every seeded hub (`deals.links.hubs`). The picker is the
   search form's combobox (`PlaceTemplates`, `place-option.ts`, `search.css`). Rows via `<template>` and `textContent`;
@@ -278,7 +284,7 @@ Those repos are the source of truth for copy, colours and claims.
   (spec 010). On ffly.by, ru at the root and nothing else (spec 025). Rows in `src/i18n/locales.ts`, fields in the order
   `code, prefix, hreflang, tag, og, host` (two regexes read it). Norwegian
   is `nb` in code, tag and hreflang (the API's names and the app's strings), `/no` in the URL.
-- Localized: `/`, `/search`, `/guides`, `/deals`, `/deals/{city}` and `/how-it-works` only (views in `src/views`, routes in `src/pages/[lang]`).
+- Localized: `/`, `/search`, `/guides`, `/deals`, `/deals/{city}`, `/deals/to/{place}` and `/how-it-works` only (views in `src/views`, routes in `src/pages/[lang]`).
   Support, privacy and terms stay English at ffly.app's root; the 404 is in the root language. Guide articles (spec 018)
   are English at `/guides/{slug}`, or written natively at `/{prefix}/guides/{slug}` (Russian at ffly.by's
   `/guides/{slug}`): canonical on their language's host, no alternates, never translations. A language's guides hub
