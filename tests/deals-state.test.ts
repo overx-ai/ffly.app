@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DEAL_CITIES, DEAL_DESTINATIONS, DEALS } from '../src/app';
+import { DEAL_CITIES, DEAL_DESTINATION_ORIGINS, DEAL_DESTINATIONS, DEALS } from '../src/app';
 import type { Deal } from '../src/scripts/ffly-api';
 import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, dealKey, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, sortDeals, writeOrigins } from '../src/scripts/deals-state';
 
 const q = (query: string) => new URLSearchParams(query);
-const bali = { code: 'DPS', slug: 'bali', origins: ['MSQ', 'MOW', 'LED', 'SVX', 'OVB'] };
+const bali = { code: 'DPS' as const, slug: 'bali', origins: ['MSQ', 'MOW', 'LED', 'SVX', 'OVB'] };
 const deal = (over: Partial<Deal> = {}): Deal => ({
   id: 'BER-PMI-20261231',
   origin: 'BER',
@@ -66,6 +66,8 @@ describe('URL state', () => {
   it('opens a destination page on its edition\'s cities, not the stored ones, unless from= names others (spec 035)', () => {
     expect(parseState(q(''), undefined, ['WAR'], bali).origins).toEqual(bali.origins);
     expect(parseState(q('from=war,lon'), undefined, ['BER'], bali).origins).toEqual(['WAR', 'LON']);
+    // serialise drops from= only for the defaults as parsed: a list codesOf would cap or reorder never round-trips.
+    for (const origins of Object.values(DEAL_DESTINATION_ORIGINS)) expect(codesOf(origins.join(','))).toEqual(origins);
   });
 
   it('keeps a destination page on its own path, never a city page, naming its cities only when not the defaults', () => {

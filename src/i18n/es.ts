@@ -273,7 +273,7 @@ const es = {
         name: 'Bangkok',
         title: 'Vuelos baratos y chollos a Bangkok',
         h1: 'Vuelos baratos a Bangkok, por debajo del precio habitual',
-        description: 'Vuelos a Bangkok por debajo del precio habitual de la ruta, con ese precio al lado para comparar. Puedes reservar o planificar un viaje más largo a partir de él.',
+        description: 'Vuelos a Bangkok por debajo del precio habitual de la ruta, con ese precio al lado para comparar. Reserva uno o planifica un viaje más largo a partir de él.',
       },
       DAD: {
         name: 'Da Nang',

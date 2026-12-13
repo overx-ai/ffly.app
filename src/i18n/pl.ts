@@ -284,7 +284,7 @@ const pl = {
         name: 'Bangkok',
         title: 'Tanie loty do Bangkoku: promocje poniżej zwykłej ceny',
         h1: 'Tanie loty do Bangkoku, poniżej zwykłej ceny',
-        description: 'Loty do Bangkoku poniżej zwykłej ceny trasy, z tą ceną obok dla porównania. Zarezerwuj od razu albo zaplanuj z nim dłuższą podróż.',
+        description: 'Loty do Bangkoku poniżej zwykłej ceny trasy, z tą ceną obok dla porównania. Zarezerwuj jeden albo zaplanuj wokół niego dłuższą podróż.',
       },
       DAD: {
         name: 'Da Nang',

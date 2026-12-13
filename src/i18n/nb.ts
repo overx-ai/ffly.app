@@ -263,7 +263,7 @@ const nb = {
         name: 'Bangkok',
         title: 'Billige flybilletter til Bangkok: flytilbud under vanlig pris',
         h1: 'Billige flybilletter til Bangkok under vanlig pris',
-        description: 'Fly til Bangkok under rutens vanlige pris, med den prisen ved siden av til sammenligning. Bestill, eller planlegg en lengre reise rundt den.',
+        description: 'Fly til Bangkok under rutens vanlige pris, med den prisen ved siden av til sammenligning. Bestill et tilbud, eller planlegg en lengre reise rundt det.',
       },
       DAD: {
         name: 'Da Nang',

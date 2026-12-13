@@ -1,5 +1,5 @@
 import { DEFAULT_LANG, LANGS, X_DEFAULT, localeOf, type Host, type Lang } from './i18n/locales';
-import { AUTH, DEAL_CITIES, DEAL_DESTINATIONS, type DealDestinationCode } from './app';
+import { AUTH, DEAL_CITIES, destinationSlugOf, type DealDestinationCode } from './app';
 import { HOSTS, ROOT_LANG, SITE_HOST, isBuilt, originOf, prefixOn } from './site';
 
 // Single source of truth for every indexable route.
@@ -95,8 +95,7 @@ export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'd
 
 export const DEALS_INDEX = 'deals' satisfies Slug;
 export const dealSlug = (code: string) => `${DEALS_INDEX}/${code.toLowerCase()}`;
-export const destinationSlug = (code: DealDestinationCode) =>
-  `${DEALS_INDEX}/to/${DEAL_DESTINATIONS.find((d) => d.code === code)!.slug}`;
+export const destinationSlug = (code: DealDestinationCode) => `${DEALS_INDEX}/to/${destinationSlugOf(code)}`;
 
 export const isLocalized = (slug: Slug) => (LOCALIZED_SLUGS as readonly Slug[]).includes(slug);
 

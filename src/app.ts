@@ -228,6 +228,7 @@ export const DEAL_DESTINATIONS = [
   { code: 'DAD', slug: 'da-nang' },
 ] as const satisfies readonly { code: string; slug: string }[];
 export type DealDestinationCode = (typeof DEAL_DESTINATIONS)[number]['code'];
+export const destinationSlugOf = (code: DealDestinationCode) => DEAL_DESTINATIONS.find((row) => row.code === code)!.slug;
 export const DEAL_DESTINATION_ORIGINS = {
   'ffly.app': ['LON', 'PAR', 'BER', 'AMS', 'WAR'],
   'ffly.by': ['MSQ', 'MOW', 'LED', 'SVX', 'OVB'],

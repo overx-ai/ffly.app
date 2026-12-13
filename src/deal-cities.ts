@@ -28,11 +28,17 @@ export const DESTINATION_ORIGINS: readonly string[] = DEAL_DESTINATION_ORIGINS[S
 export type DealCitiesOf<L extends Lang> = Record<SeededHubOf<L>, DealCityCopy>;
 export type DealCities = DealCitiesOf<'en'> & Partial<Record<DealCityCode, DealCityCopy>>;
 
+// The `[lang]` route param: absent for the root language, which has no prefix.
+const langParam = (lang: Lang) => {
+  const prefix = prefixOn(lang);
+  return prefix ? { lang: prefix } : {};
+};
+
 // getStaticPaths of /deals/{city} and /{prefix}/deals/{city}: seeded hubs only, the slug the lowercase city code.
 export const dealCityPaths = (langs: readonly Lang[]) =>
   langs.flatMap((lang) =>
     SEEDED_CITIES.map((city) => ({
-      params: { ...(prefixOn(lang) ? { lang: prefixOn(lang) } : {}), city: city.toLowerCase() },
+      params: { ...langParam(lang), city: city.toLowerCase() },
       props: { lang, city },
     })),
   );
@@ -41,7 +47,7 @@ export const dealCityPaths = (langs: readonly Lang[]) =>
 export const dealDestinationPaths = (langs: readonly Lang[]) =>
   langs.flatMap((lang) =>
     DEAL_DESTINATIONS.map(({ code, slug }) => ({
-      params: { ...(prefixOn(lang) ? { lang: prefixOn(lang) } : {}), slug },
+      params: { ...langParam(lang), slug },
       props: { lang, dest: code },
     })),
   );

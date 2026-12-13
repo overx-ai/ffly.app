@@ -1,4 +1,4 @@
-import { DEALS } from '../app';
+import { DEALS, type DealDestinationCode } from '../app';
 import { SEEDED_CITIES } from '../deal-cities';
 import { DEAL_TIERS, commaQuery, type Deal, type DealTier, type DealsView, type TripKind } from './ffly-api';
 import { QUERY } from './prefs';
@@ -17,7 +17,7 @@ export interface DealsState {
 }
 
 export interface DestinationPage {
-  code: string;
+  code: DealDestinationCode;
   slug: string;
   origins: readonly string[];
 }
@@ -30,18 +30,16 @@ export function codesOf(raw: string | null | undefined): string[] {
   return [...new Set(codes)].slice(0, DEALS.maxOrigins);
 }
 
-// The path's city first; /deals without `from=` opens on the cities this browser looked at last, a destination page on
-// its edition's.
-function originsOf(from: string[], pathCity: string | undefined, stored: readonly string[], dest?: DestinationPage): string[] {
+// The path's city first; with no `from=`, the fallback: the cities this browser looked at last, or a destination page's.
+function originsOf(from: string[], pathCity: string | undefined, fallback: readonly string[]): string[] {
   if (pathCity) return codesOf([pathCity, ...from].join(','));
-  if (from.length) return from;
-  return codesOf((dest?.origins ?? stored).join(','));
+  return from.length ? from : codesOf(fallback.join(','));
 }
 
 export function parseState(search: URLSearchParams, pathCity: string | undefined, stored: readonly string[], dest?: DestinationPage): DealsState {
   const min = search.get(PARAM.min);
   return {
-    origins: originsOf(codesOf(search.get(PARAM.from)), pathCity, stored, dest),
+    origins: originsOf(codesOf(search.get(PARAM.from)), pathCity, dest?.origins ?? stored),
     trip: search.get(PARAM.trip) === 'round' ? 'round' : 'oneway',
     min: DEAL_TIERS.find((tier) => tier === min) ?? 'good',
   };
