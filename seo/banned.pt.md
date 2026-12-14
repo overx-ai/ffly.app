@@ -30,3 +30,11 @@ implementar (→ fazer, configurar), utilizar (→ usar), garantir (em série; e
 - possessivos supérfluos ("abra a sua app no seu telemóvel")
 - maiúsculas inglesas nos títulos ("Como Encontrar A Ordem") → só a primeira letra
 - "self transfer" deve ser explicado ("escala por conta própria")
+
+## Mecânico (slop-check.py)
+- regex: (?i)\bilimitad[oa]s?\b
+- regex: (?i)\b(revolucionári[oa]|imperdível|de última geração|sem complicações)\b
+- regex: (?i)\b(no mundo acelerado de hoje|na era digital|não procure mais|sem mais delongas|escusado será dizer|vale a pena notar que|em conclusão|neste artigo vamos)\b
+- regex: (?i)\b(estou|está|estão|estamos) (procurando|fazendo|viajando|planejando)\b
+- regex: (?i)\b(planejar|planejador|aplicativo|celular|ônibus|trem)\b
+- regex: (?i)\bgarant\w+ .{0,40}mais barat

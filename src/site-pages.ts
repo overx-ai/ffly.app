@@ -73,6 +73,7 @@ export const SITE_PAGES = [
   { slug: 'it/guides/voli-multitratta-low-cost', lastmod: '2026-11-23' },
   { slug: 'it/guides/in-che-ordine-visitare-piu-citta', lastmod: '2026-11-23' },
   { slug: 'pt/guides/viajar-varias-cidades-europa-aviao', lastmod: '2026-11-03' },
+  { slug: 'pt/guides/voos-multidestino-europa', lastmod: '2026-12-14' },
   { slug: 'pl/guides/jak-zaplanowac-podroz-po-kilku-miastach-europy', lastmod: '2026-11-03' },
   { slug: 'pl/guides/tanie-loty-multicity-europa', lastmod: '2026-12-07' },
   { slug: 'nl/guides/volgorde-steden-bezoeken-goedkoopst', lastmod: '2026-11-03' },
