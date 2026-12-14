@@ -1101,7 +1101,11 @@ if (contract112 && !offersOff.includes(edition.host)) {
 }
 // <link> tags are never shown, and the API preconnect names the host by design.
 const copyOf = (html) => copyText(withoutCss(html).replace(/<link\b[^>]*>/g, ''));
-const copyPages = [['llms.txt', copyText(llms)], ...htmlPages.map(([file, html]) => [file, copyOf(html)])];
+// 1B-bots spec 685: the MCP connector's URL is what an AI assistant needs to call it, so llms.txt names it; the copy
+// around it still obeys every ban.
+const mcpUrl = `https://${apiHost}/ffly/mcp`;
+check(llms.includes(mcpUrl), `llms.txt: must name the MCP connector at ${mcpUrl}`);
+const copyPages = [['llms.txt', copyText(llms.replaceAll(mcpUrl, ''))], ...htmlPages.map(([file, html]) => [file, copyOf(html)])];
 // Spec 016: the web's limit is /meta's. No English page or llms.txt states a web search count but the home FAQ, which
 // states web-meta.json's window exactly while that has one (npm run places copies it from /meta).
 const { searches_per_window: perWindow, window_hours: windowHours } = JSON.parse(source('src/data/web-meta.json')).tier_limits;

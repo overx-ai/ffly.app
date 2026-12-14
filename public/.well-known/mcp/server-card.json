@@ -1,0 +1,9 @@
+{
+  "name": "app.ffly/ffly",
+  "title": "ffly: cheap flights and multi-city trips",
+  "description": "Live cheap-flight fares for AI assistants: where to fly within a budget, deals well below a route's usual price, day-by-day price calendars, and the cheapest order and dates through several cities. Read-only, no sign-in, prices in EUR.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ffly.app",
+  "remotes": [{ "type": "streamable-http", "url": "https://api.overx.ai/ffly/mcp" }],
+  "tools": ["find_place", "explore", "find_deals", "price_calendar", "mini_trips", "plan_trip", "get_trip"]
+}
