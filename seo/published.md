@@ -17,6 +17,7 @@
 | https://ffly.app/pl/guides/jak-zaplanowac-podroz-po-kilku-miastach-europy | pl | jak zaplanować podróż po kilku miastach Europy | A | 2026-11-03 | new; judge 84 |
 | https://ffly.app/nl/guides/volgorde-steden-bezoeken-goedkoopst | nl | in welke volgorde steden bezoeken (goedkoopst) | A | 2026-11-03 | new; judge 83 |
 | https://ffly.by/guides/kak-sostavit-marshrut-po-evrope | ru | как составить маршрут по Европе | A | 2026-11-03 | new; judge 86 |
+| https://ffly.by/guides/slozhnyj-marshrut-aviabilety | ru | сложный маршрут авиабилеты | B | 2026-12-14 | new; judge 86; inbound from /guides/kak-sostavit-marshrut-po-evrope (the only other ru guide) |
 | https://ffly.app/sv/guides/flyga-mellan-flera-stader-europa | sv | flyga mellan flera städer i Europa | A | 2026-11-03 | new; judge 88 |
 | https://ffly.app/da/guides/flyve-mellem-flere-byer-europa | da | flyve mellem flere byer i Europa | A | 2026-11-03 | new; judge 90 |
 | https://ffly.app/no/guides/rundreise-i-europa-med-fly | nb | rundreise i Europa med fly | A | 2026-11-03 | new; judge 87 |

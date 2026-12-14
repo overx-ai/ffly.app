@@ -78,6 +78,7 @@ export const SITE_PAGES = [
   { slug: 'pl/guides/tanie-loty-multicity-europa', lastmod: '2026-12-07' },
   { slug: 'nl/guides/volgorde-steden-bezoeken-goedkoopst', lastmod: '2026-11-03' },
   { slug: 'ru/guides/kak-sostavit-marshrut-po-evrope', lastmod: '2026-11-03' },
+  { slug: 'ru/guides/slozhnyj-marshrut-aviabilety', lastmod: '2026-12-14' },
   { slug: 'sv/guides/flyga-mellan-flera-stader-europa', lastmod: '2026-11-03' },
   { slug: 'da/guides/flyve-mellem-flere-byer-europa', lastmod: '2026-11-03' },
   { slug: 'no/guides/rundreise-i-europa-med-fly', lastmod: '2026-11-03' },
