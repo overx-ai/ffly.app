@@ -300,7 +300,7 @@ const utcDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const formatDay = (iso: string) => dayFormat.format(utcDate(iso));
 const summaryDay = (iso: string) => summaryFormat.format(utcDate(iso));
 const formatStay = (from: string, to?: string | null) =>
-  to ? summaryFormat.formatRange(utcDate(from), utcDate(to)) : summaryDay(from);
+  to ? (summaryFormat.formatRange?.(utcDate(from), utcDate(to)) ?? `${summaryDay(from)} – ${summaryDay(to)}`) : summaryDay(from);
 const formatDays = (from: string, to: string) => `${formatDay(from)} – ${formatDay(to)}`;
 
 const picker = new RangePicker({

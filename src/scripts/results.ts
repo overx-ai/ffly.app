@@ -116,7 +116,8 @@ type KitFormat = Pick<Format, 'name' | 'stay'>;
 const stopText = (offer: TripKitOffer, f: KitFormat) =>
   [offer.city && f.name(offer.city), offer.check_in && f.stay(offer.check_in, offer.check_out)].filter(Boolean).join(', ');
 
-// One partner's offers of a kind by link: stops that open the same page are one entry, read as the first of them.
+// One partner's offers of a kind by link: stops that share a page are one entry, which names none of them, because the
+// page opens none of them.
 function kitPartners(offers: TripKitOffer[], f: KitFormat): KitPartner[] {
   const partners = new Map<string, Map<string, string>>();
   for (const offer of offers) {
@@ -124,14 +125,15 @@ function kitPartners(offers: TripKitOffer[], f: KitFormat): KitPartner[] {
     if (!url) continue;
     const name = offer.seller ?? '';
     const stops = partners.get(name) ?? new Map<string, string>();
-    if (!stops.has(url)) stops.set(url, stopText(offer, f));
+    const text = stopText(offer, f);
+    stops.set(url, (stops.get(url) ?? text) === text ? text : '');
     partners.set(name, stops);
   }
   return [...partners].map(([name, stops]) => ({ name, stops: [...stops].map(([url, text]) => ({ text, url })) }));
 }
 
 // The Trip kit in a fixed order of kinds; an unknown kind or a link that is not https is left out. A partner without a
-// name, or a stop with neither city nor dates, gets the caller's generic text.
+// name, or a stop without a text, gets the caller's generic one.
 export function kitGroups(offers: TripKitOffer[] | null | undefined, f: KitFormat): KitGroup[] {
   const all = offers ?? [];
   return KIT_KINDS.map((kind) => ({ kind, partners: kitPartners(all.filter((offer) => offer.kind === kind), f) }))

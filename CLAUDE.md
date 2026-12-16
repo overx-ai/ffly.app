@@ -79,8 +79,8 @@ Those repos are the source of truth for copy, colours and claims.
   - **Trip kit**: `GET /trip-kit` in the progress card, `route.trip_kit[]` in each route's details, each block headed
     **"Partner offers"** (spec 037): one line per kind (`KIT_KINDS` order, labelled from the site's i18n), each partner by
     the API's `seller` (`textContent`; none falls back to `kitOpen`). One page to open is a plain link, several a native
-    popover of "city, dates", grouped by `url`. Text only, no logos yet. No partner's name is written in the repo outside
-    tests (`TRIP_KIT_PARTNERS` in `check-legal`); flight Book still names no one.
+    popover of "city, dates", grouped by `url`; a link several stops share names none of them. Text only, no logos yet.
+    No partner's name is written in the repo outside tests (`TRIP_KIT_PARTNERS` in `check-legal`); flight Book still names no one.
     Per host (`PARTNER_OFFERS`, `SHOWS_PARTNER_OFFERS`, spec 027): **off on ffly.by**, which never calls `/trip-kit`, draws
     no `route.trip_kit` and carries no kit box or templates (`check-legal`), until the owner names programs its own partner
     project approved; the API also sends ffly.by (its `Origin`) no kit and its own booking links (1B-bots spec 674).

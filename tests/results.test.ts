@@ -140,13 +140,18 @@ describe('bookLinks and kitGroups (contract 1.12.0)', () => {
     expect(groups[0].partners[1].stops[1].url).toBe('https://two.example/ams');
   });
 
-  it('makes one entry of the same link for every city', () => {
+  it('makes one entry of a link several cities share, naming none of them', () => {
     const groups = kitGroups(
-      [stay('One', 'MAD', 'https://one.example', '2027-02-12', '2027-02-15'), stay('One', 'AMS', 'https://one.example', '2027-02-15', '2027-02-18')],
+      [
+        stay('One', 'MAD', 'https://one.example', '2027-02-12', '2027-02-15'),
+        stay('One', 'AMS', 'https://one.example', '2027-02-15', '2027-02-18'),
+        stay('One', 'WAW', 'https://one.example/waw', '2027-02-18', '2027-02-20'),
+      ],
       format,
     );
-    expect(groups[0].partners).toHaveLength(1);
-    expect(groups[0].partners[0].stops).toHaveLength(1);
+    expect(groups[0].partners).toEqual([
+      { name: 'One', stops: [{ text: '', url: 'https://one.example' }, { text: 'Warsaw, 02-18 – 02-20', url: 'https://one.example/waw' }] },
+    ]);
   });
 
   it('keeps the order of lines, skips unknown kinds and unsafe links, and reads a missing seller as no name', () => {
