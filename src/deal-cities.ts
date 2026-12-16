@@ -13,6 +13,7 @@ export const SEEDED_CITIES: DealCityCode[] = DEAL_CITIES.filter((c) => c.seeded 
 export interface DealCityCopy {
   title: string;
   h1: string;
+  lead?: string;
   description: string;
 }
 

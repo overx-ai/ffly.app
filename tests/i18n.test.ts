@@ -157,7 +157,7 @@ describe('dictionaries', () => {
         : typeof value;
 
   // Against English's served edition: v2 swaps the rotation's plural tip for a plain one. deals.cities may also hold
-  // the hubs only its own host has (ru on ffly.by), each shaped as an English row.
+  // the hubs only its own host has (ru on ffly.by), each shaped as an English row, and a destination an optional `lead`.
   it('give every language the keys of English', () => {
     const english = shape(useLang('en').t);
     const onHost = (code: string, lang: Lang) =>
@@ -165,7 +165,8 @@ describe('dictionaries', () => {
     for (const { code } of LANGS) {
       const t = useLang(code).t;
       const [shared, own] = [true, false].map((inEnglish) => Object.entries(t.deals.cities).filter(([hub]) => hub in en.deals.cities === inEnglish));
-      expect(shape({ ...t, deals: { ...t.deals, cities: Object.fromEntries(shared) } }), code).toEqual(english);
+      const destinations = Object.fromEntries(Object.entries(t.deals.destinations).map(([place, { lead, ...row }]) => [place, row]));
+      expect(shape({ ...t, deals: { ...t.deals, cities: Object.fromEntries(shared), destinations } }), code).toEqual(english);
       for (const [hub, row] of own) {
         expect(onHost(hub, code), `${code} ${hub} is a hub of its host`).toBe(true);
         expect(shape(row), `${code} ${hub}`).toEqual(shape(en.deals.cities.WAR));

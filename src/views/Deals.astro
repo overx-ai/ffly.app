@@ -121,6 +121,7 @@ const guideLink = pageLink('guides/cheapest-order-to-visit-cities', t.common.gui
         </nav>
       )}
       <h1>{page.h1}</h1>
+      {page.lead && <p class="lead">{page.lead}</p>}
       <div class="ask">
         <span>{d.filter.lead}</span>
         <span class="origins" id="deal-origins">

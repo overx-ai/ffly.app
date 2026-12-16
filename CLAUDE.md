@@ -153,7 +153,8 @@ Those repos are the source of truth for copy, colours and claims.
   `from=` opens on the cities kept under `DEALS.originsKey` (`/privacy` `#website` says so; `check-legal` asserts it).
   **Deals to a place (spec 035)**: `/deals/to/{slug}` for each `DEAL_DESTINATIONS` row (Bali, Nha Trang, Phuket,
   Bangkok, Da Nang; CXR, never NHA, which the API 422s), on both hosts in every built language, the same view with `dest`:
-  copy in `deals.destinations` (a `name` for the crumb and the `/deals` links, the API's being Denpasar or a province),
+  copy in `deals.destinations` (a `name` for the crumb and the `/deals` links, the API's being Denpasar or a province; Russian names
+  the page «Я хочу на Бали» and puts the cheap-fares line under it as `lead`),
   no price history, `GET /deals?destinations=`. The board opens on the edition's `DEAL_DESTINATION_ORIGINS` (the API's
   `DEALS_PINNED_ORIGINS`) unless `from=` names others, never on the stored cities, never stores its own, and keeps its
   path (`from=` only when the cities are not the defaults); it never moves to a city page.
