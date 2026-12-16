@@ -14,8 +14,8 @@ describe('track', () => {
   it('sends the event by beacon once analytics runs, with no city, date, price or account', () => {
     const gtag = vi.fn();
     setAnalytics(gtag);
-    track(EVENTS.kit, { placement: 'route', kind: 'hotel', tier: 'pro' });
-    expect(gtag).toHaveBeenCalledWith('event', 'kit_click', { placement: 'route', kind: 'hotel', tier: 'pro', transport_type: 'beacon' });
+    track(EVENTS.kit, { placement: 'route', kind: 'hotel', seller: 'Partner', tier: 'pro' });
+    expect(gtag).toHaveBeenCalledWith('event', 'kit_click', { placement: 'route', kind: 'hotel', seller: 'Partner', tier: 'pro', transport_type: 'beacon' });
   });
 
   it('counts an App Store click by its placement alone', () => {

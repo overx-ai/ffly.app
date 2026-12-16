@@ -11,8 +11,7 @@ import searchPro from '../fixtures/ffly-api-1.12/search-pro.json';
 import tripKit from '../fixtures/ffly-api-1.12/trip-kit.json';
 
 const names: Record<string, string> = { WAW: 'Warsaw', BCN: 'Barcelona', ROM: 'Rome' };
-const format = { name: (code: string) => names[code] ?? code, money: (n: number) => `€${n}`, day: (iso: string) => iso.slice(5) };
-const SELLERS = ['Aviasales', 'Trip.com', 'Agoda', 'Welcome Pickups', 'Yesim', 'EKTA'];
+const format = { name: (code: string) => names[code] ?? code, money: (n: number) => `€${n}`, day: (iso: string) => iso.slice(5), stay: (from: string, to?: string | null) => [from, to].filter(Boolean).map((iso) => iso!.slice(5)).join(' – ') };
 
 describe('/meta tier_limits', () => {
   it('gives Pro and Free their caps and tier from the answer, never from the site', () => {
@@ -38,14 +37,16 @@ describe('a Free search view', () => {
 
   it('carries the Pro preview saving and the Trip kit in a fixed order of kinds', () => {
     expect(row.proSaving).toBe(30.8);
-    expect(row.kit.map((group) => group.kind)).toEqual(['hotel', 'esim', 'insurance', 'transfer']);
-    expect(row.kit[0].links.map((link) => link.text)).toEqual(['Barcelona · 11-02 – 11-05', 'Rome · 11-05 – 11-09']);
-    expect(row.kit[3].links[0].text).toBe('Barcelona');
+    expect(row.kit.map((group) => group.kind)).toEqual(['hotel', 'transfer', 'esim', 'insurance']);
+    expect(row.kit[0].partners.map(({ name, stops }) => [name, stops.map((stop) => stop.text)])).toEqual([
+      ['Trip.com', ['Barcelona, 11-02 – 11-05']],
+      ['Agoda', ['Rome, 11-05 – 11-09']],
+    ]);
+    expect(row.kit[1].partners[0].stops[0].text).toBe('Barcelona');
   });
 
-  it('names no seller anywhere in what it renders', () => {
-    const shown = JSON.stringify(row);
-    for (const seller of SELLERS) expect(shown).not.toContain(seller);
+  it('names no seller of a flight in what it renders', () => {
+    expect(JSON.stringify(row)).not.toContain('Aviasales');
   });
 
   it('renders as 1.11 while CONTRACT_1_12 is off', () => {
@@ -75,10 +76,10 @@ describe('GET /trip-kit', () => {
     const offers = await getTripKit(['BCN', 'ROM'], '2026-11-02', '2026-11-12');
     expect(fetch.mock.calls[0][0]).toBe(`${FFLY_API_BASE}/trip-kit?cities=BCN,ROM&from=2026-11-02&to=2026-11-12`);
     const groups = kitGroups(offers as TripKitOffer[], format);
-    expect(groups.map((group) => [group.kind, group.links.map((link) => link.text)])).toEqual([
-      ['hotel', ['Barcelona', 'Rome']],
-      ['esim', ['']],
-      ['insurance', ['11-02 – 11-12']],
+    expect(groups.map((group) => [group.kind, group.partners.map(({ name, stops }) => [name, stops.map((stop) => stop.text)])])).toEqual([
+      ['hotel', [['Trip.com', ['Barcelona', 'Rome']]]],
+      ['esim', [['Yesim', ['']]]],
+      ['insurance', [['EKTA', ['11-02 – 11-12']]]],
     ]);
   });
 });

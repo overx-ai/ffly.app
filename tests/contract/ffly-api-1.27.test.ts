@@ -11,7 +11,7 @@ import { schemaProblems, type Schema } from './json-schema';
 
 const schemas = pinned.schemas as Record<string, Schema>;
 const problems = schemaProblems(schemas);
-const format = { name: (code: string) => code, money: (n: number) => `€${n}`, day: (iso: string) => iso };
+const format = { name: (code: string) => code, money: (n: number) => `€${n}`, day: (iso: string) => iso, stay: (from: string) => from };
 const request: SearchRequest = {
   start: 'SEA',
   ends: ['SEA'],

@@ -1,7 +1,7 @@
 ---
 id: 037
 title: "Partner offers: one line per kind, partners by name, a city menu"
-status: approved
+status: done
 priority: p1
 created: 2026-12-17
 updated: 2026-12-17
@@ -15,7 +15,9 @@ tasks: []
 
 # 037 - Partner offers: one line per kind, partners by name, a city menu
 
-> **TL;DR** — The Trip kit will show one line per kind with each partner named, and a partner with several cities opens a small menu of cities and dates. Nothing to do; it can go live before 1B-bots spec 691, which makes the links open the city.
+> **TL;DR** — The Trip kit now shows one line per kind with each partner named, and a partner whose links differ by city
+> opens a small menu of cities and dates. It was built on `feat/037-partner-offers` and is not live until that branch is
+> merged. The menus appear once 1B-bots spec 691 makes the links open the city; until then each partner is one link.
 
 **Related**: 1B-bots spec 691 (the server: links that open the city, dates that match the flights).
 This replaces spec 013's rule that a Trip kit link never names its partner, inside this block only.

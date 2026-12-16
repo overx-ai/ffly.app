@@ -7,6 +7,7 @@ const format = {
   name: (code: string) => names[code] ?? code,
   money: (n: number) => `€${n}`,
   day: (iso: string) => iso.slice(5),
+  stay: (from: string, to?: string | null) => [from, to].filter(Boolean).map((iso) => iso!.slice(5)).join(' – '),
 };
 
 const leg = (over: Partial<Leg>): Leg => ({
@@ -121,16 +122,50 @@ describe('bookLinks and kitGroups (contract 1.12.0)', () => {
     expect(bookLinks(leg({ offers: [], link: null }), true)).toEqual([]);
   });
 
-  it('skips unknown kinds and unsafe links', () => {
+  const stay = (seller: string, city: string, url: string, check_in: string, check_out: string) => ({ kind: 'hotel', seller, city, url, check_in, check_out });
+
+  it('gives each hotel partner its own menu of cities, dates as sent', () => {
     const groups = kitGroups(
       [
-        { kind: 'car', url: 'https://car.example' },
-        { kind: 'hotel', url: 'javascript:alert(1)', city: 'MAD' },
-        { kind: 'hotel', url: 'https://hotel.example', city: 'MAD' },
+        stay('One', 'MAD', 'https://one.example/mad', '2027-02-12', '2027-02-15'),
+        stay('Two', 'MAD', 'https://two.example/mad', '2027-02-12', '2027-02-15'),
+        stay('One', 'AMS', 'https://one.example/ams', '2027-02-15', '2027-02-18'),
+        stay('Two', 'AMS', 'https://two.example/ams', '2027-02-15', '2027-02-18'),
       ],
       format,
     );
-    expect(groups).toEqual([{ kind: 'hotel', links: [{ text: 'Madrid', url: 'https://hotel.example' }] }]);
+    const texts = ['Madrid, 02-12 – 02-15', 'Amsterdam, 02-15 – 02-18'];
+    expect(groups.map((group) => group.kind)).toEqual(['hotel']);
+    expect(groups[0].partners.map(({ name, stops }) => [name, stops.map((stop) => stop.text)])).toEqual([['One', texts], ['Two', texts]]);
+    expect(groups[0].partners[1].stops[1].url).toBe('https://two.example/ams');
+  });
+
+  it('makes one entry of the same link for every city', () => {
+    const groups = kitGroups(
+      [stay('One', 'MAD', 'https://one.example', '2027-02-12', '2027-02-15'), stay('One', 'AMS', 'https://one.example', '2027-02-15', '2027-02-18')],
+      format,
+    );
+    expect(groups[0].partners).toHaveLength(1);
+    expect(groups[0].partners[0].stops).toHaveLength(1);
+  });
+
+  it('keeps the order of lines, skips unknown kinds and unsafe links, and reads a missing seller as no name', () => {
+    const groups = kitGroups(
+      [
+        { kind: 'insurance', url: 'https://cover.example' },
+        { kind: 'esim', url: 'https://esim.example' },
+        { kind: 'car', url: 'https://car.example' },
+        { kind: 'transfer', seller: 'Ride', url: 'https://ride.example', city: 'MAD', check_in: '2027-02-12' },
+        { kind: 'hotel', seller: 'One', url: 'http://one.example', city: 'MAD' },
+        { kind: 'hotel', seller: 'One', url: 'javascript:alert(1)', city: 'MAD' },
+      ],
+      format,
+    );
+    expect(groups).toEqual([
+      { kind: 'transfer', partners: [{ name: 'Ride', stops: [{ text: 'Madrid, 02-12', url: 'https://ride.example' }] }] },
+      { kind: 'esim', partners: [{ name: '', stops: [{ text: '', url: 'https://esim.example' }] }] },
+      { kind: 'insurance', partners: [{ name: '', stops: [{ text: '', url: 'https://cover.example' }] }] },
+    ]);
   });
 });
 

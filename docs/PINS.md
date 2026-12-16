@@ -49,7 +49,8 @@ the app hint), and no request carries `Authorization`. On, a signed-out visitor 
 stay simple requests with no preflight; only a signed-in request carries `Authorization: Bearer`, which preflights, and
 1.12.0's CORS allows it from `https://ffly.app`. `GET /places` and `GET /searches/shared` never carry it. A 401 on a
 signed-in call refreshes once through `/api/auth/token` and retries; a second 401 signs out and the call goes on as Free.
-The site reads no `seller` from an offer or the Trip kit, so no partner is ever named on the page.
+The site reads no `seller` from a flight offer, so Book names no one; the Trip kit's `seller` is each partner's link text
+(spec 037).
 
 1.13.0's window is read whether or not `CONTRACT_1_12` is on (spec 016): the web limit is the API's, never the site's.
 1.13.0 deployed 2026-10-16 (windows turn at 00:00 and 12:00 UTC). Without a window (an older API, or a null one) the quota

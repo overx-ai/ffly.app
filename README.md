@@ -118,7 +118,7 @@ Accounts, Pro and the Trip kit (specs 014, 016), once `CONTRACT_1_12` and a prov
    says "Signed in with ffly Pro", and the app strip, the queue line and the quota note are gone. A Free visitor sees
    Book, the "Pro found this route about €X cheaper" line and the upsell.
 4. During a search the progress card shows "Partner offers"; each route's details show its own.
-5. After Accept, Book and kit clicks send `book_click` and `kit_click` (`placement`, `kind`, `tier`); after Reject
+5. After Accept, Book and kit clicks send `book_click` and `kit_click` (`placement`, `kind`, `tier`, a kit click's `seller`); after Reject
    they send nothing and still open.
 6. Sign out: the cookie is cleared and the caps drop to Free. Delete `ffly_session` by hand and reload: one "You're
    signed out." line, no loop.

@@ -620,12 +620,42 @@
 .search-ui .book-check-foot { display: flex; justify-content: flex-end; }
 .search-ui .plan-compare { margin: 0; padding-left: 1.2em; color: var(--ink-2); }
 
-.search-ui .kit { display: flex; flex-direction: column; gap: 6px; }
-.search-ui .kit-title { font: 600 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
-.search-ui .kit-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.search-ui .kit-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 14px; }
-.search-ui .kit-kind { font-weight: 700; min-width: 9em; }
-.search-ui .kit-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.search-ui .kit { display: flex; align-items: baseline; gap: 4px 26px; font-size: 14px; }
+.search-ui .kit-title { color: var(--ink-2); }
+.search-ui .kit-list { flex: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; }
+.search-ui .kit-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.search-ui .kit-links { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.search-ui .kit-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 700 14px var(--font-body);
+  text-decoration: underline 2px var(--gold);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.search-ui .kit-menu {
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+.search-ui .kit-menu .menu-item { display: flex; align-items: center; text-decoration: none; }
+/* Without anchor positioning the browser centres the popover, which still reads as a small sheet. */
+@supports (position-area: top) {
+  .search-ui .kit-menu {
+    inset: auto;
+    margin: 4px 0;
+    position-anchor: auto;
+    position-area: top span-right;
+    position-try-fallbacks: flip-inline, flip-block, flip-inline flip-block;
+  }
+}
 .search-ui #progress-kit { padding-top: var(--space-sm); border-top: 1px solid var(--rule); }
 
 .results-table .detail-row td { border-top: 0; padding-top: 0; background: var(--fill); }
@@ -645,7 +675,10 @@
   .results-table .detail-row td { background: none; }
   .results-table .teaser-row { padding: 0; border: 0; background: none; }
   .results-table .teaser-row td { display: block; }
-  .search-ui .kit-kind { min-width: 0; flex-basis: 100%; }
+  .search-ui .kit { flex-direction: column; align-items: stretch; }
+  .search-ui .kit-list { flex-direction: column; }
+  .search-ui .kit-group { min-height: 48px; border-top: 1px solid var(--fill); }
+  .search-ui .kit-kind { flex: 1 0 auto; padding-block: 8px; font-size: 16px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -835,6 +868,7 @@
   .search-ui .results-head .btn,
   .results-table .book,
   .search-ui .book-check .book,
+  .search-ui .kit-link,
   .results-table .details-toggle,
   .search-ui .apple-button,
   .search-ui .link-button { min-height: 44px; }

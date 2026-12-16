@@ -20,6 +20,7 @@ export interface Format {
   name: (code: string) => string;
   money: (amount: number) => string;
   day: (iso: string) => string;
+  stay: (from: string, to?: string | null) => string;
 }
 
 export interface LegRow {
@@ -41,14 +42,19 @@ export interface BookLink {
   url: string;
 }
 
-export interface KitLink {
+export interface KitStop {
   text: string;
   url: string;
 }
 
+export interface KitPartner {
+  name: string;
+  stops: KitStop[];
+}
+
 export interface KitGroup {
   kind: KitKind;
-  links: KitLink[];
+  partners: KitPartner[];
 }
 
 export interface RouteRow {
@@ -105,22 +111,31 @@ export function bookLinks(leg: Leg, v12: boolean): BookLink[] {
   return link ? [{ kind: 'link', url: link }] : [];
 }
 
-type KitFormat = Pick<Format, 'name' | 'day'>;
+type KitFormat = Pick<Format, 'name' | 'stay'>;
 
-function kitLink(offer: TripKitOffer, f: KitFormat): KitLink[] {
-  const url = safeLink(offer.url);
-  if (!url) return [];
-  const city = offer.city ? f.name(offer.city) : '';
-  const dates = offer.check_in && offer.check_out ? `${f.day(offer.check_in)} – ${f.day(offer.check_out)}` : '';
-  return [{ text: [city, dates].filter(Boolean).join(' · '), url }];
+const stopText = (offer: TripKitOffer, f: KitFormat) =>
+  [offer.city && f.name(offer.city), offer.check_in && f.stay(offer.check_in, offer.check_out)].filter(Boolean).join(', ');
+
+// One partner's offers of a kind by link: stops that open the same page are one entry, read as the first of them.
+function kitPartners(offers: TripKitOffer[], f: KitFormat): KitPartner[] {
+  const partners = new Map<string, Map<string, string>>();
+  for (const offer of offers) {
+    const url = safeLink(offer.url);
+    if (!url) continue;
+    const name = offer.seller ?? '';
+    const stops = partners.get(name) ?? new Map<string, string>();
+    if (!stops.has(url)) stops.set(url, stopText(offer, f));
+    partners.set(name, stops);
+  }
+  return [...partners].map(([name, stops]) => ({ name, stops: [...stops].map(([url, text]) => ({ text, url })) }));
 }
 
-// The Trip kit in a fixed order of kinds; an unknown kind or a link that is not https is left out. A link reads as its
-// city and dates; one with neither gets the caller's generic text.
+// The Trip kit in a fixed order of kinds; an unknown kind or a link that is not https is left out. A partner without a
+// name, or a stop with neither city nor dates, gets the caller's generic text.
 export function kitGroups(offers: TripKitOffer[] | null | undefined, f: KitFormat): KitGroup[] {
   const all = offers ?? [];
-  return KIT_KINDS.map((kind) => ({ kind, links: all.filter((offer) => offer.kind === kind).flatMap((offer) => kitLink(offer, f)) }))
-    .filter((group) => group.links.length > 0);
+  return KIT_KINDS.map((kind) => ({ kind, partners: kitPartners(all.filter((offer) => offer.kind === kind), f) }))
+    .filter((group) => group.partners.length > 0);
 }
 
 // nights[i] is the stay at leg i's destination, so the flight back has none.

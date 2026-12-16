@@ -7,6 +7,7 @@ export type TrackEvent = (typeof EVENTS)[keyof typeof EVENTS];
 export interface TrackParams {
   placement: string;
   kind?: string;
+  seller?: string;
   tier?: Tier;
   value?: number;
 }

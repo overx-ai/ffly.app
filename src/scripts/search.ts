@@ -28,6 +28,7 @@ import {
   setCaller,
   type ExcludedFlight,
   type Insights,
+  type KitKind,
   type Leg,
   type Meta,
   type OptionField,
@@ -74,7 +75,7 @@ import { addPlace, countryNamer, placeName, removePlace } from './places';
 import { PlacesStore, provisionalMeta, type PlaceSet } from './places-store';
 import { quotaNote, quotaSpent } from './quota';
 import { cookieString, fillPrefs, finishOf, namesPlaces, parseCookies, sameSearch, savedCookies, sharedRequest, shareUrl, type Prefs } from './prefs';
-import { emptyExplanation, kitGroups, routeRows, shiftedRequest, type BookLink, type DateWindow, type KitGroup, type LegRow, type RouteRow, type Warn } from './results';
+import { emptyExplanation, kitGroups, routeRows, shiftedRequest, type BookLink, type DateWindow, type KitGroup, type KitPartner, type KitStop, type LegRow, type RouteRow, type Warn } from './results';
 import { DEFAULT_VIEW, cardPlaces, routeCount, toggleHide, unlockedCount, viewRoutes, type RouteHide, type RouteSort, type RouteView } from './route-view';
 import { glideLinks } from './scroll';
 import { focusBox, isPhone, lockScroll, onPhoneChange, onSheetExit, unlockScroll } from './sheet';
@@ -298,6 +299,8 @@ const SHARE_HASH = document.getElementById('search') ? '#search' : '';
 const utcDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const formatDay = (iso: string) => dayFormat.format(utcDate(iso));
 const summaryDay = (iso: string) => summaryFormat.format(utcDate(iso));
+const formatStay = (from: string, to?: string | null) =>
+  to ? summaryFormat.formatRange(utcDate(from), utcDate(to)) : summaryDay(from);
 const formatDays = (from: string, to: string) => `${formatDay(from)} – ${formatDay(to)}`;
 
 const picker = new RangePicker({
@@ -907,20 +910,45 @@ function openBookCheck(route: LegRow[]) {
   track(EVENTS.bookCheck, { placement: 'results', tier: tier() });
 }
 
-function kitGroupItem(group: KitGroup, placement: KitPlacement): HTMLElement {
-  const item = clone('kit-group-template');
-  part(item, '.kit-kind').textContent = OFFERS.kit[group.kind];
-  const links = group.links.map((link) => {
+// One page to open is a plain link; several are a menu of stops, the browser's own popover.
+function kitPartner(partner: KitPartner, kind: KitKind, placement: KitPlacement): HTMLElement {
+  const name = partner.name || OFFERS.kitOpen;
+  const label = `${name}, ${OFFERS.kit[kind]}`;
+  const link = (stop: KitStop, text: string) => {
     const a = clone('kit-link-template') as HTMLAnchorElement;
-    a.href = link.url;
-    a.textContent = link.text || OFFERS.kitOpen;
-    return tracked(a, EVENTS.kit, { placement, kind: group.kind });
-  });
-  part(item, '.kit-links').replaceChildren(...links);
+    a.href = stop.url;
+    a.textContent = text;
+    return tracked(a, EVENTS.kit, { placement, kind, seller: partner.name || undefined });
+  };
+  if (partner.stops.length === 1) {
+    const only = link(partner.stops[0], name);
+    only.setAttribute('aria-label', label);
+    return only;
+  }
+  const item = clone('kit-partner-template');
+  const button = part<HTMLButtonElement>(item, 'button');
+  const menu = part(item, '.kit-menu');
+  button.textContent = name;
+  button.popoverTargetElement = menu;
+  for (const node of [button, menu]) node.setAttribute('aria-label', label);
+  menu.replaceChildren(
+    ...partner.stops.map((stop) => {
+      const a = link(stop, stop.text || OFFERS.kitOpen);
+      a.className = 'menu-item';
+      return a;
+    }),
+  );
   return item;
 }
 
-// "Partner offers": each kind of the Trip kit with its links, labelled by the site, never by the partner.
+function kitGroupItem(group: KitGroup, placement: KitPlacement): HTMLElement {
+  const item = clone('kit-group-template');
+  part(item, '.kit-kind').textContent = OFFERS.kit[group.kind];
+  part(item, '.kit-links').replaceChildren(...group.partners.map((partner) => kitPartner(partner, group.kind, placement)));
+  return item;
+}
+
+// "Partner offers": one line per kind of the Trip kit, each partner by the name the API sends.
 function kitBlock(groups: KitGroup[], placement: KitPlacement): HTMLElement {
   const block = clone('kit-template');
   part(block, '.kit-list').replaceChildren(...groups.map((group) => kitGroupItem(group, placement)));
@@ -953,7 +981,7 @@ async function showProgressKit(request: SearchRequest) {
   kitRequestId = request.client_request_id;
   box.hidden = true;
   const offers = await getTripKit(request.cities, request.date_from, request.date_to).catch(() => []);
-  const groups = kitGroups(offers, { name: nameOf, day: formatDay });
+  const groups = kitGroups(offers, { name: nameOf, stay: formatStay });
   if (kitRequestId !== request.client_request_id || !groups.length) return;
   box.replaceChildren(kitBlock(groups, 'progress'));
   box.hidden = false;
@@ -1077,7 +1105,7 @@ function nearbyItem(request: SearchRequest, dates: DateWindow): HTMLElement {
 
 function renderResults(view: SearchView, request: SearchRequest) {
   shown = { view, request };
-  const { rows, more } = routeRows(view, { name: nameOf, money: formatMoney, day: formatDay }, CONTRACT_1_12);
+  const { rows, more } = routeRows(view, { name: nameOf, money: formatMoney, day: formatDay, stay: formatStay }, CONTRACT_1_12);
   lastRows = rows;
   const phone = isPhone();
   const viewed = viewRoutes(rows, phone ? routeView : DEFAULT_VIEW);
@@ -1789,7 +1817,7 @@ function compareTable(entries: SavedRoute[]) {
     tr.append(th, ...values.map((value) => Object.assign(document.createElement('td'), { textContent: value })));
     return tr;
   };
-  const rows = entries.map((entry) => routeRows({ routes: [entry.route] }, { name: nameOf, money: (n) => moneyIn(n, entry.currency), day: formatDay }).rows[0]);
+  const rows = entries.map((entry) => routeRows({ routes: [entry.route] }, { name: nameOf, money: (n) => moneyIn(n, entry.currency), day: formatDay, stay: formatStay }).rows[0]);
   const warnings = entries.map((entry, i) => warnTexts(rows[i], entry.route, entry.request).join(', '));
   el.compareRows.replaceChildren(
     cells(TEXT.columns.route, rows.map((row) => row.route)),

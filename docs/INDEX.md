@@ -28,6 +28,7 @@
 - [Spec 031 - Email link pages](specs/031-email-link-pages.md): `/e/confirm`, `/e/unsubscribe`, `/e/go.js` pass to ffly-api with `X-Ffly-Site`; no-store, noindex, no referrer
 - [Spec 033 - Privacy covers the Android app](specs/033-privacy-covers-android.md): Google Play billing, Google's advertising ID and the Ad measurement rule, a Play Data safety section, no push token or sign-in on Android
 - [Spec 034 - Terms cover Google Play purchases](specs/034-terms-cover-android.md): Play billing, renewal, cancelling, refunds and Google Play's Terms of Service beside every App Store line
+- [Spec 037 - Partner offers by name](specs/037-partner-offers-by-name.md): one line per kind, each partner by the name the API sends, a menu of cities and dates where its links differ
 - [PINS](PINS.md): the ffly API contract version the site codes against
 - [Plan - Spec 003](plans/spec-003.md): how spec 003 was built, and its binding deviations
 

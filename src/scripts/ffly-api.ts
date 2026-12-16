@@ -3,7 +3,7 @@ import { FFLY_API_BASE, FLIGHT_HOURS, HISTORY, WEB_SEARCH } from '../app';
 // Wire shapes of ffly API contract 1.3.0 (1B-bots apps/ffly-api/contract/openapi.json, spec 533), plus the
 // shared-search lookup of 1.5.0 (spec 535), the localized places of 1.7.0 and their country of 1.8.0, only the fields this page reads. The web channel gets routes 1-3 in
 // full and a locked tail, so most fields are optional. 1.12.0 (spec 574, read only with CONTRACT_1_12) adds the caller's
-// Authorization, leg offers, the Pro preview and the Trip kit; their sellers are never read, so no partner is named.
+// Authorization, leg offers (their seller is never read, so Book names no one), the Pro preview and the Trip kit.
 // Spec 015 sends the request's options: one-way trips (1.10.0) and travellers (1.11.0) today, the rest from 1.12.0.
 
 export interface Place {
@@ -163,11 +163,12 @@ export interface ProPreview {
   saving: number;
 }
 
-export const KIT_KINDS = ['hotel', 'esim', 'insurance', 'transfer'] as const;
+export const KIT_KINDS = ['hotel', 'transfer', 'esim', 'insurance'] as const;
 export type KitKind = (typeof KIT_KINDS)[number];
 
 export interface TripKitOffer {
   kind: string;
+  seller?: string | null;
   url: string;
   city?: string | null;
   check_in?: string | null;

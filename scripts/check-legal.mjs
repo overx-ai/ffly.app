@@ -971,8 +971,9 @@ if (adNetworkSrc && !partnerGated) {
 const WIDGET_COPY = { 'coverage notice': ['messages', 'coverage'], 'poll retry line': ['messages', 'reconnecting'] };
 // Lookbehind rather than \b: \b is ASCII-only, so it would find "server" inside the French "réserver".
 const bannedTerm = (term) => new RegExp(`(?<![\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'iu');
-// Partner offers name no partner on any page (spec 013); these sell through the Trip kit (1B-bots spec 574).
-const TRIP_KIT_PARTNERS = ['Trip.com', 'Agoda', 'Yesim', 'EKTA', 'KiwiTaxi', 'Welcome Pickups'];
+// No page carries a Trip kit partner's name: the block's come from the API at runtime (spec 037).
+// These sell through it (1B-bots spec 574).
+const TRIP_KIT_PARTNERS = ['Trip.com', 'Agoda', 'Yesim', 'EKTA', 'KiwiTaxi', 'Welcome Pickups', 'VisitorsCoverage'];
 const MECHANICS = [
   ...['AZair', 'Aviasales', 'Travelpayouts', 'Telegram', 'Vercel', ...TRIP_KIT_PARTNERS].map((name) => [name, `the vendor ${name}`]),
   ...['cache', 'Keychain', 'server', 'memory', 'database', 'restart', 'endpoint', 'background', 'bundle id', 'install id', 'request id', 'ai.overx.ffly']

@@ -77,12 +77,15 @@ Those repos are the source of truth for copy, colours and claims.
     "Pro found this route about €X cheaper" line under the first route that has one, replacing the app hint; the upsell
     compares Free and Pro with no number and leads with "Already have Pro? Sign in with the same account".
   - **Trip kit**: `GET /trip-kit` in the progress card, `route.trip_kit[]` in each route's details, each block headed
-    **"Partner offers"**, text only, labelled from the site's i18n by kind, never with the API's `seller`.
+    **"Partner offers"** (spec 037): one line per kind (`KIT_KINDS` order, labelled from the site's i18n), each partner by
+    the API's `seller` (`textContent`; none falls back to `kitOpen`). One page to open is a plain link, several a native
+    popover of "city, dates", grouped by `url`. Text only, no logos yet. No partner's name is written in the repo outside
+    tests (`TRIP_KIT_PARTNERS` in `check-legal`); flight Book still names no one.
     Per host (`PARTNER_OFFERS`, `SHOWS_PARTNER_OFFERS`, spec 027): **off on ffly.by**, which never calls `/trip-kit`, draws
     no `route.trip_kit` and carries no kit box or templates (`check-legal`), until the owner names programs its own partner
     project approved; the API also sends ffly.by (its `Origin`) no kit and its own booking links (1B-bots spec 674).
     The partner script is a separate row (`AD_NETWORK`) and stays on ffly.by; /privacy is unchanged (owner, 2026-12-07).
-  - **Tracking** (`track.ts`): App Store links carry `data-store="<placement>"`, counted by one listener in `consent.ts` as `EVENTS.store`. Book and kit clicks send GA4 `EVENTS` (`placement`, `kind`, `tier`; never a city, date,
+  - **Tracking** (`track.ts`): App Store links carry `data-store="<placement>"`, counted by one listener in `consent.ts` as `EVENTS.store`. Book and kit clicks send GA4 `EVENTS` (`placement`, `kind`, `tier`, a kit click's `seller`; never a city, date,
     price or account) only once Accept has started analytics (`consent-state.ts` `analytics()`), by beacon, never
     delaying or cancelling the click.
   - **CSP**: `PROVIDER_CSP` in `scripts/sign-in.mjs` (Apple JS's host in `script-src`; GIS's in `script-src`,
@@ -407,8 +410,8 @@ Those repos are the source of truth for copy, colours and claims.
 - "Favour sensible flight times over pre-dawn wake-ups and midnight landings", never a promise
   that no route has them.
 - ffly is a search tool, not a travel agent; fares are indicative; Book opens "the airline's site or a booking
-  site". Never name a data source, partner or vendor (Aviasales, Travelpayouts, the Trip kit partners, Telegram,
-  Vercel...) on any page, the legal ones included (only the processors above, on /privacy and /terms): they say "a
+  site". Never write a data source, partner or vendor (Aviasales, Travelpayouts, the Trip kit partners, Telegram,
+  Vercel...) into any page (the Trip kit block alone shows its partners' names, from the API, spec 037), the legal ones included (only the processors above, on /privacy and /terms): they say "a
   booking partner" and disclose its cookies, the partner identifier and the commission. Carriers are not named on the home, search and guides-index pages (any language) or in
   `llms.txt` (`CARRIERS` in `scripts/check-legal.mjs`); the guides and legal pages may name them, and search
   results show the carriers the API returns.
