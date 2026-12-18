@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "ai.overx.ffly",
-    "sha256_cert_fingerprints": ["A6:83:12:5B:8A:F4:12:CE:AF:DC:3D:FA:A8:E2:5B:6E:A7:82:36:67:8B:AE:3D:FC:44:5B:0C:F4:0C:A0:10:28"]
+    "sha256_cert_fingerprints": [
+      "80:9E:6D:88:D8:C9:B2:4F:AA:FE:12:19:51:17:72:65:7A:FB:18:63:33:97:BB:28:47:A5:4D:CF:23:CF:BA:CB",
+      "A6:83:12:5B:8A:F4:12:CE:AF:DC:3D:FA:A8:E2:5B:6E:A7:82:36:67:8B:AE:3D:FC:44:5B:0C:F4:0C:A0:10:28"
+    ]
   }
 }]
