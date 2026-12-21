@@ -27,6 +27,7 @@
 | https://ffly.app/de/guides/multi-stopp-flug-billigflieger | de | Multi-Stopp-Flug günstig buchen | B | 2026-11-30 | — (new; weekly run, judge 78 -> 91; inbound from /de/guides/gabelflug-europa-billigflieger, /de/guides/guenstigste-reihenfolge-staedte (FAQ), /guides/multi-city-vs-one-way-tickets) |
 | https://ffly.app/pl/guides/tanie-loty-multicity-europa | pl | tanie loty multicity | B | 2026-12-07 | — (new; judge 88; inbound from /pl/guides/jak-zaplanowac-podroz-po-kilku-miastach-europy, /guides/multi-city-vs-one-way-tickets, /guides/open-jaw-flights-europe) |
 | https://ffly.app/pt/guides/voos-multidestino-europa | pt | voos multidestino | B | 2026-12-14 | — (new; judge 89; inbound from /pt/guides/viajar-varias-cidades-europa-aviao, /guides/multi-city-vs-one-way-tickets, /guides/open-jaw-flights-europe) |
+| https://ffly.app/nl/guides/vliegtickets-meerdere-bestemmingen | nl | vliegtickets meerdere bestemmingen | B | 2026-12-21 | — (new; weekly run, judge 84; inbound from /nl/guides/volgorde-steden-bezoeken-goedkoopst, /guides/multi-city-vs-one-way-tickets, /guides/open-jaw-flights-europe) |
 | https://ffly.app/ | | ffly (brand; 303 of 371 impressions) | home | — | retitle 2026-11-02 |
 | https://ffly.app/fr | fr | ffly (brand; 85 of 100 impressions) | home | — | retitle 2026-11-02 |
 

@@ -37,3 +37,11 @@ optimaliseren (unless technical), faciliteren, implementeren, stroomlijnen, benu
 - "een vlucht bij zonsopgang" for an early flight: in winter sunrise is around 8; say "een vlucht om 6 uur 's ochtends" (2026-11-03)
 - "telt als / rekent als de hotelnacht die hij je kost" (calque of "counts as the night it costs you"): "telt mee als de extra hotelnacht die je daardoor betaalt" (2026-11-03)
 - paragraphs that all end on a short punchline sentence ("Dat zie je op geen enkele kaart."): cut most of them (2026-11-03)
+
+## Found by the judge (weekly 2026-12-21)
+- "geen enkel ticket" when "geen ticket voor de hele reis" is meant: it reads as "not one ticket at all"
+- "prijs elk traject" (to price, calque): "zoek de prijs van elk traject op"
+- "Het voordeel: ... Het nadeel: ..." colon template
+- "prijzen die jij zult krijgen" (stiff future): "reken niet op deze prijzen"
+- "Om te onthouden" as a heading (translationese): "Kort samengevat"
+- "aanvinken" for a tab or toggle: "kiezen"
