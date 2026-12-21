@@ -126,7 +126,7 @@ Pari varaumaa. Hinnat olivat sen päivän hintoja, eikä haussa ollut mukana Wiz
 
 Halpalentoyhtiöillä koottu kiertomatka on lähes aina sarja erillisiä menolentoja. Silloin vaihto on omalla vastuullasi. EU:n Your Europe -sivuston mukaan saat korvauksen myöhästyneestä jatkolennosta, jos lennot ovat samassa varauksessa ja saavut perille vähintään kolme tuntia myöhässä. Erillisillä lipuilla tätä suojaa ei ole.
 
-WIZZ Link yhdistää Wizz Airin lennot yhdeksi matkaksi, mutta vaihto on silti omatoiminen: haet laukut, kuljet tulopuolen läpi ja teet lähtöselvityksen uudelleen. ConnectSure by Dohop -suoja auttaa perille, jos häiriö saa sinut myöhästymään toiselta lennolta.
+WIZZ Link myy vaihtoyhteyksiä, joista osassa on myös muiden yhtiöiden lentoja, mutta vaihto on silti omatoiminen: haet laukut, kuljet tulopuolen läpi ja teet lähtöselvityksen uudelleen. ConnectSure by Dohop -suoja auttaa perille, jos häiriö saa sinut myöhästymään toiselta lennolta.
 
 Jos yövyt joka kaupungissa, riski on pieni. Jos vaihdat konetta samana päivänä, varaa vaihtoon useampi tunti.
 

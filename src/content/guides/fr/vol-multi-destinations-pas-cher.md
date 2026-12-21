@@ -26,7 +26,7 @@ sources:
   - url: https://irishtraveladdict.com/ryanair-multicity-booking-guide/
     supports: "Ryanair MultiCity est une facilité de réservation et généralement pas moins cher (mis à jour le 30 juillet 2026)"
   - url: https://wizzlink.wizzair.com/
-    supports: "WIZZ Link combine des vols Wizz Air en correspondance autonome (récupérer le bagage en soute, sortir et l'enregistrer de nouveau), avec ConnectSure by Dohop si l'on manque le second vol"
+    supports: "[2026-12-22: also sells connections with other airlines, on separate tickets] WIZZ Link combine des vols Wizz Air en correspondance autonome (récupérer le bagage en soute, sortir et l'enregistrer de nouveau), avec ConnectSure by Dohop si l'on manque le second vol"
 experience_used:
   - "étude d'ordre du 2026-11-06 (8 recherches, 3 261 tarifs, écart médian 30 %, inversions médiane environ 6 %)"
   - "nuit d'hôtel payée deux fois (atterrissage après minuit)"
@@ -64,9 +64,9 @@ Entre villes européennes, la question se pose autrement. Kayak l'écrit lui-mê
 Deux low cost ont quelque chose qui ressemble à un multi-destinations, avec des limites :
 
 - **Ryanair MultiCity** sert surtout à réserver plusieurs vols d'un coup. D'après le guide d'Irish Travel Addict, mis à jour en juillet 2026, ce n'est généralement pas moins cher que d'acheter les vols un par un.
-- **WIZZ Link** enchaîne des vols Wizz Air en correspondance autonome : vous récupérez votre bagage en soute, ressortez et le déposez de nouveau. Si un retard vous fait manquer le second vol, ConnectSure by Dohop vous aide à repartir.
+- **WIZZ Link** vend des trajets en correspondance autonome, parfois avec des vols d'autres compagnies, sur des billets séparés : vous récupérez votre bagage en soute, ressortez et le déposez de nouveau. Si un retard vous fait manquer le second vol, ConnectSure by Dohop vous aide à repartir.
 
-Dans les deux cas, vous restez dans le réseau d'une seule compagnie. Si le vol le moins cher pour Athènes est chez une autre, il n'entre pas dans la réservation.
+MultiCity vous garde chez Ryanair, et WIZZ Link sert à prendre une correspondance, pas à enchaîner plusieurs séjours. Si le vol le moins cher pour Athènes est chez une autre compagnie que Ryanair, il n'entre pas dans une réservation MultiCity.
 
 ## Ce qui fait le prix : l'ordre et les jours
 
@@ -131,7 +131,7 @@ Un voyage par plusieurs villes sans repasser par le point de départ entre deux.
 Il n'y a pas de règle, comme le notent AirHelp et Milesopedia. En long-courrier, comparez les deux. En Europe sur des low cost, vous achèterez presque toujours des allers simples, et c'est l'ordre des villes et les jours de vol qui font varier le total.
 
 ### Peut-on réserver un multi-destinations chez Ryanair ou Wizz Air ?
-Ryanair a MultiCity et Wizz Air a WIZZ Link, mais chacun reste dans son propre réseau. Selon Irish Travel Addict, MultiCity n'est généralement pas moins cher que les vols achetés un par un.
+Ryanair a MultiCity, limité à ses propres vols. Wizz Air a WIZZ Link, qui vend des trajets en correspondance autonome, parfois avec d'autres compagnies. Selon Irish Travel Addict, MultiCity n'est généralement pas moins cher que les vols achetés un par un.
 
 ### Que se passe-t-il si je rate un vol à cause du retard du précédent ?
 Avec des billets séparés, vous êtes seul responsable, et la seconde compagnie peut ne rien vous proposer gratuitement. WIZZ Link prévoit une aide de ConnectSure by Dohop dans ce cas. Gardez une marge, ou mieux, une nuit dans chaque ville.

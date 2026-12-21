@@ -28,7 +28,7 @@ sources:
   - url: https://irishtraveladdict.com/ryanair-multicity-booking-guide/
     supports: "Ryanair MultiCity ist im Grunde getrennte Einzelflüge ohne Rabatt, eine Buchungserleichterung (aktualisiert 30.07.2026)"
   - url: https://wizzlink.wizzair.com/
-    supports: "WIZZ Link verbindet Wizz-Air-Flüge als Selbsttransfer, mit ConnectSure by Dohop, falls man den zweiten Flug verpasst"
+    supports: "[2026-12-22: also sells connections with other airlines, on separate tickets] WIZZ Link verbindet Wizz-Air-Flüge als Selbsttransfer, mit ConnectSure by Dohop, falls man den zweiten Flug verpasst"
 experience_used:
   - "Reihenfolge-Studie vom 2026-11-06 (8 Suchen, 3.261 Tarife, Spanne 14 % bis 65 %, Median 30 %; Umkehrungen Median etwa 6 %; größte Spanne ab Berlin mit Rom, Madrid, Lissabon, Athen, 195 € bis 322 €)"
   - "Berliner Suche im Detail aus seo/searches/2026-11-06-VVub_pb-URI-result.json: günstigste Route BER-MAD-LIS-ROM-ATH-BER 195,37 €, Ryanair und Wizz Air, letzte Landung 02:20 in Berlin; teuerste gezeigte Route BER-LIS-ATH-MAD-ROM-BER 321,98 €, Ryanair, Eurowings, Wizz Air, Lissabon-Athen mit zwei Umstiegen; 399 Tarife über 28 Tage"
@@ -71,9 +71,9 @@ Für eine Reise durch mehrere europäische Städte heißt das: Das Ticket, das d
 Zwei Billigflieger haben etwas, das nach Multi-Stopp aussieht:
 
 - **Ryanair MultiCity** bucht mehrere Ryanair-Flüge in einem Vorgang. Laut dem Ratgeber von Irish Travel Addict, zuletzt im Juli 2026 aktualisiert, sind das im Grunde getrennte Einzelflüge ohne Rabatt.
-- **WIZZ Link** verbindet Wizz-Air-Flüge als Selbsttransfer. Verpasst du wegen einer Verspätung den zweiten Flug, hilft ConnectSure by Dohop beim Weiterkommen.
+- **WIZZ Link** verkauft Verbindungen mit Selbsttransfer, laut Wizz auch mit Flügen anderer Airlines. Es sind getrennte Tickets. Verpasst du wegen einer Verspätung den zweiten Flug, hilft ConnectSure by Dohop beim Weiterkommen.
 
-Beides funktioniert nur innerhalb einer Airline. Fliegt eine andere Airline die günstigste Strecke nach Athen, passt sie nicht in diese Buchung. Dass das passiert, zeigt das Beispiel unten.
+MultiCity funktioniert nur mit Ryanair. Fliegt eine andere Airline die günstigste Strecke nach Athen, passt sie nicht in diese Buchung. WIZZ Link ist für Umsteigeverbindungen gedacht, nicht für mehrere Aufenthalte. Welchen Unterschied das macht, zeigt das Beispiel unten.
 
 ## Eine echte Suche ab Berlin
 
@@ -144,7 +144,7 @@ Eine Reise durch mehrere Städte, bei der du zwischendurch nicht zum Start zurü
 Auf internationalen Strecken „fast immer“, schreibt KAYAK. Innerhalb Europas mit Billigfliegern stellt sich die Frage kaum, weil sie in der Regel kein solches Ticket verkaufen. Dann entscheiden Reihenfolge und Flugtage über den Preis.
 
 ### Welche Airlines bieten Multi-Stopp-Flüge an?
-Vor allem klassische Airlines, über ihre eigene Seite oder Suchseiten wie KAYAK und momondo. Von den Billigfliegern hat Ryanair MultiCity und Wizz Air WIZZ Link, beide nur für die eigenen Flüge.
+Vor allem klassische Airlines, über ihre eigene Seite oder Suchseiten wie KAYAK und momondo. Von den Billigfliegern hat Ryanair MultiCity, nur für eigene Flüge, und Wizz Air WIZZ Link für Verbindungen mit Selbsttransfer.
 
 ### Kann ich jede Strecke bei einer anderen Airline buchen?
 Ja, mit Einzelflügen. In meiner Suche ab Berlin flogen auf der günstigsten Route Ryanair und Wizz Air. Jede Airline hat dann ihre eigenen Gepäckregeln, und einen verpassten Anschluss trägst du selbst. Plan deshalb eine Nacht zwischen zwei Flügen ein.

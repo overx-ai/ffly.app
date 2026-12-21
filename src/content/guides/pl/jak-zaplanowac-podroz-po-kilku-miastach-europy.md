@@ -102,7 +102,7 @@ Pamiętaj, że to były ceny z tamtego dnia, a w tym wyszukiwaniu zabrakło tary
 
 Da się, ale to sporo klikania. Sprawdź każdy odcinek w obie strony w widoku całego miesiąca i zapisz tanie dni. Potem ułóż dwie, trzy kolejności, które pasują do twoich przedziałów nocy, i zsumuj każdą od początku do końca, razem z dodatkowymi nocami w hotelu po późnych przylotach.
 
-Formularze lotów wieloodcinkowych niewiele tu pomogą, bo każą wpisać odcinki już po kolei. Momondo zresztą samo pisze, że tanie linie z reguły nie oferują lotów do wielu miejsc. WIZZ Link łączy kilka lotów Wizz Air w jednej rezerwacji, ale przesiadka dalej jest samodzielna: za zdążenie na kolejny lot odpowiadasz ty, a ConnectSure to opcjonalna ochrona. I zostajesz przy jednej linii. Bilet wieloodcinkowy i loty w jedną stronę porównuję w [przewodniku po angielsku o multicity i lotach w jedną stronę](/guides/multi-city-vs-one-way-tickets), a po polsku krok po kroku w poradniku [tanie loty multicity po Europie](/pl/guides/tanie-loty-multicity-europa).
+Formularze lotów wieloodcinkowych niewiele tu pomogą, bo każą wpisać odcinki już po kolei. Momondo zresztą samo pisze, że tanie linie z reguły nie oferują lotów do wielu miejsc. WIZZ Link łączy w jednej rezerwacji kilka lotów, czasem także innych linii, ale przesiadka dalej jest samodzielna: za zdążenie na kolejny lot odpowiadasz ty, a ConnectSure to opcjonalna ochrona. Różnych kolejności miast też nie porówna. Bilet wieloodcinkowy i loty w jedną stronę porównuję w [przewodniku po angielsku o multicity i lotach w jedną stronę](/guides/multi-city-vs-one-way-tickets), a po polsku krok po kroku w poradniku [tanie loty multicity po Europie](/pl/guides/tanie-loty-multicity-europa).
 
 ## FAQ
 
@@ -116,7 +116,7 @@ Zależy, czym lecisz. Poza tanimi liniami jeden bilet wieloodcinkowy często wyc
 Lepiej przedział niż sztywna liczba, na przykład od trzech do pięciu nocy. Wtedy łatwiej trafić w tańsze dni lotów bez przestawiania całej trasy.
 
 ### Czy Ryanair i Wizz Air sprzedają loty do wielu miast?
-Nie jako jeden bilet na całą trasę. Wizz Air ma WIZZ Link, który łączy kilka jego lotów w jednej rezerwacji, ale przesiadka jest samodzielna i obejmuje tylko loty tej linii.
+Nie jako jeden bilet na całą trasę. Wizz Air ma WIZZ Link, który łączy w jednej rezerwacji kilka lotów, czasem także innych linii, ale to osobne bilety i samodzielna przesiadka.
 
 ### Co jeśli spóźnię się na kolejny lot przy samodzielnej przesiadce?
 Jeśli to osobne bilety, druga linia nie odpowiada za opóźnienie pierwszej i całe ryzyko spoczywa na tobie. Dlatego zostawiaj zapas, najlepiej noc między lotami.

@@ -28,7 +28,7 @@ sources:
   - url: https://irishtraveladdict.com/ryanair-multicity-booking-guide/
     supports: "Ryanair MultiCity ist im Grunde zwei getrennte Einzelflüge ohne Rabatt (aktualisiert 30.07.2026)"
   - url: https://wizzlink.wizzair.com/
-    supports: "WIZZ Link verbindet Wizz-Air-Flüge als Selbsttransfer, mit ConnectSure by Dohop, falls man den zweiten Flug verpasst"
+    supports: "[2026-12-22: also sells connections with other airlines, on separate tickets] WIZZ Link verbindet Wizz-Air-Flüge als Selbsttransfer, mit ConnectSure by Dohop, falls man den zweiten Flug verpasst"
 experience_used:
   - "warum ffly existiert (Visum für einen Monat, viele Orte)"
   - "Hotelnacht doppelt bezahlt (Landung nach Mitternacht)"
@@ -114,7 +114,7 @@ Aufgabegepäck kostet bei Billigfliegern extra, auf jeder Strecke einzeln. Und w
 - **Wenn du zurück zum Auto musst.** Parkst du am Startflughafen, endet die Reise dort, egal wie günstig ein anderer Flug wäre.
 - **Wenn die Strecke dazwischen teuer ist.** Kostet die Fahrt zwischen den beiden Städten mehr, als das offene Ende spart, hast du nichts gewonnen.
 - **Wenn du mit viel Gepäck reist.** Mehr Einzelflüge bedeuten mehr Gepäckgebühren.
-- **Wenn ein Anschluss am selben Tag sein muss.** Bei getrennten Buchungen trägst du das Risiko selbst. WIZZ Link verbindet zwar Wizz-Air-Flüge mit Selbsttransfer und bietet mit ConnectSure by Dohop eine Absicherung, bleibt aber bei einer Airline.
+- **Wenn ein Anschluss am selben Tag sein muss.** Bei getrennten Buchungen trägst du das Risiko selbst. WIZZ Link verkauft Verbindungen mit Selbsttransfer, laut Wizz auch mit Flügen anderer Airlines, und bietet mit ConnectSure by Dohop eine Absicherung. Es bleiben aber getrennte Tickets.
 
 ## Wie ffly dabei hilft
 
@@ -131,7 +131,7 @@ Ein Hin- und Rückflug, bei dem Start- oder Zielflughafen nicht übereinstimmen,
 Bei klassischen Airlines gibt es keine feste Regel, manchmal ist er günstiger, manchmal teurer. Bei Billigfliegern kostet jeder Flug einzeln, deshalb zahlst du für ein anderes Ende keinen Aufschlag. Teurer oder billiger wird die Reise durch die Reihenfolge der Strecken und die Reisetage.
 
 ### Kann man bei Ryanair oder Wizz Air einen Gabelflug buchen?
-Ja, indem du zwei oder mehr Einzelflüge buchst, die in verschiedenen Städten enden und starten. Ryanairs MultiCity ist laut Irish Travel Addict im Grunde dasselbe, ohne Rabatt. WIZZ Link verbindet nur Flüge im Netz von Wizz Air.
+Ja, indem du zwei oder mehr Einzelflüge buchst, die in verschiedenen Städten enden und starten. Ryanairs MultiCity ist laut Irish Travel Addict im Grunde dasselbe, ohne Rabatt. WIZZ Link verkauft Verbindungen mit Selbsttransfer, teils auch mit anderen Airlines.
 
 ### Was passiert, wenn ich bei getrennten Flügen den Anschluss verpasse?
 Dann ist das deine Sache. Jede Buchung ist ein eigener Vertrag, und die zweite Airline muss dich weder umbuchen noch entschädigen. Plane deshalb Puffer ein oder übernachte zwischen zwei Flügen.

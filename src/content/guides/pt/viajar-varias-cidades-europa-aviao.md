@@ -18,7 +18,7 @@ sources:
   - url: https://sapo.pt/planear/dicas/artigos/sabe-qual-e-o-tempo-minimo-de-conexao-que-deve-existir-entre-voos
     supports: "com bilhetes de duas companhias, a segunda considera o atraso responsabilidade do passageiro, que tem de comprar novo bilhete; recomenda 60 a 90 minutos numa ligação doméstica e 2h a 2h30 numa internacional (21/02/2024)"
   - url: https://wizzlink.wizzair.com/
-    supports: "WIZZ Link combina voos da rede Wizz Air com escala por conta própria (recolher a bagagem de porão e voltar a fazer o check-in); ConnectSure, da Dohop, cobre ligações perdidas"
+    supports: "[2026-12-22: also sells connections with other airlines, on separate tickets] WIZZ Link combina voos da rede Wizz Air com escala por conta própria (recolher a bagagem de porão e voltar a fazer o check-in); ConnectSure, da Dohop, cobre ligações perdidas"
   - url: https://www.edreams.pt/melhor-dia-para-comprar-voos/
     supports: "aeroportos alternativos e evitar voar ao fim de semana costumam sair mais barato (página de 2026, sem data)"
 experience_used:
@@ -100,7 +100,7 @@ Dois avisos. Eram as tarifas desse dia, e nessa pesquisa faltavam as da Wizz Air
 
 É possível, com qualquer motor de pesquisa de voos e alguma paciência. Procure cada percurso nos dois sentidos no calendário de preços do mês inteiro e aponte os dias baratos. Depois monte duas ou três ordens que respeitem as noites que quer passar em cada cidade e some cada uma do princípio ao fim, contando as noites de hotel que as chegadas tardias acrescentam.
 
-Os formulários multidestino não ajudam muito aqui, porque pedem os voos já pela ordem: escolhe a ordem antes de ver um preço. E as ferramentas de cada companhia só mostram os voos dessa companhia. O WIZZ Link combina voos da rede Wizz Air, mas a escala é por sua conta: recolhe a bagagem de porão e faz de novo o check-in, com o ConnectSure da Dohop para o caso de perder a ligação. Não dá para misturar o voo mais barato de cada companhia. Comparo o bilhete multidestino com os voos só de ida no meu [guia em inglês sobre multidestino ou só de ida](/guides/multi-city-vs-one-way-tickets). Em português, explico [como montar voos multidestino na Europa com companhias low cost](/pt/guides/voos-multidestino-europa).
+Os formulários multidestino não ajudam muito aqui, porque pedem os voos já pela ordem: escolhe a ordem antes de ver um preço. E as ferramentas das companhias também não resolvem. O WIZZ Link vende ligações, algumas com voos de outras companhias, mas a escala é por sua conta: recolhe a bagagem de porão e faz de novo o check-in, com o ConnectSure da Dohop para o caso de perder a ligação. E não compara ordens diferentes para uma viagem com várias estadias. Comparo o bilhete multidestino com os voos só de ida no meu [guia em inglês sobre multidestino ou só de ida](/guides/multi-city-vs-one-way-tickets). Em português, explico [como montar voos multidestino na Europa com companhias low cost](/pt/guides/voos-multidestino-europa).
 
 ## FAQ
 

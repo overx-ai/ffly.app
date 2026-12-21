@@ -20,7 +20,7 @@ sources:
   - url: https://irishtraveladdict.com/ryanair-multicity-booking-guide/
     supports: "Ryanair MultiCity ist eine Buchungserleichterung und meist nicht günstiger (aktualisiert am 30. Juli 2026)"
   - url: https://wizzlink.wizzair.com/
-    supports: "WIZZ Link verbindet Wizz-Air-Flüge als Selbsttransfer, mit ConnectSure by Dohop, falls man den zweiten Flug verpasst"
+    supports: "[2026-12-22: also sells connections with other airlines, on separate tickets] WIZZ Link verbindet Wizz-Air-Flüge als Selbsttransfer, mit ConnectSure by Dohop, falls man den zweiten Flug verpasst"
 experience_used:
   - "warum ffly existiert (Visum für einen Monat, viele Orte)"
   - "Hotelnacht doppelt bezahlt (Landung nach Mitternacht)"
@@ -102,7 +102,7 @@ Zwei Einschränkungen. Die Preise galten an diesem Tag, und Tarife von Wizz Air 
 
 Mit jeder Flugsuche kannst du das selbst machen. Es dauert. Multi-City-Formulare wollen jede Strecke einzeln, du legst die Reihenfolge also fest, bevor du einen einzigen Preis siehst. Für jede andere Reihenfolge wiederholst du die Suche, dann verschiebst du die Daten und wiederholst sie noch einmal.
 
-Die Werkzeuge der Airlines helfen dabei wenig. Ryanairs MultiCity-Buchung ist laut dem Ratgeber von Irish Travel Addict vor allem bequem und meist nicht günstiger als einzelne Flüge. WIZZ Link verbindet Wizz-Air-Flüge zu einer Reise mit Selbsttransfer, mit ConnectSure by Dohop für den Fall, dass du wegen einer Verspätung den zweiten Flug verpasst. Beides bleibt bei einer Airline. Die günstigsten Strecken verschiedener Airlines kombiniert keins davon.
+Die Werkzeuge der Airlines helfen dabei wenig. Ryanairs MultiCity-Buchung ist laut dem Ratgeber von Irish Travel Addict vor allem bequem und meist nicht günstiger als einzelne Flüge. WIZZ Link verkauft Verbindungen mit Selbsttransfer, teils auch mit anderen Airlines. Verpasst du wegen einer Verspätung den zweiten Flug, hilft ConnectSure by Dohop. MultiCity bleibt bei Ryanair. Verschiedene Reihenfolgen vergleicht keins davon.
 
 Buchst du einzelne Flüge, plane Puffer zwischen ihnen ein. Bei getrennten Buchungen ist ein verpasster Anschluss dein Problem und deine Rechnung. Mehr dazu steht in meinem [englischen Ratgeber zu Multi-City-Tickets und Einzelflügen](/guides/multi-city-vs-one-way-tickets).
 

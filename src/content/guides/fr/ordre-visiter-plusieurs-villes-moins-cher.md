@@ -20,7 +20,7 @@ sources:
   - url: https://irishtraveladdict.com/ryanair-multicity-booking-guide/
     supports: "Ryanair MultiCity est une facilité de réservation et généralement pas moins cher (mis à jour le 30 juillet 2026)"
   - url: https://wizzlink.wizzair.com/
-    supports: "WIZZ Link combine des vols Wizz Air en correspondance autonome, avec ConnectSure by Dohop si l’on manque le second vol"
+    supports: "[2026-12-22: also sells connections with other airlines, on separate tickets] WIZZ Link combine des vols Wizz Air en correspondance autonome, avec ConnectSure by Dohop si l’on manque le second vol"
 experience_used:
   - "pourquoi ffly existe (visa d’un mois, beaucoup d’endroits)"
   - "nuit d’hôtel payée deux fois (atterrissage après minuit)"
@@ -102,7 +102,7 @@ Deux réserves. Les tarifs étaient ceux de ce jour-là, et ceux de Wizz Air et 
 
 C’est possible avec n’importe quel comparateur de vols, mais c’est long. Les formulaires multi-destinations demandent chaque vol l’un après l’autre : vous choisissez l’ordre avant d’avoir vu le moindre prix. Pour comparer deux ordres, il faut refaire la recherche, puis décaler les dates et recommencer.
 
-Les outils des compagnies ne règlent pas la question. D’après le guide d’Irish Travel Addict, la réservation MultiCity de Ryanair est surtout pratique et généralement pas moins chère que des vols séparés. WIZZ Link réunit des vols Wizz Air en un seul voyage avec correspondance autonome, et ConnectSure by Dohop aide si un retard vous fait manquer le second vol. Dans les deux cas, on reste sur une seule compagnie, sans pouvoir combiner les vols les moins chers de plusieurs.
+Les outils des compagnies ne règlent pas la question. D’après le guide d’Irish Travel Addict, la réservation MultiCity de Ryanair est surtout pratique et généralement pas moins chère que des vols séparés. WIZZ Link vend des trajets avec correspondance autonome, parfois avec des vols d’autres compagnies, et ConnectSure by Dohop aide si un retard vous fait manquer le second vol. MultiCity reste chez Ryanair, et aucun des deux ne compare les ordres possibles.
 
 Si vous réservez des vols séparés, gardez de la marge entre eux. Comme le rappelle Milesopedia, des billets achetés séparément restent des contrats distincts : une correspondance manquée est alors à votre charge.
 

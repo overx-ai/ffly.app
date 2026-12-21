@@ -112,7 +112,7 @@ To forbehold. Dette var prisene den dagen, og Wizz Air og Volotea var ikke med i
 
 En rundreise med lavprisselskaper blir nesten alltid en rekke enkeltbilletter. Smarte Penger minner om at du da må ha god nok tid mellom landing og avgang, fordi en forsinkelse kan gjøre at du mister flyet videre. Overnatter du i hver by, er risikoen liten. Skal du bytte fly samme dag, legg inn god margin.
 
-Wizz Air har WIZZ Link, som setter sammen Wizz-fly til én reise. Du bytter likevel fly på egen hånd: du henter bagasjen, går ut og sjekker inn på nytt. Tillegget ConnectSure by Dohop hjelper deg videre hvis en forsinkelse gjør at du mister fly nummer to. WIZZ Link setter bare sammen Wizz-fly, så du får ikke blandet inn de billigste flyene fra andre selskaper.
+Wizz Air har WIZZ Link, som selger reiser med bytte underveis, noen av dem med fly fra andre selskaper. Du bytter likevel fly på egen hånd: du henter bagasjen, går ut og sjekker inn på nytt. Tillegget ConnectSure by Dohop hjelper deg videre hvis en forsinkelse gjør at du mister fly nummer to. WIZZ Link er laget for reiser med flybytte underveis, og sammenligner ikke rekkefølger for en reise med flere opphold.
 
 ## Hvorfor jeg laget ffly
 

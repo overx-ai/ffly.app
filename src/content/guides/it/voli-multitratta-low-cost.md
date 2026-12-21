@@ -110,14 +110,14 @@ Due avvertenze. Erano le tariffe di quel giorno, e in quella ricerca mancavano q
 
 ## E WIZZ Link?
 
-Wizz Air, che in Italia ha basi a Malpensa, Roma, Napoli, Venezia e Catania, ha lanciato WIZZ Link insieme a Dohop (la notizia è del febbraio 2026): più voli Wizz Air in una sola prenotazione, con scali come Roma, e un'assistenza facoltativa, ConnectSure, in caso di ritardi, cancellazioni e coincidenze perse.
+Wizz Air, che in Italia ha basi a Malpensa, Roma, Napoli, Venezia e Catania, ha lanciato WIZZ Link insieme a Dohop (la notizia è del febbraio 2026): più voli in una sola prenotazione (oggi, secondo le pagine di Wizz, anche di altre compagnie), con scali come Roma, e un'assistenza facoltativa, ConnectSure, in caso di ritardi, cancellazioni e coincidenze perse.
 
 È la cosa più vicina a un multitratta low cost, ma resta dentro una sola compagnia. Non puoi metterci la tratta più economica di Ryanair o di Volotea. Se il tuo giro tocca città servite da compagnie diverse, torni alle sole andate. Il confronto tra biglietto unico e sole andate lo trovi nella mia [guida in inglese su multitratta e sola andata](/guides/multi-city-vs-one-way-tickets).
 
 ## FAQ
 
 ### Le compagnie low cost vendono voli multitratta?
-Di solito no, e lo scrivono anche Kayak e momondo nelle loro FAQ. Ryanair, Wizz Air e Volotea vendono voli di sola andata, e il multitratta lo componi prenotando ogni tratta. WIZZ Link unisce più voli Wizz Air, ma solo di quella compagnia.
+Di solito no, e lo scrivono anche Kayak e momondo nelle loro FAQ. Ryanair, Wizz Air e Volotea vendono voli di sola andata, e il multitratta lo componi prenotando ogni tratta. WIZZ Link vende collegamenti con scalo da gestire da soli, a volte anche con voli di altre compagnie, ma i biglietti restano separati.
 
 ### Conviene il multitratta o le sole andate?
 Dipende da dove voli. Se voli lontano con una compagnia tradizionale, spesso conviene il biglietto unico. Dentro l'Europa con le low cost si comprano quasi sempre sole andate separate, e sul totale pesano l'ordine delle città e i giorni dei voli.

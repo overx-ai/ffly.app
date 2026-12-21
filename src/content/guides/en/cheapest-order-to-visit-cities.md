@@ -15,7 +15,7 @@ sources:
   - url: https://irishtraveladdict.com/ryanair-multicity-booking-guide/
     supports: Ryanair MultiCity is a booking convenience, not usually cheaper (updated 30 July 2026)
   - url: https://wizzlink.wizzair.com/
-    supports: WIZZ Link combines Wizz Air flights as a self-transfer, with ConnectSure by Dohop for a missed second flight
+    supports: WIZZ Link sells self-transfer connections that can combine separate tickets from different airlines, with ConnectSure by Dohop for a missed second flight (re-read 22 Dec 2026)
 experience_used:
   - why ffly exists (one-month visa, many places)
   - hotel nights paid twice
@@ -97,7 +97,7 @@ I later ran eight more searches to test [how much the order of cities changes th
 
 You can do this with any flight search. It takes time. Multi-city search forms ask you to type each leg, so you choose the order before you see a single price. To compare orders, you repeat the search for each one, then shift the dates and repeat again.
 
-Airline tools don't solve it either. Ryanair's MultiCity booking is mostly a convenience and not usually cheaper than booking the flights separately, according to Irish Travel Addict's guide. WIZZ Link combines Wizz Air flights into one self-transfer journey, with ConnectSure by Dohop to help if a delay makes you miss the second flight. Both work within one airline, so they can't mix the cheapest legs from different airlines.
+Airline tools don't solve it either. Ryanair's MultiCity booking is mostly a convenience and not usually cheaper than booking the flights separately, according to Irish Travel Addict's guide. WIZZ Link sells self-transfer connections, some with other airlines' flights, and ConnectSure by Dohop can help if a delay makes you miss the second flight. MultiCity stays within Ryanair, and neither compares orders for a trip with several stays.
 
 If you book separate flights, leave a buffer between them. On separate bookings, a missed connection is yours to sort out and pay for. I go into that in [multi-city vs one-way tickets](/guides/multi-city-vs-one-way-tickets).
 

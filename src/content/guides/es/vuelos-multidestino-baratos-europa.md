@@ -24,7 +24,7 @@ sources:
   - url: https://irishtraveladdict.com/ryanair-multicity-booking-guide/
     supports: "Ryanair MultiCity es una comodidad de reserva y por lo general no sale más barato; la ruta suele volver al origen y quedarse en un mismo país de destino (actualizado el 30 de julio de 2026)"
   - url: https://wizzlink.wizzair.com/
-    supports: "WIZZ Link combina vuelos de Wizz Air con escala autogestionada (recoger el equipaje facturado, salir y volver a facturar) y ConnectSure by Dohop si un retraso te hace perder el segundo vuelo"
+    supports: "[2026-12-22: also sells connections with other airlines, on separate tickets] WIZZ Link combina vuelos de Wizz Air con escala autogestionada (recoger el equipaje facturado, salir y volver a facturar) y ConnectSure by Dohop si un retraso te hace perder el segundo vuelo"
   - url: https://community.ricksteves.com/travel-forum/transportation/multi-city-vs-two-one-way-tickets
     supports: "opinión de foro: un billete multidestino puede ser menos arriesgado si la aerolínea cambia o cancela un tramo; hay que comparar precios de las dos opciones"
   - url: https://www.esdiario.com/chismografo/tendencias/250326/155790/medidas-equipaje-mano-ryanair.html
@@ -72,7 +72,7 @@ Una vez dentro de Europa, la cosa cambia. Kayak y Momondo recomiendan las low co
 Algunas low cost tienen algo parecido a un multidestino, pero con límites.
 
 - **Ryanair MultiCity.** Según la guía de Irish Travel Addict, es sobre todo una comodidad para reservar varios vuelos de una vez y por lo general no sale más barata que comprarlos sueltos. La ruta suele volver al origen y quedarse en un mismo país de destino.
-- **WIZZ Link.** Junta vuelos de Wizz Air en un solo viaje con escala autogestionada: recoges la maleta facturada, sales y vuelves a facturar. Si un retraso te hace perder el segundo vuelo, ConnectSure by Dohop te ayuda a llegar.
+- **WIZZ Link.** Vende conexiones con escala autogestionada, algunas con vuelos de otras aerolíneas, en billetes separados: recoges la maleta facturada, sales y vuelves a facturar. Si un retraso te hace perder el segundo vuelo, ConnectSure by Dohop te ayuda a llegar.
 
 En los dos casos te quedas dentro de una sola compañía. Si el tramo más barato de Roma a Atenas es de otra, no lo puedes meter.
 
@@ -129,7 +129,7 @@ Un viaje con varias ciudades en el que no vuelves al punto de partida entre una 
 Para cruzar el Atlántico, a menudo sí, porque las aerolíneas favorecen el itinerario completo. Dentro de Europa con low cost, casi siempre reservarás solo ida por separado, y lo que más cambia el total es el orden de las ciudades y los días de vuelo.
 
 ### ¿Se puede reservar un multidestino con Ryanair o Wizz Air?
-Ryanair tiene MultiCity y Wizz Air tiene WIZZ Link, pero los dos te dejan dentro de su propia red. Según Irish Travel Addict, MultiCity por lo general no sale más barato que los vuelos sueltos.
+Ryanair tiene MultiCity, solo con sus propios vuelos, y Wizz Air tiene WIZZ Link, que vende conexiones con escala autogestionada, algunas con otras aerolíneas. Según Irish Travel Addict, MultiCity por lo general no sale más barato que los vuelos sueltos.
 
 ### ¿Qué pasa si pierdo un vuelo por el retraso del anterior?
 Con billetes separados, cuenta con que es problema tuyo y con que nadie te recoloque. Con WIZZ Link, ConnectSure by Dohop te ayuda a llegar. Deja margen entre vuelos, o mejor, una noche en cada ciudad.
