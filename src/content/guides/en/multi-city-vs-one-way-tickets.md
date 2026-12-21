@@ -3,14 +3,14 @@ title: "Is multi-city cheaper than one-way flights in Europe?"
 slug: multi-city-vs-one-way-tickets
 keyword: multi-city vs one-way tickets
 published: 2026-10-05
-updated: 2026-11-26
+updated: 2026-12-22
 hero_alt: "One long folded paper ticket beside five short separate tickets on a dark wooden table"
 hero_color: "#614c39"
 cluster: B. Booking mechanics on low-cost carriers
 intent: comparison
 serp_format: 1,500-2,500 word comparison with a quick answer, a comparison table, pros and cons and an FAQ. Ranking pages are written for long-haul flights on full-service airlines.
 angle: For a low-cost trip inside Europe, the ticket type matters less than the order and the dates. Puts the scattered budget-airline facts (Ryanair MultiCity, WIZZ Link, self-transfer risk) in one place, with a real five-city example.
-description: Is multi-city cheaper than separate one-ways? Sometimes, on long-haul. On Europe's budget airlines, the order and dates of your flights matter more.
+description: Multi-city can be cheaper than one-ways on long-haul, and dearer when the lowest fares can't be combined. In Europe, order and dates matter more.
 sources:
   - url: https://www.going.com/glossary/multi-city-flights
     supports: multi-city can be cheaper especially on long-haul; for short-haul, individual one-ways might sometimes be cheaper (updated 14 Jan 2026)
@@ -19,7 +19,13 @@ sources:
   - url: https://irishtraveladdict.com/ryanair-multicity-booking-guide/
     supports: Ryanair MultiCity is a booking convenience, not usually cheaper; routing generally returns home and stays within one destination country (updated 30 July 2026)
   - url: https://wizzlink.wizzair.com/
-    supports: WIZZ Link combines Wizz Air flights as a self-transfer, with ConnectSure by Dohop if disruption makes you miss the second flight
+    supports: WIZZ Link sells self-transfer connections, "separate tickets from different airlines into one journey"; ConnectSure by Dohop protects a missed second flight (re-read 22 Dec 2026)
+  - url: https://wizzlink.wizzair.com/en/support/self-transfer
+    supports: 'your trip is made up of separate tickets; each airline can only help with its own flight; ConnectSure finds the next route and covers extra costs (read 22 Dec 2026)'
+  - url: https://crankyflier.com/2016/04/18/american-delta-and-united-have-tweaked-their-multi-city-pricing-problem-and-its-now-even-more-confusing/
+    supports: April 2016, US airlines barred their lowest fares from multi-city tickets; on Washington to Dallas only an American fare $215 dearer each way would combine
+  - url: https://dollarflightclub.com/articles/one-way-multi-city-roundtrip-airfare/
+    supports: extra legs and fare rules can wipe out multi-city savings; compare the same dates, cabins and bags in each format
   - url: https://en.wikipedia.org/wiki/Open-jaw_ticket
     supports: definition of an open-jaw ticket
 experience_used:
@@ -38,7 +44,7 @@ status: ready
 
 # Is multi-city cheaper than one-way flights in Europe?
 
-Sometimes. On full-service airlines, a multi-city ticket can be cheaper than separate one-ways, especially on long-haul routes, so price both. On Europe's budget airlines you'll mostly book separate one-ways anyway, because that's how they sell them. There, the order of your cities and the days you fly change the total far more than the ticket type does.
+Sometimes. On long-haul, full-service airlines, a multi-city ticket can be cheaper than separate one-ways, or dearer if the lowest fares can't share a ticket, so price both. On Europe's budget airlines you'll mostly book one-ways anyway, and the order of your cities and the days you fly matter far more.
 
 ## The short version
 
@@ -65,20 +71,34 @@ An open-jaw ticket is a return ticket where the destination or the origin isn't 
 Two budget airlines offer something in between:
 
 - **Ryanair MultiCity** puts several Ryanair flights into one booking. According to Irish Travel Addict's guide, it's mainly a convenience and not usually cheaper, the routing generally returns to your home country, and the stops usually stay within one destination country.
-- **WIZZ Link** joins Wizz Air flights into one self-transfer journey. Wizz says it includes ConnectSure by Dohop, which helps you reach your destination if a disruption makes you miss the second flight.
+- **WIZZ Link** sells connections as one self-transfer journey, and Wizz's pages say these can combine separate tickets from different airlines. You still collect your bags and check in again. ConnectSure by Dohop, a protection sold with it, helps you reach your destination if a disruption makes you miss the second flight.
 
-Both stay within one airline, so neither can mix the cheapest legs from different airlines.
+MultiCity stays within Ryanair. WIZZ Link gets you to one destination through a connecting airport. Neither works out the order for a trip with several stays.
 
 ## Side by side
 
 | | Multi-city ticket | Separate one-ways | Airline tool (Ryanair MultiCity, WIZZ Link) |
 |---|---|---|---|
-| Typical use | Long-haul, full-service airlines | Budget airlines in Europe | One budget airline, several hops |
+| Typical use | Long-haul, full-service airlines | Budget airlines in Europe | MultiCity: several Ryanair flights. WIZZ Link: one trip with a connection |
 | Price | Can be cheaper on long-haul | Each leg at its own fare | Not usually cheaper (Ryanair) |
-| Mix airlines | Partners only | Yes | No |
+| Mix airlines | Partners only | Yes | MultiCity: no. WIZZ Link: some connections |
 | Missed connection | Handled on the booking | Your risk | WIZZ Link: ConnectSure helps |
 | Change one leg | Ticket may be repriced | Only that leg changes | Depends on the airline |
 | Choose the order | You choose | You choose | You choose, within the airline's network |
+
+## Why is a multi-city flight sometimes more expensive?
+
+Because of fare rules, more than distance. Airlines file many fares for the same route and decide which ones may be combined on one ticket. If the lowest fare on one leg can't be combined, the whole ticket prices with a dearer one, while the same flight bought alone still sells at the low fare.
+
+The clearest example I found is old but well documented. By April 2016 the big US airlines had blocked most of their cheapest fares from multi-city tickets, then began loosening the rules. On Washington to Dallas, [Cranky Flier](https://crankyflier.com/2016/04/18/american-delta-and-united-have-tweaked-their-multi-city-pricing-problem-and-its-now-even-more-confusing/) reported, the first American Airlines fare that would combine cost $215 more each way than the lowest one. That example is ten years old, but [Dollar Flight Club](https://dollarflightclub.com/articles/one-way-multi-city-roundtrip-airfare/) still warns that extra legs and fare rules can wipe out the savings.
+
+So when a multi-city quote looks high, check it in this order:
+
+1. Price each leg as a one-way, on the same dates and with the same bags.
+2. Try a return to one city, plus separate flights from there to the others and back.
+3. Move one leg by a day. A single expensive leg can lift the whole ticket.
+
+If the separate one-ways win, remember what you give up: nobody looks after a missed connection. On a trip with a few nights in each city that rarely matters.
 
 ## Where the price really moves
 
@@ -134,7 +154,7 @@ Not as a rule. Multi-stop usually means one journey with connections on the way,
 Yes. Ryanair MultiCity puts several Ryanair flights in one booking. Irish Travel Addict's guide says it's mostly a convenience and not usually cheaper, with routing that generally returns to your home country.
 
 ### Does Wizz Air have multi-city booking?
-Wizz Air has WIZZ Link, which combines Wizz Air flights into one self-transfer journey. It includes ConnectSure by Dohop, which helps if a disruption makes you miss the second flight.
+Wizz Air has WIZZ Link, which sells self-transfer connections, some with other airlines' flights. The tickets are separate, so you collect your bags and check in again. ConnectSure by Dohop can protect you if you miss the second flight.
 
 ### What happens if I miss a flight on a separate ticket?
 The next airline doesn't have to wait for you or rebook you, so you usually buy a new flight. That's why separate tickets need a buffer between flights, or a night's stay, when you connect.
@@ -143,6 +163,7 @@ The next airline doesn't have to wait for you or rebook you, so you usually buy 
 
 - On long-haul full-service routes, a multi-city ticket can be cheaper and may be less risky if a leg changes, so price it against one-ways.
 - On Europe's budget airlines you mostly book separate one-way flights, whichever tool you use.
-- Ryanair MultiCity is mostly a convenience and not usually cheaper, and WIZZ Link adds connection help only within Wizz Air.
+- A multi-city ticket can cost more when an airline won't combine its lowest fares, so price each leg alone too.
+- Ryanair MultiCity is mostly a convenience and not usually cheaper. WIZZ Link sells connections on separate tickets.
 - In a real five-city search on 5 October 2026, flights for the same cities ranged from €262 to €414 depending on the order and dates (not a price you'll get).
 - With separate tickets, leave buffers, watch flight times and add bags before you compare prices.
