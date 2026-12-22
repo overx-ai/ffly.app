@@ -104,10 +104,13 @@ export const apiTrip = (trip: Trip): TripKind => (trip === 'round' ? 'round_trip
 export const sortDeals = (deals: readonly Deal[]) =>
   [...deals].sort((a, b) => b.discount_pct - a.discount_pct || a.price - b.price);
 
+// The API stores every deal link tagged for the iPhone app (1B-bots spec 703); a click here is the website's.
+const APP_DEAL_TAG = /([?&]marker=[^&#]*\.)ios_deals(?=[&#]|$)/;
+
 export function safeBookUrl(url: unknown): string | undefined {
   if (typeof url !== 'string') return undefined;
   try {
-    return new URL(url).protocol === 'https:' ? url : undefined;
+    return new URL(url).protocol === 'https:' ? url.replace(APP_DEAL_TAG, '$1web_deals') : undefined;
   } catch {
     return undefined;
   }

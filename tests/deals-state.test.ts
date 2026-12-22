@@ -107,6 +107,14 @@ describe('board decisions', () => {
     expect(safeBookUrl(null)).toBeUndefined();
   });
 
+  it('tags an Aviasales link as the web, whatever the feed stored, and touches no other link', () => {
+    const link = (tag: string) => `https://www.aviasales.com/search/WAW1211BCN1?t=x&marker=12345${tag}`;
+    expect(safeBookUrl(link('.ios_deals'))).toBe(link('.web_deals'));
+    expect(safeBookUrl(link('.ios_deals') + '&a=b')).toBe(link('.web_deals') + '&a=b');
+    expect(safeBookUrl(link(''))).toBe(link(''));
+    expect(safeBookUrl('https://booking.example/ios_deals')).toBe('https://booking.example/ios_deals');
+  });
+
   it('plans a trip on the web search with the locale prefix', () => {
     expect(planLink(deal(), '')).toBe('/search?from=BER&cities=PMI');
     expect(planLink(deal(), 'no')).toBe('/no/search?from=BER&cities=PMI');
