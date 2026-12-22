@@ -5,8 +5,8 @@ One row per prospect. `/seo links` adds rows and drafts pitches here. Nothing is
 | Prospect | URL | Why it fits | Pitch | Sent | Result | Link won |
 |---|---|---|---|---|---|---|
 | Ratepunk, Amir | https://www.ratepunk.com/blog/how-to-score-the-cheapest-multi-city-flights | Guide updated 2026-10-19, says to let a tool set the order. No data on how much it matters | Pitch 1 (no address read: site returned 429 on 2026-12-22, use its contact form) | | | |
-| Monde du Voyage | https://monde-du-voyage.com/en/blog/flights-transport/top-10-flight-comparison-sites-in-2026-which-one-should-you-choose-based-on-your-profile-price-flexibility-multi-city-trips | 2026 list of flight sites with a multi-city angle. Contact: /en/monde-du-voyage/contact/ | Pitch 2 (Gmail draft 2026-12-22, not sent, contact@monde-du-voyage.com) | | | |
-| Chasing Whereabouts, Sankalp Singh | https://chasingwhereabouts.com/blog/europe-budget-airlines | 2026 Europe budget airlines guide with free traveller tools | Pitch 3 (Gmail draft 2026-12-22, not sent, contact@chasingwhereabouts.com) | | | |
+| Monde du Voyage | https://monde-du-voyage.com/en/blog/flights-transport/top-10-flight-comparison-sites-in-2026-which-one-should-you-choose-based-on-your-profile-price-flexibility-multi-city-trips | 2026 list of flight sites with a multi-city angle. Contact: /en/monde-du-voyage/contact/ | Pitch 2 (contact@monde-du-voyage.com) | 2026-12-21 | See private file | |
+| Chasing Whereabouts, Sankalp Singh | https://chasingwhereabouts.com/blog/europe-budget-airlines | 2026 Europe budget airlines guide with free traveller tools | Pitch 3 (contact@chasingwhereabouts.com) | 2026-12-21 | See private file | |
 | Travel-Dealz, Patrick | https://travel-dealz.com/?p=13118 | Covers Kiwi.com Nomad, so readers already want this. Has a German edition | Pitch 4 (no address found 2026-12-22, use its contact form) | | | |
 | Hacker News | https://news.ycombinator.com/submit | Free tool with original data | Launch post | | | |
 | Product Hunt | https://www.producthunt.com/ | Maker launch, brand link | Launch post | | | |
@@ -83,3 +83,7 @@ Product Hunt and Indie Hackers can reuse this. Lead with the visa story.
 ## Directory text
 
 ffly finds the order and dates that make a multi-city trip cost less, with sensible flight times. Enter your cities, a travel window and nights per city. Free on the web, with an iPhone app.
+
+## Round 2 (2026-12-22)
+
+This repo is public, so prospects, pitches and replies now live in the private file `~/JACK/3FRONT/outreach/ffly-site-links-full.md`. Read it before adding anyone, and record results there.
