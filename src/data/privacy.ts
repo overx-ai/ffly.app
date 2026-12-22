@@ -226,8 +226,8 @@ export const PRIVACY: LegalDocument = {
     purchases: {
       title: 'Subscriptions and Purchases',
       content: `
-        <p>${APP.proName} is sold through the App Store as weekly and yearly subscriptions and as a one-time
-        ${APP.lifetimeName} purchase. Apple handles the payment, under
+        <p>${APP.proName} is sold through the App Store as weekly and yearly subscriptions and as one-time
+        ${APP.passName} and ${APP.lifetimeName} purchases. Apple handles the payment, under
         ${externalLink(EXTERNAL.applePrivacy, "Apple's Privacy Policy")}.</p>
         <p>In the Android app, ${APP.proName} is sold through Google Play, with the same plans. Google Play charges
         your Google Play account and handles the payment, under ${externalLink(EXTERNAL.googlePrivacy, "Google's Privacy Policy")}.

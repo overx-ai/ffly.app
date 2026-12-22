@@ -11,6 +11,8 @@ export const APP = {
   storeName: 'ffly',
   proName: 'ffly Pro',
   lifetimeName: 'Lifetime',
+  passName: 'Trip Pass',
+  passDays: 30,
   minimumOs: '17.0',
   freeSearches: 3,
   savedTrips: 20,
