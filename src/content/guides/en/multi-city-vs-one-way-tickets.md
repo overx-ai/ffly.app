@@ -3,7 +3,7 @@ title: "Is multi-city cheaper than one-way flights in Europe?"
 slug: multi-city-vs-one-way-tickets
 keyword: multi-city vs one-way tickets
 published: 2026-10-05
-updated: 2026-12-22
+updated: 2026-12-23
 hero_alt: "One long folded paper ticket beside five short separate tickets on a dark wooden table"
 hero_color: "#614c39"
 cluster: B. Booking mechanics on low-cost carriers
@@ -12,6 +12,8 @@ serp_format: 1,500-2,500 word comparison with a quick answer, a comparison table
 angle: For a low-cost trip inside Europe, the ticket type matters less than the order and the dates. Puts the scattered budget-airline facts (Ryanair MultiCity, WIZZ Link, self-transfer risk) in one place, with a real five-city example.
 description: Multi-city can be cheaper than one-ways on long-haul, and dearer when the lowest fares can't be combined. In Europe, order and dates matter more.
 sources:
+  - url: https://help.ryanair.com/hc/en-gb/articles/43063344708369-What-are-Multicity-Trips
+    supports: MultiCity books two flights, a departure and a return, within two countries or on domestic routes (read 22 Dec 2026)
   - url: https://www.going.com/glossary/multi-city-flights
     supports: multi-city can be cheaper especially on long-haul; for short-haul, individual one-ways might sometimes be cheaper (updated 14 Jan 2026)
   - url: https://community.ricksteves.com/travel-forum/transportation/multi-city-vs-two-one-way-tickets
@@ -70,7 +72,7 @@ An open-jaw ticket is a return ticket where the destination or the origin isn't 
 
 Two budget airlines offer something in between:
 
-- **[Ryanair MultiCity](/guides/budget-airline-multi-city-booking)** puts several Ryanair flights into one booking. According to Irish Travel Addict's guide, it's mainly a convenience and not usually cheaper, the routing generally returns to your home country, and the stops usually stay within one destination country.
+- **[Ryanair MultiCity](/guides/budget-airline-multi-city-booking)** puts two Ryanair flights into one booking, between the same two countries or on domestic routes. According to Irish Travel Addict's guide, it's mainly a convenience and not usually cheaper, the routing generally returns to your home country, and the stops usually stay within one destination country.
 - **WIZZ Link** sells connections as one self-transfer journey, and Wizz's pages say these can combine separate tickets from different airlines. You still collect your bags and check in again. ConnectSure by Dohop, a protection sold with it, helps you reach your destination if a disruption makes you miss the second flight.
 
 MultiCity stays within Ryanair. WIZZ Link gets you to one destination through a connecting airport. Neither works out the order for a trip with several stays.
@@ -79,7 +81,7 @@ MultiCity stays within Ryanair. WIZZ Link gets you to one destination through a 
 
 | | Multi-city ticket | Separate one-ways | Airline tool (Ryanair MultiCity, WIZZ Link) |
 |---|---|---|---|
-| Typical use | Long-haul, full-service airlines | Budget airlines in Europe | MultiCity: several Ryanair flights. WIZZ Link: one trip with a connection |
+| Typical use | Long-haul, full-service airlines | Budget airlines in Europe | MultiCity: two Ryanair flights. WIZZ Link: one trip with a connection |
 | Price | Can be cheaper on long-haul | Each leg at its own fare | Not usually cheaper (Ryanair) |
 | Mix airlines | Partners only | Yes | MultiCity: no. WIZZ Link: some connections |
 | Missed connection | Handled on the booking | Your risk | WIZZ Link: ConnectSure helps |
@@ -151,7 +153,7 @@ It depends on the airline. On long-haul full-service routes, a multi-city ticket
 Not as a rule. Multi-stop usually means one journey with connections on the way, while a multi-city trip stays a few nights in each city. A connection can lower a fare or raise it, so for a multi-city trip in Europe compare whole routes: order, days and connections, with bags added.
 
 ### Can you book multi-city flights on Ryanair?
-Yes. Ryanair MultiCity puts several Ryanair flights in one booking. Irish Travel Addict's guide says it's mostly a convenience and not usually cheaper, with routing that generally returns to your home country.
+Yes, but only two. Ryanair MultiCity puts two Ryanair flights in one booking, between the same two countries or on domestic routes. Irish Travel Addict's guide says it's mostly a convenience and not usually cheaper, with routing that generally returns to your home country.
 
 ### Does Wizz Air have multi-city booking?
 Wizz Air has WIZZ Link, which sells self-transfer connections, some with other airlines' flights. The tickets are separate, so you collect your bags and check in again. ConnectSure by Dohop can protect you if you miss the second flight.
