@@ -7,6 +7,8 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    // Shown instead on the guides index, the home page and llms.txt, which may not name a carrier (check-legal).
+    listing: z.object({ title: z.string(), description: z.string() }).optional(),
     keyword: z.string(),
     published: z.coerce.date(),
     updated: z.coerce.date(),

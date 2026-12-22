@@ -5,7 +5,7 @@ import { ROOT_LANG, SITE_HOST } from '../site';
 import { FFLY_API_BASE } from '../app';
 import { SEEDED_CITIES } from '../deal-cities';
 import { cityName } from '../example-city';
-import { getGuides, guidePageSlug } from '../guides';
+import { getGuides, guidePageSlug, listingOf } from '../guides';
 
 // One file per edition (spec 025), in English on both: check-legal's copy rules (fare sources, the airline's own site,
 // web search counts, mechanics) are written for English, so a Russian file would pass them unread.
@@ -85,6 +85,8 @@ const APP_GUIDES: [Slug, string, string][] = [
   and how to book separate flights safely.`],
   ['guides/open-jaw-flights-europe', 'Open jaw flights in Europe, built from budget one-ways', `what an open jaw flight is, why budget airlines' one-way fares make one cost nothing extra, and how to
   build one step by step, with a real example.`],
+  ['guides/budget-airline-multi-city-booking', "A budget airline's multi-city option: what it can book and what it can't", `the two-flight, two-country rule, why the form refuses a trip, and what to book for three or
+  more cities, with airline counts from 64 routes.`],
 ];
 
 const appFile = () => `# ffly
@@ -130,13 +132,13 @@ ${link('Deals', DEALS_INDEX, DEALS)}
   ${DEALS_FREE}
 ${link('How it works', 'how-it-works', HOW)}
 ${link('Guides', GUIDES_INDEX, 'articles on planning a cheap trip to several cities, in Russian, and links to the English ones.')}
-${own.map((guide) => link(guide.data.title, guidePageSlug(guide), guide.data.description)).join('\n')}
+${own.map((guide) => link(listingOf(guide).title, guidePageSlug(guide), listingOf(guide).description)).join('\n')}
 
 ## Other languages (on ffly.app)
 - ffly is also in ${languageUrls}, each with /search, /deals, /how-it-works and /guides under it.
 
 ## Guides in English (on ffly.app)
-${english.map((guide) => `- [${guide.data.title}](${urlFor(guidePageSlug(guide))}).`).join('\n')}
+${english.map((guide) => `- [${listingOf(guide).title}](${urlFor(guidePageSlug(guide))}).`).join('\n')}
 
 ## Support and legal (in English, on ffly.app)
 ${LEGAL.join('\n')}

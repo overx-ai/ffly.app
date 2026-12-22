@@ -62,6 +62,7 @@ export const SITE_PAGES = [
   { slug: 'guides/open-jaw-flights-europe',        lastmod: '2026-11-23' },
   { slug: 'guides/does-city-order-change-flight-price', lastmod: '2026-11-09' },
   { slug: 'guides/flexible-dates-multi-city-flights', lastmod: '2026-11-09' },
+  { slug: 'guides/budget-airline-multi-city-booking', lastmod: '2026-12-22' },
   { slug: 'de/guides/guenstigste-reihenfolge-staedte', lastmod: '2026-10-24' },
   { slug: 'de/guides/gabelflug-europa-billigflieger', lastmod: '2026-10-26' },
   { slug: 'de/guides/multi-stopp-flug-billigflieger', lastmod: '2026-11-30' },

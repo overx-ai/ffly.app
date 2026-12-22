@@ -38,7 +38,7 @@ Variants: "multi-city vs separate one-way tickets", "is it cheaper to book multi
 Supporting:
 - open jaw flights Europe (definition / how-to, est. med)
 - what is an open jaw flight (definition, est. med)
-- Ryanair multi city (product / how-to, est. low-med)
+- Ryanair multi city (how-to / troubleshooting, est. med): /guides/budget-airline-multi-city-booking (2026-12-22; inbound from the en B pillar, the open-jaw guide and the en A pillar)
 - Wizz Air multi city / WIZZ Link (product / how-to, est. low-med)
 - self-transfer flights Europe risks (troubleshooting, est. med)
 - how to book multi-city flights on low cost airlines (how-to, est. low)

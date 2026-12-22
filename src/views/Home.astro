@@ -15,7 +15,7 @@ import { appSchema, faqSchema, organizationSchema } from '../schema';
 import type { FaqItem } from '../data/types';
 import { searchWindow } from '../scripts/ffly-api';
 import { WEB_META } from '../scripts/places-store';
-import { GUIDES_INDEX, getGuides, guidePageSlug } from '../guides';
+import { GUIDES_INDEX, getGuides, guidePageSlug, listingOf } from '../guides';
 
 const HOME_GUIDES = 3;
 
@@ -167,7 +167,7 @@ const faq: FaqItem[] = [
       <section class="sect container" id="guides">
         <h2><a href={pathFor(GUIDES_INDEX, lang)}>{t.guides.h1}</a></h2>
         <ul class="home-guides">
-          {guides.map((guide) => <li><a href={pathFor(guidePageSlug(guide))}><NoBreak text={guide.data.title} /></a></li>)}
+          {guides.map((guide) => <li><a href={pathFor(guidePageSlug(guide))}><NoBreak text={listingOf(guide).title} /></a></li>)}
         </ul>
       </section>
     )}

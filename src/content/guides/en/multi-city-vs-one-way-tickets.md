@@ -70,7 +70,7 @@ An open-jaw ticket is a return ticket where the destination or the origin isn't 
 
 Two budget airlines offer something in between:
 
-- **Ryanair MultiCity** puts several Ryanair flights into one booking. According to Irish Travel Addict's guide, it's mainly a convenience and not usually cheaper, the routing generally returns to your home country, and the stops usually stay within one destination country.
+- **[Ryanair MultiCity](/guides/budget-airline-multi-city-booking)** puts several Ryanair flights into one booking. According to Irish Travel Addict's guide, it's mainly a convenience and not usually cheaper, the routing generally returns to your home country, and the stops usually stay within one destination country.
 - **WIZZ Link** sells connections as one self-transfer journey, and Wizz's pages say these can combine separate tickets from different airlines. You still collect your bags and check in again. ConnectSure by Dohop, a protection sold with it, helps you reach your destination if a disruption makes you miss the second flight.
 
 MultiCity stays within Ryanair. WIZZ Link gets you to one destination through a connecting airport. Neither works out the order for a trip with several stays.

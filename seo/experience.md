@@ -18,6 +18,9 @@ Format: `- [YYYY-MM] <topic> — <the concrete thing> (asset: path/url if any)`
   - 567 fares compared across 30 days.
   - Caveat: Wizz Air and Volotea fares were not available in that search, so another day may find cheaper legs. Not a price anyone will get.
 
+- [2026-12] order study, airlines per leg (counted 2026-12-22 from the 2026-11-06 raw results) — 64 routes, 320 flights, every route five flights and five countries. Ryanair flew 184 of the 320, at least one leg on 61 routes and every leg on 5 (four from Paris, one from Rome). None of the eight cheapest routes was all Ryanair. Paris: cheapest all-Ryanair €161.07, cheapest overall €160.96 (one Wizz Air flight). Rome: €167.40 all Ryanair against €149.02 with Ryanair, Transavia France and Wizz Air.
+- [2026-12] Ryanair Multicity form (checked 2026-12-22 on ryanair.com/gb/en, stopped before Search) — two flight rows and no way to add a third. With Warsaw Modlin to Barcelona first, the second departure offered Spain only, with the message "Multicity trips offers connections between two countries"; from Madrid it could land only in Gdansk, Krakow, Warsaw Modlin or Wroclaw. A box agreeing to the site's terms sits beside Search.
+
 ## Opinions I'll defend
 - The cheapest first flight is a trap: a bargain first leg can lock you into an expensive rest of the trip. Price the whole route.
 - A cheap fare that costs you a night of sleep or a wasted hotel night is not cheap.

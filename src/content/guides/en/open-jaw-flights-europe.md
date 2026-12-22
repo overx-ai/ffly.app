@@ -89,7 +89,7 @@ Keep the long-haul ticket and the budget flights apart in time. They're separate
 
 If you live in Europe, the whole trip can be one-ways, so the shape is up to you. Fly out to Lisbon, work east, and fly home from Athens. Or fly home to a different airport near you, if that leg is cheaper. Nobody charges you for the open jaw, because there's no round trip to break.
 
-Ryanair's MultiCity tool isn't much help here. Irish Travel Addict's guide says your home country generally stays fixed as the return point, and the stops usually stay within one destination country. Book the legs as plain one-ways instead, on whichever airline flies each one.
+[Ryanair's MultiCity tool](/guides/budget-airline-multi-city-booking) isn't much help here. Irish Travel Addict's guide says your home country generally stays fixed as the return point, and the stops usually stay within one destination country. Book the legs as plain one-ways instead, on whichever airline flies each one.
 
 ## How to build an open jaw from one-way flights
 

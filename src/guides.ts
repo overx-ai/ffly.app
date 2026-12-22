@@ -25,6 +25,8 @@ export const getGuides = async (lang: Lang = DEFAULT_LANG) =>
     (a, b) => b.data.published.valueOf() - a.data.published.valueOf() || a.data.title.localeCompare(b.data.title),
   );
 
+export const listingOf = ({ data }: Guide) => data.listing ?? { title: data.title, description: data.description };
+
 // The same-cluster guides written in the other languages.
 export const clusterSiblings = async (guide: Guide) =>
   guide.data.cluster === undefined
