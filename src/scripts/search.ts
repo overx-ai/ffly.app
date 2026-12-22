@@ -82,7 +82,7 @@ import { focusBox, isPhone, lockScroll, onPhoneChange, onSheetExit, unlockScroll
 import { canShare, routePlaces, shareText, withLink } from './share-text';
 import { Ticker } from './ticker';
 import { TimeList } from './time-list';
-import { track, type TrackEvent, type TrackParams } from './track';
+import { track, trackSearch, type TrackEvent, type TrackParams } from './track';
 import { countriesNeedingVisa, matchPassports, readTable, stayCities, warnsConnection, type VisaTable } from './visa';
 
 interface Saved {
@@ -1441,6 +1441,7 @@ async function submit(asked: SearchRequest, resubmitted = false): Promise<void> 
 
   switch (outcome.kind) {
     case 'created': {
+      trackSearch(tier(), resubmitted);
       if (meta.free_searches_left) meta.free_searches_left -= 1;
       renderQuota();
       if (SHOWS_PARTNER_OFFERS) void showProgressKit(request);

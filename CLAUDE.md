@@ -87,7 +87,7 @@ Those repos are the source of truth for copy, colours and claims.
     The partner script is a separate row (`AD_NETWORK`) and stays on ffly.by; /privacy is unchanged (owner, 2026-12-07).
   - **Tracking** (`track.ts`): App Store links carry `data-store="<placement>"`, counted by one listener in `consent.ts` as `EVENTS.store`. Book and kit clicks send GA4 `EVENTS` (`placement`, `kind`, `tier`, a kit click's `seller`; never a city, date,
     price or account) only once Accept has started analytics (`consent-state.ts` `analytics()`), by beacon, never
-    delaying or cancelling the click.
+    delaying or cancelling the click. `EVENTS.search` (`trackSearch`) counts each search the API accepted, never one resubmitted unasked.
   - **CSP**: `PROVIDER_CSP` in `scripts/sign-in.mjs` (Apple JS's host in `script-src`; GIS's in `script-src`,
     `frame-src`, `connect-src`, `style-src`): each provider's hosts must be in `vercel.json` exactly while it is ready
     (`check-legal` reads readiness from `AUTH` as the site does, and a test holds the two to one answer). While sign-in is
