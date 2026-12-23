@@ -4,7 +4,7 @@ slug: flyga-mellan-flera-stader-europa
 keyword: flyga mellan flera städer i Europa
 locale: sv
 published: 2026-11-03
-updated: 2026-11-03
+updated: 2026-12-23
 hero_alt: "Papperskarta med en inritad rutt, kompass och pappersbiljetter på ett träbord vid ett fönster mot en sjö"
 hero_color: "#888379"
 cluster: A
@@ -38,13 +38,17 @@ internal_links:
   - /guides/cheapest-order-to-visit-cities (pelare kluster A, på engelska)
   - /guides/multi-city-vs-one-way-tickets (pelare kluster B, på engelska)
   - /guides/open-jaw-flights-europe (kluster B, på engelska)
-judge: 88 PASS (2026-11-03, fresh subagent, revision 2 of 3; first pass 85; fixes applied)
+judge: 83 PASS (2026-12-23, refresh, fresh subagent, fixes applied); 88 PASS (2026-11-03, fresh subagent, revision 2 of 3; first pass 85; fixes applied)
 status: published
 ---
 
 # Flyga mellan flera städer i Europa: så blir det billigast
 
 Ska du flyga mellan flera städer i Europa finns ingen ordning som är billigast för alla. Lågprisbolagen prissätter oftast varje sträcka för sig, och priset ändras från dag till dag. Jämför därför hela rutter, datum inräknade. Den 5 oktober 2026 kostade flygen för samma fem städer allt från 261,76 till 414,42 euro, beroende på ordning och datum.
+
+## Vad är det billigaste sättet att flyga mellan europeiska städer?
+
+Det är ofta billigast att köpa enkelresor hos lågprisbolag och besöka städerna i den ordning som ger lägst pris för hela rutten. Pröva också att flytta resdagarna, eftersom samma sträcka kan ha ett annat pris dagen efter. Om ett flyg landar efter midnatt får du räkna med en hotellnatt till.
 
 ## Varför ordningen spelar roll
 
@@ -76,7 +80,7 @@ Skriv ner var du startar, var du kan tänka dig att sluta, när du kan resa och 
 
 ### 3. Välj inte ordning efter kartan
 
-En snygg slinga på kartan är bra för orienteringen, men den säger ingenting om priserna. Det som avgör är vilka flyg som går varje dag och vad de kostar, och det syns inte på någon karta.
+En snygg slinga på kartan ser logisk ut, men den säger ingenting om priserna. Det som avgör är vilka flyg som går varje dag och vad de kostar, och det syns inte på någon karta.
 
 ### 4. Räkna med det som inte står på biljetten
 
@@ -98,9 +102,17 @@ Den 5 oktober 2026 gjorde jag den här sökningen i fflys gratissökning på web
 
 Sökningen jämförde 567 priser under periodens 30 dagar och hittade åtta rutter genom alla fem städerna. Med samma städer kostade flygen mellan 261,76 och 414,42 euro. Den dyraste rutten kostade 58 procent mer än den billigaste.
 
-Rutten som hamnade överst gick från Warszawa med fem nätter i Paris, fyra i Lissabon, tre i Barcelona, sex i Rom och tre i Aten och sedan hem igen. Flygen kostade 270,94 euro.
+Rutten som hamnade överst började och slutade i Warszawa. Flygen kostade 270,94 euro.
 
-Den var inte billigast. En annan rutt var 9,18 euro billigare men hade sämre tider och hamnade längre ner. Ändå kostade den 4,1 timmars sömn sammanlagt, och det är bra att veta innan du bokar.
+| Stopp | Stad | Nätter |
+|---|---|---|
+| 1 | Paris | 5 |
+| 2 | Lissabon | 4 |
+| 3 | Barcelona | 3 |
+| 4 | Rom | 6 |
+| 5 | Aten | 3 |
+
+Den var inte billigast. En annan rutt var 9,18 euro billigare men hade sämre tider och hamnade längre ner. Även rutten som hamnade överst kostade 4,1 timmars sömn sammanlagt, och det är bra att veta innan du bokar.
 
 Två förbehåll. Priserna gällde den dagen, och Wizz Air och Volotea saknades i just den sökningen, så en annan dag och med de bolagen kan det bli billigare. Räkna inte med att få samma pris. Med dina städer och dina datum får du andra siffror.
 
@@ -110,14 +122,14 @@ Det går med vilken flygsök som helst, men det tar tid. Formulären för flera 
 
 Gör du det för hand, så ta en sträcka i taget. Sök varje sträcka åt båda hållen i månadsvyn, skriv upp den billigaste dagen för var och en och bygg två eller tre ordningar som passar dina nätter. Räkna ihop varje hel rutt, med de hotellnätter som sena landningar kostar, och välj den som faktiskt blir billigast.
 
-Lägg in ordentligt med tid mellan flygen. Med separata biljetter står du själv för risken: Konsumentverket skriver att du inte kan kräva något av flygbolaget om du inte haft tillräckligt med tid mellan bytena.
+Lägg in ordentligt med tid mellan flygen. Med separata biljetter är det ditt ansvar att marginalen räcker: Konsumentverket skriver att du inte kan kräva något av flygbolaget om du inte haft tillräckligt med tid mellan bytena.
 
 Är en sträcka kort kan det löna sig att jämföra med tåg. ffly söker bara flyg.
 
 ## FAQ
 
 ### Påverkar ordningen på städerna vad flygen kostar?
-Med lågprisbolag oftast, ja. Varje flyg har sitt eget pris och varje riktning sitt, så en annan ordning betyder andra flyg på andra datum. I exemplet ovan skilde det drygt 150 euro mellan rutterna för samma fem städer.
+Med lågprisbolag oftast, ja. Varje flyg har sitt eget pris och varje riktning sitt, så en annan ordning betyder andra flyg på andra datum. I exemplet ovan skilde det drygt 150 euro mellan den billigaste och den dyraste rutten för samma fem städer.
 
 ### Är det billigare att flyga stad till stad eller via Stockholm?
 Det beror på vilka flyg som går. Med lågprisbolag har varje sträcka sitt eget pris, så en mellanlandning hemma betyder två flyg i stället för ett. Jämför summan för hela rutten, inte de enskilda biljetterna.
@@ -126,10 +138,10 @@ Det beror på vilka flyg som går. Med lågprisbolag har varje sträcka sitt ege
 Ofta hos de traditionella bolagen, i alla fall enligt Finnair. Mellan europeiska städer flyger du oftast med lågprisbolag, som vanligtvis inte säljer biljetter med flera stopp. Där bokar du enkelresor, och ordningen och dagarna betyder mest för priset.
 
 ### Vad händer om jag missar nästa flyg på en separat biljett?
-Då är det inte säkert att du får någon ersättning, skriver Konsumentverket, och har du inte haft tillräckligt med tid mellan bytena kan du inte kräva något av flygbolaget. Lägg in marginal, gärna en natt, mellan sträckor som inte får missas.
+Är det flygbolagets fel och du hade tillräckligt med tid mellan flygen kan du kräva ersättning för dina extra kostnader, men det är inte säkert att du får den, skriver Konsumentverket. Var tiden för kort kan du inte kräva något. Lägg in marginal, gärna en natt, mellan sträckor som inte får missas.
 
 ### Hur många ordningar finns det med flera städer?
-Om start och slut ligger fast är det fakulteten av antalet städer: 6 med tre, 24 med fyra, 120 med fem och 720 med sex.
+Om start och slut ligger fast är det fakulteten av antalet städer: sex med tre, 24 med fyra, 120 med fem och 720 med sex.
 
 ## Det här gör ffly
 
@@ -140,5 +152,5 @@ Den finns som app för iPhone och som gratis sökning på webben. [Testa söknin
 ## Att komma ihåg
 
 - Med lågprisflyg ändrar både ordningen på städerna och dagen för varje flyg det totala priset.
-- Med separata biljetter står du själv för risken om du missar nästa flyg, så lägg in marginal.
+- Med separata biljetter är det inte säkert att du får ersättning om du missar nästa flyg, så lägg in marginal.
 - En landning efter midnatt och ett flyg i gryningen kostar något, även om det inte står på biljetten.

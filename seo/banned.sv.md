@@ -38,3 +38,12 @@ optimera (unless technical), facilitera, implementera, effektivisera, nyttja, ut
 - "för det är vad den kostar", "låsa dig vid", "låter dig se", "Lås bara...": English calques; "eftersom det är precis vad den kostar dig", "binda dig till", "där du hinner se", "Spika" (2026-11-03)
 - numerals for one to twelve in running text ("8 rutter", "5 nätter"): write them as words (2026-11-03)
 - switching from "du" to "man" mid-article (2026-11-03)
+
+## Patterns for slop-check.py (from the lists above, 2026-12-23)
+- regex: \b(ultimat\w*|sömlös\w*|banbrytande|revolutionerande|holistisk\w*|synergi\w*|oumbärlig\w*|game changer)\b
+- regex: \b(facilitera\w*|implementera\w*|nyttja\w*|spendera tid)\b
+- regex: \b(i slutet av dagen|det är ingen hemlighet|låt oss vara ärliga|i den digitala tidsåldern|i dagens snabba värld)\b
+- regex: \b(i den här artikeln kommer vi|den här guiden kommer att visa|oavsett om du är nybörjare)\b
+- regex: \b(har du någonsin undrat|tänk om jag sa|är du trött på|letar du efter)\b
+- regex: \b(obegränsa\w*|utan gräns|flyg biljett\w*|billig flyg|hidden gem|must-see|tips & tricks)\b
+- regex: —
