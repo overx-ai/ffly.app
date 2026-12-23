@@ -112,6 +112,9 @@ export const TERMS: LegalDocument = {
           <li><strong>Web search:</strong> the <a href="${pathFor('search')}">web search</a> on ${siteHosts()} is
           free, within the limits shown there.
           ${APP.proName} also applies to the web search if you sign in with the same account.</li>
+          <li><strong>Live prices:</strong> when our usual sources have no fare for a trip, ffly can also check live
+          prices. How often is limited: a little with Free, more with ${APP.proName}. At the limit your searches still
+          work, without live prices.</li>
         </ul>
         <p>We may change the features of Free and ${APP.proName} over time. A change that reduces what a paid plan
         includes takes effect only from your next renewal, after the notice in ${ref('changes')}.</p>`,
