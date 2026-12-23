@@ -37,3 +37,12 @@ optimere (unless technical), facilitere, implementere, strømline, udnytte (as f
 - "Jeg byggede ffly" (English simple past for a present result): "Jeg har bygget ffly" (2026-11-03)
 - "formularerne vil have flyene", "klarer sig mod", "finde rundt" (for "orient yourself"): anthropomorphic or wrong-sense calques (2026-11-03)
 - a run of conditional clauses opening with the verb ("Skal du / Søger du / Vil du / Gør du"): vary with plain statements (2026-11-03)
+
+## Patterns for slop-check.py (from the lists above, 2026-12-23)
+- regex: \b(ultimativ\w*|sømløs\w*|banebrydende|revolutionerende|ubesværet|holistisk\w*|synergi\w*|uundværlig\w*|game changer)\b
+- regex: \b(facilitere\w*|strømline\w*|spendere\w*)\b
+- regex: \b(i slutningen af dagen|det er ingen hemmelighed|lad os være ærlige|i den digitale tidsalder|i nutidens hektiske verden)\b
+- regex: \b(i denne artikel vil vi|denne guide vil vise|uanset om du er nybegynder)\b
+- regex: \b(har du nogensinde undret dig|hvad hvis jeg fortalte dig|er du træt af|leder du efter)\b
+- regex: \b(ubegrænset\w*|uden grænse|fly billet\w*|hidden gem|must-see|tips & tricks)\b
+- regex: —

@@ -83,7 +83,7 @@ export const SITE_PAGES = [
   { slug: 'ru/guides/slozhnyj-marshrut-aviabilety', lastmod: '2026-12-14' },
   { slug: 'ru/guides/samostoyatelnaya-peresadka', lastmod: '2026-12-21' },
   { slug: 'sv/guides/flyga-mellan-flera-stader-europa', lastmod: '2026-11-03' },
-  { slug: 'da/guides/flyve-mellem-flere-byer-europa', lastmod: '2026-11-03' },
+  { slug: 'da/guides/flyve-mellem-flere-byer-europa', lastmod: '2026-12-23' },
   { slug: 'no/guides/rundreise-i-europa-med-fly', lastmod: '2026-11-03' },
 ] as const;
 

@@ -21,7 +21,7 @@
 | https://ffly.by/guides/slozhnyj-marshrut-aviabilety | ru | сложный маршрут авиабилеты | B | 2026-12-14 | new; judge 86; inbound from /guides/kak-sostavit-marshrut-po-evrope (the only other ru guide) |
 | https://ffly.by/guides/samostoyatelnaya-peresadka | ru | самостоятельная пересадка это | B | 2026-12-21 | new; weekly run, judge 86; inbound from /guides/slozhnyj-marshrut-aviabilety and /guides/kak-sostavit-marshrut-po-evrope (the only other ru guides) |
 | https://ffly.app/sv/guides/flyga-mellan-flera-stader-europa | sv | flyga mellan flera städer i Europa | A | 2026-11-03 | new; judge 88 |
-| https://ffly.app/da/guides/flyve-mellem-flere-byer-europa | da | flyve mellem flere byer i Europa | A | 2026-11-03 | new; judge 90 |
+| https://ffly.app/da/guides/flyve-mellem-flere-byer-europa | da | flyve mellem flere byer i Europa | A | 2026-11-03 | refresh 2026-12-23: H2 answers "hvad er den billigste måde at flyve mellem europæiske byer på?" word for word. Before (365d to 12-21): that query 25 impr, 0 clicks, pos 5.7. Judge 90 → 87 PASS |
 | https://ffly.app/no/guides/rundreise-i-europa-med-fly | nb | rundreise i Europa med fly | A | 2026-11-03 | new; judge 87 |
 | https://ffly.app/fi/guides/lennot-useita-kohteita | fi | lennot useita kohteita | A | 2026-11-03 | new; judge 81 |
 | https://ffly.app/fr/guides/vol-multi-destinations-pas-cher | fr | vol multi-destinations pas cher | B | 2026-11-16 | new; judge 85; inbound from /fr/guides/ordre-visiter-plusieurs-villes-moins-cher, /guides/multi-city-vs-one-way-tickets, /guides/open-jaw-flights-europe |
