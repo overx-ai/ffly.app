@@ -166,9 +166,9 @@ export const PRIVACY: LegalDocument = {
         Android app collects:</p>
         <ul>
           ${list([
-            `${label('Device or other IDs')}: the random identifier for your installation (${ref('app-user-id')}) and, for attribution, Google's advertising ID (${ref('attribution')})`,
+            `${label('Device or other IDs')}: the random identifier for your installation (${ref('app-user-id')}), a push token if you allow notifications (${ref('search-alerts')}) and, for attribution, Google's advertising ID (${ref('attribution')})`,
             `${label('Purchase history')}: your ${APP.proName} purchases (${ref('purchases')})`,
-            `${label('In-app search history')} and ${label('Other user-generated content')}: the trips you search for (${ref('searches')})`,
+            `${label('In-app search history')} and ${label('Other user-generated content')}: the trips you search for (${ref('searches')}), and the searches you follow and deal alerts you save (${ref('search-alerts')}, ${ref('deal-alerts')})`,
             `${label('App interactions')}: how the app is used (${ref('analytics')})`,
             `${label('Crash logs')} and ${label('Diagnostics')} (${ref('crash-performance')})`,
             `${label('Email address')} and ${label('Other in-app messages')}: only if you send feedback (${ref('feedback')})`,
@@ -315,22 +315,22 @@ export const PRIVACY: LegalDocument = {
     'search-alerts': {
       title: 'Search Alerts',
       content: `
-        <p>If you allow notifications, iOS gives ffly a push token for your iPhone, which ffly sends to us. Our own
+        <p>If you allow notifications, iOS or Android gives ffly a push token for your phone, which ffly sends to us. Our own
         notification service keeps it under your installation identifier (${ref('app-user-id')}), or your account if
-        you sign in. We use it only to send you search alerts through Apple's push notification service.</p>
+        you sign in. We use it only to send you alerts, through Apple's push notification service on iPhone and Google's
+        Firebase Cloud Messaging on Android. Each alert passes through that service on its way to your phone.</p>
         <p>If you tap <strong>Tell me when this gets better</strong> on a search, we keep that search and re-run it from
         time to time, and we send you an alert when it finds a route or a lower price.</p>
         <p>A search you follow stays with us until you stop following it in ffly's Settings, you delete your account, or
-        the last date of the search passes. We keep the push token while ffly uses it. When Apple tells us it no longer
+        the last date of the search passes. We keep the push token while ffly uses it. When Apple or Google tells us it no longer
         works, or ffly hasn't sent it to us for 90 days, we stop using it and delete it 30 days later. You can have it
-        deleted sooner by deleting your account, or by asking us at ${mailto(CONTACT_EMAIL)}. To stop the alerts alone, turn off notifications for ffly in iOS
-        Settings.</p>
-        <p>Search alerts are in the iPhone app. The Android app sends us no push token.</p>`,
+        deleted sooner by deleting your account, or by asking us at ${mailto(CONTACT_EMAIL)}. To stop the alerts alone, turn off notifications for ffly in your
+        phone's settings.</p>`,
     },
     'deal-alerts': {
       title: 'Deal Alerts and Alert Emails',
       content: `
-        <p>With ${APP.proName} you can save deal alerts in the iPhone app: the airports you fly from, the places you watch and
+        <p>You can save deal alerts in the iPhone and Android apps: the airports you fly from, the places you watch and
         the filters you pick, plus your quiet hours, time zone and how many alerts a day you want. We keep them under
         your installation identifier (${ref('app-user-id')}), or your account if you sign in, and check new deals
         against them. We also note which deals we have already sent you, so you never get one twice.</p>
@@ -377,9 +377,8 @@ export const PRIVACY: LegalDocument = {
           <li><strong>App settings:</strong> things like whether you've finished onboarding, your trip defaults and
           your Ad measurement choice.</li>
           <li><strong>Notifications:</strong> ffly can tell you when a search is ready. It asks first, the
-          notifications come from your phone itself, and you can turn them off in your phone's settings. On iPhone,
-          search alerts work differently (${ref('search-alerts')}); on Android, every notification comes from your
-          phone and ffly sends us no push token.</li>
+          notifications come from your phone itself, and you can turn them off in your phone's settings. Search
+          alerts and deal alerts come from us instead (${ref('search-alerts')}, ${ref('deal-alerts')}).</li>
         </ul>
         <p>None of this is sent to us. On iPhone, deleting the app removes it, except the free-search count and the
         installation identifier in ${ref('analytics')}. On Android, deleting the app removes all of it from your phone,
@@ -536,7 +535,8 @@ export const PRIVACY: LegalDocument = {
           <li><strong>AppsFlyer Ltd.</strong> measures which ads and links bring people to ffly (${ref('attribution')}).
           ${externalLink(EXTERNAL.appsflyerPrivacy, "AppsFlyer's Privacy Policy")}.</li>
           <li><strong>Google LLC</strong> sells ${APP.proName} on Google Play and handles payments and refunds for the
-          Android app, as an independent company (${ref('purchases')});${GOOGLE ? ` ${GOOGLE_ROLES.join(' and ')}, only if you agree (${ref('website')});` : ''} and, if
+          Android app, as an independent company (${ref('purchases')}); delivers our alerts to Android phones
+          (${ref('search-alerts')});${GOOGLE ? ` ${GOOGLE_ROLES.join(' and ')}, only if you agree (${ref('website')});` : ''} and, if
           you choose to sign in with Google, confirms who you are as an independent company (${ref('account')}).
           ${externalLink(EXTERNAL.googlePrivacy, "Google's Privacy Policy")}.</li>
           <li><strong>Our hosting providers</strong> run ffly and this website for us.</li>
@@ -641,7 +641,7 @@ export const PRIVACY: LegalDocument = {
         Act, gives you the rights below, and this section is our notice at collection. We give residents of other US
         states with similar laws the same rights.</p>
         <ul>
-          <li><strong>Categories we collect:</strong> identifiers (the installation identifier, device identifiers,
+          <li><strong>Categories we collect:</strong> identifiers (the installation identifier, device identifiers, a push token if you allow notifications,
           the advertising identifier on iPhone if you allow tracking, Google's advertising ID on Android, your IP address, an email address you add to feedback, and the
           email address and account identifier if you sign in);
           commercial information (your ${APP.proName} purchases); internet or other electronic network activity (usage
