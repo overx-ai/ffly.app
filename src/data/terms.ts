@@ -36,15 +36,15 @@ const playTerms = externalLink(EXTERNAL.googlePlayTerms, "Google Play's Terms of
 export const TERMS: LegalDocument = {
   pageTitle: 'Terms of Use',
   description:
-    'Terms of Use for the ffly app for iPhone and Android: indicative fares, bookings made on airline or booking sites, partner links and offers, the ffly Pro weekly and yearly auto-renewable subscriptions, the one-time Trip Pass and Lifetime purchases, and your right to withdraw.',
+    'Terms of Use for the ffly app for iPhone and Android: indicative fares, bookings made on airline or booking sites, partner links and offers, the ffly Pro weekly and yearly auto-renewable subscriptions, the one-time Lifetime purchase, and your right to withdraw.',
   summaryTitle: 'The short version',
   summaryText: `ffly helps you plan cheap multi-city trips. It is a search tool, not a travel agent: fares come
     from third-party airline and fare-search websites, prices are indicative, and <strong>Book</strong> opens the
     airline's site or a booking site, where you book. Some booking links are partner links, and ffly may also show
     offers from partners; if you book or buy through one, ffly may earn a commission, at no extra cost to you.
     ${LIMITS} ${APP.proName} is available as a weekly or yearly auto-renewing subscription, which you manage and
-    cancel in your Apple ID account settings (on Android, in Google Play), or as a one-time purchase that
-    does not renew: a ${APP.passDays}-day ${APP.passName} or ${APP.lifetimeName}.`,
+    cancel in your Apple ID account settings (on Android, in Google Play), or as a one-time ${APP.lifetimeName}
+    purchase that does not renew.`,
   sections: build({
     agreement: {
       title: 'Agreement',
@@ -106,7 +106,7 @@ export const TERMS: LegalDocument = {
           <strong>Find route</strong> offers ${APP.proName} before it searches, and the trips you already searched stay
           in your Trips list.</li>
           <li><strong>${APP.proName}:</strong> every route in full and higher limits, as a weekly or yearly
-          subscription (${ref('subscriptions')}) or a one-time ${APP.passName} or ${APP.lifetimeName} purchase (${ref('lifetime')}).
+          subscription (${ref('subscriptions')}) or a one-time ${APP.lifetimeName} purchase (${ref('lifetime')}).
           ${APP.proName} is subject to fair use: a daily search limit protects ffly and the sites we check fares
           on.</li>
           <li><strong>Web search:</strong> the <a href="${pathFor('search')}">web search</a> on ${siteHosts()} is
@@ -147,20 +147,18 @@ export const TERMS: LegalDocument = {
         </ul>`,
     },
     lifetime: {
-      title: `One-Time Purchases: ${APP.passName} and ${APP.lifetimeName}`,
+      title: `${APP.proName} ${APP.lifetimeName} Purchase`,
       content: `
         <p><strong>${APP.proName} ${APP.lifetimeName}</strong> is an in-app purchase that unlocks ${APP.proName}
-        with no time limit. The <strong>${APP.passName}</strong> is an in-app purchase that unlocks ${APP.proName} for
-        ${APP.passDays} days from the purchase, then ends by itself.</p>
+        with no time limit.</p>
         <ul>
-          <li>Each is a <strong>one-time payment</strong>, charged to your Apple ID account, or on Android to your Google
+          <li>It is a <strong>one-time payment</strong>, charged to your Apple ID account, or on Android to your Google
           Play account, at confirmation of purchase. It does not renew and there is no recurring charge.</li>
-          <li>A ${APP.passName} bought while another is running adds its ${APP.passDays} days after it.</li>
           <li>The price is set by country on the App Store and Google Play and is shown in the app before you confirm; you pay the
           price as shown at purchase.</li>
-          <li>A purchase restores on other devices signed in to the same Apple ID, or on Android the same Google account,
-          through <strong>Restore purchases</strong>, a ${APP.passName} until its ${APP.passDays} days end.</li>
-          <li><strong>Buying ${APP.lifetimeName} or a ${APP.passName} does not cancel an existing ${APP.proName} subscription.</strong>
+          <li>It restores on other devices signed in to the same Apple ID, or on Android the same Google account,
+          through <strong>Restore purchases</strong>.</li>
+          <li><strong>Buying ${APP.lifetimeName} does not cancel an existing ${APP.proName} subscription.</strong>
           Cancel the subscription yourself in your Apple ID account settings (on iPhone: ${APPLE_SUBSCRIPTIONS}),
           or on Android in ${PLAY_SUBSCRIPTIONS}, or it will keep renewing and you will be charged for both.</li>
           <li>Refunds are handled by Apple under its policies, and on Android by Google Play under its refund

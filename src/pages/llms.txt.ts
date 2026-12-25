@@ -52,8 +52,8 @@ const FACTS = `## Facts
 - Web search at ${SITE_HOST}/search: free, with a limit on searches shown on the page; it shows the top
   routes in full (dates, flights and booking links).
 - ffly Pro: every route in full (dates, flight times, airlines, booking links) and more searches than
-  Free. Weekly and yearly auto-renewable subscriptions, or a one-time purchase that does not
-  renew: a 30-day Trip Pass or Lifetime. No free trial. Priced in the app.
+  Free. Weekly and yearly auto-renewable subscriptions, or a one-time Lifetime purchase that does
+  not renew. No free trial. Priced in the app.
 - No account needed, no location. Apple's advertising identifier is used only if you allow tracking, to
   measure which ads bring people to ffly.
 

@@ -185,7 +185,7 @@ if (edition.main) {
   // "Section 6" and "Section 7" are cited by the app's paywall review notes and by these pages: their numbers are fixed.
   const FIXED_TERMS_SECTIONS = [
     ['06', 'subscriptions', 'Subscription Terms (Auto-Renewable)'],
-    ['07', 'lifetime', 'One-Time Purchases: Trip Pass and Lifetime'],
+    ['07', 'lifetime', 'ffly Pro Lifetime Purchase'],
   ];
 
   const terms = readPage('terms');

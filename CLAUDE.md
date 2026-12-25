@@ -369,7 +369,7 @@ Those repos are the source of truth for copy, colours and claims.
   within 24 hours"), identifiers are plain words ("a random identifier for your installation, not your
   Apple ID"). Model the voice on `src/data/support.ts`.
 - `/terms` section 6 is the App Store 3.1.2(c) auto-renewable block (weekly and yearly), section 7
-  the one-time Trip Pass (30 days) and Lifetime purchases (do not renew, do not cancel a running subscription), and
+  the one-time Lifetime purchase (does not renew, does not cancel a running subscription), and
   section 1 links Apple's Standard EULA, and `#apple` carries Apple's minimum EULA terms. No free trial is offered on
   any plan. Both are submission requirements, and `check-legal` asserts 6 and 7 keep their numbers and titles. The
   layout numbers sections by order; cross-references come from the same order (`legalSections` in

@@ -20,7 +20,7 @@ export const SUPPORT_FAQ: readonly FaqItem[] = [
     answer: `<p>On your iPhone, open Settings, then your name (Apple ID), then <strong>Subscriptions</strong>, then
       ffly. You can also tap <strong>Manage</strong> in ffly's Settings tab. Cancel at least 24 hours before the
       current period ends to avoid the next renewal. ${APP.proName} stays active until the end of the period you
-      have paid for. The ${APP.passName} and ${APP.lifetimeName} are one-time purchases, so there is nothing to cancel.</p>`,
+      have paid for. ${APP.lifetimeName} is a one-time purchase, so there is nothing to cancel.</p>`,
   },
   {
     question: `I bought ${APP.lifetimeName} but I'm still being charged`,
@@ -34,8 +34,8 @@ export const SUPPORT_FAQ: readonly FaqItem[] = [
     answer: `<p><strong>Free:</strong> free searches in the app and on the web. In the app, each one shows every route
       in full, with dates, flight times and booking links. The current limits are shown in the app and on the site.</p>
       <p><strong>${APP.proName}:</strong> every route in full, with dates, flight times and booking links, and more
-      searches than Free. It comes as a weekly or yearly subscription, or a one-time purchase that
-      does not renew: a ${APP.passDays}-day ${APP.passName} or ${APP.lifetimeName}. Prices are shown in the app, in your currency, before you buy.</p>`,
+      searches than Free. It comes as a weekly or yearly subscription, or a one-time ${APP.lifetimeName} purchase
+      that does not renew. Prices are shown in the app, in your currency, before you buy.</p>`,
   },
   {
     question: 'Why are prices indicative?',
