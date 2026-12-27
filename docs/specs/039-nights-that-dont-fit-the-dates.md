@@ -1,7 +1,7 @@
 ---
 id: 039
 title: "Search flags nights that don't fit the dates and won't start"
-status: in-progress
+status: done
 priority: p1
 created: 2026-12-27
 updated: 2026-12-27
