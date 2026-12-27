@@ -49,6 +49,7 @@ import {
   lastDay,
   makePin,
   minutesOf,
+  nightsMisfit,
   pinBounds,
   pinIssue,
   stepConnections,
@@ -233,6 +234,11 @@ const el = {
   sortOpen: byId<HTMLButtonElement>('sort-open'),
   sortSheet: byId<HTMLDialogElement>('sort-sheet'),
   sortShow: byId<HTMLButtonElement>('sort-show'),
+  nightsFit: byId<HTMLDialogElement>('nights-fit'),
+  nightsFitTitle: byId('nights-fit-title'),
+  nightsFitDates: byId('nights-fit-dates'),
+  nightsFitFix: byId<HTMLButtonElement>('nights-fit-fix'),
+  nightsFitEdit: byId<HTMLButtonElement>('nights-fit-edit'),
   bookCheck: byId<HTMLDialogElement>('book-check'),
   bookCheckLegs: byId<HTMLUListElement>('book-check-legs'),
   bookCheckClose: byId<HTMLButtonElement>('book-check-close'),
@@ -2056,6 +2062,33 @@ function stepped(step: HTMLButtonElement) {
 // Only a multi-city trip is remembered whole; the other trip types keep where you start.
 const tripCookies = (trip: Trip) => (tripType === 'multi' ? savedCookies(trip) : [cookieString(PREFS.from, trip.start)]);
 
+// Spec 039: a trip whose nights cannot fit its dates is never searched; the modal says so and offers a day that fits.
+let backBy = '';
+
+function refusesNights(request: SearchRequest): boolean {
+  const misfit = nightsMisfit(request, meta.limits.max_window_days);
+  if (!misfit) return false;
+  backBy = misfit.backBy ?? '';
+  el.nightsFitTitle.textContent = count(MESSAGES.nightsFit, misfit.nights);
+  el.nightsFitDates.textContent = formatDays(request.date_from, request.date_to);
+  el.nightsFitFix.hidden = !backBy;
+  el.nightsFitFix.textContent = backBy && fill(MESSAGES.backBy, { date: formatDay(backBy) });
+  lockScroll();
+  el.nightsFit.showModal();
+  return true;
+}
+
+el.nightsFit.addEventListener('close', unlockScroll);
+el.nightsFitFix.addEventListener('click', () => {
+  picker.set({ from: picker.range.from, to: backBy });
+  el.nightsFit.close();
+  el.submit.focus();
+});
+el.nightsFitEdit.addEventListener('click', () => {
+  el.nightsFit.close();
+  el.window.focus();
+});
+
 el.form.addEventListener('submit', (event) => {
   event.preventDefault();
   const trip = readForm();
@@ -2064,10 +2097,12 @@ el.form.addEventListener('submit', (event) => {
     return;
   }
   el.formError.textContent = '';
+  const request = buildRequest(trip, crypto.randomUUID(), allowed);
+  if (refusesNights(request)) return;
   for (const cookie of tripCookies(trip)) document.cookie = cookie;
   el.notifyAsk.hidden = askedToNotify || !canAsk(globalThis.Notification);
   undo.length = 0;
-  void submit(buildRequest(trip, crypto.randomUUID(), allowed));
+  void submit(request);
   el.progress.scrollIntoView({ block: 'start' });
 });
 

@@ -729,6 +729,8 @@ const nl = {
         past: 'Je reisperiode kan niet in het verleden beginnen.',
         window: 'Je reisperiode kan 1 tot {max} dagen lang zijn.',
         nights: 'Nachten per stad gaan van 1 tot {max}, en het minimum kan niet hoger zijn dan het maximum.',
+        nightsFit: { one: '{n} nacht past niet in deze datums.', other: '{n} nachten passen niet in deze datums.' },
+        backBy: 'Terug uiterlijk {date}',
         cityLimit: { one: 'Gratis zoeken op het web kan met maximaal {n} stad.', other: 'Gratis zoeken op het web kan met maximaal {n} steden.' },
         cityCount: '{n} van {max}',
         pickCity: 'Kies elke stad uit de lijst.',

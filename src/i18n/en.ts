@@ -745,6 +745,8 @@ const base = {
         past: 'Your travel window cannot start in the past.',
         window: 'Your travel window can be 1 to {max} days long.',
         nights: 'Nights in each city go from 1 to {max}, and the least cannot be more than the most.',
+        nightsFit: p({ one: "{n} night doesn't fit in these dates.", other: "{n} nights don't fit in these dates." }),
+        backBy: 'Back by {date}',
         cityLimit: p({ one: 'The free web search takes up to {n} city.', other: 'The free web search takes up to {n} cities.' }),
         cityCount: '{n} of {max}',
         pickCity: 'Pick each city from the list.',

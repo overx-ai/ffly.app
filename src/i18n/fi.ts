@@ -729,6 +729,8 @@ const fi = {
         past: 'Matka-ajanjakso ei voi alkaa menneisyydessä.',
         window: 'Matka-ajanjakso voi olla 1–{max} päivää pitkä.',
         nights: 'Öitä kaupungissa voi olla 1–{max}, eikä vähimmäismäärä voi olla suurempi kuin enimmäismäärä.',
+        nightsFit: { one: '{n} yö ei mahdu näihin päiviin.', other: '{n} yötä ei mahdu näihin päiviin.' },
+        backBy: 'Paluu viimeistään {date}',
         cityLimit: { one: 'Ilmaisessa verkkohaussa voi olla enintään {n} kaupunki.', other: 'Ilmaisessa verkkohaussa voi olla enintään {n} kaupunkia.' },
         cityCount: '{n}/{max}',
         pickCity: 'Valitse jokainen kaupunki listasta.',

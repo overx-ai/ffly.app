@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   flightOf,
   landingChoices,
+  nightsMisfit,
   pinIssue,
   stepConnections,
   stepTravellers,
@@ -77,5 +78,32 @@ describe('flight hours', () => {
   it('offer takeoffs before the landing and landings after the takeoff, in quarter hours', () => {
     expect(takeoffChoices('01:00')).toEqual(['00:00', '00:15', '00:30', '00:45']);
     expect(landingChoices('23:00')).toEqual(['23:15', '23:30', '23:45']);
+  });
+});
+
+describe('nightsMisfit', () => {
+  const trip = { cities: ['FNC'], ends: ['WAR'], date_from: '2027-05-03', date_to: '2027-05-04', min_nights: 5, max_nights: 7 };
+  const cities = { ...trip, cities: ['ROM', 'MAD', 'AMS'], min_nights: 2, max_nights: 3 };
+
+  it('names the nights a trip needs and the day that makes room for them', () => {
+    expect(nightsMisfit(trip, 60)).toEqual({ nights: 5, backBy: '2027-05-11' });
+    expect(nightsMisfit({ ...trip, date_to: '2027-05-11' }, 60)).toBeUndefined();
+  });
+
+  it('takes exactly enough days as enough, and asks no nights of a one-way trip', () => {
+    expect(nightsMisfit({ ...trip, date_to: '2027-05-08' }, 60)).toBeUndefined();
+    expect(nightsMisfit({ ...trip, date_to: '2027-05-07' }, 60)?.nights).toBe(5);
+    expect(nightsMisfit({ ...trip, cities: [], ends: ['FNC'] }, 60)).toBeUndefined();
+  });
+
+  it('counts the cities slept in: not a maybe, nor a city the trip ends in', () => {
+    expect(nightsMisfit(cities, 60)?.nights).toBe(6);
+    expect(nightsMisfit({ ...cities, optional: ['AMS'] }, 60)?.nights).toBe(4);
+    expect(nightsMisfit({ ...cities, ends: ['AMS'] }, 60)?.nights).toBe(4);
+  });
+
+  it('keeps the new day inside the longest window, and offers none when even that is too short', () => {
+    expect(nightsMisfit(cities, 7)).toEqual({ nights: 6, backBy: '2027-05-10' });
+    expect(nightsMisfit(cities, 5)).toEqual({ nights: 6 });
   });
 });

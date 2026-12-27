@@ -750,6 +750,8 @@ const pl = {
         past: 'Okno dat nie może zaczynać się w przeszłości.',
         window: 'Okno dat może mieć od 1 do {max} dni.',
         nights: 'Noce w każdym mieście: od 1 do {max}, a minimum nie może być większe niż maksimum.',
+        nightsFit: { one: '{n} noc nie mieści się w tych datach.', few: '{n} noce nie mieszczą się w tych datach.', many: '{n} nocy nie mieści się w tych datach.', other: '{n} nocy nie mieści się w tych datach.' },
+        backBy: 'Powrót najpóźniej {date}',
         cityLimit: {
           one: 'Darmowe wyszukiwanie w przeglądarce obejmuje najwyżej {n} miasto.',
           few: 'Darmowe wyszukiwanie w przeglądarce obejmuje najwyżej {n} miasta.',

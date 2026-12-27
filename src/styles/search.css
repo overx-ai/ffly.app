@@ -591,6 +591,8 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+.search-ui .nights-fit-foot { display: flex; flex-direction: column; gap: 10px; margin-top: var(--space-md); }
+.search-ui .nights-fit-foot .btn { width: 100%; min-height: 48px; }
 .search-ui .sheet .sheet-close { display: block; min-height: 44px; margin-inline: auto; }
 
 /* Spec 026: the first Book on a route of two or more flights lists them all. */

@@ -729,6 +729,8 @@ const it = {
         past: 'Il periodo di viaggio non può iniziare nel passato.',
         window: 'Il periodo di viaggio può durare da 1 a {max} giorni.',
         nights: 'Le notti per città vanno da 1 a {max}, e il minimo non può superare il massimo.',
+        nightsFit: { one: '{n} notte non rientra in queste date.', other: '{n} notti non rientrano in queste date.' },
+        backBy: 'Ritorno entro il {date}',
         cityLimit: { one: 'La ricerca web gratuita accetta al massimo {n} città.', other: 'La ricerca web gratuita accetta al massimo {n} città.' },
         cityCount: '{n} di {max}',
         pickCity: 'Scegli ogni città dall’elenco.',

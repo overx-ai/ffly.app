@@ -729,6 +729,8 @@ const de = {
         past: 'Dein Reisezeitraum kann nicht in der Vergangenheit beginnen.',
         window: 'Dein Reisezeitraum kann 1 bis {max} Tage lang sein.',
         nights: 'Nächte pro Stadt: 1 bis {max}, und das Minimum darf nicht größer sein als das Maximum.',
+        nightsFit: { one: '{n} Nacht passt nicht in diesen Zeitraum.', other: '{n} Nächte passen nicht in diesen Zeitraum.' },
+        backBy: 'Zurück bis {date}',
         cityLimit: { one: 'Die kostenlose Websuche nimmt höchstens {n} Stadt.', other: 'Die kostenlose Websuche nimmt höchstens {n} Städte.' },
         cityCount: '{n} von {max}',
         pickCity: 'Wähle jede Stadt aus der Liste.',

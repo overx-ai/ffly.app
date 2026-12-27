@@ -731,6 +731,8 @@ const sv = {
         past: 'Din reseperiod kan inte börja i det förflutna.',
         window: 'Din reseperiod kan vara 1 till {max} dagar lång.',
         nights: 'Nätter i varje stad går från 1 till {max}, och det minsta antalet kan inte vara större än det högsta.',
+        nightsFit: { one: '{n} natt får inte plats i de här datumen.', other: '{n} nätter får inte plats i de här datumen.' },
+        backBy: 'Tillbaka senast {date}',
         cityLimit: { one: 'Den kostnadsfria webbsökningen tar upp till {n} stad.', other: 'Den kostnadsfria webbsökningen tar upp till {n} städer.' },
         cityCount: '{n} av {max}',
         pickCity: 'Välj varje stad i listan.',

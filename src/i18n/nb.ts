@@ -729,6 +729,8 @@ const nb = {
         past: 'Reiseperioden din kan ikke starte i fortiden.',
         window: 'Reiseperioden din kan vare fra 1 til {max} dager.',
         nights: 'Netter per by går fra 1 til {max}, og minimum kan ikke være mer enn maksimum.',
+        nightsFit: { one: 'Det er ikke plass til {n} natt i disse datoene.', other: 'Det er ikke plass til {n} netter i disse datoene.' },
+        backBy: 'Tilbake senest {date}',
         cityLimit: { one: 'Det gratis nettsøket tar opptil {n} by.', other: 'Det gratis nettsøket tar opptil {n} byer.' },
         cityCount: '{n} av {max}',
         pickCity: 'Velg hver by fra listen.',

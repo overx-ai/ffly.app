@@ -385,6 +385,15 @@ const LEG_HISTORY_ID = 'leg-history';
     <div class="book-check-foot"><button id="book-check-done" type="button" class="btn">{w.done}</button></div>
   </dialog>
 
+  <dialog id="nights-fit" class="sheet nights-fit" aria-labelledby="nights-fit-title" aria-describedby="nights-fit-dates">
+    <h2 id="nights-fit-title"></h2>
+    <p id="nights-fit-dates" class="note"></p>
+    <div class="nights-fit-foot">
+      <button id="nights-fit-fix" type="button" class="btn"></button>
+      <button id="nights-fit-edit" type="button" class="btn btn-soon">{w.edit}</button>
+    </div>
+  </dialog>
+
   <dialog id="library-sheet" class="sheet library-sheet" aria-labelledby="library-title">
     <h2 id="library-title">{w.library.open}</h2>
     <section class="library-block" aria-labelledby="saved-title">

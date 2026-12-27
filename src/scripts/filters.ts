@@ -77,6 +77,19 @@ export function pinIssue(r: PinRequest): PinIssue | undefined {
   return undefined;
 }
 
+type StayRequest = Pick<SearchRequest, 'cities' | 'ends' | 'optional' | 'date_from' | 'date_to' | 'min_nights' | 'max_nights'>;
+
+// Spec 039: the least nights a trip needs when its window is too short for them, so no fare can make a route, and a last
+// day that makes room while every day of the window stays one to leave on. A maybe and a city the trip ends in need none.
+export function nightsMisfit(r: StayRequest, maxWindowDays: number): { nights: number; backBy?: string } | undefined {
+  const sleeps = r.cities.filter((city) => !r.optional?.includes(city) && !r.ends.includes(city)).length;
+  const nights = sleeps * r.min_nights;
+  if (daysBetween(r.date_from, r.date_to) >= nights) return undefined;
+  if (nights > maxWindowDays) return { nights };
+  const [backBy] = [addDays(r.date_to, sleeps * r.max_nights), addDays(r.date_from, maxWindowDays)].sort();
+  return { nights, backBy };
+}
+
 // A pinned city must be visited, as the API makes it, so it is never a maybe.
 export const withoutPinned = (optional: readonly string[], pinned: readonly Pin[]) => optional.filter((city) => !pinned.some((pin) => pin.city === city));
 
