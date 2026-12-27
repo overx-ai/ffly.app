@@ -7,7 +7,31 @@
       "has": [{ "type": "host", "value": "ffly.by" }],
       "destination": "https://ffly.app/:page",
       "permanent": true
-    }
+    },
+    { "source": "/b", "destination": "https://ffly.by/deals/to/bali", "permanent": false },
+    { "source": "/t", "destination": "https://ffly.by/deals/to/phuket", "permanent": false },
+    { "source": "/k", "destination": "https://ffly.by/deals/to/bangkok", "permanent": false },
+    { "source": "/n", "destination": "https://ffly.by/deals/to/nha-trang", "permanent": false },
+    { "source": "/d", "destination": "https://ffly.by/deals/to/da-nang", "permanent": false },
+    { "source": "/v", "destination": "https://ffly.by/deals?from=CXR&trip=round", "permanent": false },
+    { "source": "/q", "destination": "https://ffly.by/deals/msq", "permanent": false },
+    { "source": "/r", "destination": "https://ffly.by/deals/msq?trip=round", "permanent": false },
+    { "source": "/m", "destination": "https://ffly.by/deals/mow?trip=round", "permanent": false },
+    { "source": "/7", "destination": "https://ffly.by/deals/mow", "permanent": false },
+    { "source": "/s", "destination": "https://ffly.by/deals/led?trip=round", "permanent": false },
+    { "source": "/x", "destination": "https://ffly.by/deals/svx?trip=round", "permanent": false },
+    { "source": "/c", "destination": "https://ffly.by/deals/ovb?trip=round", "permanent": false },
+    { "source": "/z", "destination": "https://ffly.by/deals/kzn?trip=round", "permanent": false },
+    { "source": "/f", "destination": "https://ffly.by/deals/ufa?trip=round", "permanent": false },
+    { "source": "/g", "destination": "https://ffly.by/deals?from=IKT&trip=round", "permanent": false },
+    { "source": "/w", "destination": "https://ffly.app/ru/deals/war?trip=round", "permanent": false },
+    { "source": "/y", "destination": "https://ffly.app/ru/deals?from=VNO&trip=round", "permanent": false },
+    { "source": "/u", "destination": "https://ffly.app/ru/deals?from=KUN", "permanent": false },
+    { "source": "/2", "destination": "https://ffly.app/deals?from=DXB&trip=round", "permanent": false },
+    { "source": "/3", "destination": "https://ffly.app/deals?from=KUL&trip=round", "permanent": false },
+    { "source": "/4", "destination": "https://ffly.app/deals?from=MIL&trip=round", "permanent": false },
+    { "source": "/5", "destination": "https://ffly.app/deals/lon?trip=round", "permanent": false },
+    { "source": "/6", "destination": "https://ffly.app/ru/deals?from=BEG&trip=round", "permanent": false }
   ],
   "headers": [
     {

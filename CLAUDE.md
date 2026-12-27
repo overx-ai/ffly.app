@@ -238,6 +238,9 @@ Those repos are the source of truth for copy, colours and claims.
   the CSP `script-src` and `connect-src` (it fetches its settings there) with `worker-src blob:`, and `/privacy` `#website` and `#legal-bases` say per domain whether it waits for Accept (consent)
   or loads on every visit (legitimate interests); `npm test` checks all of it. Ungating it on another host is a new owner
   decision, never a silent change.
+- **One-character links** (owner, 2026-12-27): `ffly.by/v`, `ffly.app/w` on a deal picture open its fares. One `vercel.json` redirect each, absolute
+  (same page from both hosts), temporary; `/p` alone is the App Store (`src/pages/p.ts`). META_STATE `bin/deals.py` reads the characters from
+  `vercel.json` by destination, so a destination changes there, never the picture; `tests/short-links.test.ts` checks each one.
 - Deploy: `git push origin main`, then Vercel builds. `vercel.json` holds clean URLs, the
   security headers (CSP, nosniff, Referrer-Policy), immutable caching of `/_astro/`, `/fonts/` and `/places.json`, a week's caching
   of the icons and images, and the `Speculation-Rules` header naming `public/speculation-rules.json` (prefetch on

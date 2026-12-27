@@ -548,9 +548,11 @@ for (const host of HOSTS.filter((h) => h !== EN.host)) {
     `vercel.json: ${host} must redirect ${ENGLISH_ONLY_SOURCE} to https://${EN.host}/:page, permanent`,
   );
 }
+// One character after the domain: the address on a deal picture, the same on both hosts (tests/short-links.test.ts).
+const isShortLink = (r) => /^\/[a-z0-9]$/.test(r.source) && r.permanent === false;
 check(
-  (vercel.redirects ?? []).every((r) => r.has?.some((h) => h.type === 'host' && h.value !== EN.host) && !r.source.startsWith('/ru')),
-  `vercel.json: every redirect must be gated to a host other than ${EN.host}, and none may move /ru`,
+  (vercel.redirects ?? []).filter((r) => !isShortLink(r)).every((r) => r.has?.some((h) => h.type === 'host' && h.value !== EN.host) && !r.source.startsWith('/ru')),
+  `vercel.json: every redirect but the one-character links must be gated to a host other than ${EN.host}, and none may move /ru`,
 );
 const IMMUTABLE = 'public, max-age=31536000, immutable';
 const WEEK = 'public, max-age=604800';
@@ -725,7 +727,7 @@ try {
   check(false, `.vercel/output/config.json: ${error.message}`);
 }
 const functionSources = functionRoutes(vercelConfig).map((route) => route.src);
-const SERVER_PATHS = ['/api/auth/apple', '/api/auth/google', '/api/auth/token', '/api/auth/session', '/go/ex-ru-E31', '/e/confirm', '/t', '/p', '/q', '/w', '/_image'];
+const SERVER_PATHS = ['/api/auth/apple', '/api/auth/google', '/api/auth/token', '/api/auth/session', '/go/ex-ru-E31', '/e/confirm', '/p', '/_image'];
 check(
   functionSources.length === SERVER_PATHS.length && SERVER_PATHS.every((path) => functionSources.some((src) => new RegExp(src).test(path))),
   `Build: the function must serve exactly ${SERVER_PATHS.join(', ')}, found ${functionSources.join(', ')}`,
