@@ -82,6 +82,7 @@ export const SITE_PAGES = [
   { slug: 'ru/guides/kak-sostavit-marshrut-po-evrope', lastmod: '2026-11-03' },
   { slug: 'ru/guides/slozhnyj-marshrut-aviabilety', lastmod: '2026-12-14' },
   { slug: 'ru/guides/samostoyatelnaya-peresadka', lastmod: '2026-12-21' },
+  { slug: 'ru/guides/deshevye-perelety-po-evrope', lastmod: '2026-12-28' },
   { slug: 'sv/guides/flyga-mellan-flera-stader-europa', lastmod: '2026-12-23' },
   { slug: 'da/guides/flyve-mellem-flere-byer-europa', lastmod: '2026-12-23' },
   { slug: 'no/guides/rundreise-i-europa-med-fly', lastmod: '2026-11-03' },

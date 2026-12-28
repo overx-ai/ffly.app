@@ -62,6 +62,8 @@ Supporting:
 
 **Pillar: `cheapest way to visit multiple cities in Europe`** (how-to, estimated med)
 
+Localized: ru pillar `дешевые перелеты по Европе` at https://ffly.by/guides/deshevye-perelety-po-evrope (2026-12-28, weekly run, judge 87; per-flight fares counted from the 2026-11-06 searches; inbound from the three other ru guides).
+
 Honesty constraint: ranking pages compare buses, trains and flights. ffly covers flights only, so a ffly article must say so up front and not pose as a transport-mode guide.
 
 Supporting:
