@@ -241,6 +241,11 @@ const sv = {
         h1: 'Billiga flyg från Lissabon, under det vanliga priset',
         description: 'Flyg från Lissabon för mindre än vanligt: varje pris bredvid vad rutten normalt kostar, enkel resa eller tur och retur.',
       },
+      VNO: {
+        title: 'Billiga flyg från Vilnius, under det vanliga priset',
+        h1: 'Billiga flyg från Vilnius, under det vanliga priset',
+        description: 'Flyg från Vilnius flygplats, enkel resa eller tur och retur, för betydligt mindre än rutten brukar kosta. Det vanliga priset står bredvid varje flyg.',
+      },
     },
     destinations: {
       DPS: {

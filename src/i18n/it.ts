@@ -239,6 +239,11 @@ const it = {
         h1: 'Offerte voli da Lisbona, sotto il prezzo abituale',
         description: 'Da Lisbona verso ovunque, a meno del solito: ogni tariffa accanto a quanto costa di solito la tratta, solo andata o andata e ritorno.',
       },
+      VNO: {
+        title: 'Offerte voli low cost da Vilnius',
+        h1: 'Offerte voli da Vilnius, sotto il prezzo abituale',
+        description: 'Voli dall’aeroporto di Vilnius, solo andata o andata e ritorno, a molto meno di quanto costa di solito la tratta. Accanto a ognuno trovi il prezzo abituale.',
+      },
     },
     destinations: {
       DPS: {

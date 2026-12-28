@@ -185,7 +185,7 @@ describe('city pages', () => {
 
   it('builds no page for ffly.by\'s own hubs on ffly.app, the /ru copies included', async () => {
     const site = await edition('https://ffly.app');
-    expect(site.SEEDED_CITIES).toContain('WAR');
+    expect(site.SEEDED_CITIES).toEqual(expect.arrayContaining(['WAR', 'VNO']));
     expect(site.SEEDED_CITIES).not.toContain('MSQ');
     expect(paths(site.dealCityPaths(['en', 'ru']))).not.toContain('msq');
     expect(site.sitemapLangs('deals/msq')).toEqual([]);
@@ -194,8 +194,8 @@ describe('city pages', () => {
 
   it('gives ffly.by its seeded hubs at the root, in Russian alone, with no x-default', async () => {
     const site = await edition('https://ffly.by');
-    expect(site.SEEDED_CITIES).toEqual(expect.arrayContaining(['WAR', 'MSQ', 'MOW', 'LED', 'KZN', 'AER', 'SVX', 'KUF']));
-    expect(site.SEEDED_CITIES).not.toContain('ROV');
+    expect(site.SEEDED_CITIES).toEqual(expect.arrayContaining(['WAR', 'VNO', 'MSQ', 'MOW', 'LED', 'KZN', 'AER', 'SVX', 'KUF']));
+    for (const city of ['ROV', 'CEK', 'IKT', 'KJA', 'PEE']) expect(site.SEEDED_CITIES).not.toContain(city);
     expect(site.dealCityPaths(['ru'])).toContainEqual({ params: { city: 'msq' }, props: { lang: 'ru', city: 'MSQ' } });
     expect(site.alternates('deals/msq')).toEqual([{ hreflang: 'ru', href: 'https://ffly.by/deals/msq' }]);
     expect(site.sitemapLangs('deals/msq')).toEqual(['ru']);

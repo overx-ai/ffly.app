@@ -239,6 +239,11 @@ const fr = {
         h1: 'Vols pas chers au départ de Lisbonne, sous le prix habituel',
         description: 'Des vols au départ de Lisbonne, pour aller n’importe où, moins chers que d’habitude. Chaque offre indique ce que coûte normalement le trajet.',
       },
+      VNO: {
+        title: 'Vols pas chers et bons plans au départ de Vilnius',
+        h1: 'Vols pas chers au départ de Vilnius, sous le prix habituel',
+        description: 'Des vols au départ de l’aéroport de Vilnius, aller simple ou aller-retour, nettement moins chers que d’habitude sur le trajet. Le prix habituel est indiqué à côté de chacun.',
+      },
     },
     destinations: {
       DPS: {

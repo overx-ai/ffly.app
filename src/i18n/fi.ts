@@ -239,6 +239,11 @@ const fi = {
         h1: 'Halvat lennot Lissabonista alle tavallisen hinnan',
         description: 'Lissabonista minne tahansa tavallista halvemmalla: jokaisen hinnan vieressä näkyy, mitä reitti yleensä maksaa, menolento tai meno-paluu.',
       },
+      VNO: {
+        title: 'Lentotarjoukset Vilnasta: halvat lennot alle tavallisen hinnan',
+        h1: 'Halvat lennot Vilnasta alle tavallisen hinnan',
+        description: 'Yhdensuuntaiset ja meno-paluulennot Vilnan lentoasemalta selvästi halvemmalla kuin reitti yleensä maksaa. Tavallinen hinta näkyy jokaisen lennon vieressä.',
+      },
     },
     destinations: {
       DPS: {

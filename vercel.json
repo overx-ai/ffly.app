@@ -25,7 +25,7 @@
     { "source": "/f", "destination": "https://ffly.by/deals/ufa?trip=round", "permanent": false },
     { "source": "/g", "destination": "https://ffly.by/deals?from=IKT&trip=round", "permanent": false },
     { "source": "/w", "destination": "https://ffly.app/ru/deals/war?trip=round", "permanent": false },
-    { "source": "/y", "destination": "https://ffly.app/ru/deals?from=VNO&trip=round", "permanent": false },
+    { "source": "/y", "destination": "https://ffly.app/ru/deals/vno?trip=round", "permanent": false },
     { "source": "/u", "destination": "https://ffly.app/ru/deals?from=KUN", "permanent": false },
     { "source": "/2", "destination": "https://ffly.app/deals?from=DXB&trip=round", "permanent": false },
     { "source": "/3", "destination": "https://ffly.app/deals?from=KUL&trip=round", "permanent": false },

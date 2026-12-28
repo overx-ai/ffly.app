@@ -260,6 +260,11 @@ const pl = {
         h1: 'Tanie loty z Lizbony, poniżej zwykłej ceny',
         description: 'Loty z Lizbony taniej niż zwykle: przy każdej cenie to, ile trasa normalnie kosztuje, w jedną stronę albo w obie.',
       },
+      VNO: {
+        title: 'Tanie loty z Wilna: promocje poniżej zwykłej ceny',
+        h1: 'Tanie loty z Wilna, poniżej zwykłej ceny',
+        description: 'Loty z lotniska w Wilnie, w jedną stronę albo tam i z powrotem, wyraźnie tańsze, niż zwykle kosztuje trasa. Przy każdym widać zwykłą cenę.',
+      },
     },
     destinations: {
       DPS: {

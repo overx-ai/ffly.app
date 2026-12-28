@@ -39,6 +39,7 @@ export const SITE_PAGES = [
   { slug: 'deals/osl', lastmod: '2026-11-24' },
   { slug: 'deals/hel', lastmod: '2026-11-24' },
   { slug: 'deals/lis', lastmod: '2026-11-24' },
+  { slug: 'deals/vno', lastmod: '2026-12-29' },
   { slug: 'deals/msq', lastmod: '2026-12-06' },
   { slug: 'deals/mow', lastmod: '2026-12-06' },
   { slug: 'deals/led', lastmod: '2026-12-06' },
@@ -97,7 +98,7 @@ export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 // Only these have a page per language (/de, /de/search, /de/guides). Every other page is in one language (placeOf).
 // A literal list: scripts/check-legal.mjs reads it as JSON. Each seeded DEAL_CITIES hub is `deals/{code}`, whichever
 // hosts it is on (hasPage), and each DEAL_DESTINATIONS page is `deals/to/{slug}`.
-export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'deals/sto', 'deals/cph', 'deals/osl', 'deals/hel', 'deals/lis', 'deals/msq', 'deals/mow', 'deals/led', 'deals/kzn', 'deals/aer', 'deals/svx', 'deals/ovb', 'deals/krr', 'deals/kgd', 'deals/ufa', 'deals/goj', 'deals/kuf', 'deals/to/bali', 'deals/to/nha-trang', 'deals/to/phuket', 'deals/to/bangkok', 'deals/to/da-nang', 'how-it-works'] as const satisfies readonly Slug[];
+export const LOCALIZED_SLUGS = ['', 'search', 'guides', 'deals', 'deals/war', 'deals/lon', 'deals/ber', 'deals/par', 'deals/bcn', 'deals/mad', 'deals/rom', 'deals/ams', 'deals/sto', 'deals/cph', 'deals/osl', 'deals/hel', 'deals/lis', 'deals/vno', 'deals/msq', 'deals/mow', 'deals/led', 'deals/kzn', 'deals/aer', 'deals/svx', 'deals/ovb', 'deals/krr', 'deals/kgd', 'deals/ufa', 'deals/goj', 'deals/kuf', 'deals/to/bali', 'deals/to/nha-trang', 'deals/to/phuket', 'deals/to/bangkok', 'deals/to/da-nang', 'how-it-works'] as const satisfies readonly Slug[];
 
 export const DEALS_INDEX = 'deals' satisfies Slug;
 export const dealSlug = (code: string) => `${DEALS_INDEX}/${code.toLowerCase()}`;

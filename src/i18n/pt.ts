@@ -239,6 +239,11 @@ const pt = {
         h1: 'Voos baratos a partir de Lisboa, abaixo do preço habitual',
         description: 'Promoções de voos a partir de Lisboa para qualquer destino: cada tarifa ao lado do que a rota costuma custar, só ida ou ida e volta.',
       },
+      VNO: {
+        title: 'Voos baratos a partir de Vílnius',
+        h1: 'Voos baratos a partir de Vílnius, abaixo do preço habitual',
+        description: 'Voos do aeroporto de Vílnius, só ida ou ida e volta, por muito menos do que a rota costuma custar. O preço habitual aparece ao lado de cada um.',
+      },
     },
     destinations: {
       DPS: {

@@ -239,6 +239,11 @@ const nb = {
         h1: 'Billige flybilletter fra Lisboa under vanlig pris',
         description: 'Fra Lisboa til hvor som helst for mindre enn vanlig: hver pris står ved siden av det ruten pleier å koste, én vei eller tur-retur.',
       },
+      VNO: {
+        title: 'Billige flybilletter fra Vilnius: flytilbud under vanlig pris',
+        h1: 'Billige flybilletter fra Vilnius under vanlig pris',
+        description: 'Fly fra flyplassen i Vilnius, én vei eller tur-retur, for langt mindre enn ruten vanligvis koster. Vanlig pris står ved siden av hvert tilbud.',
+      },
     },
     destinations: {
       DPS: {

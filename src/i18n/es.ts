@@ -249,6 +249,11 @@ const es = {
         h1: 'Vuelos baratos desde Lisboa, por debajo del precio habitual',
         description: 'Vuelos desde Lisboa a cualquier destino, más baratos de lo habitual. Cada oferta indica lo que suele costar esa ruta.',
       },
+      VNO: {
+        title: 'Vuelos baratos y chollos desde Vilna',
+        h1: 'Vuelos baratos desde Vilna, por debajo del precio habitual',
+        description: 'Vuelos desde el aeropuerto de Vilna, solo ida o ida y vuelta, mucho más baratos de lo que suele costar la ruta. Al lado de cada uno verás el precio habitual.',
+      },
     },
     destinations: {
       DPS: {

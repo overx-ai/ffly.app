@@ -250,6 +250,11 @@ const base = {
         h1: 'Cheap flight deals from Lisbon, below the usual price',
         description: "Lisbon to anywhere for less than usual: each fare beside what the route normally costs, one way or return.",
       },
+      VNO: {
+        title: 'Cheap flight deals from Vilnius',
+        h1: 'Cheap flight deals from Vilnius, below the usual price',
+        description: "Flights from Vilnius Airport that cost far less than their route usually does, one way or return. The usual price sits next to each one.",
+      },
     } satisfies DealCities as DealCities,
     // One row per DEAL_DESTINATIONS place (spec 035), each phrase with the place in the case its grammar needs.
     destinations: {

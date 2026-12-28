@@ -239,6 +239,11 @@ const nl = {
         h1: 'Goedkope vluchten vanaf Lissabon, onder de normale prijs',
         description: 'Vanaf Lissabon voor minder dan normaal: elke prijs naast wat de route normaal kost, enkele reis of retour.',
       },
+      VNO: {
+        title: 'Goedkope vluchten vanaf Vilnius',
+        h1: 'Goedkope vluchten vanaf Vilnius, onder de normale prijs',
+        description: 'Vluchten vanaf de luchthaven van Vilnius, enkele reis of retour, voor veel minder dan de route normaal kost. De normale prijs staat er steeds naast.',
+      },
     },
     destinations: {
       DPS: {

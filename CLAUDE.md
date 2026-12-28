@@ -145,7 +145,7 @@ Those repos are the source of truth for copy, colours and claims.
   Every place field has a clear button shown by CSS only while it has text (`PlaceCombo`).
 - **Deals (ffly API 1.17.0, `docs/PINS.md`).** `src/views/Deals.astro` at `/deals` and one page per seeded hub in
   `DEAL_CITIES` (`src/app.ts`) at `/deals/{code lowercase}`, in every language of each host in its `hosts` (spec 025):
-  the 13 European hubs on both, the Russian and Belarusian ones (MSQ, MOW, LED, KZN, AER seeded) on ffly.by alone, so
+  the 14 European hubs on both, the Russian and Belarusian ones (all seeded but ROV, CEK, IKT, KJA and PEE) on ffly.by alone, so
   they carry only `ru` in hreflang, no `x-default`; `ru.ts` `deals.cities` holds them too (`SeededHubOf`,
   `DealCitiesOf<'ru'>`), the other dictionaries only the shared hubs. A hub with `seeded: false` gets no page
   until it flips, and then needs its `deals/{code}` row in `SITE_PAGES` and `LOCALIZED_SLUGS` (a test holds the two to

@@ -239,6 +239,11 @@ const de = {
         h1: 'Günstige Flüge ab Lissabon, unter dem üblichen Preis',
         description: 'Flüge ab Lissabon, egal wohin, günstiger als sonst auf der Strecke. Bei jedem Angebot steht, was sie normalerweise kostet.',
       },
+      VNO: {
+        title: 'Günstige Flüge und Flugschnäppchen ab Vilnius',
+        h1: 'Günstige Flüge ab Vilnius, unter dem üblichen Preis',
+        description: 'Flüge ab Vilnius, nur hin oder hin und zurück, die deutlich weniger kosten als sonst auf der Strecke. Der übliche Preis steht jeweils daneben.',
+      },
     },
     destinations: {
       DPS: {
