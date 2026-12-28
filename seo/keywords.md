@@ -554,3 +554,22 @@ What holds in every locale:
 | lentojen hintavahti / monen kaupungin matka | fi | E | product page | low | writing | /how-it-works; ffly guide ranks #4 for the order query. |
 
 Sources (one or two per locale, full lists in the research hand-backs of 2026-11-23): https://flareflights.com/error-fares-from-uk · https://www.fluege.de/lastminute/ab/berlin · https://www.voyagespirates.fr/vols · https://www.viajerospiratas.es/vuelos · https://www.piratinviaggio.it/voli · https://www.consumentenbond.nl/acties-claims/nieuws/2025/real-deal-dagen-klm-niet-allemaal-deals · https://latamy.pl/promocje-lotnicze/ · https://www.kayak.pt/voos/Lisboa-Aeroporto-Humberto-Delgado-LIS/Europa-EU0 · https://www.aviasales.ru/psgr/article/slozhnyj-marshrut · https://flygdeals.se · https://rejsespejder.dk · https://feilpriset.no/fly · https://matkabongaukset.fi/lentotarjoukset
+
+## Cross-site research (2026-12-29, `/seo research`, ffly.app and ffly.by)
+
+Sources: Search Console to 2026-12-28, Google autocomplete per locale, one US web search per shortlisted keyword (local rank order is not verified).
+
+**Don't chase these impressions, they look automated.** Desktop only, in bursts, zero clicks, nearly all from one or a few countries: "flights" on /fi (1,651 of 1,655 from Finland), "cheap flights" on /deals/lis and /deals/to/bangkok (Portugal, Thailand), "flight deals to bali" (Brazil first), "flight deals to rome" on /ru (Russia).
+
+| keyword | Locale | cluster | intent | volume (estimated) | status | notes |
+|---|---|---|---|---|---|---|
+| wizz air multi city (next pick) | | B | how-to | autocomplete: 8 on topic | idea | See the existing row. Its condition is met: /guides/budget-airline-multi-city-booking had 69 impr, 1 click, pos 8.4 by 2026-12-28, a week after launch. |
+| easyjet multi city | | B | how-to | autocomplete: 10 (en-GB); fr adds `easyjet vol multi destination` | idea | SERP: easyJet help pages, FlightConnections by easyJet (Dohop) and resellers, no guide. Read easyJet's booking form in a browser before claiming anything. The live Ryanair guide doesn't cover easyJet. After Wizz Air. |
+| twin city breaks Europe | | D | list | autocomplete: 8 on topic (Lisbon and Porto, Prague and Budapest, Rome and Florence) | idea | SERP: Telegraph via Yahoo, Cheapflights, HolidayPirates, loveexploring: ideas, mostly by train, no measured fares. Angle: fares for city pairs from our own searches; Mini trips does 2 to 3 city loops. Say up front that ffly covers flights only. |
+| tanie loty do Bangkoku (z Polski, z Warszawy, w lutym) | pl | E | product page | autocomplete: 10 | idea | Real demand: phones and desktop, Poland only. /pl/deals/to/bangkok has 50 impr at 13.1. Improve that page, no new one. |
+| is it cheaper to book flights separately | | B | comparison | autocomplete: 10 | idea | Input for the next refresh of /guides/multi-city-vs-one-way-tickets (cooldown now), not a page. |
+| лоукостеры из Варшавы / куда летает Ryanair из Варшавы | ru | D | list | autocomplete (ru-BY) | idea | ffly.by guide feeding /deals/war. Also `куда полететь из варшавы на выходные`. SERP not read for Warsaw. Border and visa facts need official sources. |
+| дешевые авиабилеты из Вильнюса / лоукостеры из Вильнюса | ru | E | product page | autocomplete (ru-BY): 10 for `авиабилеты из вильнюса` | idea | BLOCKED on product: no /deals page for Vilnius. SERP: Skyscanner route pages, Aviasales. |
+| дешевые авиабилеты из Челябинска / Тюмени / Иркутска / Владивостока | ru | E | product page | autocomplete (ru-RU) | idea | BLOCKED on product: none of the four has a /deals page. Evidence that regional pages rank: /deals/ufa has 35 impr at 6.0, all phones in Russia, in its first weeks. |
+| самостоятельная стыковка | ru | B | definition | autocomplete: 7 | idea | Synonym of the live /guides/samostoyatelnaya-peresadka (29 impr, pos 8.3). The phrase isn't on the page. Add it at the first refresh, after 2027-01-18. |
+| ручная кладь Ryanair / Wizz Air 2026 | ru | B | definition | autocomplete: 10 each | idea | Low: big demand, but ffly doesn't count bag fees, and the rules change often. |
