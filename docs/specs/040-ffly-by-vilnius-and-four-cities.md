@@ -1,7 +1,7 @@
 ---
 id: 040
 title: "Deals pages for Vilnius on both sites, then Chelyabinsk, Irkutsk, Krasnoyarsk and Perm on ffly.by"
-status: approved
+status: in-progress
 priority: p1
 created: 2026-12-29
 updated: 2026-12-29
@@ -14,6 +14,8 @@ tasks: []
 ---
 
 # 040 - Deals pages for Vilnius and four Russian cities
+
+> **T1 live 2026-12-29** (`f7eb2a4`): `/deals/vno` answers 200 on ffly.by and in 12 languages on ffly.app, in both sitemaps; the ffly.by board listed 310 deals. **T2** waits for 1B-bots spec 736.
 
 > **TL;DR** — Add `/deals/vno` to ffly.by and ffly.app now (owner, 2026-12-29: "on both"): the API already returns 300 one-way and 126 round-trip deals from Vilnius. Add
 > `/deals/cek`, `/deals/ikt`, `/deals/kja` and `/deals/pee` as `seeded: false`, and turn each on once 1B-bots spec 736 gives it deals.
@@ -54,8 +56,8 @@ tasks: []
 T1 depends on nothing. T2 waits for 1B-bots spec 736.
 
 ## Acceptance
-- [ ] `npm test` passes for both editions.
-- [ ] `ffly.by/deals/vno`, `ffly.app/deals/vno` and its 11 language copies answer 200, are in each sitemap, and list deals.
+- [x] `npm test` passes for both editions.
+- [x] `ffly.by/deals/vno`, `ffly.app/deals/vno` and its 11 language copies answer 200, are in each sitemap, and list deals.
 - [ ] Each of the four is live with deals, or stays `seeded: false` with the reason noted here.
 
 ## Measure
