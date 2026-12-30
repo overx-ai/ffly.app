@@ -44,7 +44,8 @@ export async function fetchStaticPlaces(): Promise<PlaceSet> {
 
 type Box = Pick<Storage, 'getItem' | 'setItem'>;
 
-type Stored = PlaceSet & { langs: string };
+// site: the version of the site's own list when this copy was kept.
+type Stored = PlaceSet & { langs: string; site: string | null };
 
 interface Sources {
   staticVersion: string | null;
@@ -57,10 +58,13 @@ const DEFAULT_SOURCES: Sources = { staticVersion: WEB_META.places_version, loadS
 // The visitor's own copy of the places, kept under the API's places_version, a hash of the list, and the site's
 // languages: a copy at /meta's version and these languages is never fetched again. It is read (a large parse) only
 // when the places are first asked for. Without one the list comes from the site's static file; the API's /places
-// (conditional, so an unchanged list costs a 304) only when that file is behind.
+// (conditional, so an unchanged list costs a 304) only when that file is behind. Versions are hashes and have no
+// order, so a copy also keeps the site's own version of its day: once the site ships another list, the copy is stale
+// and load() replaces it, on pages that never ask /meta too (bug 014).
 export class PlacesStore {
   private held: PlaceSet | undefined;
   private wasRead = false;
+  private stale = false;
   private staticLoad: Promise<PlaceSet> | undefined;
   private readonly sources: Sources;
 
@@ -73,12 +77,12 @@ export class PlacesStore {
 
   async load(): Promise<PlaceSet | undefined> {
     const stored = this.readStored();
-    if (stored) return stored;
+    if (stored && !this.stale) return stored;
     try {
       const set = await this.staticSet();
-      return this.held ?? this.keep(set);
+      return this.held && !this.stale ? this.held : this.keep(set);
     } catch {
-      return undefined;
+      return this.held;
     }
   }
 
@@ -86,7 +90,7 @@ export class PlacesStore {
     const held = this.readStored();
     const version = meta.places_version;
     if (!version) return this.fallback(meta);
-    if (version === held?.version) return held;
+    if (held && version === held.version) return this.stale ? this.keep(held) : held;
     return (await this.fetchVersion(version).catch(() => undefined)) ?? this.fallback(meta);
   }
 
@@ -103,7 +107,6 @@ export class PlacesStore {
   // An older API still sends /meta's places: they stand in for one page, never stored, and only when nothing else
   // has a list.
   private async fallback(meta: Pick<Meta, 'places'>): Promise<PlaceSet> {
-    if (this.held) return this.held;
     const loaded = await this.load();
     if (loaded) return loaded;
     const set = { version: null, places: meta.places ?? [] };
@@ -129,6 +132,7 @@ export class PlacesStore {
 
   private keep(set: PlaceSet): PlaceSet {
     this.held = set;
+    this.stale = false;
     if (set.version) this.write(set);
     return set;
   }
@@ -137,6 +141,7 @@ export class PlacesStore {
     try {
       const value: unknown = JSON.parse(this.box?.getItem(WEB_SEARCH.placesKey) ?? 'null');
       if (!isPlaceSet(value) || !value.version || (value as Stored).langs !== PLACES_LANGS) return undefined;
+      this.stale = value.version !== this.sources.staticVersion && (value as Stored).site !== this.sources.staticVersion;
       return { version: value.version, places: value.places };
     } catch {
       return undefined;
@@ -145,7 +150,7 @@ export class PlacesStore {
 
   private write(set: PlaceSet) {
     try {
-      const stored: Stored = { ...set, langs: PLACES_LANGS };
+      const stored: Stored = { ...set, langs: PLACES_LANGS, site: this.sources.staticVersion };
       this.box?.setItem(WEB_SEARCH.placesKey, JSON.stringify(stored));
     } catch {
       // A full or blocked storage only means the next page loads the list again.

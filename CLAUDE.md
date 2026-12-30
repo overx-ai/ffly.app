@@ -342,7 +342,8 @@ Those repos are the source of truth for copy, colours and claims.
   `COUNTRY_LANG[country]`, `src/scripts/local-names.mjs`), the city code and every airport code, as the app does plus the
   local name. Suggestions show the country (`Intl.DisplayNames`), nothing else does; a city with more than one airport
   shows `allAirports` beside its codes in the list, never in the chosen field. The stored list carries `PLACES_LANGS`, so
-  adding a language replaces every visitor's copy once.
+  adding a language replaces every visitor's copy once, and the site's own version (`site`), so a deploy with a new
+  `places.json` does too, on pages that never ask `/meta`.
   The example trip's labels (map, pass) are named from `public/places.json` at build time (`src/example-city.ts`); the
   map's `europe-map.json` and `LABELS` stay keyed by the English name.
 - Every copy rule holds in every language; `check-legal` bans "unlimited" in all thirteen (`UNLIMITED`).

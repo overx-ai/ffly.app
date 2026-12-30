@@ -10,10 +10,10 @@ const STATIC: PlaceSet = { version: 'v1', places: [place('WAR', 'Warsaw')] };
 const STORED: PlaceSet = { version: 'v2', places: [place('WAR', 'Warsaw', { de: 'Warschau' })] };
 const LIVE = [place('WAR', 'Warsaw', { de: 'Warschau', pl: 'Warszawa' })];
 
-// langs null: a list stored before the site's languages were marked.
-function box(initial?: PlaceSet, langs: string | null = PLACES_LANGS) {
+// langs null: a list stored before the site's languages were marked. site: the site's own version when it was stored.
+function box(initial?: PlaceSet, langs: string | null = PLACES_LANGS, site: string | undefined = STATIC.version ?? undefined) {
   const items = new Map<string, string>();
-  if (initial) items.set(WEB_SEARCH.placesKey, JSON.stringify(langs === null ? initial : { ...initial, langs }));
+  if (initial) items.set(WEB_SEARCH.placesKey, JSON.stringify(langs === null ? initial : { ...initial, langs, site }));
   return {
     items,
     getItem: vi.fn((key: string) => items.get(key) ?? null),
@@ -22,10 +22,11 @@ function box(initial?: PlaceSet, langs: string | null = PLACES_LANGS) {
 }
 
 function stored(b: ReturnType<typeof box>): PlaceSet | null {
-  const value = JSON.parse(b.items.get(WEB_SEARCH.placesKey) ?? 'null') as (PlaceSet & { langs?: string }) | null;
+  const value = JSON.parse(b.items.get(WEB_SEARCH.placesKey) ?? 'null') as (PlaceSet & { langs?: string; site?: string }) | null;
   if (!value) return null;
-  const { langs, ...set } = value;
+  const { langs, site, ...set } = value;
   expect(langs).toBe(PLACES_LANGS);
+  expect(site).toBe(STATIC.version);
   return set;
 }
 const META_PLACES = [place('WAR', 'Warsaw (meta)')];
@@ -240,6 +241,37 @@ describe('PlacesStore validity', () => {
       expect(fetches(s)).toBe(1);
       expect(stored(b)).toEqual(STATIC);
     }
+  });
+
+  it("replaces a list stored before the site's own list changed, with or without a mark, and only once", async () => {
+    for (const site of ['v0', '']) {
+      const b = box(STORED, PLACES_LANGS, site);
+      const s = sources();
+      expect(await new PlacesStore(b, s).load()).toEqual(STATIC);
+      expect(stored(b)).toEqual(STATIC);
+      await new PlacesStore(b, s).load();
+      expect(fetches(s)).toBe(1);
+    }
+  });
+
+  it('still answers the older list when the static file fails', async () => {
+    const b = box(STORED, PLACES_LANGS, 'v0');
+    expect(await new PlacesStore(b, sources({ loadStatic: offline })).load()).toEqual(STORED);
+  });
+
+  it('keeps an older copy that is the live version, though the static file is behind', async () => {
+    let finish!: (set: PlaceSet) => void;
+    const loadStatic = () => new Promise<PlaceSet>((resolve) => (finish = resolve));
+    const b = box(STORED, PLACES_LANGS, 'v0');
+    const store = new PlacesStore(b, sources({ loadStatic }));
+    const loading = store.load();
+    expect(await store.refresh(meta('v2'))).toEqual(STORED);
+    finish(STATIC);
+    expect(await loading).toEqual(STORED);
+
+    const next = sources();
+    expect(await new PlacesStore(b, next).load()).toEqual(STORED);
+    expect(fetches(next)).toBe(0);
   });
 
   it('marks the stored list with every language of the site, so a new language is a new list', () => {
