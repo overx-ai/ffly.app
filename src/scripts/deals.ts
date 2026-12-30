@@ -249,6 +249,7 @@ async function load(all = false) {
   const destinations = destPage ? [destPage.code] : undefined;
   const limit = all ? undefined : DEALS.pageSize;
   const [outcome] = await Promise.all([getDeals({ origins, destinations, trip: apiTrip(state.trip), tierMin: state.min, limit }), placesReady]);
+  if (outcome.kind === 'ok' && outcome.view.deals.some((deal) => deal && !(placeOf(deal.origin) && placeOf(deal.dest)))) await newerPlaces();
   if (asked !== request) return;
   if (all && outcome.kind !== 'ok') {
     busyAll(false);
@@ -389,6 +390,21 @@ const loadPlaces = () =>
     })
     .catch(() => undefined);
 const placesReady = loadPlaces();
+
+// A deal's place this list does not know means a newer list exists (bug 014): asked for once a page, before the rows are
+// drawn, or a row would show a bare airport code. A slow answer never holds the deals past DEALS.placesWaitMs.
+let newerAsked: Promise<void> | undefined;
+const newerPlaces = () => {
+  newerAsked ??= getMeta()
+    .then((meta) => placesStore.refresh(meta))
+    .then((set) => {
+      places = set.places;
+      renderOrigins();
+      comboBox.update();
+    })
+    .catch(() => undefined);
+  return Promise.race([newerAsked, new Promise<void>((resolve) => setTimeout(resolve, DEALS.placesWaitMs))]);
+};
 
 function hideCombo() {
   el.combo.hidden = true;

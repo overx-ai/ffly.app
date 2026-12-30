@@ -326,11 +326,13 @@ Those repos are the source of truth for copy, colours and claims.
   English `name`), nominative and never inflected: copy never puts a city into a grammatical case (the hand-written `deals.cities` phrases aside). Polish and Russian plurals need
   `few` and `many`.
 - **Places open at once (specs 007, 008).** `npm run places` (committed output) writes `src/data/web-meta.json`, the web
-  tier's limits, currency and places version, bundled for first paint, and `public/places.json`, the 3,493 places (API
-  1.8.0, names trimmed to the site's languages), **never in the JS bundle**: the page fetches it same-origin on the first
+  tier's limits, currency and places version, bundled for first paint, and `public/places.json`, the 3,480 places (API
+  1.8.0, names trimmed to the site's languages, the app's `nearby` left out), **never in the JS bundle**: the page fetches it same-origin on the first
   focus in the form or once idle. Until then a place field says "Loading cities…", never an empty list; only a link or
   cookie naming places waits for it. A visitor's own copy lives in `localStorage` under `WEB_SEARCH.placesKey`, keyed
-  by `/meta` `places_version`; a version past the static file's fetches `/places` (If-None-Match). **Spec 009:** `/meta` is
+  by `/meta` `places_version`; a version past the static file's fetches `/places` (If-None-Match); the
+  deals board asks once a page, before drawing, when a deal's place is unknown (bug 014), and waits at most
+  `DEALS.placesWaitMs`; a place still unknown then shows its code. **Spec 009:** `/meta` is
   asked with `?places=false`; the stored list is read only once the page is idle or a place field needs it; a stored
   list whose version equals `/meta`'s `places_version` is never fetched again; `places.json` is fetched as
   `?v={version}&l={PLACES_LANGS}` and cached immutably (`check-legal` asserts the header, the versioned URL and that the file's

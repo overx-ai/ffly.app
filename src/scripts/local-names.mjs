@@ -55,14 +55,16 @@ export const countryLang = (/** @type {Place['country']} */ country) => (country
 export const nameIn = (/** @type {Place['names']} */ names, /** @type {string} */ lang) => names?.[lang] || names?.[base(lang)] || undefined;
 
 // The site keeps its own languages of the API's names (`pt-BR` with `pt`), plus, as `local`, the city's name in its
-// country's language when the kept names cannot hold it, so "Praha" still finds Prague on every page.
+// country's language when the kept names cannot hold it, so "Praha" still finds Prague on every page. The app's `nearby`
+// airports, unused here, are left out: they are 40% of the list.
 /**
  * @param {readonly Place[]} places
  * @param {readonly string[]} langs
  * @returns {Place[]}
  */
 export const withLanguages = (places, langs) =>
-  places.map((p) => {
+  places.map((place) => {
+    const { nearby: _unused, ...p } = /** @type {Place & { nearby?: unknown }} */ (place);
     if (!p.names) return p;
     const names = Object.fromEntries(Object.entries(p.names).filter(([key]) => langs.includes(base(key))));
     const lang = countryLang(p.country);

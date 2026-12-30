@@ -251,6 +251,8 @@ export const DEALS = {
   placeholderRows: 8,
   // Must equal ffly-api DEALS_SITE_LIMIT (1B-bots bug 482): the API pre-builds the site's queries with exactly this limit.
   pageSize: 100,
+  // The longest a loaded board waits for a newer place list (bug 014).
+  placesWaitMs: 5000,
 } as const;
 
 // Price history (ffly API 1.24.0, spec 021). `everyCheck` ranges draw each check, the others each day's lowest; the

@@ -105,6 +105,11 @@ describe('withLanguages', () => {
     ];
     expect(withLanguages(places, ['de', 'pt']).map((p) => p.names)).toEqual([{ de: 'Warschau', 'pt-BR': 'Varsóvia' }, null, undefined]);
   });
+
+  it("leaves out the app's nearby airports", () => {
+    const oslo = { code: 'OSL', name: 'Oslo', top: true, nearby: [{ code: 'TRF', name: 'Oslo Torp', km: 85 }] };
+    expect(withLanguages([oslo], ['en'])).toEqual([{ code: 'OSL', name: 'Oslo', top: true }]);
+  });
 });
 
 describe('withLanguages and the local name', () => {
