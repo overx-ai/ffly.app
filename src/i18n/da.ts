@@ -319,6 +319,7 @@ const da = {
       showAll: { one: 'Vis {n} tilbud', other: 'Vis alle {n} tilbud' },
       newest: 'nyeste {time}',
       oneWay: 'én vej',
+      upTo: 'op til {time}',
       fromCity: 'fra {city}',
       usually: 'normalt {price}',
       tiers: { good: 'Godt tilbud', super: 'Super', incredible: 'Fantastisk' },

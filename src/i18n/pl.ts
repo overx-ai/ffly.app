@@ -340,6 +340,7 @@ const pl = {
       showAll: { one: 'Pokaż {n} okazję', few: 'Pokaż wszystkie {n} okazje', many: 'Pokaż wszystkie {n} okazji', other: 'Pokaż wszystkie {n} okazji' },
       newest: 'najnowsza {time}',
       oneWay: 'w jedną stronę',
+      upTo: 'do {time}',
       fromCity: 'wylot: {city}',
       usually: 'zwykle {price}',
       tiers: { good: 'Dobra', super: 'Świetna', incredible: 'Niesamowita' },

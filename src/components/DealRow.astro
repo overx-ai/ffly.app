@@ -14,7 +14,7 @@ interface Props {
 const { histText, placeholder = false, index = 0 } = Astro.props;
 ---
 <tr class:list={['row', { ph: placeholder }]} aria-hidden={placeholder ? 'true' : undefined} style={placeholder ? `--row: ${index}` : undefined}>
-  <td class="c1"><div class="city"><a class="dest">{placeholder && <Bone width={9} />}</a><small class="country">{placeholder && <Bone width={7} />}</small><small class="meta">{placeholder && <Bone width={22} />}</small></div></td>
+  <td class="c1"><div class="city"><a class="dest">{placeholder && <Bone width={9} />}</a><small class="length"></small><small class="country">{placeholder && <Bone width={7} />}</small><small class="meta"><span class="meta-when">{placeholder && <Bone width={13} />}</span><span class="meta-where">{placeholder && <Bone width={18} />}</span></small></div></td>
   <td class="c2"><div class="when"><span class="dates">{placeholder && <Bone width={13} />}</span><small class="nights">{placeholder && <Bone width={8} />}</small></div></td>
   <td class="c3"><div class="fare"><span class="price">{placeholder && <Bone width={4} />}</span><small class="usual">{placeholder && <Bone width={9} />}</small></div></td>
   <td class="c4"><div class="below"><div class="pct"><span class="pct-n">{placeholder && <Bone width={3} />}</span><em class="tier">{placeholder && <Bone width={7} />}</em></div><div class="bar"><i></i></div></div></td>

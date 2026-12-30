@@ -319,6 +319,7 @@ const it = {
       showAll: { one: 'Mostra {n} offerta', other: 'Mostra tutte le {n} offerte' },
       newest: 'la più recente {time}',
       oneWay: 'solo andata',
+      upTo: 'fino a {time}',
       fromCity: 'da {city}',
       usually: 'di solito {price}',
       tiers: { good: 'Buon affare', super: 'Super', incredible: 'Incredibile' },

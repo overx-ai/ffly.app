@@ -319,6 +319,7 @@ const nl = {
       showAll: { one: 'Toon {n} deal', other: 'Toon alle {n} deals' },
       newest: 'nieuwste {time}',
       oneWay: 'enkele reis',
+      upTo: 'tot {time}',
       fromCity: 'vanaf {city}',
       usually: 'normaal {price}',
       tiers: { good: 'Goede deal', super: 'Super', incredible: 'Ongelooflijk' },

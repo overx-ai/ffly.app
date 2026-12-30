@@ -319,6 +319,7 @@ const fr = {
       showAll: { one: 'Voir {n} offre', other: 'Voir les {n} offres' },
       newest: 'la plus récente {time}',
       oneWay: 'aller simple',
+      upTo: 'jusqu’à {time}',
       fromCity: 'départ {city}',
       usually: 'd’habitude {price}',
       tiers: { good: 'Bonne affaire', super: 'Super', incredible: 'Incroyable' },

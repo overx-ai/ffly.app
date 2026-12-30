@@ -319,6 +319,7 @@ const fi = {
       showAll: { one: 'Näytä {n} tarjous', other: 'Näytä kaikki {n} tarjousta' },
       newest: 'uusin {time}',
       oneWay: 'menolento',
+      upTo: 'enintään {time}',
       fromCity: 'lähtö: {city}',
       usually: 'yleensä {price}',
       tiers: { good: 'Hyvä tarjous', super: 'Huippu', incredible: 'Uskomaton' },

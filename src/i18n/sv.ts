@@ -321,6 +321,7 @@ const sv = {
       showAll: { one: 'Visa {n} erbjudande', other: 'Visa alla {n} erbjudanden' },
       newest: 'senaste {time}',
       oneWay: 'enkel resa',
+      upTo: 'upp till {time}',
       fromCity: 'från {city}',
       usually: 'vanligtvis {price}',
       tiers: { good: 'Bra pris', super: 'Toppen', incredible: 'Otroligt' },

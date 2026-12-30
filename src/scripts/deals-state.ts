@@ -139,6 +139,14 @@ export function foundAgo(foundAtS: number, nowMs: number, tag: string): string {
   return hours < 48 ? rtf.format(-hours, 'hour') : rtf.format(-Math.round(hours / 24), 'day');
 }
 
+export function flightLength(minutes: number | null | undefined, tag: string): string {
+  if (typeof minutes !== 'number' || !Number.isFinite(minutes) || minutes < 1) return '';
+  const total = Math.round(minutes);
+  const say = (n: number, unit: 'hour' | 'minute') => (n ? new Intl.NumberFormat(tag, { style: 'unit', unit, unitDisplay: 'short' }).format(n) : '');
+  // No-break spaces, so a line that wraps never splits the length.
+  return [say(Math.floor(total / 60), 'hour'), say(total % 60, 'minute')].filter(Boolean).join(' ').replace(/\s/g, '\u00a0');
+}
+
 export const barWidth = (pct: number) => Math.max(0, Math.min(100, Math.round((pct / DEALS.barFullPct) * 100)));
 
 const isDay = (value: unknown) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value));

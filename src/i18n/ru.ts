@@ -406,6 +406,7 @@ const ru = {
       showAll: { one: 'Показать все {n} предложение', few: 'Показать все {n} предложения', many: 'Показать все {n} предложений', other: 'Показать все {n} предложения' },
       newest: 'последнее {time}',
       oneWay: 'в одну сторону',
+      upTo: 'до {time}',
       fromCity: 'вылет: {city}',
       usually: 'обычно {price}',
       tiers: { good: 'Выгодно', super: 'Супер', incredible: 'Невероятно' },

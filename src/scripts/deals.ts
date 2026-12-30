@@ -12,6 +12,7 @@ import {
   bookmarkHint,
   dealCount,
   dealKey,
+  flightLength,
   foundAgo,
   hintSettled,
   movesOnOpening,
@@ -134,13 +135,15 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   const place = placeOf(deal.dest);
   part(row, '.dest').textContent = nameOf(deal.dest);
   const country = place ? countryName(place.country) : '';
-  part(row, '.country').textContent = country;
   const when = dateText(deal);
   part(row, '.dates').textContent = when;
   const nights = nightsOf(deal);
   const stay = nights === undefined ? text.oneWay : plural(LOCALE, text.nights, nights);
   const from = state.origins.length > 1 ? fill(text.fromCity, { city: nameOf(deal.origin) }) : '';
-  part(row, '.nights').textContent = [stay, from].filter(Boolean).join(' · ');
+  const time = flightLength(deal.duration_min, LOCALE);
+  const length = time && deal.return ? fill(text.upTo, { time }) : time;
+  part(row, '.nights').textContent = [stay, length].filter(Boolean).join(' · ');
+  part(row, '.country').textContent = [country, from].filter(Boolean).join(' · ');
   part(row, '.price').textContent = money(deal.price, deal.currency);
   part(row, '.usual').textContent = fill(text.usually, { price: money(deal.usual_price, deal.currency) });
   part(row, '.pct-n').textContent = percent.format(deal.discount_pct / 100);
@@ -153,9 +156,12 @@ function dealRow(deal: Deal, now: number): HTMLElement {
   bar.classList.toggle('top', top);
   const found = foundAgo(deal.found_at, now, LOCALE);
   part(row, '.found').textContent = found;
-  // The phone row's second line: the desktop columns' small print as one line, less "one way" when the filter says it.
-  const phoneTrip = state.trip === 'oneway' ? from : [stay, from].filter(Boolean).join(' · ');
-  part(row, '.meta').textContent = [country, when, phoneTrip, found].filter(Boolean).join(' · ');
+  // A phone's two short lines of small print: when, then where and how fresh. The filter already says "one way", so the
+  // start city takes its place.
+  const oneWay = state.trip === 'oneway';
+  part(row, '.meta-when').textContent = [when, oneWay ? from : stay].filter(Boolean).join(' · ');
+  part(row, '.meta-where').textContent = [country, oneWay ? '' : from, found].filter(Boolean).join(' · ');
+  part(row, '.length').textContent = length;
   const book = part<HTMLAnchorElement>(row, '.book');
   const url = safeBookUrl(deal.book_url);
   if (url) {

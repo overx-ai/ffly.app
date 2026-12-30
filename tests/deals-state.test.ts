@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEAL_CITIES, DEAL_DESTINATION_ORIGINS, DEAL_DESTINATIONS, DEALS } from '../src/app';
 import type { Deal } from '../src/scripts/ffly-api';
-import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, dealCount, dealKey, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, showAllOffered, sortDeals, writeOrigins } from '../src/scripts/deals-state';
+import { addressOf, barWidth, boardOf, bookmarkHint, cityPage, codesOf, dealCount, dealKey, flightLength, foundAgo, hintSettled, movesOnOpening, nightsOf, parseState, pathOf, planLink, readOrigins, safeBookUrl, serialise, settleHint, showAllOffered, sortDeals, writeOrigins } from '../src/scripts/deals-state';
 
 const q = (query: string) => new URLSearchParams(query);
 const bali = { code: 'DPS' as const, slug: 'bali', origins: ['MSQ', 'MOW', 'LED', 'SVX', 'OVB'] };
@@ -149,6 +149,13 @@ describe('board decisions', () => {
     expect(foundAgo(found, found * 1000 + 3 * 3_600_000, 'en-GB')).toMatch(/^3 hr\.? ago$/);
     expect(barWidth(0)).toBe(0);
     expect(barWidth(DEALS.barFullPct * 2)).toBe(100);
+  });
+
+  it('says a flight\'s length in the page\'s language, and nothing when it is unknown (ffly API 1.45.0)', () => {
+    expect(flightLength(340, 'ru')).toBe('5\u00a0ч\u00a040\u00a0мин');
+    expect(flightLength(120, 'pl')).toBe('2\u00a0godz.');
+    expect(flightLength(45, 'fr')).toBe('45\u00a0min');
+    for (const unknown of [null, undefined, 0, Number.NaN]) expect(flightLength(unknown, 'en')).toBe('');
   });
 });
 

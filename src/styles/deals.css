@@ -225,7 +225,7 @@ body:has(.consent:not([hidden])) .deal-hint { display: none; }
 .board .bar i { display: block; height: 100%; background: var(--on-board); }
 .board .bar i.top { background: var(--gold); }
 .board .found { font: 400 12px var(--font-mono); color: var(--board-2); white-space: nowrap; }
-.board .meta { display: none; }
+.board :is(.meta, .length) { display: none; }
 .board .book {
   display: inline-flex;
   align-items: center;
@@ -307,9 +307,9 @@ body:has(.consent:not([hidden])) .deal-hint { display: none; }
   .ask .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .ask .plus { font-size: 14px; }
 
-  /* Phone deal row, three flex lines: city and fare; one line of small print (.meta) and the usual fare; the meter, then
-     Plan and Book. The cells' wrappers dissolve (display: contents) so their parts line up directly; the row's two
-     pseudo-elements, ordered between them, break the lines. A line too long for the phone wraps rather than overlaps. */
+  /* Phone deal row, three flex lines: city, flight length and fare; two short lines of small print (.meta) and the usual
+     fare; the meter, tier and Book. The cells' wrappers dissolve (display: contents) so their parts line up directly; the
+     row's two pseudo-elements, ordered between them, break the lines. Long small print wraps; a long city name is cut. */
   .board tr.row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
   .board tr.row::before,
   .board tr.row::after { content: ""; flex-basis: 100%; height: 0; }
@@ -317,9 +317,12 @@ body:has(.consent:not([hidden])) .deal-hint { display: none; }
   .board tr.row::after { order: 4; }
   .board tr.row :is(.c1, .c3, .city, .fare) { display: contents; }
   .board tr.row :is(.c2, .c5, .country) { display: none; }
-  .board tr.row .dest { order: 1; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; line-height: 1.2; }
-  .board tr.row .price { order: 1; font-size: 19px; }
+  .board tr.row .dest { order: 1; flex: 1 1 0; max-width: max-content; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; line-height: 1.2; }
+  .board tr.row .length { display: block; order: 1; flex: none; padding: 0; font-size: 13px; white-space: nowrap; }
+  .board tr.row .price { order: 1; margin-left: auto; font-size: 19px; }
   .board tr.row .meta { display: block; order: 3; flex: 1 1 0; min-width: 0; padding: 0; font-size: 13px; }
+  .board tr.row .meta > span { display: block; }
+  .board tr.row .meta-when { color: var(--on-board); }
   .board tr.row .usual { order: 3; align-self: flex-start; padding: 0; font-size: 12px; white-space: nowrap; }
   .board tr.row td.c4 { order: 5; width: auto; padding-top: 6px; }
   .board tr.row .below { display: flex; align-items: center; gap: 8px; }
@@ -330,6 +333,11 @@ body:has(.consent:not([hidden])) .deal-hint { display: none; }
   .board tr.row .dest::after { content: " \203A"; color: var(--board-2); }
   .board tr.row .book { min-height: 32px; padding: 0 14px; }
   .board tr.row td.c7 { order: 7; padding-top: 6px; }
+}
+
+/* Seven columns need a small tablet's whole width. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .board :is(th, td) { padding-inline: 8px; }
 }
 
 /* A touch screen gets the share button (the share sheet, or a copied link) in place of the bookmark line: decided by

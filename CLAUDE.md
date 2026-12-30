@@ -177,8 +177,9 @@ Those repos are the source of truth for copy, colours and claims.
   and the labelled "+ city" pill, gold-filled while no city is chosen (on every width); on a touch screen
   (`pointer: coarse`, known at first paint) the bookmark line gives way to a share button (the share sheet, else Copy) that ends
   the city line, the trip and tier picks wrapping below it (flex `order`, DOM order the same), and a deal is three flex lines (city and
-  fare; the phone-only `.meta` small print and the usual fare; meter, tier and Book), the city name being the Plan a
-  trip link. Desktop is the table, unchanged. An empty city field closes with its sheet (bug 009).
+  fare; the phone-only `.meta` small print, dates over country and found time, and the usual fare; meter, tier and Book), the city name being the Plan a
+  trip link. Desktop is the table, the start city (only when several are picked) beside the country. **Flight length** (ffly API 1.45.0, `flightLength`): under the dates, beside the
+  city (`.length`) on a phone; a round trip's is its longer flight, so it says "up to"; unknown says nothing. An empty city field closes with its sheet (bug 009).
   **Nothing moves while it loads (bug 010)**: loading rows are `DealRow.astro` with `placeholder`, the template's own
   shape holding blank text (`src/placeholder.ts`, figure spaces drawn as `.sk` bones with a sweep), so they match a real
   row on every layout; a city page prerenders the board `.with-history`, kept until the first history answer;

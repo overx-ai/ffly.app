@@ -331,6 +331,7 @@ const base = {
       showAll: p({ one: 'Show {n} deal', other: 'Show all {n} deals' }),
       newest: 'newest {time}',
       oneWay: 'one way',
+      upTo: 'up to {time}',
       fromCity: 'from {city}',
       usually: 'usually {price}',
       tiers: { good: 'Good', super: 'Super', incredible: 'Incredible' },

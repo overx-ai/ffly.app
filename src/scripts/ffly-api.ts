@@ -430,6 +430,8 @@ export interface Deal {
   tier: DealTier;
   book_url: string;
   found_at: number;
+  // 1.45.0: the flight's minutes, a round trip's being its longer flight's; null when unknown, absent on an older API.
+  duration_min?: number | null;
 }
 
 // `total` (1.35.0) counts every deal the query matched, beside the `limit` best listed; an older API omits it.
